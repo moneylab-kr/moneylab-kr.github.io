@@ -416,6 +416,11 @@ hr {
   .calc-form .field-row { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* container query를 지원하지 않는 브라우저는 항상 한 줄로 */
+@supports not (container-type: inline-size) {
+  .calc-form .field-row { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (min-width: 720px) {
   .calc-card { padding: 30px 32px 34px; }
 }
