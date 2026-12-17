@@ -798,6 +798,8 @@ select.select:focus {
   color: var(--ink);
   letter-spacing: -.02em;
   font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  line-height: 1.35;
 }
 
 .hero-number .hn-value--date {
