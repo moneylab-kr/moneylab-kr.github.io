@@ -286,10 +286,10 @@ hr {
   display: inline-flex;
   align-items: center;
   min-height: 38px;
-  padding: .4rem .78rem;
+  padding: .4rem .7rem;
   border-radius: var(--radius-pill);
   color: var(--ink-2);
-  font-size: .92rem;
+  font-size: .9rem;
   font-weight: 650;
   text-decoration: none;
   white-space: nowrap;
@@ -298,10 +298,10 @@ hr {
 
 .nav a:hover { background: var(--bg-soft); color: var(--ink); }
 
-/* 좁은 화면에서는 짧은 라벨로 바꿔 메뉴 10개가 한 줄에 모두 보이게 함 */
+/* 좁은 화면에서는 짧은 라벨로 바꿔 메뉴 11개가 한 줄에 모두 보이게 함 */
 .nav__short { display: none; }
 
-@media (max-width: 1020px) {
+@media (max-width: 1180px) {
   .nav__full { display: none; }
   .nav__short { display: inline; }
 }
