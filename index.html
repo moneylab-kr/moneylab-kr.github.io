@@ -27,7 +27,7 @@
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<link rel="stylesheet" href="assets/style.css?v=17">
+<link rel="stylesheet" href="assets/style.css?v=18">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -58,9 +58,27 @@
   ]
 }
 </script>
+<!-- 🎄 xmas-season: 2026 연말·크리스마스 시즌 에디션 (2026-12-26까지 노출 / 2026-12-27 00:00 KST 자동 해제) -->
+<script>
+/* 🎄 xmas-season — 시즌 에디션 자동 원복: 2026-12-27 00:00 KST 이후에는 클래스를 붙이지 않습니다. */
+(function () {
+  if (Date.now() < Date.UTC(2026, 11, 26, 15, 0, 0)) {
+    document.documentElement.classList.add("xmas-season");
+  }
+})();
+</script>
 </head>
 <body class="page-home">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<!-- 🎄 xmas-season: 연말·크리스마스 시즌 리본 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
+<div class="xmas-ribbon" role="note">
+  <p class="container xmas-ribbon__inner">
+    <span class="xmas-ribbon__tag">🎄 연말·크리스마스 시즌 에디션</span>
+    <span class="xmas-ribbon__sep" aria-hidden="true">·</span>
+    <span class="xmas-ribbon__year">🔥 2026 연말정산 · 13월의 월급 풀파워</span>
+  </p>
+</div>
 
 <header class="site-header">
   <div class="container header-inner">
@@ -96,6 +114,22 @@
         연금저축·IRP로 연말정산에서 얼마를 돌려받고 은퇴 후 월 연금이 얼마인지.
         포털 계산기가 잘 다루지 않는 여덟 가지를 공개된 세율과 제도 그대로 계산합니다.
       </p>
+
+      <!-- 🎄 xmas-season: 연말정산·보너스·절세 시즌 퀵링크 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
+      <div class="xmas-quest" aria-label="연말정산·보너스·절세 바로가기">
+        <a class="xmas-quest__item" href="pension.html">
+          <span class="xmas-quest__k">🔥 13월의 월급</span>
+          <span class="xmas-quest__d">연말정산 환급액 계산</span>
+        </a>
+        <a class="xmas-quest__item" href="salary.html">
+          <span class="xmas-quest__k">✨ 보너스 실수령</span>
+          <span class="xmas-quest__d">세금·4대 보험 떼고</span>
+        </a>
+        <a class="xmas-quest__item" href="guide.html">
+          <span class="xmas-quest__k">🎄 절세 풀파워</span>
+          <span class="xmas-quest__d">연말정산 체크리스트</span>
+        </a>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="tools-h">
@@ -204,6 +238,8 @@
 
         <a class="tool" href="pension.html" data-cat="worker investor">
           <span class="tool__icon" aria-hidden="true">↺</span>
+          <!-- 🎄 xmas-season: 연말정산 시즌 배지 (2026-12-26까지) -->
+          <span class="tool__spark" aria-hidden="true">🔥 연말정산</span>
           <h3>연금저축·IRP 연말정산 계산기</h3>
           <p>연금저축 600만 원과 IRP 300만 원을 넣으면 연말정산에서 얼마를 돌려받는지(16.5%·13.2%, 합산 900만 원), 은퇴 때 적립금과 월 연금(연금소득세 3.3~5.5%)이 얼마인지 계산합니다. 카드·현금영수증 소득공제와 월세 세액공제도 같은 화면에서 바로 확인합니다.</p>
           <div class="tool__tags">

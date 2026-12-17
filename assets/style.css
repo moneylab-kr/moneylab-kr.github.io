@@ -2092,8 +2092,285 @@ details.data-table summary::marker { color: var(--faint); }
   .reco-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* =========================================================
+   🎄 xmas-season — 2026 연말·크리스마스 시즌 에디션 (2026-12-26 한정)
+   화끈한 크림슨·골드 불꽃 포인트. 본문·숫자 영역은 건드리지 않습니다.
+   · 노출 조건: <html class="xmas-season"> 일 때만 (각 페이지 head의 시즌 스크립트가 부여)
+   · 자동 원복: 2026-12-27 00:00 KST 이후에는 스크립트가 클래스를 붙이지 않아 아래 규칙 전체가 무효
+   · 완전 원복(12/27): 이 블록 + 각 HTML의 .xmas-* 마크업·시즌 스크립트를 지우면 끝
+   · 성능: 애니메이션은 transform·opacity만(합성 레이어), JS·캔버스 없음, prefers-reduced-motion 존중
+   ========================================================= */
+html.xmas-season {
+  --xmas-red: #b91c1c;
+  --xmas-red-deep: #7f1d1d;
+  --xmas-ember: #c2410c;
+  --xmas-gold: #d97706;
+  --xmas-gold-light: #fbbf24;
+  --xmas-cream: #fff7ed;
+}
+
+.xmas-ribbon,
+.xmas-quest { display: none; }
+
+/* ---------- 상단 시즌 리본 (불꽃 그라데이션 + 골드 라인 + 시머) ---------- */
+html.xmas-season .xmas-ribbon {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(120% 160% at 12% 0%, rgba(251, 191, 36, .28) 0%, rgba(251, 191, 36, 0) 55%),
+    linear-gradient(96deg, #7f1d1d 0%, #a51c1c 30%, #b91c1c 52%, #c2410c 76%, #b45309 100%);
+  border-bottom: 1px solid rgba(253, 224, 71, .55);
+  color: #fff7ed;
+  text-align: center;
+}
+
+/* 옅은 불티 — 정적 CSS(애니메이션 없음) */
+html.xmas-season .xmas-ribbon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 7% 34%, rgba(255, 237, 213, .75) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 21% 72%, rgba(253, 230, 138, .5) 0 .9px, transparent 1.6px),
+    radial-gradient(circle at 38% 26%, rgba(255, 255, 255, .55) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 55% 70%, rgba(253, 224, 71, .45) 0 .9px, transparent 1.6px),
+    radial-gradient(circle at 72% 30%, rgba(255, 237, 213, .6) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 88% 68%, rgba(253, 230, 138, .45) 0 .9px, transparent 1.6px);
+  pointer-events: none;
+}
+
+/* 시머 — 가로로 한 번씩 훑고 지나가는 빛 (transform만 사용) */
+html.xmas-season .xmas-ribbon::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 38%;
+  background: linear-gradient(100deg,
+    rgba(255, 236, 179, 0) 0%,
+    rgba(255, 236, 179, .22) 42%,
+    rgba(255, 255, 255, .4) 50%,
+    rgba(255, 236, 179, .22) 58%,
+    rgba(255, 236, 179, 0) 100%);
+  transform: translateX(-140%);
+  animation: xmas-sheen 8s ease-in-out infinite;
+  pointer-events: none;
+  will-change: transform;
+}
+
+@keyframes xmas-sheen {
+  0%, 58% { transform: translateX(-140%); }
+  100% { transform: translateX(360%); }
+}
+
+html.xmas-season .xmas-ribbon__inner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  margin: 0 auto;
+  padding: .5rem 22px;
+  font-size: .84rem;
+  line-height: 1.5;
+  font-weight: 650;
+  letter-spacing: -.01em;
+  text-wrap: pretty;
+}
+
+html.xmas-season .xmas-ribbon__tag {
+  color: #ffffff;
+  font-weight: 800;
+  white-space: nowrap;
+  text-shadow: 0 1px 1px rgba(120, 30, 10, .35);
+}
+
+html.xmas-season .xmas-ribbon__sep {
+  margin: 0 .38rem;
+  color: rgba(253, 224, 71, .85);
+}
+
+html.xmas-season .xmas-ribbon__year {
+  color: #fde68a;
+  font-weight: 800;
+  white-space: nowrap;
+  text-shadow: 0 1px 1px rgba(120, 30, 10, .35);
+}
+
+/* ---------- 헤더 아래 불꽃 라인 ---------- */
+html.xmas-season .site-header {
+  border-bottom-color: #f3d9b5;
+}
+
+html.xmas-season .site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg,
+    rgba(185, 28, 28, 0) 0%,
+    #b91c1c 22%,
+    #dc2626 40%,
+    #ea580c 58%,
+    #f59e0b 74%,
+    rgba(251, 191, 36, 0) 100%);
+  opacity: .65;
+  pointer-events: none;
+}
+
+/* ---------- 홈 상단: 페이지 폭 전체로 번지는 따뜻한 불빛 (경계선 없이 아래로 페이드) ---------- */
+html.xmas-season .page-home .page {
+  background-image:
+    radial-gradient(110% 460px at 6% -10%, rgba(254, 215, 170, .62) 0%, rgba(254, 215, 170, 0) 66%),
+    radial-gradient(85% 400px at 98% -8%, rgba(254, 202, 202, .55) 0%, rgba(254, 202, 202, 0) 64%),
+    radial-gradient(70% 340px at 58% 0%, rgba(253, 230, 138, .38) 0%, rgba(253, 230, 138, 0) 70%);
+  background-repeat: no-repeat;
+}
+
+/* 히어로 정보 필도 시즌 톤으로 (가독성 유지: #9a3412 / #fff7ed = 6.6:1) */
+html.xmas-season .eyebrow {
+  border-color: #f1cfae;
+  background: #fff7ed;
+  color: #9a3412;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  html.xmas-season .page-home .hero h1 {
+    background: linear-gradient(96deg, #7f1d1d 0%, #b91c1c 36%, #c2410c 66%, #b45309 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* ---------- 시즌 퀵링크 (13월의 월급 · 보너스 · 절세) ---------- */
+html.xmas-season .xmas-quest {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 24px;
+}
+
+html.xmas-season .xmas-quest__item {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  padding: 13px 15px 14px 17px;
+  border: 1px solid #f3d3b6;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fffdf9 0%, #fff6ec 100%);
+  box-shadow: 0 1px 2px rgba(120, 53, 15, .04), 0 14px 26px -24px rgba(185, 28, 28, .55);
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+html.xmas-season .xmas-quest__item::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, #b91c1c 0%, #ea580c 55%, #f59e0b 100%);
+}
+
+html.xmas-season .xmas-quest__item:hover {
+  transform: translateY(-2px);
+  border-color: #eeb388;
+  box-shadow: 0 12px 28px -18px rgba(185, 28, 28, .45);
+}
+
+html.xmas-season .xmas-quest__k {
+  font-size: .95rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: #9a3412;
+}
+
+html.xmas-season .xmas-quest__d {
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+/* ---------- 카드·섹션 강조: 불꽃 액센트 바 ---------- */
+html.xmas-season .tool::before {
+  background: linear-gradient(90deg, #dc2626 0%, #ea580c 48%, #f59e0b 82%, rgba(251, 191, 36, 0) 100%);
+  opacity: 1;
+}
+
+html.xmas-season .tool:hover {
+  border-color: #f0c4a0;
+  box-shadow: 0 14px 30px -20px rgba(185, 28, 28, .4);
+}
+
+html.xmas-season .section-title h2::before,
+html.xmas-season .calc-card__head h2::before {
+  background: linear-gradient(180deg, #dc2626 0%, #ea580c 58%, #f59e0b 100%);
+}
+
+/* 연말정산 카드 시즌 배지 */
+html.xmas-season .tool__spark {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  padding: 3px 9px;
+  border: 1px solid #f6c9a5;
+  border-radius: 999px;
+  background: linear-gradient(100deg, #b91c1c 0%, #ea580c 100%);
+  color: #fff7ed;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  box-shadow: 0 6px 14px -10px rgba(185, 28, 28, .8);
+}
+
+/* 화면 폭이 좁을 때 */
+@media (max-width: 720px) {
+  html.xmas-season .xmas-quest {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 20px;
+  }
+  html.xmas-season .xmas-quest__item {
+    justify-items: center;
+    gap: 0;
+    padding: 11px 8px 12px;
+    text-align: center;
+  }
+  html.xmas-season .xmas-quest__item::before {
+    inset: 0 0 auto 0;
+    width: auto;
+    height: 3px;
+    background: linear-gradient(90deg, #b91c1c 0%, #ea580c 55%, #f59e0b 100%);
+  }
+  html.xmas-season .xmas-quest__d { display: none; }
+  html.xmas-season .xmas-quest__k { font-size: .82rem; }
+}
+
+@media (max-width: 560px) {
+  html.xmas-season .xmas-ribbon__inner {
+    min-height: 38px;
+    padding: .45rem 14px;
+    font-size: .75rem;
+    row-gap: .1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.xmas-season .xmas-ribbon::after { animation: none; opacity: 0; }
+  html.xmas-season .xmas-quest__item,
+  html.xmas-season .tool { transition: none; }
+}
+
 @media print {
-  .site-header, .site-footer, .ad-slot, .sidebar, .segmented { display: none !important; }
+  .site-header, .site-footer, .xmas-ribbon, .xmas-quest, .ad-slot, .sidebar, .segmented { display: none !important; }
   body { background: #fff; }
   .card, .calc-result { box-shadow: none; break-inside: avoid; }
 }
