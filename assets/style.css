@@ -399,9 +399,17 @@ hr {
 
 .section-title {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 10px;
   margin: 0 0 18px;
+}
+
+.section-title h2 { flex: none; }
+
+@media (max-width: 720px) {
+  .section-title { display: block; }
+  .section-title h2 { margin-bottom: 8px; }
 }
 
 .section-title h2 {
@@ -1625,9 +1633,8 @@ details.data-table summary::marker { color: var(--faint); }
 .tool[hidden] { display: none !important; }
 
 @media (max-width: 560px) {
-  .filter { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-  .filter::-webkit-scrollbar { display: none; }
-  .filter__chip { flex: none; font-size: .83rem; }
+  .filter { gap: 6px; }
+  .filter__chip { font-size: .83rem; padding: .4rem .8rem; }
 }
 
 .tool:hover {
