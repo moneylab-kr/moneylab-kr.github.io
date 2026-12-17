@@ -178,15 +178,15 @@
   function renderCreditTable(result) {
     var rows = result.creditItems.map(function (row) {
       return '<tr><td>' + UI.escape(row.label) + '</td><td>' + UI.won(row.amount) + '원</td>' +
-        '<td class="muted-nowrap">' + UI.escape(row.note) + '</td></tr>';
+        '<td class="muted-nowrap note-col">' + UI.escape(row.note) + '</td></tr>';
     }).join('');
 
     var total = '<tr class="is-highlight"><td>세액공제 합계</td><td>' + UI.won(result.creditTotal) + '원</td>' +
-      '<td class="muted-nowrap">산출세액에서 차감</td></tr>';
+      '<td class="muted-nowrap note-col">산출세액에서 차감</td></tr>';
 
     if (result.creditUnused > 0) {
       total += '<tr><td>쓰이지 못한 공제</td><td>' + UI.won(result.creditUnused) + '원</td>' +
-        '<td class="muted-nowrap">산출세액 초과분</td></tr>';
+        '<td class="muted-nowrap note-col">산출세액 초과분</td></tr>';
     }
     UI.html('credit-body', rows + total);
 

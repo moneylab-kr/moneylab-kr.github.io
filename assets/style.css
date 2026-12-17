@@ -2000,6 +2000,11 @@ details.data-table summary::marker { color: var(--faint); }
   .brand__sub { display: none; }
 }
 
+/* 좁은 화면에서는 세액공제 표의 '계산 근거' 칸을 숨겨 공제액·항목이 잘리지 않게 함 */
+@media (max-width: 560px) {
+  .note-col { display: none; }
+}
+
 /* ---------- 결과 저장·공유 도구 (7개 계산기 공통) ---------- */
 .result-tools { padding: 20px 22px 22px; }
 .result-tools__head h3 {
