@@ -1,22 +1,23 @@
 # 머니랩 계산기 (money-calc-site)
 
-배당·절세·전월세를 다루는 **정적 금융 계산기 3종** 사이트입니다. 빌드 도구 없이 HTML·CSS·바닐라 JS만으로 동작하므로 어떤 정적 호스팅에도 그대로 올릴 수 있습니다.
+배당·절세·전월세·퇴직금·실업급여를 다루는 **정적 금융 계산기 4종** 사이트입니다. 빌드 도구 없이 HTML·CSS·바닐라 JS만으로 동작하므로 어떤 정적 호스팅에도 그대로 올릴 수 있습니다.
 
 | 파일 | 역할 |
 | --- | --- |
-| `index.html` | 허브(홈). 계산기 3종 소개 |
+| `index.html` | 허브(홈). 계산기 4종 소개 |
 | `dividend.html` | 배당금·월배당 ETF 복리 & ISA 절세 계산기 (역산·배당률/수익률·배당락일·금융소득 기준선 포함) |
 | `freelance.html` | 프리랜서 3.3% 원천징수 & 견적 역산 + 연간 종소세 정산 |
 | `rent.html` | 전세 vs 월세 손익분기점 & 월세 세액공제 비교 |
+| `severance.html` | 퇴직금 실수령액(퇴직소득세) & 실업급여(구직급여) 예상 수령액·수급기간 (2026년 기준) |
 | `about.html` | 사이트 소개·계산 기준·출처 |
 | `privacy.html` | 개인정보처리방침 (쿠키·AdSense 안내 포함) |
 | `404.html` | 오류 페이지 (noindex) |
-| `sitemap.xml`, `robots.txt` | 검색엔진용 |
+| `sitemap.xml`, `robots.txt`, `ads.txt` | 검색엔진·AdSense용 |
 | `assets/style.css` | 전체 디자인(라이트/다크, 반응형) |
 | `assets/calc-core.js` | **계산 로직 전부** (DOM 비의존, 브라우저·Node 공용) |
 | `assets/ui.js` | 숫자 포맷·입력 바인딩·SVG 차트 |
-| `assets/dividend.js`, `freelance.js`, `rent.js` | 각 페이지의 화면 연결 |
-| `tests/calc.test.js` | 계산 로직 단위 테스트 120건 |
+| `assets/dividend.js`, `freelance.js`, `rent.js`, `severance.js` | 각 페이지의 화면 연결 |
+| `tests/calc.test.js` | 계산 로직 단위 테스트 300건 |
 | `tests/verify_site.py` | HTTP·HTML·링크·id 바인딩·실행 검증 |
 | `tests/dom-stub.js` | 검증용 최소 DOM 스텁 |
 
@@ -49,11 +50,11 @@ python3 -m http.server 8000
 
 - [x] **도메인 치환** — 6개 HTML의 `canonical`·`og:url`·JSON-LD, `sitemap.xml`, `robots.txt` → `https://moneylab-kr.github.io`
 - [x] **운영자 정보** — `about.html`, `privacy.html`의 운영·문의 항목을 머니랩(MoneyLab)/ksakist4@gmail.com으로 기재 (AdSense 심사에서 확인합니다).
-- [ ] **AdSense 게시자 ID** — 6개 HTML 상단의 주석 처리된 스크립트를 풀고 `ca-pub-XXXXXXXXXXXXXXXX`을 실제 ID로 교체.
+- [x] **AdSense 게시자 ID** — 게시자 ID `ca-pub-2802554156227715`로 모든 페이지 `<head>`에 스크립트 적용(404 제외).
 - [ ] **광고 슬롯** — `<!-- AdSense Slot: ... -->` 주석 자리의 `.ad-slot` 박스를 `<ins class="adsbygoogle" ...>`로 바꿉니다. 위치: 홈 배너 / 각 계산기 본문 상단 / 데스크톱 사이드바.
-- [ ] **ads.txt** — AdSense 승인 후 안내되는 한 줄을 `ads.txt`로 저장해 사이트 루트에 둡니다.
+- [x] **ads.txt** — `google.com, pub-2802554156227715, DIRECT, f08c47fec0942fa0` 저장.
 - [ ] `robots.txt`의 `Sitemap:` 주소 확인, 배포 후 Search Console·네이버 서치어드바이저에 `sitemap.xml` 제출.
-- [ ] 모바일에서 계산기 3종을 한 번씩 직접 만져 보기 (입력 → 결과 → 차트).
+- [ ] 모바일에서 계산기 4종을 한 번씩 직접 만져 보기 (입력 → 결과 → 차트).
 
 ### AdSense 관점에서 갖춘 것
 
@@ -82,7 +83,7 @@ python3 tests/verify_site.py
 pip install quickjs        # 선택(있으면 JS 실행 검증까지 수행)
 ```
 
-최근 실행 결과: **56개 검사 전부 통과**, 단위 테스트 120건 통과.
+최근 실행 결과: **95개 검사 전부 통과**, 단위 테스트 300건 통과.
 
 ### 세율·제도가 바뀌면 고칠 곳
 
@@ -94,6 +95,8 @@ pip install quickjs        # 선택(있으면 JS 실행 검증까지 수행)
 | 원천징수 세율(3% / 2%), 지방소득세 10% | `calc-core.js` → `WITHHOLDING_RATES` |
 | 종합소득세 기본세율표 | `calc-core.js` → `INCOME_TAX_BRACKETS` |
 | 월세 세액공제율·한도 | `calc-core.js` → `RENT_CREDIT`, `RENT_CREDIT_LIMIT` |
+| 실업급여 최저임금·상한액·지급률 | `calc-core.js` → `UNEMPLOYMENT` |
+| 퇴직금 지급 대상 일수·퇴직소득세 공제표 | `calc-core.js` → `SEVERANCE_MIN_DAYS`, `serviceDeduction()`, `convertedSalaryDeduction()` |
 | 화면에 적힌 설명 문구 | 각 HTML의 '계산 기준과 가정' 절 |
 
 정책이 바뀌면 **로직 + 안내 문구 + `about.html`의 기준 표**를 함께 고치고, `html`의 `lastmod`(사이트맵)도 갱신하세요.

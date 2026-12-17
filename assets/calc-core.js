@@ -791,6 +791,253 @@
     };
   }
 
+  /* =========================================================
+     5) 퇴직금 실수령액 (퇴직소득세)
+     ---------------------------------------------------------
+     - 퇴직금 = 1일 평균임금 × 30 × (재직일수 / 365)
+       · 1일 평균임금 = 퇴직 전 3개월 임금 총액 ÷ 그 3개월의 총 일수
+       · 계속근로 1년(365일) 미만은 법정 퇴직금 대상이 아님(0원)
+     - 퇴직소득세 (소득세법 제48조·제55조, 2023년 이후 퇴직분 공제표)
+       ① 근속연수공제  ② 환산급여 = (퇴직소득 − 근속연수공제) × 12 ÷ 근속연수
+       ③ 환산급여공제  ④ 과세표준 × 기본세율 = 환산산출세액
+       ⑤ 퇴직소득세 = 환산산출세액 × 근속연수 ÷ 12, 지방소득세 10%
+       · 근속연수는 1년 미만 기간을 1년으로 올림 (소득세법 제48조)
+     ========================================================= */
+  var SEVERANCE_MIN_DAYS = 365;
+
+  /** 입사일·퇴직일(UTC ms) → 근속연수(년). 1개월 미만 일수는 1개월, 1년 미만은 1년으로 올림 */
+  function serviceYearsOf(startMs, endMs) {
+    var s = new Date(startMs), e = new Date(endMs);
+    var months = (e.getUTCFullYear() - s.getUTCFullYear()) * 12 + (e.getUTCMonth() - s.getUTCMonth());
+    if (e.getUTCDate() < s.getUTCDate()) months -= 1;
+    if (months < 0) months = 0;
+    var anchor = addMonthsUTC(startMs, months);
+    if (anchor < endMs) months += 1; // 남은 일수가 있으면 1개월로
+    var years = Math.ceil(months / 12);
+    return { months: months, years: years < 1 ? 1 : years };
+  }
+
+  /** UTC 기준으로 달을 더함(그 달에 없는 날짜는 말일로 맞춤) */
+  function addMonthsUTC(ms, delta) {
+    var d = new Date(ms);
+    var y = d.getUTCFullYear();
+    var m = d.getUTCMonth() + delta;
+    var day = d.getUTCDate();
+    var last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    return Date.UTC(y, m, Math.min(day, last));
+  }
+
+  /** 근속연수공제 (소득세법 제48조 제1항 제1호) */
+  function serviceDeduction(years) {
+    var n = Math.max(1, Math.ceil(toNum(years, 1)));
+    if (n <= 5) return 1000000 * n;
+    if (n <= 10) return 5000000 + 2000000 * (n - 5);
+    if (n <= 20) return 15000000 + 2500000 * (n - 10);
+    return 40000000 + 3000000 * (n - 20);
+  }
+
+  /** 환산급여공제 (소득세법 제48조 제1항 제2호) */
+  function convertedSalaryDeduction(converted) {
+    var x = Math.max(0, toNum(converted, 0));
+    if (x <= 8000000) return x;
+    if (x <= 70000000) return 8000000 + (x - 8000000) * 0.6;
+    if (x <= 100000000) return 45200000 + (x - 70000000) * 0.55;
+    if (x <= 300000000) return 61700000 + (x - 100000000) * 0.45;
+    return 151700000 + (x - 300000000) * 0.35;
+  }
+
+  function incomeTaxBracketOf(taxBase) {
+    var base = Math.max(0, toNum(taxBase, 0));
+    for (var i = 0; i < INCOME_TAX_BRACKETS.length; i++) {
+      if (base <= INCOME_TAX_BRACKETS[i].limit) return INCOME_TAX_BRACKETS[i];
+    }
+    return INCOME_TAX_BRACKETS[INCOME_TAX_BRACKETS.length - 1];
+  }
+
+  /**
+   * 퇴직금·퇴직소득세 계산
+   * @param {Object} input { startDate, endDate, wage3m }
+   *   startDate  입사일 'YYYY-MM-DD'
+   *   endDate    퇴직일 'YYYY-MM-DD'
+   *   wage3m     퇴직 전 3개월 임금 총액(세전, 원)
+   */
+  function severanceCalc(input) {
+    input = input || {};
+    var startMs = parseISODate(input.startDate);
+    var endMs = parseISODate(input.endDate);
+    var wage3m = nonNeg(input.wage3m);
+    var warnings = [];
+    var valid = startMs !== null && endMs !== null && endMs >= startMs;
+
+    if (startMs === null || endMs === null) {
+      warnings.push('입사일과 퇴직일을 모두 입력하세요.');
+    } else if (endMs < startMs) {
+      warnings.push('퇴직일이 입사일보다 빠릅니다. 날짜를 다시 확인하세요.');
+    }
+
+    if (!valid) {
+      return {
+        valid: false, warnings: warnings,
+        workDays: 0, days3m: 0, periodStart: null, periodEnd: null,
+        wage3m: won(wage3m), avgDaily: 0, severance: 0, eligible: false,
+        years: 1, serviceMonths: 0, serviceDeduction: 0, taxableRetire: 0,
+        convertedSalary: 0, convertedDeduction: 0, taxBase: 0, ratePct: 6,
+        progressiveDeduction: 0, convertedTax: 0, incomeTax: 0, localTax: 0,
+        totalTax: 0, net: 0, effectiveRatePct: 0
+      };
+    }
+
+    var workDays = Math.floor((endMs - startMs) / DAY_MS) + 1;
+    // 퇴직 전 3개월: 퇴직일 3개월 전 같은 날의 다음 날 ~ 퇴직일(포함)
+    var periodStartMs = addMonthsUTC(endMs, -3) + DAY_MS;
+    var days3m = Math.floor((endMs - periodStartMs) / DAY_MS) + 1;
+    if (days3m < 1) days3m = 1;
+
+    var avgDaily = wage3m / days3m;
+    var eligible = workDays >= SEVERANCE_MIN_DAYS && wage3m > 0;
+    var severance = eligible ? won(avgDaily * 30 * (workDays / 365)) : 0;
+
+    if (workDays < SEVERANCE_MIN_DAYS) {
+      warnings.push('재직기간이 1년(365일) 미만이면 법정 퇴직금 대상이 아닙니다. (계속근로 1년 이상·4주 평균 주 15시간 이상)');
+    }
+    if (wage3m <= 0) {
+      warnings.push('퇴직 전 3개월 임금 총액을 입력하세요.');
+    }
+
+    var yearsInfo = serviceYearsOf(startMs, endMs);
+    var years = yearsInfo.years;
+    var svcDed = serviceDeduction(years);
+    var taxableRetire = Math.max(0, severance - svcDed);
+    var convertedSalary = years > 0 ? (taxableRetire * 12 / years) : 0;
+    var convDed = Math.min(convertedSalary, convertedSalaryDeduction(convertedSalary));
+    var taxBase = Math.max(0, convertedSalary - convDed);
+    var bracket = incomeTaxBracketOf(taxBase);
+    var convertedTax = Math.max(0, taxBase * bracket.rate - bracket.deduction);
+    var incomeTax = won(convertedTax * years / 12);
+    var localTax = won(incomeTax * 0.1);
+    var totalTax = incomeTax + localTax;
+    var net = Math.max(0, severance - totalTax);
+
+    return {
+      valid: true,
+      warnings: warnings,
+      workDays: workDays,
+      days3m: days3m,
+      periodStart: formatISODate(periodStartMs),
+      periodEnd: formatISODate(endMs),
+      wage3m: won(wage3m),
+      avgDaily: avgDaily,
+      severance: severance,
+      eligible: eligible,
+      years: years,
+      serviceMonths: yearsInfo.months,
+      serviceDeduction: svcDed,
+      taxableRetire: won(taxableRetire),
+      convertedSalary: convertedSalary,
+      convertedDeduction: convDed,
+      taxBase: taxBase,
+      ratePct: bracket.rate * 100,
+      progressiveDeduction: bracket.deduction,
+      convertedTax: convertedTax,
+      incomeTax: incomeTax,
+      localTax: localTax,
+      totalTax: totalTax,
+      net: net,
+      effectiveRatePct: severance > 0 ? (totalTax / severance) * 100 : 0
+    };
+  }
+
+  /* =========================================================
+     6) 실업급여(구직급여) 예상 수령액
+     ---------------------------------------------------------
+     - 1일 구직급여액 = 이직 전 평균임금 × 60% (상·하한 적용)
+       · 2026.1.1 이후 이직자: 상한 68,100원 (기초일액 상한 113,500 × 60%)
+       · 하한 66,048원 = 2026년 최저임금 10,320원 × 8시간 × 80%
+         (1일 소정근로시간이 8시간 미만이면 그 시간에 비례해 낮아짐)
+     - 소정급여일수: 이직일 현재 만 나이와 고용보험 피보험기간 (고용보험법 별표 1)
+       · 50세 미만: 120 / 150 / 180 / 210 / 240일
+       · 50세 이상·장애인: 120 / 180 / 210 / 240 / 270일
+     - 간편식: 1일 평균임금 = 월평균 임금 ÷ 30
+     ========================================================= */
+  var UNEMPLOYMENT = {
+    year: 2026,
+    minWageHourly: 10320,
+    benefitRate: 0.6,
+    lowerRate: 0.8,
+    maxHours: 8,
+    upperDaily: 68100,
+    upperBaseDaily: 113500,
+    waitDays: 7
+  };
+
+  function unemploymentDays(years, senior) {
+    var y = nonNeg(years);
+    if (y < 1) return 120;
+    if (y < 3) return senior ? 180 : 150;
+    if (y < 5) return senior ? 210 : 180;
+    if (y < 10) return senior ? 240 : 210;
+    return senior ? 270 : 240;
+  }
+
+  /**
+   * 실업급여(구직급여) 계산
+   * @param {Object} input { monthlyWage, dailyHours, age, disabled, insuredYears }
+   */
+  function unemploymentCalc(input) {
+    input = input || {};
+    var wage = nonNeg(input.monthlyWage);
+    var hoursRaw = toNum(input.dailyHours, UNEMPLOYMENT.maxHours);
+    var hours = Math.min(UNEMPLOYMENT.maxHours, Math.max(1, Math.ceil(hoursRaw || 1)));
+    var age = Math.max(0, toNum(input.age, 35));
+    var disabled = !!input.disabled;
+    var senior = age >= 50 || disabled;
+    var insuredYears = nonNeg(input.insuredYears);
+
+    var avgDaily = wage / 30;
+    var baseDaily = avgDaily * UNEMPLOYMENT.benefitRate;
+    var lowerDaily = Math.round(UNEMPLOYMENT.minWageHourly * hours * UNEMPLOYMENT.lowerRate);
+    var upperDaily = UNEMPLOYMENT.upperDaily;
+
+    var daily = 0;
+    var applied = 'none';
+    if (wage > 0) {
+      if (baseDaily > upperDaily) {
+        daily = upperDaily;
+        applied = 'upper';
+      } else if (baseDaily < lowerDaily) {
+        daily = lowerDaily;
+        applied = 'lower';
+      } else {
+        daily = Math.floor(baseDaily);
+        applied = 'base';
+      }
+    }
+
+    var days = unemploymentDays(insuredYears, senior);
+    var total = daily * days;
+
+    return {
+      valid: wage > 0,
+      age: age,
+      senior: senior,
+      disabled: disabled,
+      hours: hours,
+      insuredYears: insuredYears,
+      monthlyWage: won(wage),
+      avgDaily: avgDaily,
+      baseDaily: baseDaily,
+      lowerDaily: lowerDaily,
+      upperDaily: upperDaily,
+      daily: daily,
+      applied: applied,
+      days: days,
+      total: total,
+      monthly30: daily * 30,
+      waitDays: UNEMPLOYMENT.waitDays,
+      minWageHourly: UNEMPLOYMENT.minWageHourly
+    };
+  }
+
   /* ---------- 내보내기 ---------- */
   var Calc = {
     version: '1.0.0',
@@ -821,6 +1068,14 @@
     RENT_CREDIT: RENT_CREDIT,
     RENT_CREDIT_LIMIT: RENT_CREDIT_LIMIT,
     compareRent: compareRent,
+    // 퇴직금·실업급여
+    UNEMPLOYMENT: UNEMPLOYMENT,
+    severanceCalc: severanceCalc,
+    serviceDeduction: serviceDeduction,
+    convertedSalaryDeduction: convertedSalaryDeduction,
+    unemploymentDays: unemploymentDays,
+    unemploymentCalc: unemploymentCalc,
+    addMonthsUTC: addMonthsUTC,
     // 유틸
     floorTo: floorTo
   };
