@@ -36,14 +36,25 @@
     if (unit) unit.textContent = mode === 'monthly' ? '원 / 월' : '원 / 년';
   }
 
-  /* 입력 단위를 바꿀 때 금액을 환산해 줍니다 */
-  function convertAmount(from, to) {
-    var el = $('sal-amount');
-    if (!el) return;
-    var n = UI.parse(el.value);
-    if (n <= 0) return;
-    var next = to === 'monthly' ? Math.round(n / 12) : Math.round(n * 12);
-    el.value = UI.won(next);
+  /* 입력 단위를 바꿉니다. 이전에 입력해 둔 금액이 있으면 그 값을 그대로 되살립니다. */
+  var lastAmount = { annual: null, monthly: null };
+  var activeMode = 'annual';
+
+  function switchMode() {
+    var mode = readMode();
+    var field = $('sal-amount');
+    if (!field) return;
+    lastAmount[activeMode] = UI.parse(field.value);
+    if (lastAmount[mode] != null) {
+      field.value = UI.won(lastAmount[mode]);
+    } else {
+      var converted = mode === 'monthly'
+        ? Math.round(UI.parse(field.value) / 12)
+        : Math.round(UI.parse(field.value) * 12);
+      lastAmount[mode] = converted;
+      field.value = UI.won(converted);
+    }
+    activeMode = mode;
   }
 
   function renderBreakdown(res) {
@@ -174,7 +185,14 @@
     var form = $('sal-form');
     if (!form || typeof Calc === 'undefined' || typeof UI === 'undefined') return;
 
-    UI.bindNumberInput($('sal-amount'), render);
+    activeMode = readMode();
+    lastAmount[activeMode] = UI.parse($('sal-amount') ? $('sal-amount').value : '');
+
+    UI.bindNumberInput($('sal-amount'), function () {
+      var el = $('sal-amount');
+      lastAmount[activeMode] = UI.parse(el ? el.value : '');
+      render();
+    });
 
     form.addEventListener('input', render);
     form.addEventListener('change', render);
@@ -185,7 +203,7 @@
       var el = $(id);
       if (!el) return;
       el.addEventListener('change', function () {
-        convertAmount(readMode() === 'monthly' ? 'annual' : 'monthly', readMode());
+        switchMode();
         render();
       });
     });
