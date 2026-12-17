@@ -128,14 +128,18 @@
     }
 
     var headH = 176;
-    var titleH = 74;
-    var subH = subLines.length * 36;
     var boxH = 214;
-    var rowsH = rows.length * 88;
-    var notesH = noteLines.length * 32 + (noteLines.length ? 18 : 0);
-    var footH = 168;
-    var innerH = headH + titleH + subH + 28 + boxH + 44 + rowsH + notesH + footH;
-    var H = Math.round(Math.max(1120, innerH + CARD_INSET * 2));
+    var footH = 170;
+
+    /* 그리는 순서와 같은 방식으로 y 를 따라가며 필요한 높이를 구합니다 */
+    var need = CARD_INSET + 92 + headH;                  /* 제목 기준선 */
+    need += 46;                                          /* 제목 */
+    need += subLines.length * 34 + (subLines.length ? 4 : 0);
+    need += 30 + boxH;                                   /* 핵심 결과 박스 */
+    need += 44 + rows.length * 88;                       /* 요약 행 */
+    if (noteLines.length) need += 26 + noteLines.length * 32;
+    need += footH + CARD_INSET;                          /* 푸터·아래 여백 */
+    var H = Math.round(Math.max(1120, need));
 
     canvas.width = W;
     canvas.height = H;
