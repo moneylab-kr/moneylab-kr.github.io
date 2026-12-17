@@ -35,9 +35,9 @@ python3 -m http.server 8000
 ## 2. 배포 (정적 호스팅)
 
 **GitHub Pages**
-1. 이 폴더를 저장소 루트(또는 `docs/`)로 올립니다.
+1. 저장소 루트에 파일을 올립니다.
 2. Settings → Pages → Branch `main`, 폴더 `/ (root)` 선택.
-3. `https://<아이디>.github.io/<저장소>/`로 게시됩니다.
+3. 이 사이트는 `https://moneylab-kr.github.io/` 로 게시되어 있습니다. 다른 계정이라면 `https://<아이디>.github.io/<저장소>/` 형식이 됩니다.
 
 **Cloudflare Pages**
 1. 저장소 연결 → Build command 없음, Output directory `money-calc-site`(저장소 루트가 이 폴더라면 `/`).
@@ -45,12 +45,10 @@ python3 -m http.server 8000
 
 **Netlify**: 드래그 앤 드롭 배포(Drag & drop your site folder)로 끝납니다. 커스텀 도메인을 붙이면 `https`가 자동 적용됩니다.
 
-## 3. 배포 전 체크리스트
+## 3. 배포 후 남은 작업 (AdSense)
 
-- [ ] **도메인 치환** — 아래 문자열을 실제 도메인으로 모두 바꿉니다.
-      `https://moneylab-calc.pages.dev` → 6개 HTML의 `canonical`·`og:url`·JSON-LD, `sitemap.xml`, `robots.txt`
-      검색: `grep -rl "moneylab-calc.pages.dev" .`
-- [ ] **운영자 정보** — `about.html`, `privacy.html`의 `○○○`, `contact@example.com`을 실제 이름·연락처로 교체 (AdSense 심사에서 확인합니다).
+- [x] **도메인 치환** — 6개 HTML의 `canonical`·`og:url`·JSON-LD, `sitemap.xml`, `robots.txt` → `https://moneylab-kr.github.io`
+- [x] **운영자 정보** — `about.html`, `privacy.html`의 운영·문의 항목을 머니랩(MoneyLab)/ksakist4@gmail.com으로 기재 (AdSense 심사에서 확인합니다).
 - [ ] **AdSense 게시자 ID** — 6개 HTML 상단의 주석 처리된 스크립트를 풀고 `ca-pub-XXXXXXXXXXXXXXXX`을 실제 ID로 교체.
 - [ ] **광고 슬롯** — `<!-- AdSense Slot: ... -->` 주석 자리의 `.ad-slot` 박스를 `<ins class="adsbygoogle" ...>`로 바꿉니다. 위치: 홈 배너 / 각 계산기 본문 상단 / 데스크톱 사이드바.
 - [ ] **ads.txt** — AdSense 승인 후 안내되는 한 줄을 `ads.txt`로 저장해 사이트 루트에 둡니다.
