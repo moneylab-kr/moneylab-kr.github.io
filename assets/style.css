@@ -289,10 +289,10 @@ hr {
 
 .nav a:hover { background: var(--bg-soft); color: var(--ink); }
 
-/* 좌은 화면에서는 짧은 라벨로 바꿔 7개 메뉴가 한 줄에 모두 보이게 함 */
+/* 좁은 화면에서는 짧은 라벨로 바꿔 메뉴 10개가 한 줄에 모두 보이게 함 */
 .nav__short { display: none; }
 
-@media (max-width: 640px) {
+@media (max-width: 1020px) {
   .nav__full { display: none; }
   .nav__short { display: inline; }
 }

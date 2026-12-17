@@ -9,6 +9,7 @@
   body { margin: 0; font-family: system-ui, sans-serif; }
   #out { padding: 10px 14px; font-size: 13px; background: #111; color: #0f0; }
   iframe { display: block; width: 390px; height: 3200px; border: 0; border-left: 1px solid #888; }
+  body.wide iframe { width: 1280px; height: 3200px; }
 </style>
 </head>
 <body>
@@ -18,6 +19,9 @@
 (function () {
   var params = new URLSearchParams(location.search);
   var page = params.get('p') || 'pension.html';
+  var w = parseInt(params.get('w') || '390', 10);
+  if (w >= 1000) { document.body.className = 'wide'; }
+  document.getElementById('target').style.width = w + 'px';
   var frame = document.getElementById('target');
   frame.src = page + (page.indexOf('?') >= 0 ? '&' : '?') + 'cb=' + Date.now();
   frame.addEventListener('load', function () {
