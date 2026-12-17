@@ -126,7 +126,7 @@
   }
 
   function barLevel(line, isa) {
-    if (isa) return line.ratioPct >= 100 ? 'warn' : 'safe';
+    if (isa) return 'safe';   // ISA는 기준선 합산 대상이 아니므로 경고색을 쓰지 않습니다.
     if (line.exceeded) return 'over';
     return line.ratioPct >= 70 ? 'warn' : 'safe';
   }
