@@ -26,7 +26,7 @@
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<link rel="stylesheet" href="assets/style.css?v=11">
+<link rel="stylesheet" href="assets/style.css?v=12">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -61,6 +61,7 @@
       <a href="rent.html" aria-label="전월세 계산기"><span class="nav__full">전월세 계산기</span><span class="nav__short" aria-hidden="true">전월세</span></a>
       <a href="severance.html" aria-label="퇴직금·실업급여"><span class="nav__full">퇴직금·실업급여</span><span class="nav__short" aria-hidden="true">퇴직금</span></a>
       <a href="loan.html" aria-label="대출 이자"><span class="nav__full">대출 이자</span><span class="nav__short" aria-hidden="true">대출</span></a>
+      <a href="guide.html" aria-current="page" aria-label="실전 금융 가이드"><span class="nav__full">금융 가이드</span><span class="nav__short" aria-hidden="true">가이드</span></a>
       <a href="about.html" aria-label="사이트 소개"><span class="nav__full">사이트 소개</span><span class="nav__short" aria-hidden="true">소개</span></a>
     </nav>
   </div>
@@ -109,12 +110,25 @@
 
           <h2>3. 쿠키의 사용</h2>
           <p>
-            쿠키는 웹사이트가 이용자의 브라우저에 저장하는 작은 텍스트 파일입니다. 사이트 자체는 계산 편의를 위한 쿠키를
-            사용하지 않지만, <strong>광고 게재를 위해 제3자(Google)가 쿠키를 설정·읽을 수 있습니다.</strong>
+            쿠키는 웹사이트가 이용자의 브라우저에 저장하는 작은 텍스트 파일입니다. 사이트는 계산 편의를 위한 쿠키나
+            로컬 저장소를 사용하지 않습니다. 다만 <strong>광고와 제휴 배너를 위해 제3자(Google, 쿠팡)가 쿠키를 설정·읽을 수 있습니다.</strong>
           </p>
+          <div class="table-wrap">
+            <table>
+              <caption>사이트에서 쓰이는 쿠키 구분</caption>
+              <thead>
+                <tr><th scope="col">구분</th><th scope="col">설정 주체</th><th scope="col">목적</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>계산 기능</td><td>사이트 (없음)</td><td>계산은 브라우저 안에서만 처리되며, 입력값을 저장하는 쿠키를 쓰지 않습니다.</td></tr>
+                <tr><td>광고</td><td>Google 및 광고 파트너</td><td>광고 게재·빈도 제한·관심사 기반 맞춤 광고</td></tr>
+                <tr><td>제휴 배너</td><td>쿠팡 파트너스</td><td>배너 노출과 구매 발생 시 수수료 정산을 위한 식별 정보</td></tr>
+              </tbody>
+            </table>
+          </div>
           <p>
-            이용자는 브라우저 설정에서 쿠키를 삭제하거나 차단할 수 있습니다. 다만 쿠키를 차단하면 일부 광고가 관련성이 낮아질 수 있으며,
-            계산 기능은 쿠키와 무관하게 정상 동작합니다.
+            이용자는 브라우저 설정에서 쿠키를 삭제하거나 차단할 수 있습니다. 쿠키를 차단해도 계산 기능은 정상 동작하며,
+            광고의 관련성만 낮아집니다. 브라우저별 차단 방법은 각 브라우저의 '설정 → 개인정보 및 보안 → 쿠키'에서 확인할 수 있습니다.
           </p>
 
           <h2>4. 제3자 광고(Google AdSense)</h2>
@@ -129,54 +143,83 @@
             <li>Google의 데이터 처리 방식은 <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener" target="_blank">Google 파트너 사이트 정책</a>에서 확인할 수 있습니다.</li>
           </ul>
 
-          <h2>5. 개인정보의 제3자 제공 및 처리위탁</h2>
+          <h2>5. 제휴 마케팅(쿠팡 파트너스)</h2>
+          <p>
+            사이트는 쿠팡 파트너스 제휴 배너를 게재합니다. 배너는 쿠팡의 서버에서 불러오는 별도 영역(iframe)으로,
+            배너를 보거나 클릭할 때 쿠팡이 자체 쿠키·식별자를 설정해 노출과 구매를 집계할 수 있습니다.
+            이 과정에서 쿠팡이 처리하는 정보는 쿠팡의 개인정보처리방침을 따르며, 사이트는 구매 내역이나 개인 식별 정보를 받지 않습니다.
+            배너를 통해 구매가 이루어지면 사이트가 일정액의 수수료를 받지만, 구매 가격에는 영향이 없습니다.
+          </p>
+
+          <h2>6. 개인정보의 제3자 제공 및 처리위탁</h2>
           <p>
             사이트는 이용자의 개인정보를 판매하거나 제3자에게 제공하지 않습니다. 다만 서비스 운영을 위해
-            호스팅 사업자(정적 사이트 호스팅)와 광고 사업자(Google)의 인프라가 사용되며, 이 과정에서 위 2항의 자동 생성 정보가
-            각 사업자의 정책에 따라 처리될 수 있습니다.
+            호스팅 사업자(GitHub Pages)와 광고·제휴 사업자(Google, 쿠팡 파트너스)의 인프라가 사용되며,
+            이 과정에서 위 2항의 자동 생성 정보가 각 사업자의 정책에 따라 처리될 수 있습니다.
           </p>
-
-          <h2>6. 이용자의 권리</h2>
           <ul>
-            <li>브라우저 설정을 통해 쿠키 저장을 거부하거나 삭제할 수 있습니다.</li>
-            <li>맞춤 광고를 원하지 않는 경우 위 4항의 링크에서 사용 중지할 수 있습니다.</li>
-            <li>문의처를 통해 개인정보 처리와 관련한 문의를 할 수 있습니다.</li>
+            <li><strong>호스팅(GitHub Pages):</strong> 페이지 요청 처리와 보안을 위해 접속 기록(IP, 브라우저 정보, 요청 시각)이 서버에 남을 수 있습니다.</li>
+            <li><strong>광고(Google AdSense):</strong> 쿠키 기반 광고 게재와 측정. Google의 데이터 처리 방식은 <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener" target="_blank">Google 파트너 사이트 정책</a>에서 확인할 수 있습니다.</li>
+            <li><strong>제휴(쿠팡 파트너스):</strong> 배너 노출·클릭·구매 집계.</li>
           </ul>
 
-          <h2>7. 아동의 개인정보</h2>
+          <h2>7. 이용자의 권리</h2>
+          <ul>
+            <li>브라우저 설정을 통해 쿠키 저장을 거부하거나 삭제할 수 있습니다.</li>
+            <li>맞춤 광고를 원하지 않는 경우 아래 4항의 링크에서 사용 중지할 수 있습니다.</li>
+            <li>사이트는 이름·연락처 등 개인정보를 수집하지 않으므로, 열람·정정·삭제를 요구할 대상 정보가 없습니다. 다만 호스팅·광고 사업자가 보관하는 정보에 대해서는 해당 사업자에 문의해야 합니다.</li>
+            <li>개인정보 처리와 관련한 문의는 아래 12항의 문의처로 보내 주시면 확인 후 답변합니다.</li>
+          </ul>
+
+          <h2>8. 아동의 개인정보</h2>
           <p>
             사이트는 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다.
+            아동의 개인정보가 수집된 사실을 발견하면 문의처로 알려 주시면 지체 없이 삭제합니다.
           </p>
 
-          <h2>8. 해외 이용자</h2>
+          <h2>9. 해외 이용자</h2>
           <p>
             유럽경제지역(EEA)·영국 등 쿠키 동의가 필요한 지역의 이용자에게 광고를 게재하는 경우,
             관련 규정에 따른 동의 관리 절차가 적용되어야 합니다. 해당 지역 이용자는 브라우저와 Google 광고 설정을 통해
             맞춤 광고를 직접 관리할 수 있습니다.
           </p>
 
-          <h2>9. 개인정보의 보유 및 파기</h2>
+          <h2>10. 개인정보의 보유 및 파기</h2>
           <p>
             사이트는 개인정보를 별도로 수집·보관하지 않으므로 파기할 대상이 없습니다.
             호스팅 사업자가 보관하는 접속 기록은 해당 사업자의 보유 기간과 정책에 따릅니다.
+            계산기에 입력한 금액은 브라우저 메모리에만 존재하고, 브라우저 탭을 닫거나 새로고침하면 사라집니다.
           </p>
 
-          <h2>10. 방침의 변경</h2>
+          <h2>11. 방침의 변경</h2>
           <p>
-            법령·서비스 변경에 따라 본 방침이 수정될 수 있습니다. 변경 시 이 페이지에 시행일과 함께 게시합니다.
+            법령·서비스 변경에 따라 본 방침이 수정될 수 있습니다. 변경 시 이 페이지에 시행일과 함께 게시하며,
+            아래 변경 이력에 날짜와 내용을 남깁니다.
           </p>
+          <div class="table-wrap">
+            <table>
+              <caption>방침 변경 이력</caption>
+              <thead>
+                <tr><th scope="col">날짜</th><th scope="col">내용</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2026-12-17</td><td>제휴 마케팅(쿠팡 파트너스) 쿠키 고지, 쿠키 구분 표, 처리위탁·이용자 권리 보강</td></tr>
+                <tr><td>2026-12-17</td><td>시행 — AdSense 쿠키·맞춤 광고 고지 포함 초안 게시</td></tr>
+              </tbody>
+            </table>
+          </div>
 
-          <h2>11. 문의처</h2>
-          <!-- 배포 전: 운영자 이름과 연락처를 실제 정보로 바꾸세요. -->
+          <h2>12. 문의처</h2>
           <ul class="assumptions">
             <li>운영: 개인 운영 (머니랩(MoneyLab))</li>
             <li>이메일: ksakist4@gmail.com</li>
+            <li>답변: 영업일 기준 3일 이내</li>
           </ul>
 
           <div class="callout">
             <span class="callout__title">요약</span>
-            계산기에 넣은 숫자는 어디에도 저장되지 않고, 사이트는 이름·연락처를 받지 않습니다.
-            광고를 위해 Google이 쿠키를 사용할 수 있고, 이는 브라우저 설정에서 끌 수 있습니다.
+            계산기에 넣은 숫자는 브라우저 밖으로 나가지 않고, 사이트는 이름·연락처를 받지 않습니다.
+            광고를 위해 Google이, 제휴 배너를 위해 쿠팡이 쿠키를 사용할 수 있고, 이는 브라우저 설정에서 끌 수 있습니다.
           </div>
         </div>
       </div>
@@ -197,6 +240,7 @@
       <a href="rent.html">전세 vs 월세 계산기</a>
       <a href="severance.html">퇴직금·실업급여 계산기</a>
       <a href="loan.html">대출 이자 계산기</a>
+      <a href="guide.html">실전 금융·절세 가이드</a>
       <a href="about.html">사이트 소개</a>
       <a href="privacy.html">개인정보처리방침</a>
     </nav>

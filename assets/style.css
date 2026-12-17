@@ -1038,6 +1038,8 @@ select {
 /* 아주 좁은 화면에서 히어로 금액이 넘치지 않도록 */
 @media (max-width: 360px) {
   .hero-number .hn-value { font-size: 1.62rem; }
+  /* 메뉴 8개가 한 줄에 들어가도록 한 단계 더 줄임 */
+  .nav a { padding: .32rem .26rem; font-size: .745rem; letter-spacing: -0.045em; }
 }
 
 .stat--accent .stat__value { color: var(--accent-dark); }
@@ -1723,6 +1725,64 @@ details.data-table summary::marker { color: var(--faint); }
 .next-tools a span { color: var(--muted); font-weight: 650; font-size: .82rem; white-space: nowrap; }
 .next-tools a:hover span { color: var(--accent-dark); }
 
+/* ---------- 가이드 목차 ---------- */
+.guide-toc {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: toc;
+}
+
+.guide-toc li {
+  margin: 0;
+  counter-increment: toc;
+}
+
+.guide-toc a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 9px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: .94rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.guide-toc a::before {
+  content: counter(toc, decimal-leading-zero);
+  flex: none;
+  color: var(--accent-dark);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.guide-toc a span {
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.guide-toc a:hover {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+@media (min-width: 720px) {
+  .guide-toc { grid-template-columns: 1fr 1fr; }
+}
+
 /* ---------- 푸터 ---------- */
 .site-footer {
   margin-top: 44px;
@@ -1841,7 +1901,7 @@ details.data-table summary::marker { color: var(--faint); }
   .brand__mark { width: 30px; height: 30px; border-radius: 9px; font-size: .95rem; }
   .brand__text { font-size: 1rem; }
   .nav { width: 100%; justify-content: space-between; gap: 0; margin: 0; }
-  .nav a { min-height: 36px; padding: .35rem .4rem; font-size: .81rem; letter-spacing: -0.03em; }
+  .nav a { min-height: 36px; padding: .34rem .34rem; font-size: .78rem; letter-spacing: -0.035em; }
   [id] { scroll-margin-top: 122px; }
   /* 좁은 화면에서 표가 덜 잘리도록 셀 여백·글자 크기 조정 */
   th, td { padding: 9px 10px; }
