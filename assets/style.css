@@ -1348,6 +1348,57 @@ details.data-table summary {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 
+/* ---------- 쿠팡 파트너스 배너 ---------- */
+.promo {
+  display: grid;
+  gap: 14px;
+}
+
+.promo__head {
+  display: grid;
+  gap: 4px;
+}
+
+.promo__head h2 {
+  margin: 0;
+  font-size: 1.12rem;
+}
+
+.promo__sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+.coupang-banner {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  height: 140px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.coupang-banner__frame {
+  display: block;
+  width: 680px;
+  height: 140px;
+  border: 0;
+  transform-origin: top left;
+}
+
+.promo__disclosure {
+  margin: 0;
+  color: var(--muted);
+  font-size: .76rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 720px) {
+  .promo { gap: 12px; }
+}
+
 @media print {
   .site-header, .site-footer, .ad-slot, .sidebar, .segmented { display: none !important; }
   body { background: #fff; }
