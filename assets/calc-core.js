@@ -51,6 +51,16 @@
       withholding: 0.154,      // 지급 시 원천징수 → 재투자 금액에서 차감
       desc: '배당마다 15.4% 원천징수'
     },
+    /** 미국 배당주·ETF 직접 투자: 미국에서 15% 원천징수 (한국 신고분은 외국납부세액공제로 조정) */
+    generalUS: {
+      key: 'generalUS',
+      label: '일반계좌 (미국 직투)',
+      shortLabel: '일반(미국)',
+      taxRate: 0.15,           // 미국 현지 원천징수 15%
+      exemption: 0,
+      withholding: 0.15,
+      desc: '미국 현지 15% 원천징수'
+    },
     isa200: {
       key: 'isa200',
       label: 'ISA 일반형',
@@ -169,9 +179,9 @@
     };
   }
 
-  /** 세 계좌를 같은 조건으로 비교 */
+  /** 네 계좌(일반 국내·일반 미국·ISA 일반형·ISA 서민형)를 같은 조건으로 비교 */
   function compareAccounts(input) {
-    var keys = ['general', 'isa200', 'isa400'];
+    var keys = ['general', 'generalUS', 'isa200', 'isa400'];
     var out = {};
     for (var i = 0; i < keys.length; i++) {
       var opt = {};
@@ -242,6 +252,291 @@
       // 만 원 단위로 올림해서 제시 (실제로는 이보다 조금 더 필요할 수 있음)
       principalRounded: Math.ceil(principal / 10000) * 10000,
       taxYearly: won(grossYearly - netYearly)
+    };
+  }
+
+  /* =========================================================
+     1-b) 금융소득 기준선 (건보료 1,000만 원 · 종합과세 2,000만 원)
+     ---------------------------------------------------------
+     - 배당소득은 다른 소득과 합산해 연 1,000만 원을 넘으면
+       지역가입자·피부양자 소득월액보험료가 부과되고,
+       연 2,000만 원을 넘으면 금융소득종합과세 대상이 됩니다.
+     - ISA에서 발생한 이익은 9.9% 분리과세(비과세 한도 포함)되어
+       두 기준선의 합산 대상에서 빠집니다.
+     - 세액 자체를 계산하지는 않고, 기준선 대비 위치와 초과액만 돌려줍니다.
+     ========================================================= */
+  var DIVIDEND_THRESHOLDS = {
+    healthInsurance: 10000000,  // 건보료 추가 부과 기준
+    comprehensive: 20000000     // 금융소득종합과세 기준
+  };
+
+  /**
+   * 세전 연배당이 기준선 대비 어디에 있는지 계산
+   * @param {Object} input
+   *   grossYearly  세전 연배당(원)
+   *   account      'general' | 'generalUS' | 'isa200' | 'isa400'
+   *   rows         (선택) 연차별 결과 rows — 기준선을 처음 넘는 연차를 계산
+   */
+  function dividendThresholdCheck(input) {
+    input = input || {};
+    var acc = accountOf(input.account);
+    var gross = Math.max(0, won(toNum(input.grossYearly, 0)));
+    var rows = input.rows || null;
+    var isa = acc.exemption > 0;
+
+    function line(limit) {
+      var crossedYear = null;
+      if (rows && rows.length) {
+        for (var i = 0; i < rows.length; i++) {
+          if (toNum(rows[i].dividendGrossYear, 0) >= limit) {
+            crossedYear = rows[i].year;
+            break;
+          }
+        }
+      }
+      return {
+        limit: limit,
+        gross: gross,
+        ratioPct: limit > 0 ? (gross / limit) * 100 : 0,
+        // 기준선에 닿거나 넘으면 표시(부과 자체는 '초과'부터)
+        exceeded: gross >= limit,
+        over: gross > limit,
+        excess: Math.max(0, gross - limit),
+        remaining: Math.max(0, limit - gross),
+        crossedYear: crossedYear
+      };
+    }
+
+    var health = line(DIVIDEND_THRESHOLDS.healthInsurance);
+    var comp = line(DIVIDEND_THRESHOLDS.comprehensive);
+    var level = isa ? 'isa' : (comp.exceeded ? 'over2000' : (health.exceeded ? 'over1000' : 'safe'));
+
+    return {
+      account: acc.key,
+      accountLabel: acc.label,
+      grossYearly: gross,
+      isa: isa,
+      includedInAggregate: !isa,   // 두 기준선 합산 대상인지
+      health: health,
+      comprehensive: comp,
+      level: level
+    };
+  }
+
+  /* =========================================================
+     1-c) 단순 주식 배당률·수익률 계산기
+     ---------------------------------------------------------
+     - 시가배당률 = 1주당 연간 배당금 / 매수가 x 100
+     - 세전 배당금 = 1주당 연간 배당금 x 보유 수량
+     - 세후 배당금 = 세전 x (1 - 세율)   국내 15.4% / 미국 15%
+     - 매도가(현재가)를 넣으면 주가 차익까지 더한 총수익률도 계산
+     ========================================================= */
+  var DIVIDEND_MARKETS = {
+    domestic: {
+      key: 'domestic',
+      label: '국내주식',
+      taxRate: 0.154,
+      desc: '배당소득세 15.4% (소득세 14% + 지방소득세 1.4%)'
+    },
+    us: {
+      key: 'us',
+      label: '미국주식',
+      taxRate: 0.15,
+      desc: '미국 현지 원천징수 15%'
+    }
+  };
+
+  function marketOf(key) {
+    return DIVIDEND_MARKETS[key] || DIVIDEND_MARKETS.domestic;
+  }
+
+  /**
+   * 주당 배당금·보유 수량으로 배당률과 배당금 계산
+   * @param {Object} input
+   *   price              매수가(1주당, 원)
+   *   dividendPerPayment 1회 지급 배당금(1주당, 원)
+   *   payCount           연 배당 지급 횟수 (1/2/4/12)
+   *   shares             보유 수량(주)
+   *   market             'domestic' | 'us'
+   *   currentPrice       (선택) 현재가·매도가(1주당, 원)
+   */
+  function dividendYieldCalc(input) {
+    input = input || {};
+    var price = nonNeg(input.price);
+    var perPayment = nonNeg(input.dividendPerPayment);
+    var payCount = Math.floor(nonNeg(input.payCount));
+    if (payCount < 1) payCount = 1;
+    if (payCount > 12) payCount = 12;
+    var shares = Math.floor(nonNeg(input.shares));
+    var mk = marketOf(input.market);
+
+    var annualDps = perPayment * payCount;
+    var buyAmount = won(price * shares);
+    var grossDividend = won(annualDps * shares);
+    var tax = won(grossDividend * mk.taxRate);
+    var netDividend = grossDividend - tax;
+    var yieldPct = price > 0 ? (annualDps / price) * 100 : 0;
+
+    var currentPrice = nonNeg(input.currentPrice);
+    var hasPrice = currentPrice > 0 && price > 0;
+    var pricePnl = hasPrice ? won((currentPrice - price) * shares) : 0;
+    var appraisal = hasPrice ? won(currentPrice * shares) : buyAmount;
+
+    return {
+      market: mk.key,
+      marketLabel: mk.label,
+      marketDesc: mk.desc,
+      taxRatePct: mk.taxRate * 100,
+      price: won(price),
+      perPayment: won(perPayment),
+      payCount: payCount,
+      annualDps: won(annualDps),
+      shares: shares,
+      buyAmount: buyAmount,
+      yieldPct: yieldPct,
+      grossDividend: grossDividend,
+      tax: tax,
+      netDividend: netDividend,
+      // 세후 배당금 기준 실효 배당률
+      netYieldPct: buyAmount > 0 ? (netDividend / buyAmount) * 100 : 0,
+      hasPrice: hasPrice,
+      currentPrice: won(currentPrice),
+      appraisal: appraisal,
+      pricePnl: pricePnl,
+      pricePnlPct: buyAmount > 0 ? (pricePnl / buyAmount) * 100 : 0,
+      // 세전 배당 + 주가차익 기준 총수익률
+      totalReturnPct: buyAmount > 0 ? ((grossDividend + pricePnl) / buyAmount) * 100 : 0,
+      totalReturnNetPct: buyAmount > 0 ? ((netDividend + pricePnl) / buyAmount) * 100 : 0,
+      finalValue: buyAmount + netDividend + pricePnl
+    };
+  }
+
+  /* =========================================================
+     1-d) 배당락일 · 마지막 매수일 계산기
+     ---------------------------------------------------------
+     - 국내(T+2): 배당기준일 2영업일 전까지 매수해야 결제일이 기준일과 맞아
+                  주주명부에 올라갑니다. 배당락일은 기준일 1영업일 전이고,
+                  그날 매도해도 결제일이 기준일 뒤라 배당은 받습니다.
+     - 미국(T+1): 2024년 5월 28일부터 T+1 결제로 바뀌어, 배당락일
+                  (Ex-Dividend Date)은 Record Date 1영업일 전입니다.
+                  그 직전 영업일(2영업일 전)까지 매수해야 배당을 받습니다.
+     - 두 시장의 날짜 계산식은 같지만 근거가 다르므로 설명을 따로 둡니다.
+     - 주말만 건너뜁니다(공휴일 미반영 — 화면에서 안내).
+     ========================================================= */
+  var SETTLEMENT_MARKETS = {
+    kr: {
+      key: 'kr',
+      label: '국내주식 (T+2)',
+      shortLabel: '국내 T+2',
+      settlement: 'T+2',
+      lastBuyOffset: 2,
+      exOffset: 1
+    },
+    us: {
+      key: 'us',
+      label: '미국주식 (T+1)',
+      shortLabel: '미국 T+1',
+      settlement: 'T+1',
+      lastBuyOffset: 2,
+      exOffset: 1
+    }
+  };
+
+  var WEEKDAY_KO = ['일', '월', '화', '수', '목', '금', '토'];
+  var DAY_MS = 86400000;
+
+  /** 'YYYY-MM-DD' → UTC 기준 밀리초 (형식이 틀리면 null) */
+  function parseISODate(value) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value == null ? '' : value).trim());
+    if (!m) return null;
+    var y = parseInt(m[1], 10), mo = parseInt(m[2], 10), d = parseInt(m[3], 10);
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    var ms = Date.UTC(y, mo - 1, d);
+    var dt = new Date(ms);
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return ms;
+  }
+
+  function formatISODate(ms) {
+    var d = new Date(ms);
+    var m = d.getUTCMonth() + 1;
+    var day = d.getUTCDate();
+    return d.getUTCFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+  }
+
+  function isWeekend(ms) {
+    var w = new Date(ms).getUTCDay();
+    return w === 0 || w === 6;
+  }
+
+  /** n영업일 전(주말 제외). n=0이면 그날(주말이면 직전 영업일) */
+  function shiftBusinessDays(ms, n) {
+    var t = ms;
+    var moved = 0;
+    if (n <= 0) {
+      while (isWeekend(t)) t -= DAY_MS;
+      return t;
+    }
+    while (moved < n) {
+      t -= DAY_MS;
+      if (!isWeekend(t)) moved++;
+    }
+    return t;
+  }
+
+  /**
+   * 배당기준일로 배당락일·마지막 매수일 계산
+   * @param {Object} input
+   *   recordDate  배당기준일 'YYYY-MM-DD'
+   *   market      'kr' | 'us'
+   *   today       (선택) 오늘 'YYYY-MM-DD' — 남은 일수 계산용
+   */
+  function dividendExDateCalc(input) {
+    input = input || {};
+    var mk = SETTLEMENT_MARKETS[input.market] || SETTLEMENT_MARKETS.kr;
+    var recordMs = parseISODate(input.recordDate);
+    if (recordMs === null) {
+      return {
+        valid: false,
+        reason: 'date',
+        market: mk.key,
+        marketLabel: mk.label,
+        settlement: mk.settlement,
+        recordDate: '',
+        exDate: '',
+        lastBuyDate: ''
+      };
+    }
+
+    var recordAdjusted = isWeekend(recordMs);
+    var record = shiftBusinessDays(recordMs, 0);
+    var exMs = shiftBusinessDays(record, mk.exOffset);
+    var lastBuyMs = shiftBusinessDays(record, mk.lastBuyOffset);
+
+    var todayMs = parseISODate(input.today);
+    var todayBase = todayMs === null ? null : shiftBusinessDays(todayMs, 0);
+    var daysToLastBuy = todayBase === null ? null : Math.round((lastBuyMs - todayBase) / DAY_MS);
+    var daysToEx = todayBase === null ? null : Math.round((exMs - todayBase) / DAY_MS);
+
+    return {
+      valid: true,
+      reason: null,
+      market: mk.key,
+      marketLabel: mk.label,
+      shortLabel: mk.shortLabel,
+      settlement: mk.settlement,
+      recordDate: formatISODate(record),
+      recordWeekday: WEEKDAY_KO[new Date(record).getUTCDay()],
+      recordAdjusted: recordAdjusted,
+      // 배당락일 — 이날부터 매도해도 배당을 받습니다
+      exDate: formatISODate(exMs),
+      exWeekday: WEEKDAY_KO[new Date(exMs).getUTCDay()],
+      // 마지막 매수 가능일(결제 기준)
+      lastBuyDate: formatISODate(lastBuyMs),
+      lastBuyWeekday: WEEKDAY_KO[new Date(lastBuyMs).getUTCDay()],
+      today: todayBase === null ? null : formatISODate(todayBase),
+      daysToLastBuy: daysToLastBuy,
+      daysToEx: daysToEx
     };
   }
 
@@ -506,6 +801,15 @@
     isaSaving: isaSaving,
     requiredPrincipal: requiredPrincipal,
     taxOnCumulative: taxOnCumulative,
+    DIVIDEND_THRESHOLDS: DIVIDEND_THRESHOLDS,
+    dividendThresholdCheck: dividendThresholdCheck,
+    DIVIDEND_MARKETS: DIVIDEND_MARKETS,
+    dividendYieldCalc: dividendYieldCalc,
+    SETTLEMENT_MARKETS: SETTLEMENT_MARKETS,
+    dividendExDateCalc: dividendExDateCalc,
+    shiftBusinessDays: shiftBusinessDays,
+    parseISODate: parseISODate,
+    formatISODate: formatISODate,
     // 프리랜서
     WITHHOLDING_RATES: WITHHOLDING_RATES,
     withholdingOf: withholdingOf,

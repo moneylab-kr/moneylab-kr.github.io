@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>배당금·월배당 ETF 복리 계산기 (ISA 절세 비교) | 머니랩</title>
-<meta name="description" content="투자 원금과 월 적립금, 연 배당률, 배당 성장률을 넣으면 세전·세후 월배당과 연도별 복리 결과를 계산합니다. 일반계좌 15.4%와 ISA 200만/400만 원 비과세·9.9% 분리과세를 비교하고, 목표 월배당에서 필요한 원금을 역산할 수 있습니다.">
+<title>배당금 계산기 — 월배당 복리·배당률·배당락일 (ISA 절세·건보료 1,000만 기준선) | 머니랩</title>
+<meta name="description" content="투자 원금과 월 적립금, 연 배당률, 배당 성장률을 넣으면 세전·세후 월배당과 연도별 복리 결과를 계산합니다. 일반계좌 15.4%·미국 직투 15%·ISA 200만/400만 원 비과세를 비교하고, 건보료 1,000만 원과 금융소득종합과세 2,000만 원 기준선, 시가배당률·총수익률, 배당락일·마지막 매수일까지 한 화면에서 확인하세요.">
 <link rel="canonical" href="https://moneylab-kr.github.io/dividend.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0f766e">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="머니랩 계산기">
-<meta property="og:title" content="배당금·월배당 ETF 복리 계산기 (ISA 절세 비교)">
-<meta property="og:description" content="세후 월배당과 연도별 복리, 일반계좌 vs ISA 절세액, 목표 월배당 역산까지 한 화면에서.">
+<meta property="og:title" content="배당금 계산기 — 월배당 복리·배당률·배당락일 (ISA 절세)">
+<meta property="og:description" content="세후 월배당과 연도별 복리, 일반계좌 vs ISA 절세액, 건보료 1,000만·종합과세 2,000만 기준선, 시가배당률과 배당락일까지 한 화면에서.">
 <meta property="og:url" content="https://moneylab-kr.github.io/dividend.html">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
@@ -28,13 +28,13 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "배당금·월배당 ETF 복리 & ISA 절세 계산기",
+      "name": "배당금 · 월배당 ETF 복리 · 배당률 · 배당락일 계산기",
       "url": "https://moneylab-kr.github.io/dividend.html",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "inLanguage": "ko-KR",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-      "description": "투자 원금·월 적립금·연 배당률·배당 성장률로 세전/세후 월배당과 ISA 절세액을 계산하고, 목표 월배당에서 필요한 원금을 역산하는 계산기."
+      "description": "투자 원금·월 적립금·연 배당률·배당 성장률로 세전/세후 월배당과 ISA 절세액을 계산하고, 목표 월배당 역산·시가배당률·총수익률·배당락일과 마지막 매수일·건보료 1,000만 원과 금융소득종합과세 2,000만 원 기준선까지 보여주는 계산기."
     },
     {
       "@type": "BreadcrumbList",
@@ -75,6 +75,16 @@
           "@type": "Question",
           "name": "해외 배당 ETF나 미국 배당주도 같은 세율인가요?",
           "acceptedAnswer": { "@type": "Answer", "text": "세금이 두 번 걸릴 수 있습니다. 미국 배당은 현지에서 15%가 원천징수된 뒤 국내에서 배당소득세 15.4%가 부과되며, 외국납부세액공제로 일부를 돌려받습니다. ISA에서는 국내 상장 ETF가 유리한 경우가 많고, 해외 직접 투자분은 ISA 편입이 제한됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "배당소득이 1,000만 원을 넘으면 건강보험료가 오르나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "지역가입자와 피부양자는 금융소득이 연 1,000만 원을 넘으면 소득월액보험료가 부과되고, 피부양자 자격도 위태로워집니다. 직장가입자는 보수 외 소득이 2,000만 원을 넘을 때 추가 보험료가 붙습니다. 연 2,000만 원을 넘으면 금융소득종합과세 대상이 되어 다른 소득과 합산해 6~45% 누진세율로 신고합니다. ISA에서 발생한 이익은 9.9% 분리과세라 이 합산에서 빠집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "배당을 받으려면 언제까지 주식을 사야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "국내주식은 T+2 결제라 배당기준일 2영업일 전까지 매수해야 결제일이 기준일과 맞습니다. 배당락일은 배당기준일 1영업일 전이고, 그날 매도해도 결제일이 기준일 뒤라 배당은 받습니다. 미국주식은 2024년 5월 28일부터 T+1 결제로 바뀌어 배당락일(Ex-Dividend Date)이 Record Date 1영업일 전이며, 그 직전 영업일까지 매수해야 배당을 받습니다. 두 경우 모두 주말은 건너뛰지만 공휴일은 반영되지 않으므로 하루 더 앞당겨 사는 편이 안전합니다." }
         }
       ]
     }
@@ -109,11 +119,12 @@
           <li><a href="index.html">홈</a></li>
           <li>배당금·ISA 절세 계산기</li>
         </ol>
-        <h1>배당금·월배당 ETF 복리 &amp; ISA 절세 계산기</h1>
+        <h1>배당금 · 월배당 ETF 복리 &amp; ISA 절세 계산기</h1>
         <p>
           투자 원금과 매달 넣는 돈, 연 배당률, 배당 성장률을 넣으면 <strong>세금을 떼고 남는 월배당</strong>을 계산합니다.
-          일반계좌(15.4%)와 ISA(200만·400만 원 비과세, 초과분 9.9%)를 같은 조건으로 나란히 비교하고,
-          원하는 월배당에서 필요한 원금을 거꾸로 구할 수도 있습니다.
+          일반계좌(15.4%)·미국 직투(15%)·ISA(200만·400만 원 비과세, 초과분 9.9%)를 같은 조건으로 나란히 비교하고,
+          <strong>건보료 1,000만 원·금융소득종합과세 2,000만 원 기준선</strong>을 실시간으로 체크합니다.
+          탭을 바꾸면 목표 월배당 역산, 주식 배당률·총수익률, 배당락일·마지막 매수일까지 이어서 계산합니다.
         </p>
       </div>
 
@@ -124,6 +135,8 @@
             <div class="segmented" role="group" aria-label="계산 방식">
               <label><input type="radio" id="mode-forward" name="mode" value="forward" checked><span>배당금 계산</span></label>
               <label><input type="radio" id="mode-reverse" name="mode" value="reverse"><span>목표 월배당 역산</span></label>
+              <label><input type="radio" id="mode-yield" name="mode" value="yield"><span>배당률·수익률</span></label>
+              <label><input type="radio" id="mode-exdate" name="mode" value="exdate"><span>배당락일 계산</span></label>
             </div>
           </div>
 
@@ -228,12 +241,98 @@
                 </div>
               </div>
 
-              <div class="field" style="margin-top:6px">
+              <div id="panel-yield" hidden>
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field__label" for="stock-price">매수가 (1주당)</label>
+                    <div class="inputwrap">
+                      <input id="stock-price" name="stock-price" type="text" inputmode="numeric" value="50,000">
+                      <span class="unit">원</span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="stock-shares">보유 수량</label>
+                    <div class="inputwrap">
+                      <input id="stock-shares" name="stock-shares" type="text" inputmode="numeric" value="100">
+                      <span class="unit">주</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip" data-set="stock-price" data-value="10000">주가 1만</button>
+                  <button type="button" class="chip" data-set="stock-price" data-value="50000">5만</button>
+                  <button type="button" class="chip" data-set="stock-price" data-value="100000">10만</button>
+                  <button type="button" class="chip" data-set="stock-shares" data-value="10">10주</button>
+                  <button type="button" class="chip" data-set="stock-shares" data-value="100">100주</button>
+                  <button type="button" class="chip" data-set="stock-shares" data-value="1000">1,000주</button>
+                </div>
+
+                <div class="field-row" style="margin-top:14px">
+                  <div class="field">
+                    <label class="field__label" for="dps">1주당 배당금 (1회 지급분)</label>
+                    <div class="inputwrap">
+                      <input id="dps" name="dps" type="text" inputmode="numeric" value="300">
+                      <span class="unit">원</span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="pay-count">연 배당 지급 횟수</label>
+                    <select id="pay-count" name="pay-count" class="select">
+                      <option value="1">연 1회 (연배당)</option>
+                      <option value="2">연 2회 (반기)</option>
+                      <option value="4" selected>연 4회 (분기)</option>
+                      <option value="12">연 12회 (월배당)</option>
+                    </select>
+                  </div>
+                </div>
+                <p class="field__hint">1주당 <strong>연간</strong> 배당금을 알고 있다면 지급 횟수를 '연 1회'로 두고 그 금액을 넣으세요. 분기·월 배당 종목은 1회 지급액을 넣으면 연간 배당금을 자동으로 합칩니다.</p>
+
+                <div class="field" style="margin-top:14px">
+                  <label class="field__label" for="yield-market">시장 (세율)</label>
+                  <select id="yield-market" name="yield-market" class="select">
+                    <option value="domestic" selected>국내주식 — 배당소득세 15.4%</option>
+                    <option value="us">미국주식 — 현지 원천징수 15%</option>
+                  </select>
+                </div>
+
+                <div class="field" style="margin-top:14px">
+                  <label class="field__label" for="stock-current-price">현재가·매도가 (선택)</label>
+                  <div class="inputwrap">
+                    <input id="stock-current-price" name="stock-current-price" type="text" inputmode="numeric" value="">
+                    <span class="unit">원</span>
+                  </div>
+                  <p class="field__hint">넣으면 주가 차익까지 더한 총수익률을 함께 계산합니다. 비워 두면 배당수익률만 봅니다.</p>
+                </div>
+              </div>
+
+              <div id="panel-exdate" hidden>
+                <div class="field">
+                  <label class="field__label" for="record-date">배당기준일 (Record Date)</label>
+                  <div class="inputwrap">
+                    <input id="record-date" name="record-date" type="date">
+                  </div>
+                  <p class="field__hint">배당을 받을 주주 명부가 확정되는 날입니다. 배당공고·공시의 '배당기준일'을 그대로 넣으세요.</p>
+                </div>
+                <div class="field" style="margin-top:14px">
+                  <label class="field__label" for="exdate-market">시장 (결제 주기)</label>
+                  <select id="exdate-market" name="exdate-market" class="select">
+                    <option value="kr" selected>국내주식 — T+2 결제</option>
+                    <option value="us">미국주식 — T+1 결제 (2024년 5월부터)</option>
+                  </select>
+                </div>
+                <p class="field__hint">주말은 자동으로 건너뛰지만 공휴일·휴장일은 반영하지 않습니다. 실제 주문 전 증권사 휴장일 안내를 함께 확인하세요.</p>
+              </div>
+
+              <div class="field" id="account-field" style="margin-top:6px">
                 <span class="field__label" id="account-label">계좌 유형</span>
                 <div class="radio-cards" role="radiogroup" aria-labelledby="account-label">
                   <label>
                     <input type="radio" id="acc-general" name="account" value="general" checked>
-                    <span><span class="rc-title">일반계좌</span><span class="rc-desc">배당마다 15.4% 원천징수 (소득세 14% + 지방소득세 1.4%)</span></span>
+                    <span><span class="rc-title">일반계좌 (국내)</span><span class="rc-desc">배당마다 15.4% 원천징수 (소득세 14% + 지방소득세 1.4%)</span></span>
+                  </label>
+                  <label>
+                    <input type="radio" id="acc-general-us" name="account" value="generalUS">
+                    <span><span class="rc-title">일반계좌 (미국 직투)</span><span class="rc-desc">미국 배당주·ETF 직접 투자. 현지 15% 원천징수 후 국내 신고 때 외국납부세액공제로 정산</span></span>
                   </label>
                   <label>
                     <input type="radio" id="acc-isa200" name="account" value="isa200">
@@ -244,6 +343,7 @@
                     <span><span class="rc-title">ISA 서민형·농어민형</span><span class="rc-desc">400만 원까지 비과세, 초과분 9.9% 분리과세</span></span>
                   </label>
                 </div>
+                <p class="field__hint">ISA는 국내 상장 ETF·주식 기준입니다. 미국 주식 직접 투자분은 ISA에 담을 수 없어 국내 상장 해외 ETF로 우회해야 하고, 그 경우에도 배당 원천징수 구조가 다릅니다.</p>
               </div>
             </form>
 
@@ -295,6 +395,34 @@
 
                 <div id="div-warning" class="alert" hidden></div>
 
+                <div class="threshold-card" id="threshold-card">
+                  <p class="result-head" style="margin-bottom:0"><span>금융소득 기준선 체크</span><span id="th-gross">세전 연배당 0원</span></p>
+                  <p class="result-note" id="th-scope"></p>
+
+                  <div class="threshold">
+                    <div class="threshold__head">
+                      <span class="threshold__title">건강보험료 추가 부과 기준</span>
+                      <span class="threshold__limit">1,000만 원</span>
+                      <span class="badge badge--safe" id="th-health-badge">—</span>
+                    </div>
+                    <div class="threshold__bar"><span class="threshold__fill" id="th-health-fill"></span></div>
+                    <p class="threshold__note" id="th-health-note"></p>
+                  </div>
+
+                  <div class="threshold">
+                    <div class="threshold__head">
+                      <span class="threshold__title">금융소득종합과세 기준</span>
+                      <span class="threshold__limit">2,000만 원</span>
+                      <span class="badge badge--safe" id="th-comp-badge">—</span>
+                    </div>
+                    <div class="threshold__bar"><span class="threshold__fill" id="th-comp-fill"></span></div>
+                    <p class="threshold__note" id="th-comp-note"></p>
+                  </div>
+
+                  <p class="threshold__isa" id="th-isa-note" hidden></p>
+                  <p class="threshold__foot" id="th-foot"></p>
+                </div>
+
                 <div>
                   <p class="result-head" style="margin-bottom:6px"><span>ISA 절세 효과</span></p>
                   <p class="hero-number" style="margin-bottom:4px">
@@ -314,6 +442,89 @@
                   <span class="hn-sub" id="out-required-sub"></span>
                 </p>
                 <p class="result-note" id="rev-note"></p>
+                <p class="threshold__isa" id="rev-threshold" hidden></p>
+              </div>
+
+              <div class="calc-result" id="result-yield" hidden>
+                <p class="result-head"><span>배당률·수익률 계산</span><span id="out-yield-market">국내주식</span></p>
+                <p class="hero-number">
+                  <span class="hn-label">시가배당률 (세전)</span>
+                  <span class="hn-value" id="out-yield-rate" aria-live="polite">0%</span>
+                  <span class="hn-sub" id="out-yield-rate-sub"></span>
+                </p>
+
+                <div class="stat-grid">
+                  <div class="stat">
+                    <span class="stat__label">1주당 연간 배당금</span>
+                    <span class="stat__value" id="out-annual-dps">0원</span>
+                    <span class="stat__sub" id="out-annual-dps-sub"></span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat__label">매수 금액</span>
+                    <span class="stat__value" id="out-buy-amount">0원</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat__label">세전 배당금 (연)</span>
+                    <span class="stat__value" id="out-gross-div">0원</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat__label">배당소득세</span>
+                    <span class="stat__value" id="out-div-tax">0원</span>
+                    <span class="stat__sub" id="out-div-tax-sub"></span>
+                  </div>
+                  <div class="stat stat--accent">
+                    <span class="stat__label">세후 실수령 배당금</span>
+                    <span class="stat__value" id="out-net-div">0원</span>
+                    <span class="stat__sub" id="out-net-div-sub"></span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat__label">주가 차익 (선택)</span>
+                    <span class="stat__value" id="out-price-pnl">—</span>
+                    <span class="stat__sub" id="out-price-pnl-sub"></span>
+                  </div>
+                  <div class="stat stat--accent">
+                    <span class="stat__label">총 수익률 (세전 배당)</span>
+                    <span class="stat__value" id="out-total-return">—</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat__label">총 수익률 (세후 배당)</span>
+                    <span class="stat__value" id="out-total-return-net">—</span>
+                  </div>
+                </div>
+
+                <p class="result-note" id="yield-note"></p>
+              </div>
+
+              <div class="calc-result" id="result-exdate" hidden>
+                <p class="result-head"><span>배당락일·마지막 매수일</span><span id="out-exdate-market">국내주식 (T+2)</span></p>
+                <p class="hero-number">
+                  <span class="hn-label">마지막 매수 가능일</span>
+                  <span class="hn-value" id="out-last-buy" aria-live="polite">—</span>
+                  <span class="hn-sub" id="out-last-buy-sub"></span>
+                </p>
+
+                <div class="stat-grid">
+                  <div class="stat">
+                    <span class="stat__label">배당기준일</span>
+                    <span class="stat__value" id="out-record-date">—</span>
+                    <span class="stat__sub" id="out-record-date-sub"></span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat__label">배당락일 (Ex-Date)</span>
+                    <span class="stat__value" id="out-ex-date">—</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat__label">결제 주기</span>
+                    <span class="stat__value" id="out-settlement">—</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat__label">오늘부터 마지막 매수일</span>
+                    <span class="stat__value" id="out-days-left">—</span>
+                  </div>
+                </div>
+
+                <p class="result-note" id="exdate-note"></p>
+                <div class="alert alert--info" id="exdate-caution"></div>
               </div>
             </div>
           </div>
@@ -395,8 +606,12 @@
               <li><strong>배당 성장률</strong>은 연 배당률 자체를 매년 그 비율만큼 키우는 방식입니다(주당 배당금이 늘어나는 상황). 마이너스도 입력할 수 있습니다.</li>
               <li><strong>주가 등락은 반영하지 않습니다.</strong> 배당수익률만 계산하므로, 실제 총수익률은 주가 변동에 따라 더 높거나 낮습니다.</li>
               <li><strong>일반계좌</strong>는 배당 지급 시 15.4%(소득세 14% + 지방소득세 1.4%)를 원천징수하고, 재투자도 세후 금액으로 합니다.</li>
+              <li><strong>일반계좌(미국 직투)</strong>는 미국에서 15%를 원천징수한 것으로 보고 계산합니다. 국내에서는 배당소득세 15.4%를 신고한 뒤 외국납부세액공제로 이미 낸 15%를 빼므로 실제 총부담은 15.4%에 가깝고, 이 계산기는 원천징수 15%만 반영한 단순화입니다.</li>
               <li><strong>ISA</strong>는 만기 정산을 가정합니다. 배당금을 계좌의 순이익으로 보고(주가 변동 없음), 비과세 한도(일반형 200만 원 / 서민형·농어민형 400만 원)를 누적 순이익에 한 번 적용한 뒤 초과분에 9.9%를 매깁니다. 재투자는 세전 금액으로 합니다.</li>
-              <li><strong>반영하지 않은 것</strong>: 금융소득종합과세(연 2,000만 원 초과), 고배당기업 분리과세 특례, 해외 배당의 외국납부세액공제, ETF 분배금 변동, 환율, 매매 수수료와 세금.</li>
+              <li><strong>기준선은 표시만 합니다.</strong> 세전 연배당이 건보료 1,000만 원·금융소득종합과세 2,000만 원을 넘는지는 체크해 주지만, 종합과세로 늘어나는 세액과 건보료 금액 자체는 계산하지 않습니다.</li>
+              <li><strong>배당률·수익률 모드</strong>는 시가배당률을 1주당 연간 배당금 ÷ 매수가로, 총수익률을 (세전 배당금 + 주가 차익) ÷ 매수 금액으로 계산합니다. 배당 재투자·복리는 반영하지 않은 1년 단순 수익률입니다.</li>
+              <li><strong>배당락일 모드</strong>는 주말만 건너뛴 영업일 기준입니다. 국내는 T+2, 미국은 2024년 5월 28일부터 시행된 T+1 결제를 적용해 배당락일을 배당기준일 1영업일 전으로 봅니다. 공휴일·휴장일은 반영하지 않습니다.</li>
+              <li><strong>반영하지 않은 것</strong>: 고배당기업 분리과세 특례, 해외 배당의 외국납부세액공제 정산(미국 직투는 15%만 반영), ETF 분배금 변동, 환율, 매매 수수료와 세금.</li>
               <li><strong>ISA 납입한도</strong>(연 2,000만 원·총 1억 원)는 계산에 강제하지 않고 경고로만 표시합니다.</li>
             </ul>
           </div>
@@ -462,6 +677,66 @@
               <li><strong>만기 후 60일 안에 연금계좌로 옮기면</strong> 전환 금액의 10%(최대 300만 원)를 추가로 세액공제받을 수 있습니다.</li>
               <li><strong>손익통산.</strong> 계좌 안에서 번 돈과 잃은 돈을 합쳐 순이익에만 과세합니다. 개별 종목으로 굴릴 때보다 유리한 지점입니다.</li>
             </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="threshold-h">
+        <div class="card">
+          <div class="prose">
+            <h2 id="threshold-h">배당소득 1,000만 원·2,000만 원, 무엇이 달라지나</h2>
+            <p>
+              배당소득은 이자·배당을 합쳐 연 1,000만 원을 넘는 순간부터 건강보험료 계산에 들어가고,
+              연 2,000만 원을 넘으면 다른 소득과 합산되는 <strong>금융소득종합과세</strong> 대상이 됩니다.
+              월배당 ETF를 오래 굴릴수록 이 두 선을 넘는 해가 오기 때문에, 목표 월배당을 정할 때 함께 보는 게 좋습니다.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <caption>기준선을 넘을 때 생기는 일</caption>
+                <thead>
+                  <tr><th scope="col">기준선</th><th scope="col">대상</th><th scope="col">달라지는 것</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>연 1,000만 원 초과</td><td>지역가입자·피부양자</td><td>소득월액보험료 추가 부과, 피부양자 자격 위험</td></tr>
+                  <tr><td>보수 외 2,000만 원 초과</td><td>직장가입자</td><td>보수 외 소득에 대한 추가 보험료</td></tr>
+                  <tr><td>연 2,000만 원 초과</td><td>모든 가입자</td><td>금융소득종합과세 — 다른 소득과 합산해 6~45% 누진세율</td></tr>
+                  <tr><td>해당 없음</td><td>ISA 계좌</td><td>9.9% 분리과세로 끝나 두 기준선에 합산되지 않음</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              ISA가 배당 투자에서 자주 언급되는 이유가 여기에 있습니다. 세율이 15.4%에서 9.9%로 낮아지는 것보다,
+              <strong>배당이 아무리 커도 건보료·종합과세 합산에서 빠진다</strong>는 점이 장기 투자에서 더 크게 작용합니다.
+              다만 ISA는 연 2,000만 원·총 1억 원 납입한도가 있어, 큰 원금을 굴리면 한도 밖 금액은 일반계좌로 나가게 됩니다.
+            </p>
+            <div class="callout">
+              <span class="callout__title">계산기의 기준선 카드는 이렇게 읽습니다</span>
+              회색 막대가 기준선까지의 위치이고, 1,000만 원을 넘으면 주황색으로 바뀝니다.
+              배지에 표시되는 <strong>+금액</strong>이 기준선을 넘은 금액입니다.
+              배당 성장률·재투자를 켜면 매년 배당이 늘어나므로, 마지막 해가 아니라 <strong>몇 년차에 처음 넘는지</strong>를 함께 보세요.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="exdate-h">
+        <div class="card">
+          <div class="prose">
+            <h2 id="exdate-h">배당락일과 마지막 매수일, T+2와 T+1의 차이</h2>
+            <p>
+              배당은 '배당기준일'에 주주명부에 올라 있는 사람에게 지급합니다. 문제는 결제일입니다.
+              주식을 사도 결제가 며칠 뒤에 끝나기 때문에, 기준일 직전에 사면 명부에 이름이 없습니다.
+              그래서 <strong>기준일에서 결제일만큼 거슬러 올라간 날</strong>이 마지막 매수일이 됩니다.
+            </p>
+            <ul class="assumptions">
+              <li><strong>국내주식 (T+2)</strong>: 배당기준일 2영업일 전까지 매수해야 결제일이 기준일과 맞습니다. 배당락일은 기준일 1영업일 전이고, 그날 매도해도 결제일이 기준일 뒤라 배당은 받습니다.</li>
+              <li><strong>미국주식 (T+1)</strong>: 2024년 5월 28일부터 결제 주기가 T+1로 바뀌었습니다. 그래서 배당락일(Ex-Dividend Date)이 Record Date <strong>1영업일 전</strong>으로 당겨졌고(그 전에는 2영업일 전), 그 직전 영업일까지 매수해야 배당을 받습니다.</li>
+              <li><strong>공휴일 주의</strong>: 계산기는 주말만 건너뜁니다. 국내는 신정·설·추석, 미국은 추수감사절·크리스마스 같은 휴장일이 끼면 실제 마감일은 하루 더 앞당겨집니다.</li>
+            </ul>
+            <p>
+              배당락일에는 배당만큼 주가가 빠지는 '배당락'이 생깁니다. 배당을 받는 것과 주가가 빠지는 것을 합치면 그날 하루로는 큰 차이가 없지만,
+              배당락 직전에 사서 배당을 받고 바로 파는 전략은 세금과 수수료, 배당락 폭에 따라 결과가 달라집니다.
+            </p>
           </div>
         </div>
       </section>
@@ -535,6 +810,14 @@
               <summary>해외 배당 ETF나 미국 배당주도 같은 세율인가요?</summary>
               <p class="faq-a">세금이 두 번 걸릴 수 있습니다. 미국 배당은 현지에서 15%가 원천징수된 뒤 국내에서 배당소득세 15.4%가 부과되며, 외국납부세액공제로 일부를 돌려받습니다. ISA에는 해외 직접 투자분을 담을 수 없어 국내 상장 ETF를 주로 쓰게 됩니다.</p>
             </details>
+            <details>
+              <summary>배당소득이 1,000만 원을 넘으면 건강보험료가 오르나요?</summary>
+              <p class="faq-a">지역가입자와 피부양자는 금융소득이 연 1,000만 원을 넘으면 소득월액보험료가 부과되고, 피부양자 자격도 위태로워집니다. 직장가입자는 보수 외 소득이 2,000만 원을 넘을 때 추가 보험료가 붙습니다. 연 2,000만 원을 넘으면 금융소득종합과세 대상이 되어 다른 소득과 합산해 6~45% 누진세율로 신고합니다. ISA에서 발생한 이익은 9.9% 분리과세라 이 합산에서 빠집니다.</p>
+            </details>
+            <details>
+              <summary>배당을 받으려면 언제까지 주식을 사야 하나요?</summary>
+              <p class="faq-a">국내주식은 T+2 결제라 배당기준일 2영업일 전까지 매수해야 결제일이 기준일과 맞습니다. 배당락일은 배당기준일 1영업일 전이고, 그날 매도해도 결제일이 기준일 뒤라 배당은 받습니다. 미국주식은 2024년 5월 28일부터 T+1 결제로 바뀌어 배당락일(Ex-Dividend Date)이 Record Date 1영업일 전이며, 그 직전 영업일까지 매수해야 배당을 받습니다. 두 경우 모두 주말은 건너뛰지만 공휴일은 반영되지 않으므로 하루 더 앞당겨 사는 편이 안전합니다.</p>
+            </details>
           </div>
         </div>
       </section>
@@ -559,6 +842,8 @@
         <ul class="assumptions">
           <li><a href="#calc-h">계산기로 돌아가기</a></li>
           <li><a href="#basis-h">계산 기준과 가정</a></li>
+          <li><a href="#threshold-h">1,000만·2,000만 기준선</a></li>
+          <li><a href="#exdate-h">배당락일·마지막 매수일</a></li>
           <li><a href="#isa-h">일반계좌 vs ISA</a></li>
           <li><a href="#faq-h">자주 묻는 질문</a></li>
         </ul>

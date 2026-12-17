@@ -1,29 +1,75 @@
 /* =========================================================
    배당 계산기 페이지 로직
+   ---------------------------------------------------------
+   탭 4종
+     ① 배당금 계산(복리)  ② 목표 월배당 역산
+     ③ 배당률·수익률      ④ 배당락일·마지막 매수일
    ========================================================= */
 (function () {
   'use strict';
 
   var $ = function (id) { return document.getElementById(id); };
 
-  var ACCOUNT_IDS = { general: 'acc-general', isa200: 'acc-isa200', isa400: 'acc-isa400' };
-  var ACCOUNT_ORDER = ['general', 'isa200', 'isa400'];
+  var ACCOUNT_IDS = {
+    general: 'acc-general',
+    generalUS: 'acc-general-us',
+    isa200: 'acc-isa200',
+    isa400: 'acc-isa400'
+  };
+  var ACCOUNT_ORDER = ['general', 'generalUS', 'isa200', 'isa400'];
+
+  var MODE_IDS = {
+    forward: 'mode-forward',
+    reverse: 'mode-reverse',
+    yield: 'mode-yield',
+    exdate: 'mode-exdate'
+  };
 
   function val(id) { return UI.parse($(id) ? $(id).value : ''); }
   function checked(id) { var el = $(id); return !!(el && el.checked); }
+  function selVal(id, fallback) {
+    var el = $(id);
+    var v = el ? String(el.value || '') : '';
+    return v ? v : fallback;
+  }
 
   function readAccount() {
     if (checked(ACCOUNT_IDS.isa400)) return 'isa400';
     if (checked(ACCOUNT_IDS.isa200)) return 'isa200';
+    if (checked(ACCOUNT_IDS.generalUS)) return 'generalUS';
     return 'general';
   }
 
-  function isReverse() { return checked('mode-reverse'); }
+  function readMode() {
+    if (checked(MODE_IDS.reverse)) return 'reverse';
+    if (checked(MODE_IDS.yield)) return 'yield';
+    if (checked(MODE_IDS.exdate)) return 'exdate';
+    return 'forward';
+  }
+
+  function todayISO() {
+    var d = new Date();
+    var m = d.getMonth() + 1;
+    var day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+  }
+
+  function koDate(iso, weekday) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return '—';
+    return m[1] + '년 ' + parseInt(m[2], 10) + '월 ' + parseInt(m[3], 10) + '일' +
+      (weekday ? ' (' + weekday + ')' : '');
+  }
+
+  function signedWon(n) {
+    var v = Math.round(n);
+    return (v > 0 ? '+' : (v < 0 ? '-' : '')) + UI.won(Math.abs(v)) + '원';
+  }
 
   /* ---------- 경고 문구 ---------- */
   function buildWarnings(account, input) {
     var out = [];
-    if (!account || account === 'general') return out;
+    if (!account || account === 'general' || account === 'generalUS') return out;
     var yearly = input.monthly * 12;
     var firstYear = input.principal + yearly;
     var total = input.principal + yearly * input.years;
@@ -49,6 +95,117 @@
     }
     box.hidden = false;
     box.innerHTML = list.map(function (t) { return '<p style="margin:0 0 4px">· ' + UI.escape(t) + '</p>'; }).join('');
+  }
+
+  /* ---------- 기준선 카드 ---------- */
+  function paintBar(id, ratioPct, level) {
+    var el = $(id);
+    if (!el) return;
+    var p = Math.max(0, Math.min(100, isFinite(ratioPct) ? ratioPct : 0));
+    el.style.width = p.toFixed(1) + '%';
+    if (el.classList) {
+      el.classList.remove('is-warn');
+      el.classList.remove('is-over');
+      if (level === 'over') el.classList.add('is-over');
+      else if (level === 'warn') el.classList.add('is-warn');
+    }
+    if (el.setAttribute) el.setAttribute('aria-valuenow', String(Math.round(p)));
+  }
+
+  function paintBadge(id, text, variant) {
+    var el = $(id);
+    if (!el) return;
+    el.textContent = text;
+    if (el.classList) {
+      el.classList.remove('badge--safe');
+      el.classList.remove('badge--warn');
+      el.classList.remove('badge--over');
+      el.classList.remove('badge--isa');
+      el.classList.add('badge--' + variant);
+    }
+  }
+
+  function barLevel(line, isa) {
+    if (isa) return line.ratioPct >= 100 ? 'warn' : 'safe';
+    if (line.exceeded) return 'over';
+    return line.ratioPct >= 70 ? 'warn' : 'safe';
+  }
+
+  function badgeOf(line, isa) {
+    if (isa) return { text: '합산 제외', variant: 'isa' };
+    if (line.exceeded) {
+      return line.excess > 0
+        ? { text: '+' + UI.won(line.excess) + '원 초과', variant: 'over' }
+        : { text: '기준선 도달', variant: 'over' };
+    }
+    return { text: '여유 ' + UI.shortWon(line.remaining), variant: line.ratioPct >= 70 ? 'warn' : 'safe' };
+  }
+
+  function thresholdLineNote(line, isa, kind, hasRows) {
+    if (isa) {
+      return kind === 'health'
+        ? '건보료 합산 대상이 아닙니다. ISA 이익은 소득 산정에서 빠집니다.'
+        : '종합과세 합산 대상이 아닙니다. ISA는 9.9% 분리과세로 끝납니다.';
+    }
+    var out;
+    if (line.exceeded) {
+      out = line.excess > 0
+        ? '기준을 ' + UI.won(line.excess) + '원 넘었습니다.'
+        : '기준선과 같은 금액입니다. 1원이라도 넘으면 대상이 됩니다.';
+      out += kind === 'health'
+        ? ' 소득월액보험료가 추가로 붙고, 피부양자 자격도 위태로워집니다.'
+        : ' 다른 소득과 합산해 6~45% 누진세율로 신고해야 합니다.';
+      return out;
+    }
+    out = UI.won(line.remaining) + '원 남았습니다.';
+    if (line.crossedYear) {
+      out += ' 지금 조건이면 ' + line.crossedYear + '년차에 넘습니다.';
+    } else if (hasRows) {
+      out += ' 입력한 기간 안에는 넘지 않습니다.';
+    }
+    return out;
+  }
+
+  function renderThresholdCard(check, years) {
+    var isa = check.isa;
+    UI.text('th-gross', '세전 연배당 ' + UI.won(check.grossYearly) + '원' + (years > 0 ? ' · ' + years + '년차 기준' : ''));
+
+    var scope;
+    if (isa) {
+      scope = 'ISA 배당소득은 9.9% 분리과세(비과세 한도 포함)라 아래 두 기준선의 합산에서 빠집니다. 막대는 참고용 위치입니다.';
+    } else if (check.account === 'generalUS') {
+      scope = '미국 배당도 국내 신고 때 금융소득에 합산됩니다. 아래 기준선은 국내 소득과 합친 금액 기준입니다.';
+    } else {
+      scope = '일반계좌 배당소득은 근로·사업소득과 합산해 아래 기준선을 넘으면 건보료·종합과세 대상이 됩니다.';
+    }
+    UI.text('th-scope', scope);
+
+    var health = check.health;
+    var comp = check.comprehensive;
+
+    var hb = badgeOf(health, isa);
+    paintBadge('th-health-badge', hb.text, hb.variant);
+    paintBar('th-health-fill', health.ratioPct, barLevel(health, isa));
+    UI.text('th-health-note', thresholdLineNote(health, isa, 'health', years > 0));
+
+    var cb = badgeOf(comp, isa);
+    paintBadge('th-comp-badge', cb.text, cb.variant);
+    paintBar('th-comp-fill', comp.ratioPct, barLevel(comp, isa));
+    UI.text('th-comp-note', thresholdLineNote(comp, isa, 'comp', years > 0));
+
+    var isaNote = $('th-isa-note');
+    if (isaNote) {
+      if (isa) {
+        isaNote.hidden = false;
+        isaNote.textContent = 'ISA 계좌 배당소득은 분리과세 대상이라 건보료·종합과세 합산(1,000만/2,000만 원)에 포함되지 않아요! ' +
+          '다만 ISA 밖 일반계좌에서 받는 배당은 그대로 합산되니, 두 계좌를 함께 굴린다면 합산 소득으로 판단하세요.';
+      } else {
+        isaNote.hidden = true;
+        isaNote.textContent = '';
+      }
+    }
+
+    UI.text('th-foot', '지역가입자·피부양자는 금융소득 1,000만 원 초과부터 소득월액보험료가 부과되고, 직장가입자는 보수 외 소득 2,000만 원 초과부터 추가 부과됩니다. 2026년부터는 고배당기업 배당을 분리과세로 선택할 수 있어 종합과세 합산에서 빠질 수 있습니다.');
   }
 
   /* ---------- 정방향(배당금 계산) ---------- */
@@ -98,12 +255,13 @@
 
     // ISA 절세액
     var save = Calc.isaSaving(cmp, input.account);
-    if (input.account === 'general') {
+    var isGeneral = input.account === 'general' || input.account === 'generalUS';
+    if (isGeneral) {
       var best = cmp.isa400.taxTotal <= cmp.isa200.taxTotal ? 'isa400' : 'isa200';
-      var bestSave = cmp.general.taxTotal - cmp[best].taxTotal;
+      var bestSave = cmp[input.account].taxTotal - cmp[best].taxTotal;
       UI.text('out-isa-saving', UI.won(bestSave) + '원');
       UI.text('out-isa-saving-note',
-        '지금 조건에서 ISA(' + Calc.ACCOUNTS[best].label + ')로 운용하면 일반계좌보다 세금을 ' +
+        '지금 조건에서 ' + Calc.ACCOUNTS[input.account].label + ' 대신 ISA(' + Calc.ACCOUNTS[best].label + ')로 운용하면 세금을 ' +
         UI.won(bestSave) + '원 덜 냅니다. 위 표에서 계좌를 바꿔 확인해 보세요.');
     } else {
       UI.text('out-isa-saving', UI.won(save.taxSaving) + '원');
@@ -112,6 +270,13 @@
         Calc.ACCOUNTS[input.account].label + '은 ' + UI.won(mine.taxTotal) + '원입니다. ' +
         '세후 배당은 ' + UI.won(save.dividendExtra) + '원 더 많습니다.');
     }
+
+    // 금융소득 기준선 카드
+    renderThresholdCard(Calc.dividendThresholdCheck({
+      grossYearly: mine.yearlyGrossLast,
+      account: input.account,
+      rows: mine.rows
+    }), mine.years);
 
     // 차트 (선택 계좌)
     var chartRows = mine.rows.map(function (r) {
@@ -152,12 +317,14 @@
     var targetMonthly = val('rev-target');
     var yPct = val('rev-yield-rate');
     var account = readAccount();
+    var revBox = $('rev-threshold');
 
     if (targetMonthly <= 0 || yPct <= 0) {
       UI.text('out-required', '—');
       UI.text('out-required-sub', '목표 월배당과 연 배당률을 입력하세요.');
       UI.html('rev-body', '');
       UI.text('rev-note', '목표 월 세후 배당금과 연 배당률을 0보다 크게 입력하면 필요한 투자 원금을 계산합니다.');
+      if (revBox) { revBox.hidden = true; revBox.textContent = ''; }
       return;
     }
 
@@ -184,6 +351,27 @@
       UI.won(mine.taxYearly) + '원의 세금을 내고도 손에 ' + UI.won(mine.targetMonthlyNet) +
       '원이 남는 최소 원금입니다. 실제로는 주가 변동과 배당 삭감 가능성이 있어 여유를 두는 편이 좋습니다.');
 
+    // 역산 결과의 세전 연배당이 기준선 어디에 있는지
+    var check = Calc.dividendThresholdCheck({ grossYearly: mine.grossYearly, account: account });
+    if (revBox) {
+      revBox.hidden = false;
+      var txt;
+      if (check.isa) {
+        txt = '필요 세전 연배당 ' + UI.shortWon(check.grossYearly) + ' — ISA는 분리과세라 1,000만/2,000만 원 합산에 잡히지 않습니다.';
+      } else if (check.comprehensive.exceeded) {
+        txt = '필요 세전 연배당 ' + UI.shortWon(check.grossYearly) + '은 종합과세 기준(2,000만 원)을 ' +
+          UI.won(check.comprehensive.excess) + '원 넘습니다. 목표를 낮추거나 ISA를 섞는 편이 좋습니다.';
+      } else if (check.health.exceeded) {
+        txt = '필요 세전 연배당 ' + UI.shortWon(check.grossYearly) + '은 건보료 기준(1,000만 원)을 ' +
+          UI.won(check.health.excess) + '원 넘고, 종합과세 기준까지 ' +
+          UI.won(check.comprehensive.remaining) + '원 남습니다.';
+      } else {
+        txt = '필요 세전 연배당 ' + UI.shortWon(check.grossYearly) + '은 두 기준선 아래입니다. 건보료 기준까지 ' +
+          UI.won(check.health.remaining) + '원 여유가 있습니다.';
+      }
+      revBox.textContent = txt;
+    }
+
     renderWarnings(buildWarnings(account, {
       principal: mine.principalRounded,
       monthly: 0,
@@ -191,16 +379,157 @@
     }));
   }
 
+  /* ---------- 배당률·수익률 ---------- */
+  function renderYield() {
+    var res = Calc.dividendYieldCalc({
+      price: val('stock-price'),
+      dividendPerPayment: val('dps'),
+      payCount: val('pay-count'),
+      shares: val('stock-shares'),
+      market: selVal('yield-market', 'domestic'),
+      currentPrice: val('stock-current-price')
+    });
+
+    UI.text('out-yield-market', res.marketLabel + ' · ' + UI.pct(res.taxRatePct, 1));
+
+    if (res.price <= 0 || res.shares <= 0) {
+      UI.text('out-yield-rate', '—');
+      UI.text('out-yield-rate-sub', '매수가와 보유 수량을 0보다 크게 입력하세요.');
+      UI.text('out-annual-dps', '—');
+      UI.text('out-annual-dps-sub', '');
+      UI.text('out-buy-amount', '—');
+      UI.text('out-gross-div', '—');
+      UI.text('out-div-tax', '—');
+      UI.text('out-div-tax-sub', '');
+      UI.text('out-net-div', '—');
+      UI.text('out-net-div-sub', '');
+      UI.text('out-price-pnl', '—');
+      UI.text('out-price-pnl-sub', '');
+      UI.text('out-total-return', '—');
+      UI.text('out-total-return-net', '—');
+      UI.text('yield-note', '매수가와 보유 수량을 입력하면 시가배당률과 세후 배당금을 계산합니다.');
+      return;
+    }
+
+    UI.text('out-yield-rate', UI.pct(res.yieldPct, 2));
+    UI.text('out-yield-rate-sub', '1주당 연간 배당금 ' + UI.won(res.annualDps) + '원 ÷ 매수가 ' +
+      UI.won(res.price) + '원 · 세후 기준 ' + UI.pct(res.netYieldPct, 2));
+
+    UI.text('out-annual-dps', UI.won(res.annualDps) + '원');
+    UI.text('out-annual-dps-sub', res.payCount > 1
+      ? '1회 ' + UI.won(res.perPayment) + '원 × 연 ' + res.payCount + '회'
+      : '연 1회 지급');
+
+    UI.text('out-buy-amount', UI.won(res.buyAmount) + '원');
+    UI.text('out-gross-div', UI.won(res.grossDividend) + '원');
+    UI.text('out-div-tax', UI.won(res.tax) + '원');
+    UI.text('out-div-tax-sub', res.marketLabel + ' ' + UI.pct(res.taxRatePct, 1) + ' 원천징수');
+    UI.text('out-net-div', UI.won(res.netDividend) + '원');
+    UI.text('out-net-div-sub', '월 평균 ' + UI.won(res.netDividend / 12) + '원');
+
+    if (res.hasPrice) {
+      UI.text('out-price-pnl', signedWon(res.pricePnl));
+      UI.text('out-price-pnl-sub', '평가금액 ' + UI.won(res.appraisal) + '원 · ' + UI.pct(res.pricePnlPct, 2));
+      UI.text('out-total-return', UI.pct(res.totalReturnPct, 2));
+      UI.text('out-total-return-net', UI.pct(res.totalReturnNetPct, 2));
+    } else {
+      UI.text('out-price-pnl', '—');
+      UI.text('out-price-pnl-sub', '현재가를 넣으면 계산');
+      UI.text('out-total-return', '—');
+      UI.text('out-total-return-net', '—');
+    }
+
+    var note = '1주당 연간 배당금 ' + UI.won(res.annualDps) + '원 × ' + res.shares + '주 = 세전 ' +
+      UI.won(res.grossDividend) + '원, ' + UI.pct(res.taxRatePct, 1) + '를 떼면 ' +
+      UI.won(res.netDividend) + '원이 남습니다.';
+    note += res.hasPrice
+      ? ' 주가 차익 ' + signedWon(res.pricePnl) + '까지 더하면 세전 배당 기준 총수익률은 ' +
+        UI.pct(res.totalReturnPct, 2) + ', 세후 배당 기준은 ' + UI.pct(res.totalReturnNetPct, 2) + '입니다.'
+      : ' 현재가를 넣으면 주가 차익까지 더한 총수익률을 함께 볼 수 있습니다.';
+    UI.text('yield-note', note);
+  }
+
+  /* ---------- 배당락일·마지막 매수일 ---------- */
+  function renderExDate() {
+    var market = selVal('exdate-market', 'kr');
+    var res = Calc.dividendExDateCalc({
+      recordDate: $('record-date') ? String($('record-date').value || '') : '',
+      market: market,
+      today: todayISO()
+    });
+
+    if (!res.valid) {
+      UI.text('out-exdate-market', market === 'us' ? '미국주식 (T+1)' : '국내주식 (T+2)');
+      UI.text('out-last-buy', '—');
+      UI.text('out-last-buy-sub', '배당기준일을 선택하면 계산합니다.');
+      UI.text('out-record-date', '—');
+      UI.text('out-record-date-sub', '');
+      UI.text('out-ex-date', '—');
+      UI.text('out-settlement', '—');
+      UI.text('out-days-left', '—');
+      UI.text('exdate-note', '배당기준일을 정확한 날짜로 입력하세요. 배당공고의 기준일을 그대로 넣으면 됩니다.');
+      UI.text('exdate-caution', '주말만 건너뜁니다. 공휴일·휴장일이 끼면 실제 마감일은 하루 더 앞당겨질 수 있습니다.');
+      return;
+    }
+
+    UI.text('out-exdate-market', res.marketLabel);
+    UI.text('out-last-buy', koDate(res.lastBuyDate, res.lastBuyWeekday));
+
+    var d = res.daysToLastBuy;
+    var left;
+    if (d === null) left = '—';
+    else if (d > 0) left = 'D-' + d;
+    else if (d === 0) left = 'D-DAY (오늘)';
+    else left = '지났습니다 (D+' + Math.abs(d) + ')';
+    UI.text('out-days-left', left);
+
+    UI.text('out-last-buy-sub', d === null ? '결제 기준 마지막 매수일입니다.'
+      : (d > 0
+        ? '오늘부터 ' + d + '일 뒤 · 이날까지 매수하면 배당을 받습니다.'
+        : (d === 0 ? '오늘이 마지막 매수일입니다.'
+          : '이미 지난 날짜입니다. 다음 배당기준일로 다시 계산해 보세요.')));
+
+    UI.text('out-record-date', koDate(res.recordDate, res.recordWeekday));
+    UI.text('out-record-date-sub', res.recordAdjusted ? '주말이라 직전 영업일로 계산했습니다' : '');
+    UI.text('out-ex-date', koDate(res.exDate, res.exWeekday));
+    UI.text('out-settlement', res.settlement);
+
+    var note;
+    if (res.market === 'us') {
+      note = '미국주식은 2024년 5월 28일부터 T+1 결제입니다. Record Date(' +
+        koDate(res.recordDate) + ') 1영업일 전인 ' + koDate(res.exDate, res.exWeekday) +
+        '이 배당락일(Ex-Dividend Date)이고, 그 직전 영업일인 ' + koDate(res.lastBuyDate, res.lastBuyWeekday) +
+        '까지 매수해야 배당을 받습니다. 2024년 5월 이전에는 배당락일이 2영업일 전이었습니다.';
+    } else {
+      note = '국내주식은 T+2 결제입니다. 배당기준일(' + koDate(res.recordDate) + ') 2영업일 전인 ' +
+        koDate(res.lastBuyDate, res.lastBuyWeekday) + '까지 매수해야 결제일이 기준일과 맞고, ' +
+        koDate(res.exDate, res.exWeekday) + ' 배당락일부터는 매도해도 배당을 받습니다.';
+    }
+    UI.text('exdate-note', note);
+
+    UI.text('exdate-caution', '주말만 건너뛰었습니다. 공휴일·휴장일이 끼면 실제 마감일이 하루 더 앞당겨질 수 있으니, 주문 전 증권사 휴장일 안내와 배당공고를 함께 확인하세요.');
+  }
+
   function render() {
-    var reverse = isReverse();
-    UI.show('panel-forward', !reverse);
-    UI.show('panel-reverse', reverse);
-    UI.show('result-forward', !reverse);
-    UI.show('result-reverse', reverse);
-    UI.show('compare-card', !reverse);
-    UI.show('chart-card', !reverse);
-    UI.show('rev-card', reverse);
-    if (reverse) renderReverse();
+    var mode = readMode();
+    UI.show('panel-forward', mode === 'forward');
+    UI.show('panel-reverse', mode === 'reverse');
+    UI.show('panel-yield', mode === 'yield');
+    UI.show('panel-exdate', mode === 'exdate');
+
+    UI.show('result-forward', mode === 'forward');
+    UI.show('result-reverse', mode === 'reverse');
+    UI.show('result-yield', mode === 'yield');
+    UI.show('result-exdate', mode === 'exdate');
+
+    UI.show('account-field', mode === 'forward' || mode === 'reverse');
+    UI.show('compare-card', mode === 'forward');
+    UI.show('chart-card', mode === 'forward');
+    UI.show('rev-card', mode === 'reverse');
+
+    if (mode === 'reverse') renderReverse();
+    else if (mode === 'yield') renderYield();
+    else if (mode === 'exdate') renderExDate();
     else renderForward();
   }
 
@@ -208,7 +537,18 @@
     var form = $('div-form');
     if (!form || typeof Calc === 'undefined' || typeof UI === 'undefined') return;
 
-    ['principal', 'monthly', 'years', 'rev-target'].forEach(function (id) {
+    // 배당락일 계산기의 기준일 기본값: 오늘 + 21일
+    var recEl = $('record-date');
+    if (recEl && !recEl.value) {
+      var d = new Date();
+      d.setDate(d.getDate() + 21);
+      while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
+      var mm = d.getMonth() + 1;
+      var dd = d.getDate();
+      recEl.value = d.getFullYear() + '-' + (mm < 10 ? '0' : '') + mm + '-' + (dd < 10 ? '0' : '') + dd;
+    }
+
+    ['principal', 'monthly', 'years', 'rev-target', 'stock-price', 'stock-shares', 'dps'].forEach(function (id) {
       UI.bindNumberInput($(id), render);
     });
     ['yield-rate', 'growth-rate', 'rev-yield-rate'].forEach(function (id) {
@@ -220,7 +560,8 @@
     UI.bindChips(form, render);
 
     // 모드·계좌 라디오는 카드 머리말(폼 밖)에도 있어 따로 연결합니다.
-    ['mode-forward', 'mode-reverse', 'acc-general', 'acc-isa200', 'acc-isa400'].forEach(function (id) {
+    ['mode-forward', 'mode-reverse', 'mode-yield', 'mode-exdate',
+      'acc-general', 'acc-general-us', 'acc-isa200', 'acc-isa400'].forEach(function (id) {
       var el = $(id);
       if (el) el.addEventListener('change', render);
     });

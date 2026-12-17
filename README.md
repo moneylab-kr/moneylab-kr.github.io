@@ -5,7 +5,7 @@
 | 파일 | 역할 |
 | --- | --- |
 | `index.html` | 허브(홈). 계산기 3종 소개 |
-| `dividend.html` | 배당금·월배당 ETF 복리 & ISA 절세 계산기 (역산 포함) |
+| `dividend.html` | 배당금·월배당 ETF 복리 & ISA 절세 계산기 (역산·배당률/수익률·배당락일·금융소득 기준선 포함) |
 | `freelance.html` | 프리랜서 3.3% 원천징수 & 견적 역산 + 연간 종소세 정산 |
 | `rent.html` | 전세 vs 월세 손익분기점 & 월세 세액공제 비교 |
 | `about.html` | 사이트 소개·계산 기준·출처 |
@@ -88,7 +88,9 @@ pip install quickjs        # 선택(있으면 JS 실행 검증까지 수행)
 
 | 항목 | 위치 |
 | --- | --- |
-| 배당소득세 15.4%, ISA 비과세 한도·9.9% | `calc-core.js` → `ACCOUNTS` |
+| 배당소득세 15.4% · 미국 15%, ISA 비과세 한도·9.9% | `calc-core.js` → `ACCOUNTS` |
+| 건보료 1,000만·종합과세 2,000만 기준선 | `calc-core.js` → `DIVIDEND_THRESHOLDS` |
+| 배당락일·마지막 매수일 (국내 T+2 / 미국 T+1) | `calc-core.js` → `SETTLEMENT_MARKETS` |
 | 원천징수 세율(3% / 2%), 지방소득세 10% | `calc-core.js` → `WITHHOLDING_RATES` |
 | 종합소득세 기본세율표 | `calc-core.js` → `INCOME_TAX_BRACKETS` |
 | 월세 세액공제율·한도 | `calc-core.js` → `RENT_CREDIT`, `RENT_CREDIT_LIMIT` |
