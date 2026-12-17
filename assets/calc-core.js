@@ -256,6 +256,66 @@
   }
 
   /* =========================================================
+     1-a) 목표 배당금 역산 (월/연 목표 · 과세 방식 선택)
+     ---------------------------------------------------------
+     - 목표를 세후 기준으로 받되, 월 단위·연 단위 어느 쪽으로 넣어도
+       같은 정상 상태 가정으로 필요한 투자 원금을 구합니다.
+     - 과세 방식은 일반계좌 15.4% / 미국 직투 15% / ISA 9.9%
+       세 가지로 단순화했습니다(ISA는 일반형 200만 원 비과세 반영).
+     ========================================================= */
+  var DIVIDEND_TAX_TYPES = {
+    general: { key: 'general', label: '일반계좌 15.4%', shortLabel: '일반 15.4%', account: 'general', ratePct: 15.4 },
+    us: { key: 'us', label: '미국 직투 15%', shortLabel: '미국 15%', account: 'generalUS', ratePct: 15 },
+    isa: { key: 'isa', label: 'ISA 9.9%', shortLabel: 'ISA 9.9%', account: 'isa200', ratePct: 9.9 }
+  };
+
+  /**
+   * 목표 세후 배당금에서 필요한 투자 원금 역산 (월/연 목표 공통)
+   * @param {Object} input
+   *   targetNet      목표 세후 배당금(원)
+   *   period         'month' | 'year'
+   *   annualYieldPct 예상 연 배당률(%)
+   *   taxType        'general' | 'us' | 'isa'
+   */
+  function targetDividendPlan(input) {
+    input = input || {};
+    var period = input.period === 'year' ? 'year' : 'month';
+    var target = nonNeg(input.targetNet);
+    var taxType = DIVIDEND_TAX_TYPES[input.taxType] || DIVIDEND_TAX_TYPES.general;
+    var monthlyNet = period === 'month' ? target : target / 12;
+
+    var base = requiredPrincipal({
+      targetMonthlyNet: monthlyNet,
+      annualYieldPct: input.annualYieldPct,
+      account: taxType.account
+    });
+
+    var grossYearly = base.feasible ? base.grossYearly : 0;
+    var out = {
+      feasible: base.feasible,
+      reason: base.reason,
+      period: period,
+      taxType: taxType.key,
+      taxTypeLabel: taxType.label,
+      taxRatePct: taxType.ratePct,
+      account: taxType.account,
+      accountLabel: base.accountLabel || accountOf(taxType.account).label,
+      targetNet: won(target),
+      targetMonthlyNet: won(monthlyNet),
+      targetYearlyNet: won(period === 'month' ? target * 12 : target),
+      principal: base.principal || 0,
+      principalRounded: base.principalRounded || 0,
+      grossMonthly: base.grossMonthly || 0,
+      grossYearly: grossYearly,
+      taxMonthly: base.feasible ? won((base.grossMonthly || 0) - monthlyNet) : 0,
+      taxYearly: base.taxYearly || 0
+    };
+    out.netMonthly = out.grossMonthly - out.taxMonthly;
+    out.threshold = dividendThresholdCheck({ grossYearly: grossYearly, account: taxType.account });
+    return out;
+  }
+
+  /* =========================================================
      1-b) 금융소득 기준선 (건보료 1,000만 원 · 종합과세 2,000만 원)
      ---------------------------------------------------------
      - 배당소득은 다른 소득과 합산해 연 1,000만 원을 넘으면
@@ -1038,6 +1098,264 @@
     };
   }
 
+  /* =========================================================
+     7) 연봉 실수령액 (4대 보험 + 근로소득세)
+     ---------------------------------------------------------
+     - 4대 보험 근로자 부담 (2026년 12월 기준)
+       · 국민연금 9.5%의 절반 4.75% (2026년부터 매년 0.5%p 인상,
+         2033년 13% 예정). 기준소득월액 하한 41만·상한 659만
+         (2026.7.1.~2027.6.30. 고시) 안에서 부과
+       · 건강보험 7.19%의 절반 3.595% (보수월액 기준,
+         본인 부담 상한 4,591,740원·하한 10,080원)
+       · 장기요양 0.9448%를 건강보험료에 곱해 산정(건강보험료의 13.14%)
+       · 고용보험(실업급여) 1.8%의 절반 0.9%
+     - 근로소득세: 근로소득 간이세액표(소득세법 시행령 별표 2)의 구조를
+       그대로 따라 계산합니다.
+         ① 총급여 = 연봉 − 비과세
+         ② 근로소득공제 → 근로소득금액
+         ③ 기본공제 150만 원 × 부양가족 수(본인 포함)
+         ④ 특별소득공제·특별세액공제 중 일부 (간이세액표 산식)
+         ⑤ 연금보험료공제(국민연금 근로자 부담 전액)
+         ⑥ 과세표준 → 기본세율 → 산출세액
+         ⑦ 근로소득세액공제(산출세액의 55%/30% + 총급여별 한도)
+         ⑧ 자녀세액공제
+         ⑨ 결정세액 ÷ 12 = 월 소득세, 지방소득세 10%
+     ========================================================= */
+  var PAYROLL = {
+    year: 2026,
+    pension: {
+      totalRate: 0.095,        // 2026년 9.5% (2027년 10% 예정)
+      employeeRate: 0.0475,
+      minBase: 410000,         // 2026.7.1.~2027.6.30.
+      maxBase: 6590000
+    },
+    health: {
+      totalRate: 0.0719,
+      employeeRate: 0.03595,
+      minPremium: 10080,       // 본인 부담 하한
+      maxPremium: 4591740      // 본인 부담 상한
+    },
+    ltc: {
+      rate: 0.009448,
+      // 장기요양보험료 = 건강보험료 × 0.9448% ÷ 7.19% (소수점 5자리 반올림)
+      ratioOfHealth: 0.1314
+    },
+    employment: {
+      totalRate: 0.018,
+      employeeRate: 0.009
+    },
+    nonTaxableMealMonthly: 200000,
+    basicDeductionPerPerson: 1500000,
+    standardTaxCredit: 130000,
+    maxDependents: 11
+  };
+
+  /** 근로소득공제 (소득세법 제47조, 2026년 귀속) */
+  function earnedIncomeDeduction(gross) {
+    var g = Math.max(0, toNum(gross, 0));
+    var d;
+    if (g <= 5000000) d = g * 0.7;
+    else if (g <= 15000000) d = 3500000 + (g - 5000000) * 0.4;
+    else if (g <= 45000000) d = 7500000 + (g - 15000000) * 0.15;
+    else if (g <= 100000000) d = 12000000 + (g - 45000000) * 0.05;
+    else d = 14750000 + (g - 100000000) * 0.02;
+    if (d > 20000000) d = 20000000;   // 한도 2,000만 원
+    if (d > g) d = g;
+    return won(d);
+  }
+
+  /**
+   * 간이세액표의 '특별소득공제·특별세액공제 중 일부' 산식
+   * (소득세법 시행령 별표 2 제1호)
+   */
+  function simpleTableDeduction(gross, dependents) {
+    var g = Math.max(0, toNum(gross, 0));
+    var n = Math.floor(toNum(dependents, 1));
+    if (n < 1) n = 1;
+
+    var base;
+    if (n === 1) base = 3100000;
+    else if (n === 2) base = 3600000;
+    else base = 5000000;
+
+    var out;
+    if (g <= 30000000) {
+      out = base + g * (n >= 3 ? 0.07 : 0.04);
+    } else if (g <= 45000000) {
+      out = base + g * (n >= 3 ? 0.07 : 0.04) - (g - 30000000) * 0.05;
+    } else if (g <= 70000000) {
+      out = base + g * (n === 1 ? 0.015 : (n === 2 ? 0.02 : 0.05));
+    } else if (g <= 120000000) {
+      out = base + g * (n === 1 ? 0.005 : (n === 2 ? 0.01 : 0.03));
+    } else {
+      // 1억 2천만 원 초과 구간은 시행령에 별도 산식이 없어 마지막 구간 값을 유지
+      out = base + 120000000 * (n === 1 ? 0.005 : (n === 2 ? 0.01 : 0.03));
+    }
+    return won(Math.max(0, out));
+  }
+
+  /** 근로소득세액공제 한도 (소득세법 제59조 제2항) */
+  function wageTaxCreditLimit(gross) {
+    var g = Math.max(0, toNum(gross, 0));
+    if (g <= 33000000) return 740000;
+    if (g <= 70000000) return Math.max(660000, 740000 - (g - 33000000) * 0.008);
+    if (g <= 120000000) return Math.max(500000, 660000 - (g - 70000000) * 0.5);
+    return Math.max(200000, 500000 - (g - 120000000) * 0.5);
+  }
+
+  /** 근로소득세액공제 (산출세액 130만 원까지 55%, 초과분 30%) */
+  function wageTaxCredit(calculatedTax, gross) {
+    var tax = Math.max(0, toNum(calculatedTax, 0));
+    var credit = tax <= 1300000 ? tax * 0.55 : 715000 + (tax - 1300000) * 0.3;
+    var limit = wageTaxCreditLimit(gross);
+    return won(Math.min(credit, limit, tax));
+  }
+
+  /** 자녀세액공제 (소득세법 제59조의2) */
+  function childTaxCredit(children) {
+    var n = Math.floor(Math.max(0, toNum(children, 0)));
+    if (n <= 0) return 0;
+    if (n === 1) return 250000;
+    if (n === 2) return 550000;
+    return 550000 + (n - 2) * 400000;
+  }
+
+  /** 간이세액표 자녀 공제액(월, 8세 이상 20세 이하 자녀) */
+  function childMonthlyCredit(children) {
+    var n = Math.floor(Math.max(0, toNum(children, 0)));
+    if (n <= 0) return 0;
+    if (n === 1) return 20830;
+    if (n === 2) return 45830;
+    return 45830 + (n - 2) * 33330;
+  }
+
+  /** 국민연금 기준소득월액 (1,000원 미만 절사 후 상·하한 적용) */
+  function pensionBase(monthlyPay) {
+    var m = Math.max(0, toNum(monthlyPay, 0));
+    var base = floorTo(m, 1000);
+    if (base < PAYROLL.pension.minBase) base = PAYROLL.pension.minBase;
+    if (base > PAYROLL.pension.maxBase) base = PAYROLL.pension.maxBase;
+    return won(base);
+  }
+
+  /**
+   * 연봉 실수령액 계산
+   * @param {Object} input
+   *   annualSalary       연봉(세전, 원) — monthlySalary 가 없을 때 사용
+   *   monthlySalary      월급(세전, 원) — annualSalary 보다 우선
+   *   monthlyNonTaxable  월 비과세액(원, 기본 식대 20만 원)
+   *   dependents         부양가족 수(본인 포함 1~11명)
+   *   children            중 20세 이하 자녀 수
+   */
+  function salaryNetPay(input) {
+    input = input || {};
+    var monthlyIn = nonNeg(input.monthlySalary);
+    var annual = nonNeg(input.annualSalary);
+    if (annual <= 0 && monthlyIn > 0) annual = monthlyIn * 12;
+    if (monthlyIn <= 0) monthlyIn = annual / 12;
+
+    var dependents = Math.floor(toNum(input.dependents, 1));
+    if (dependents < 1) dependents = 1;
+    if (dependents > PAYROLL.maxDependents) dependents = PAYROLL.maxDependents;
+
+    var children = Math.floor(Math.max(0, toNum(input.children, 0)));
+    if (children > dependents - 1) children = Math.max(0, dependents - 1);
+
+    var monthlyGross = won(monthlyIn);
+    var monthlyNonTaxable = Math.min(nonNeg(input.monthlyNonTaxable), monthlyGross);
+    var annualNonTaxable = won(monthlyNonTaxable * 12);
+    var grossYear = Math.max(0, won(annual - annualNonTaxable));   // 총급여
+
+    // 보수월액 = 월급 − 비과세 (4대 보험 기준)
+    var monthlyBase = Math.max(0, won(monthlyGross - monthlyNonTaxable));
+
+    /* --- 4대 보험 (근로자 부담) --- */
+    var pensionBaseMonthly = monthlyBase > 0 ? pensionBase(monthlyBase) : 0;
+    var pension = monthlyBase > 0 ? floorTo(pensionBaseMonthly * PAYROLL.pension.employeeRate, 10) : 0;
+
+    var health = monthlyBase > 0 ? floorTo(monthlyBase * PAYROLL.health.employeeRate, 10) : 0;
+    if (health > PAYROLL.health.maxPremium) health = PAYROLL.health.maxPremium;
+    if (monthlyBase > 0 && health < PAYROLL.health.minPremium) health = PAYROLL.health.minPremium;
+
+    var ltc = health > 0 ? floorTo(health * PAYROLL.ltc.ratioOfHealth, 10) : 0;
+    var employment = monthlyBase > 0 ? floorTo(monthlyBase * PAYROLL.employment.employeeRate, 10) : 0;
+
+    var insurance = {
+      pensionBase: pensionBaseMonthly,
+      pension: won(pension),
+      health: won(health),
+      ltc: won(ltc),
+      employment: won(employment),
+      total: won(pension + health + ltc + employment)
+    };
+
+    /* --- 근로소득세 (간이세액표 구조) --- */
+    var earnedDeduction = earnedIncomeDeduction(grossYear);
+    var earnedIncome = Math.max(0, grossYear - earnedDeduction);
+    var basicDeduction = dependents * PAYROLL.basicDeductionPerPerson;
+    var tableDeduction = grossYear > 0 ? simpleTableDeduction(grossYear, dependents) : 0;
+    var pensionDeduction = insurance.pension * 12;
+
+    var taxBase = Math.max(0, earnedIncome - basicDeduction - tableDeduction - pensionDeduction);
+    var bracket = incomeTaxBracketOf(taxBase);
+    var calculatedTax = Math.max(0, won(taxBase * bracket.rate - bracket.deduction));
+    var wageCredit = wageTaxCredit(calculatedTax, grossYear);
+    var childCredit = childTaxCredit(children);
+    var determinedTax = Math.max(0, calculatedTax - wageCredit - childCredit);
+
+    // 월 원천징수액: 간이세액표처럼 10원 미만 절사, 자녀 공제액은 월액에서 차감
+    var monthlyIncomeTax = floorTo(determinedTax / 12, 10);
+    var monthlyChildCredit = childMonthlyCredit(children);
+    if (monthlyIncomeTax > 0) monthlyIncomeTax = Math.max(0, monthlyIncomeTax - monthlyChildCredit);
+    if (monthlyIncomeTax > 0) monthlyIncomeTax = floorTo(monthlyIncomeTax, 10);
+
+    var monthlyLocalTax = floorTo(monthlyIncomeTax * 0.1, 10);
+    var totalDeductionMonthly = won(insurance.total + monthlyIncomeTax + monthlyLocalTax);
+    var netMonthly = Math.max(0, monthlyGross - totalDeductionMonthly);
+
+    var annualTax = won(monthlyIncomeTax * 12 + monthlyLocalTax * 12);
+    var annualInsurance = won(insurance.total * 12);
+    var netAnnual = Math.max(0, monthlyGross * 12 - annualInsurance - annualTax);
+
+    return {
+      year: PAYROLL.year,
+      monthlyGross: monthlyGross,
+      annualGross: won(monthlyGross * 12),
+      monthlyNonTaxable: won(monthlyNonTaxable),
+      annualNonTaxable: annualNonTaxable,
+      monthlyBase: monthlyBase,
+      dependents: dependents,
+      children: children,
+      insurance: insurance,
+      tax: {
+        gross: grossYear,
+        earnedDeduction: earnedDeduction,
+        earnedIncome: won(earnedIncome),
+        basicDeduction: won(basicDeduction),
+        tableDeduction: tableDeduction,
+        pensionDeduction: won(pensionDeduction),
+        taxBase: won(taxBase),
+        ratePct: bracket.rate * 100,
+        progressiveDeduction: bracket.deduction,
+        calculatedTax: calculatedTax,
+        wageCredit: wageCredit,
+        childCredit: childCredit,
+        determinedTax: determinedTax,
+        monthlyIncomeTax: won(monthlyIncomeTax),
+        monthlyLocalTax: won(monthlyLocalTax)
+      },
+      totalDeductionMonthly: totalDeductionMonthly,
+      netMonthly: won(netMonthly),
+      netAnnual: netAnnual,
+      deductionRatePct: monthlyGross > 0 ? (totalDeductionMonthly / monthlyGross) * 100 : 0,
+      insuranceRatePct: monthlyGross > 0 ? (insurance.total / monthlyGross) * 100 : 0,
+      taxRatePct: monthlyGross > 0 ? ((monthlyIncomeTax + monthlyLocalTax) / monthlyGross) * 100 : 0,
+      pensionCapApplied: monthlyBase > PAYROLL.pension.maxBase,
+      healthCapApplied: monthlyBase * PAYROLL.health.employeeRate > PAYROLL.health.maxPremium,
+      nonTaxableOverMeal: monthlyNonTaxable > PAYROLL.nonTaxableMealMonthly
+    };
+  }
+
   /* ---------- 내보내기 ---------- */
   var Calc = {
     version: '1.0.0',
@@ -1050,6 +1368,8 @@
     taxOnCumulative: taxOnCumulative,
     DIVIDEND_THRESHOLDS: DIVIDEND_THRESHOLDS,
     dividendThresholdCheck: dividendThresholdCheck,
+    DIVIDEND_TAX_TYPES: DIVIDEND_TAX_TYPES,
+    targetDividendPlan: targetDividendPlan,
     DIVIDEND_MARKETS: DIVIDEND_MARKETS,
     dividendYieldCalc: dividendYieldCalc,
     SETTLEMENT_MARKETS: SETTLEMENT_MARKETS,
@@ -1068,6 +1388,16 @@
     RENT_CREDIT: RENT_CREDIT,
     RENT_CREDIT_LIMIT: RENT_CREDIT_LIMIT,
     compareRent: compareRent,
+    // 연봉 실수령액
+    PAYROLL: PAYROLL,
+    salaryNetPay: salaryNetPay,
+    earnedIncomeDeduction: earnedIncomeDeduction,
+    simpleTableDeduction: simpleTableDeduction,
+    wageTaxCredit: wageTaxCredit,
+    wageTaxCreditLimit: wageTaxCreditLimit,
+    childTaxCredit: childTaxCredit,
+    childMonthlyCredit: childMonthlyCredit,
+    pensionBase: pensionBase,
     // 퇴직금·실업급여
     UNEMPLOYMENT: UNEMPLOYMENT,
     severanceCalc: severanceCalc,

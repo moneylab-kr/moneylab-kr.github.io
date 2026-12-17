@@ -1,11 +1,12 @@
 # 머니랩 계산기 (money-calc-site)
 
-배당·절세·전월세·퇴직금·실업급여를 다루는 **정적 금융 계산기 4종** 사이트입니다. 빌드 도구 없이 HTML·CSS·바닐라 JS만으로 동작하므로 어떤 정적 호스팅에도 그대로 올릴 수 있습니다.
+연봉 실수령액·배당·절세·전월세·퇴직금·실업급여를 다루는 **정적 금융 계산기 5종** 사이트입니다. 빌드 도구 없이 HTML·CSS·바닐라 JS만으로 동작하므로 어떤 정적 호스팅에도 그대로 올릴 수 있습니다.
 
 | 파일 | 역할 |
 | --- | --- |
-| `index.html` | 허브(홈). 계산기 4종 소개 |
-| `dividend.html` | 배당금·월배당 ETF 복리 & ISA 절세 계산기 (역산·배당률/수익률·배당락일·금융소득 기준선 포함) |
+| `index.html` | 허브(홈). 계산기 5종 소개 |
+| `dividend.html` | 배당금·월배당 ETF 복리 & ISA 절세 계산기 (목표 배당금 역산·결과 이미지 저장·배당률/수익률·배당락일·금융소득 기준선 포함) |
+| `salary.html` | 연봉 실수령액 (4대 보험·근로소득세·지방소득세, 부양가족·자녀 수 반영) |
 | `freelance.html` | 프리랜서 3.3% 원천징수 & 견적 역산 + 연간 종소세 정산 |
 | `rent.html` | 전세 vs 월세 손익분기점 & 월세 세액공제 비교 |
 | `severance.html` | 퇴직금 실수령액(퇴직소득세) & 실업급여(구직급여) 예상 수령액·수급기간 (2026년 기준) |
@@ -16,7 +17,8 @@
 | `assets/style.css` | 전체 디자인(라이트/다크, 반응형) |
 | `assets/calc-core.js` | **계산 로직 전부** (DOM 비의존, 브라우저·Node 공용) |
 | `assets/ui.js` | 숫자 포맷·입력 바인딩·SVG 차트 |
-| `assets/dividend.js`, `freelance.js`, `rent.js`, `severance.js` | 각 페이지의 화면 연결 |
+| `assets/dividend.js`, `salary.js`, `freelance.js`, `rent.js`, `severance.js` | 각 페이지의 화면 연결 |
+| `assets/card.js` | 계산 결과를 PNG 요약 카드로 그려 저장 |
 | `tests/calc.test.js` | 계산 로직 단위 테스트 300건 |
 | `tests/verify_site.py` | HTTP·HTML·링크·id 바인딩·실행 검증 |
 | `tests/dom-stub.js` | 검증용 최소 DOM 스텁 |
@@ -54,7 +56,7 @@ python3 -m http.server 8000
 - [ ] **광고 슬롯** — `<!-- AdSense Slot: ... -->` 주석 자리의 `.ad-slot` 박스를 `<ins class="adsbygoogle" ...>`로 바꿉니다. 위치: 홈 배너 / 각 계산기 본문 상단 / 데스크톱 사이드바.
 - [x] **ads.txt** — `google.com, pub-2802554156227715, DIRECT, f08c47fec0942fa0` 저장.
 - [ ] `robots.txt`의 `Sitemap:` 주소 확인, 배포 후 Search Console·네이버 서치어드바이저에 `sitemap.xml` 제출.
-- [ ] 모바일에서 계산기 4종을 한 번씩 직접 만져 보기 (입력 → 결과 → 차트).
+- [ ] 모바일에서 계산기 5종을 한 번씩 직접 만져 보기 (입력 → 결과 → 차트).
 
 ### AdSense 관점에서 갖춘 것
 

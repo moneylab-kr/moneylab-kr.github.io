@@ -2,7 +2,7 @@
    배당 계산기 페이지 로직
    ---------------------------------------------------------
    탭 4종
-     ① 배당금 계산(복리)  ② 목표 월배당 역산
+     ① 배당금 계산(복리)  ② 목표 배당금 역산(월/연 · 과세 방식)
      ③ 배당률·수익률      ④ 배당락일·마지막 매수일
    ========================================================= */
 (function () {
@@ -45,6 +45,41 @@
     if (checked(MODE_IDS.yield)) return 'yield';
     if (checked(MODE_IDS.exdate)) return 'exdate';
     return 'forward';
+  }
+
+  /** 목표 배당금 역산 — 월/연 목표, 과세 방식 */
+  function readPeriod() {
+    var el = $('rev-period-year');
+    return el && el.checked ? 'year' : 'month';
+  }
+
+  function readRevTax() {
+    var el = $('rev-tax');
+    var v = el ? String(el.value || '') : '';
+    return Calc.DIVIDEND_TAX_TYPES[v] ? v : 'general';
+  }
+
+  /** 목표 기간에 맞춰 라벨·단위·빠른 선택 금액을 바꿉니다 */
+  function syncRevPeriod(period) {
+    var label = $('rev-target-label');
+    if (label) label.textContent = period === 'year' ? '목표 연 세후 배당금' : '목표 월 세후 배당금';
+    var unit = $('rev-target-unit');
+    if (unit) unit.textContent = period === 'year' ? '원 / 년' : '원 / 월';
+
+    var panel = $('panel-reverse');
+    if (!panel || !panel.querySelectorAll) return;
+    var btns = panel.querySelectorAll('.chips button');
+    if (!btns || !btns.length) return;
+    var vals = period === 'year'
+      ? ['3600000', '6000000', '12000000', '24000000']
+      : ['300000', '500000', '1000000', '2000000'];
+    var texts = period === 'year'
+      ? ['연 360만', '연 600만', '연 1,200만', '연 2,400만']
+      : ['30만', '50만', '100만', '200만'];
+    for (var i = 0; i < btns.length && i < vals.length; i++) {
+      btns[i].setAttribute('data-value', vals[i]);
+      btns[i].textContent = texts[i];
+    }
   }
 
   function todayISO() {
@@ -312,27 +347,68 @@
     renderWarnings(buildWarnings(input.account, input));
   }
 
-  /* ---------- 역산(목표 월배당) ---------- */
+  /* ---------- 역산(목표 배당금) ---------- */
+  var lastRevPlan = null;
+
+  function clearRevCardPreview() {
+    var status = $('rev-save-status');
+    if (status) {
+      status.hidden = true;
+      status.textContent = '';
+    }
+    var box = $('rev-card-preview');
+    if (box) box.hidden = true;
+  }
+
   function renderReverse() {
-    var targetMonthly = val('rev-target');
+    var period = readPeriod();
+    syncRevPeriod(period);
+
+    var target = val('rev-target');
     var yPct = val('rev-yield-rate');
-    var account = readAccount();
+    var taxType = readRevTax();
     var revBox = $('rev-threshold');
 
-    if (targetMonthly <= 0 || yPct <= 0) {
+    if (target <= 0 || yPct <= 0) {
+      lastRevPlan = null;
       UI.text('out-required', '—');
-      UI.text('out-required-sub', '목표 월배당과 연 배당률을 입력하세요.');
+      UI.text('out-required-sub', '목표 배당금과 예상 배당률을 입력하세요.');
+      UI.text('out-rev-net-monthly', '—');
+      UI.text('out-rev-net-yearly', '—');
+      UI.text('out-rev-gross-monthly', '—');
+      UI.text('out-rev-gross-yearly', '—');
+      UI.text('out-rev-tax', '—');
+      UI.text('out-rev-tax-sub', '');
+      UI.text('out-rev-rate', '—');
       UI.html('rev-body', '');
-      UI.text('rev-note', '목표 월 세후 배당금과 연 배당률을 0보다 크게 입력하면 필요한 투자 원금을 계산합니다.');
+      UI.text('rev-note', '목표 배당금과 예상 배당률을 0보다 크게 입력하면 필요한 투자 원금을 계산합니다.');
       if (revBox) { revBox.hidden = true; revBox.textContent = ''; }
+      UI.text('rev-th-gross', '세전 연배당 —');
+      paintBadge('rev-th-health-badge', '—', 'safe');
+      paintBar('rev-th-health-fill', 0, 'safe');
+      UI.text('rev-th-health-note', '');
+      paintBadge('rev-th-comp-badge', '—', 'safe');
+      paintBar('rev-th-comp-fill', 0, 'safe');
+      UI.text('rev-th-comp-note', '');
+      UI.text('rev-th-foot', '');
+      clearRevCardPreview();
       return;
     }
 
-    var results = {};
+    var plan = Calc.targetDividendPlan({
+      targetNet: target,
+      period: period,
+      annualYieldPct: yPct,
+      taxType: taxType
+    });
+    lastRevPlan = plan;
+    clearRevCardPreview();
+
+    // 과세 방식별(계좌별) 필요한 원금 비교
+    var monthlyNet = plan.targetMonthlyNet;
     var rows = ACCOUNT_ORDER.map(function (key) {
-      var r = Calc.requiredPrincipal({ targetMonthlyNet: targetMonthly, annualYieldPct: yPct, account: key });
-      results[key] = r;
-      var hl = key === account ? ' class="is-highlight"' : '';
+      var r = Calc.requiredPrincipal({ targetMonthlyNet: monthlyNet, annualYieldPct: yPct, account: key });
+      var hl = key === plan.account ? ' class="is-highlight"' : '';
       return '<tr' + hl + '><td>' + UI.escape(Calc.ACCOUNTS[key].label) + '</td>' +
         '<td>' + UI.won(r.principalRounded) + '</td>' +
         '<td>' + UI.won(r.grossMonthly) + '</td>' +
@@ -340,19 +416,28 @@
     }).join('');
     UI.html('rev-body', rows);
 
-    var mine = results[account];
-    UI.text('out-required', UI.won(mine.principalRounded) + '원');
+    UI.text('out-rev-head', plan.taxTypeLabel);
+    UI.text('out-required', UI.won(plan.principalRounded) + '원');
     UI.text('out-required-sub',
-      '연 배당률 ' + UI.pct(yPct, 2) + ' · ' + Calc.ACCOUNTS[account].label +
-      ' 기준 · 세전 월배당 ' + UI.won(mine.grossMonthly) + '원 필요');
+      '연 배당률 ' + UI.pct(yPct, 2) + ' · ' + plan.taxTypeLabel +
+      ' 기준 · 세전 월배당 ' + UI.won(plan.grossMonthly) + '원 필요');
+
+    UI.text('out-rev-net-monthly', UI.won(plan.targetMonthlyNet) + '원');
+    UI.text('out-rev-net-yearly', UI.won(plan.targetYearlyNet) + '원');
+    UI.text('out-rev-gross-monthly', UI.won(plan.grossMonthly) + '원');
+    UI.text('out-rev-gross-yearly', UI.won(plan.grossYearly) + '원');
+    UI.text('out-rev-tax', UI.won(plan.taxYearly) + '원');
+    UI.text('out-rev-tax-sub', '월 ' + UI.won(plan.taxMonthly) + '원 · 세전 배당의 ' +
+      UI.pct(plan.grossYearly > 0 ? (plan.taxYearly / plan.grossYearly) * 100 : 0, 1));
+    UI.text('out-rev-rate', plan.taxTypeLabel);
 
     UI.text('rev-note',
       '연 배당률 ' + UI.pct(yPct, 2) + '이 유지되고 배당 성장·재투자가 없다고 볼 때, 해마다 ' +
-      UI.won(mine.taxYearly) + '원의 세금을 내고도 손에 ' + UI.won(mine.targetMonthlyNet) +
-      '원이 남는 최소 원금입니다. 실제로는 주가 변동과 배당 삭감 가능성이 있어 여유를 두는 편이 좋습니다.');
+      UI.won(plan.taxYearly) + '원의 세금을 내고도 손에 월 ' + UI.won(plan.targetMonthlyNet) +
+      '원(연 ' + UI.won(plan.targetYearlyNet) + '원)이 남는 최소 원금입니다. 실제로는 주가 변동과 배당 삭감 가능성이 있어 목표의 1.2~1.5배 원금을 잡는 편이 안전합니다.');
 
-    // 역산 결과의 세전 연배당이 기준선 어디에 있는지
-    var check = Calc.dividendThresholdCheck({ grossYearly: mine.grossYearly, account: account });
+    // 세전 연배당이 기준선 어디에 있는지 (한 줄 요약)
+    var check = plan.threshold;
     if (revBox) {
       revBox.hidden = false;
       var txt;
@@ -372,11 +457,90 @@
       revBox.textContent = txt;
     }
 
-    renderWarnings(buildWarnings(account, {
-      principal: mine.principalRounded,
+    // 기준선 게이지
+    UI.text('rev-th-gross', '세전 연배당 ' + UI.won(check.grossYearly) + '원');
+    var hb = badgeOf(check.health, check.isa);
+    paintBadge('rev-th-health-badge', hb.text, hb.variant);
+    paintBar('rev-th-health-fill', check.health.ratioPct, barLevel(check.health, check.isa));
+    UI.text('rev-th-health-note', thresholdLineNote(check.health, check.isa, 'health', false));
+    var cb = badgeOf(check.comprehensive, check.isa);
+    paintBadge('rev-th-comp-badge', cb.text, cb.variant);
+    paintBar('rev-th-comp-fill', check.comprehensive.ratioPct, barLevel(check.comprehensive, check.isa));
+    UI.text('rev-th-comp-note', thresholdLineNote(check.comprehensive, check.isa, 'comp', false));
+    UI.text('rev-th-foot', '지역가입자·피부양자는 금융소득 1,000만 원 초과부터 소득월액보험료가 부과되고, 2,000만 원을 넘으면 다른 소득과 합산해 종합과세됩니다. ISA 이익은 9.9% 분리과세로 두 기준선에서 빠집니다.');
+
+    renderWarnings(buildWarnings(plan.account, {
+      principal: plan.principalRounded,
       monthly: 0,
       years: 0
     }));
+  }
+
+  /* ---------- 결과 이미지(PNG) 저장 ---------- */
+  function saveReverseCard() {
+    var status = $('rev-save-status');
+    var plan = lastRevPlan;
+
+    function say(msg, ok) {
+      if (!status) return;
+      status.hidden = false;
+      status.textContent = msg;
+      if (status.style) status.style.color = ok === false ? 'var(--warn)' : '';
+    }
+
+    if (!plan || !plan.feasible) {
+      say('목표 배당금과 예상 배당률을 먼저 입력하세요.', false);
+      return;
+    }
+    if (typeof MoneyCard === 'undefined') {
+      say('이미지 저장 기능을 불러오지 못했습니다. 페이지를 새로고침해 주세요.', false);
+      return;
+    }
+
+    var periodLabel = plan.period === 'year' ? '연 ' : '월 ';
+    var otherLabel = plan.period === 'year'
+      ? '월 ' + UI.won(plan.targetMonthlyNet) + '원'
+      : '연 ' + UI.won(plan.targetYearlyNet) + '원';
+
+    var data = {
+      targetLabel: periodLabel + UI.won(plan.period === 'year' ? plan.targetYearlyNet : plan.targetMonthlyNet) + '원',
+      targetSub: otherLabel + ' · ' + plan.taxTypeLabel,
+      principalLabel: UI.won(plan.principalRounded) + '원',
+      rows: [
+        { label: '예상 배당률', value: UI.pct(val('rev-yield-rate'), 2) },
+        { label: '예상 세전 배당금 (월)', value: UI.won(plan.grossMonthly) + '원' },
+        { label: '연 세금', value: UI.won(plan.taxYearly) + '원' }
+      ],
+      healthPct: plan.threshold.health.ratioPct,
+      compPct: plan.threshold.comprehensive.ratioPct,
+      healthNote: plan.threshold.health.exceeded
+        ? '기준을 ' + UI.won(plan.threshold.health.excess) + '원 넘었습니다'
+        : UI.won(plan.threshold.health.remaining) + '원 여유',
+      compNote: plan.threshold.comprehensive.exceeded
+        ? '기준을 ' + UI.won(plan.threshold.comprehensive.excess) + '원 넘었습니다'
+        : UI.won(plan.threshold.comprehensive.remaining) + '원 여유',
+      dateLabel: koToday()
+    };
+
+    var stamp = todayISO().replace(/-/g, '');
+    var res = MoneyCard.save(data, 'moneylab-target-dividend-' + stamp + '.png');
+    if (!res || !res.ok) {
+      say('이 브라우저에서는 이미지 저장이 막혔습니다. 화면을 캡처해 주세요.', false);
+      return;
+    }
+
+    var img = $('rev-card-img');
+    if (img && res.dataUrl) {
+      img.src = res.dataUrl;
+      var box = $('rev-card-preview');
+      if (box) box.hidden = false;
+    }
+    say('저장했습니다 · ' + res.filename);
+  }
+
+  function koToday() {
+    var d = new Date();
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 기준';
   }
 
   /* ---------- 배당률·수익률 ---------- */
@@ -522,7 +686,7 @@
     UI.show('result-yield', mode === 'yield');
     UI.show('result-exdate', mode === 'exdate');
 
-    UI.show('account-field', mode === 'forward' || mode === 'reverse');
+    UI.show('account-field', mode === 'forward');
     UI.show('compare-card', mode === 'forward');
     UI.show('chart-card', mode === 'forward');
     UI.show('rev-card', mode === 'reverse');
@@ -565,6 +729,9 @@
       var el = $(id);
       if (el) el.addEventListener('change', render);
     });
+
+    var saveBtn = $('rev-save-png');
+    if (saveBtn) saveBtn.addEventListener('click', saveReverseCard);
 
     render();
   }
