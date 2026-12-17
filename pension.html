@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>연금저축·IRP 계산기 — 연말정산 세액공제·카드 소득공제·월세 공제 | 머니랩</title>
+<meta name="description" content="2026년 귀속 연말정산 기준으로 연금저축·IRP 세액공제 환급액(총급여 5,500만 원 이하 16.5%·초과 13.2%, 합산 900만 원), 은퇴 시점 적립금과 월 연금(연금소득세 3.3~5.5%), 신용·체크카드·현금영수증 소득공제와 월세 세액공제까지 한 화면에서 계산합니다.">
+<link rel="canonical" href="https://moneylab-kr.github.io/pension.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta name="naver-site-verification" content="7de83131743f785ecef3ea251b5b7f3242b96da8" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="머니랩 계산기">
+<meta property="og:title" content="연금저축·IRP 계산기 — 연말정산 세액공제와 은퇴 연금">
+<meta property="og:description" content="연금저축·IRP 세액공제 환급액과 은퇴 적립금·월 연금을 계산하고, 카드 소득공제·월세 세액공제까지 2026년 귀속 연말정산 기준으로 한 번에 확인합니다.">
+<meta property="og:url" content="https://moneylab-kr.github.io/pension.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="머니랩 계산기 — 연금저축·IRP 연말정산 세액공제와 은퇴 연금 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="연금저축·IRP 계산기 — 연말정산 세액공제·카드 공제·월세 공제 | 머니랩">
+<meta name="twitter:description" content="연금저축·IRP 900만 원 세액공제와 은퇴 적립금·월 연금, 카드 소득공제와 월세 세액공제를 2026년 귀속 기준으로 계산합니다.">
+<meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="assets/style.css?v=15">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "연금저축·IRP 세액공제 & 복리 수령 계산기 (연말정산)",
+      "url": "https://moneylab-kr.github.io/pension.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "총급여와 연금저축·IRP 납입액을 입력하면 2026년 귀속 연말정산 세액공제 환급액(16.5%·13.2%)과 공제 한도 초과분, 은퇴 시점 적립금, 월 연금과 연금소득세(3.3~5.5%)를 계산합니다. 신용카드·체크카드·현금영수증 소득공제와 월세 세액공제도 함께 계산합니다."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://moneylab-kr.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "연금저축·IRP 계산기", "item": "https://moneylab-kr.github.io/pension.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "연금저축 600만 원과 IRP 300만 원을 넣으면 얼마를 돌려받나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "총급여 5,500만 원 이하라면 공제 대상 900만 원에 16.5%(소득세 15% + 지방소득세 1.5%)를 적용해 148만 5,000원입니다. 총급여가 5,500만 원을 넘으면 13.2%가 적용되어 118만 8,000원입니다. 다만 세액공제는 그해 결정세액 범위 안에서만 적용되므로, 다른 공제로 결정세액이 이미 적다면 실제 환급액은 줄어듭니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "공제 한도를 넘겨 납입하면 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "한도를 넘긴 금액은 그해 세액공제를 받지 못하고 다음 해로 자동 이월되지 않습니다. 다만 연금계좌에 그대로 두면 납입 시점의 세금이 미뤄지는 과세이연과 수령 시 3.3~5.5% 연금소득세는 그대로 적용됩니다. 공제를 받으려면 연금저축 600만 원 + IRP 300만 원처럼 합산 900만 원 안에서 나눠 납입하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "연금을 받을 때 세금은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "세액공제받은 납입금과 운용수익을 연금으로 받으면 나이에 따라 연금소득세가 붙습니다. 만 55~69세 5.5%, 70~79세 4.4%, 80세 이상 3.3%이며 모두 지방소득세를 포함한 세율입니다. 연간 사적연금 소득이 1,500만 원을 넘으면 이 저율 대신 종합과세와 16.5% 분리과세 중 유리한 쪽을 선택해야 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "신용카드 소득공제는 얼마부터 받을 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "신용카드·체크카드·현금영수증 사용액 합계가 총급여의 25%(최저사용금액)를 넘어야 공제가 시작됩니다. 넘는 금액에 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%, 문화체육 30%(총급여 7,000만 원 이하)를 적용합니다. 기본 한도는 총급여 7,000만 원 이하 300만 원(자녀 1명 350만 원, 2명 이상 400만 원)이고, 전통시장·대중교통분은 별도로 최대 300만 원까지 추가공제됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "월세 세액공제는 누가 얼마까지 받을 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "총급여 8,000만 원 이하인 무주택 세대의 세대주(요건을 갖춘 세대원·배우자 포함)가 대상입니다. 월세액의 17%(총급여 5,500만 원 이하) 또는 15%(5,500만~8,000만 원)를 세액공제하고, 공제 대상 월세액은 부부 합산 연 1,000만 원까지입니다. 임대차계약서 주소와 주민등록 주소가 같아야 하고, 국민주택규모(85㎡) 이하 또는 기준시가 4억 원 이하 주택이어야 합니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="page-pension">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<noscript><p class="noscript-note">이 계산기는 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 허용하면 결과가 자동으로 계산됩니다.</p></noscript>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">₩</span>
+      <span class="brand__text">머니랩<span class="brand__sub">계산기</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="dividend.html" aria-label="배당 계산기"><span class="nav__full">배당 계산기</span><span class="nav__short" aria-hidden="true">배당</span></a>
+      <a href="salary.html" aria-label="연봉 실수령액"><span class="nav__full">연봉 실수령액</span><span class="nav__short" aria-hidden="true">연봉</span></a>
+      <a href="freelance.html" aria-label="프리랜서 계산기"><span class="nav__full">프리랜서 계산기</span><span class="nav__short" aria-hidden="true">프리랜서</span></a>
+      <a href="rent.html" aria-label="전월세 계산기"><span class="nav__full">전월세 계산기</span><span class="nav__short" aria-hidden="true">전월세</span></a>
+      <a href="severance.html" aria-label="퇴직금·실업급여"><span class="nav__full">퇴직금·실업급여</span><span class="nav__short" aria-hidden="true">퇴직금</span></a>
+      <a href="loan.html" aria-label="대출 이자"><span class="nav__full">대출 이자</span><span class="nav__short" aria-hidden="true">대출</span></a>
+      <a href="savings.html" aria-label="예·적금 이자"><span class="nav__full">예·적금 이자</span><span class="nav__short" aria-hidden="true">적금</span></a>
+      <a href="pension.html" aria-current="page" aria-label="연금저축·IRP·연말정산"><span class="nav__full">연금·연말정산</span><span class="nav__short" aria-hidden="true">연금</span></a>
+      <a href="guide.html" aria-label="실전 금융 가이드"><span class="nav__full">금융 가이드</span><span class="nav__short" aria-hidden="true">가이드</span></a>
+      <a href="about.html" aria-label="사이트 소개"><span class="nav__full">사이트 소개</span><span class="nav__short" aria-hidden="true">소개</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="container layout">
+    <div class="main">
+      <div class="page-head">
+        <ol class="breadcrumb">
+          <li><a href="index.html">홈</a></li>
+          <li>연금저축·IRP 계산기</li>
+        </ol>
+        <h1>연금저축·IRP 계산기 — 연말정산 세액공제와 은퇴 연금</h1>
+        <p>
+          연금저축 600만 원과 IRP 300만 원을 넣으면 2026년 귀속 연말정산에서 <strong>148만 5,000원</strong>(총급여 5,500만 원 이하)을
+          돌려받습니다. 같은 납입을 25년 이어 가고 연 5%로 운용하면 은퇴 때 <strong>4억 2,954만 원</strong>이 쌓여,
+          20년 동안 나눠 받을 때 세전 월 <strong>179만 원</strong>입니다. 이때는 연 수령액이 1,500만 원을 넘어
+          16.5%가 적용되므로 세후로는 월 <strong>149만 원</strong>이 되고, 수령 기간을 늘려 연 1,500만 원 이하로 맞추면
+          55~69세 5.5%·80세 이상 3.3%로 낮아집니다.
+          총급여·납입액·나이를 넣으면 <strong>세액공제 환급액</strong>, <strong>공제 한도 초과분</strong>,
+          <strong>은퇴 시점 적립금과 월 연금(연금소득세 3.3~5.5%)</strong>을 함께 계산합니다.
+          아래 <a href="#yearend-h">연말정산 핵심 체크</a>에서는 카드 소득공제와 월세 세액공제도 바로 계산할 수 있습니다.
+        </p>
+      </div>
+
+      <section class="section" aria-labelledby="calc-h">
+        <div class="card calc-card">
+          <div class="calc-card__head">
+            <h2 id="calc-h">연금저축·IRP 세액공제 계산기</h2>
+            <span style="font-size:.8rem;color:var(--muted)">2026년 귀속 연말정산 기준</span>
+          </div>
+
+          <div class="calc-grid">
+            <form id="pension-form" class="calc-form" autocomplete="off" novalidate>
+              <div class="field">
+                <label class="field__label" for="pension-salary">총급여 (비과세 제외)</label>
+                <div class="inputwrap">
+                  <input id="pension-salary" name="pension-salary" type="text" inputmode="numeric" value="48,000,000">
+                  <span class="unit">원</span>
+                </div>
+                <p class="field__hint">5,500만 원 이하면 16.5%, 넘으면 13.2%가 자동 적용됩니다. 2026년 12월 31일까지 납입분이 대상입니다.</p>
+                <div class="chips">
+                  <button type="button" class="chip" data-set="pension-salary" data-value="30000000">3,000만</button>
+                  <button type="button" class="chip" data-set="pension-salary" data-value="48000000">4,800만</button>
+                  <button type="button" class="chip" data-set="pension-salary" data-value="55000000">5,500만</button>
+                  <button type="button" class="chip" data-set="pension-salary" data-value="70000000">7,000만</button>
+                  <button type="button" class="chip" data-set="pension-salary" data-value="100000000">1억</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="pension-savings">연금저축 연 납입액</label>
+                <div class="inputwrap">
+                  <input id="pension-savings" name="pension-savings" type="text" inputmode="numeric" value="6,000,000">
+                  <span class="unit">원</span>
+                </div>
+                <p class="field__hint">연금저축은 단독으로 연 600만 원까지만 세액공제됩니다. 넘긴 금액은 공제 대상에서 빠집니다.</p>
+                <div class="chips">
+                  <button type="button" class="chip" data-set="pension-savings" data-value="0">0원</button>
+                  <button type="button" class="chip" data-set="pension-savings" data-value="3000000">300만</button>
+                  <button type="button" class="chip" data-set="pension-savings" data-value="6000000">600만</button>
+                  <button type="button" class="chip" data-set="pension-savings" data-value="9000000">900만</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="pension-irp">IRP·퇴직연금 연 납입액</label>
+                <div class="inputwrap">
+                  <input id="pension-irp" name="pension-irp" type="text" inputmode="numeric" value="3,000,000">
+                  <span class="unit">원</span>
+                </div>
+                <p class="field__hint">IRP·DC형 퇴직연금의 본인 추가 납입액입니다. 연금저축과 합쳐 연 900만 원까지 공제됩니다.</p>
+                <div class="chips">
+                  <button type="button" class="chip" data-set="pension-irp" data-value="0">0원</button>
+                  <button type="button" class="chip" data-set="pension-irp" data-value="3000000">300만</button>
+                  <button type="button" class="chip" data-set="pension-irp" data-value="6000000">600만</button>
+                  <button type="button" class="chip" data-set="pension-irp" data-value="9000000">900만</button>
+                </div>
+              </div>
+
+              <p class="field-group">은퇴까지 적립</p>
+              <div class="field-row">
+                <div class="field">
+                  <label class="field__label" for="pension-age">현재 나이</label>
+                  <div class="inputwrap">
+                    <input id="pension-age" name="pension-age" type="text" inputmode="numeric" value="35">
+                    <span class="unit">세</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="pension-retire">은퇴(연금 개시) 나이</label>
+                  <div class="inputwrap">
+                    <input id="pension-retire" name="pension-retire" type="text" inputmode="numeric" value="60">
+                    <span class="unit">세</span>
+                  </div>
+                </div>
+              </div>
+              <p class="field__hint">연금 수령은 만 55세 이후, 가입일부터 5년이 지나야 시작할 수 있습니다.</p>
+
+              <div class="field">
+                <label class="field__label" for="pension-rate">예상 연 수익률</label>
+                <div class="inputwrap">
+                  <input id="pension-rate" name="pension-rate" type="text" inputmode="decimal" value="5">
+                  <span class="unit">%</span>
+                </div>
+                <p class="field__hint">매년 말에 같은 금액을 넣고 연 복리로 굴린다고 가정합니다. 수익률은 보장되지 않는 가정값입니다.</p>
+                <div class="chips">
+                  <button type="button" class="chip" data-set="pension-rate" data-value="3">3%</button>
+                  <button type="button" class="chip" data-set="pension-rate" data-value="4">4%</button>
+                  <button type="button" class="chip" data-set="pension-rate" data-value="5">5%</button>
+                  <button type="button" class="chip" data-set="pension-rate" data-value="6">6%</button>
+                  <button type="button" class="chip" data-set="pension-rate" data-value="7">7%</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="pension-years">수령 기간</label>
+                <div class="inputwrap">
+                  <input id="pension-years" name="pension-years" type="text" inputmode="numeric" value="20">
+                  <span class="unit">년</span>
+                </div>
+                <p class="field__hint">은퇴 시점 적립금을 이 기간 동안 나눠 받는다고 보고 월 연금을 계산합니다(최대 50년).</p>
+                <div class="chips">
+                  <button type="button" class="chip" data-set="pension-years" data-value="10">10년</button>
+                  <button type="button" class="chip" data-set="pension-years" data-value="20">20년</button>
+                  <button type="button" class="chip" data-set="pension-years" data-value="25">25년</button>
+                  <button type="button" class="chip" data-set="pension-years" data-value="30">30년</button>
+                </div>
+              </div>
+
+              <div class="alert alert--info" style="margin-top:18px">
+                세액공제액 = (연금저축 600만 원까지 + IRP는 합산 900만 원까지) × 16.5% 또는 13.2%.<br>
+                적립금 = 매년 말 납입액 × ((1 + r)<sup>n</sup> − 1) ÷ r (연 복리, r = 수익률, n = 은퇴까지 남은 햇수).<br>
+                월 연금 = 적립금 ÷ (수령 년 × 12)에서 연금소득세를 뗀 금액입니다(연 수령액 1,500만 원 이하면 3.3~5.5%, 초과하면 16.5% 분리과세 또는 종합과세).
+              </div>
+            </form>
+
+            <div class="calc-result">
+              <p class="result-head"><span>계산 결과</span><span id="out-basis">총급여 5,500만 원 이하 · 16.5% 기준</span></p>
+              <p class="hero-number">
+                <span class="hn-label" id="out-refund-label">올해 돌려받는 세액공제</span>
+                <span class="hn-value" id="out-refund" aria-live="polite">—</span>
+                <span class="hn-sub" id="out-refund-sub"></span>
+              </p>
+
+              <div class="stat-grid">
+                <div class="stat">
+                  <span class="stat__label">공제 대상 납입액</span>
+                  <span class="stat__value" id="out-eligible">0원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">적용 공제율</span>
+                  <span class="stat__value" id="out-credit-rate">0%</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">공제 한도 초과</span>
+                  <span class="stat__value" id="out-excess">0원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">총 납입액</span>
+                  <span class="stat__value" id="out-contribution">0원</span>
+                </div>
+                <div class="stat" style="grid-column:1/-1">
+                  <span class="stat__label">실효 환급률 (환급액 ÷ 총 납입액)</span>
+                  <span class="stat__value" id="out-effective">0%</span>
+                </div>
+              </div>
+
+              <div id="pension-warning" class="alert" hidden></div>
+
+              <p class="result-note" id="out-credit-parts"></p>
+              <p class="result-note" id="out-excess-note"></p>
+              <p class="result-note" id="out-verdict"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card calc-card" style="margin-top:16px">
+          <div class="calc-card__head">
+            <h2 style="font-size:1.12rem">은퇴 시점 적립금과 월 연금</h2>
+            <span style="font-size:.8rem;color:var(--muted)">연 복리 적립 · 연금소득세 반영</span>
+          </div>
+          <p class="hero-number">
+            <span class="hn-label">은퇴 시점 예상 적립금</span>
+            <span class="hn-value" id="out-fv" aria-live="polite">—</span>
+            <span class="hn-sub" id="out-fv-sub"></span>
+          </p>
+          <div class="stat-grid">
+            <div class="stat">
+              <span class="stat__label">총 납입 원금</span>
+              <span class="stat__value" id="out-total-contributed">0원</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">운용 수익</span>
+              <span class="stat__value" id="out-total-growth">0원</span>
+            </div>
+            <div class="stat stat--accent">
+              <span class="stat__label" id="out-monthly-label">예상 월 연금 (세후)</span>
+              <span class="stat__value" id="out-monthly">0원</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">연금소득세 합계</span>
+              <span class="stat__value" id="out-pension-tax">0원</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">수령 기간 총 수령액 (세후)</span>
+              <span class="stat__value" id="out-total-net">0원</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">연간 연금소득 (세전)</span>
+              <span class="stat__value" id="out-annual-pension">0원</span>
+            </div>
+          </div>
+          <p class="result-note" id="out-monthly-sub" style="margin-top:12px"></p>
+        </div>
+
+        <div class="card result-tools" id="result-tools">
+          <div class="result-tools__head">
+            <h3 id="result-tools-title">결과 저장·공유</h3>
+            <p>지금 계산한 조건을 이미지나 링크로 남겨 두면, 나중에 같은 조건으로 다시 열어 볼 수 있습니다.</p>
+          </div>
+          <div class="result-actions" role="group" aria-label="결과 저장과 공유">
+            <button type="button" class="btn" id="result-save-png">결과 이미지로 저장 (PNG)</button>
+            <button type="button" class="btn btn--ghost" id="result-share-link">조건이 담긴 링크 복사</button>
+            <button type="button" class="btn btn--ghost" id="result-copy-text">결과 요약 복사</button>
+          </div>
+          <p class="save-status" id="result-status" role="status" aria-live="polite" hidden></p>
+          <p class="share-url" id="result-share-url" hidden></p>
+          <figure class="card-preview" id="result-card-preview" hidden>
+            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy">
+            <figcaption>계산 결과를 그대로 담은 요약 카드입니다. 버튼을 다시 누르면 같은 이미지를 새로 저장합니다.</figcaption>
+          </figure>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">세액공제 계산 내역</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>연금저축·IRP 납입액과 공제 대상 금액 (원)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">납입액</th>
+                  <th scope="col">공제 대상</th>
+                  <th scope="col">공제 제외</th>
+                  <th scope="col">한도</th>
+                </tr>
+              </thead>
+              <tbody id="credit-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note">강조된 줄이 합계입니다. 공제 대상 금액에 공제율(16.5% 또는 13.2%)을 곱한 금액이 세액공제액이 됩니다.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">총급여 구간별 환급액 비교</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>같은 납입액, 다른 공제율 (원)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">소득 구간</th>
+                  <th scope="col">공제율</th>
+                  <th scope="col">공제 대상</th>
+                  <th scope="col">환급액</th>
+                  <th scope="col">적용 대비</th>
+                </tr>
+              </thead>
+              <tbody id="bracket-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note" id="out-bracket-note"></p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">수령 나이별 연금소득세 비교</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>같은 적립금을 나이대만 바꿔 받을 때 (원)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">수령 나이</th>
+                  <th scope="col">월 연금소득세</th>
+                  <th scope="col">월 세후 연금</th>
+                  <th scope="col">세금 합계</th>
+                  <th scope="col">비고</th>
+                </tr>
+              </thead>
+              <tbody id="payout-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note" id="out-payout-note"></p>
+          <p class="table-note">연금소득세는 지방소득세를 포함한 세율입니다. 연간 사적연금 소득이 1,500만 원을 넘으면 3.3~5.5% 저율 분리과세가 적용되지 않습니다.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:6px">나이별 적립금 추이</h3>
+          <p class="table-note" style="margin-top:0;margin-bottom:10px" id="yearly-caption">선택한 조건 기준</p>
+          <details class="data-table" id="yearly-detail">
+            <summary>연차별 표 펼치기</summary>
+            <div class="table-wrap" style="margin-top:8px">
+              <table>
+                <caption>나이별 납입 누적·운용 수익·적립금 (원)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">나이</th>
+                    <th scope="col">연차</th>
+                    <th scope="col">누적 납입</th>
+                    <th scope="col">운용 수익</th>
+                    <th scope="col">적립금</th>
+                  </tr>
+                </thead>
+                <tbody id="yearly-body"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">적립금과 누적 납입액 추이</h3>
+          <div class="chart-box">
+            <div id="pension-chart"></div>
+          </div>
+          <ul class="chart-legend">
+            <li><span class="swatch" style="background:#94a3b8"></span>누적 납입액</li>
+            <li><span class="swatch" style="background:#4f46e5"></span>적립금 (원리금)</li>
+          </ul>
+          <p class="table-note">두 선의 간격이 운용 수익입니다. 납입을 오래 이어 갈수록 복리 효과가 커집니다.</p>
+        </div>
+
+        <p class="result-note" id="pension-summary" style="margin-top:14px"></p>
+
+        <section class="section" id="yearend" aria-labelledby="yearend-h">
+          <div class="card calc-card">
+            <div class="calc-card__head">
+              <h2 id="yearend-h">2026년 귀속 연말정산 핵심 체크 — 카드 소득공제·월세 세액공제</h2>
+              <span style="font-size:.8rem;color:var(--muted)">1월 연말정산 전에 확인</span>
+            </div>
+            <p style="color:var(--ink-2);font-size:.94rem">
+              연금계좌 세액공제만으로는 연말정산이 끝나지 않습니다. 카드 사용액과 월세는 <strong>연말정산에서 가장 자주 놓치는 두 항목</strong>입니다.
+              탭을 골라 지금 숫자로 바로 확인하세요.
+            </p>
+
+            <div class="segmented" role="group" aria-label="연말정산 항목 선택" style="margin:16px 0 4px">
+              <label><input type="radio" name="yearend-tab" id="yearend-tab-card" value="card" checked><span>카드 소득공제</span></label>
+              <label><input type="radio" name="yearend-tab" id="yearend-tab-rent" value="rent"><span>월세 세액공제</span></label>
+            </div>
+
+            <div id="panel-card">
+              <div class="calc-grid">
+                <form id="card-form" class="calc-form" autocomplete="off" novalidate>
+                  <div class="field">
+                    <label class="field__label" for="card-salary">총급여</label>
+                    <div class="inputwrap">
+                      <input id="card-salary" name="card-salary" type="text" inputmode="numeric" value="48,000,000">
+                      <span class="unit">원</span>
+                    </div>
+                    <p class="field__hint">최저사용금액(총급여의 25%)과 기본 한도가 이 금액으로 정해집니다.</p>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="card-children">자녀 수 (기본 한도)</label>
+                    <div class="inputwrap inputwrap--plain">
+                      <select id="card-children" name="card-children">
+                        <option value="0" selected>없음 — 기본 한도 300만 원</option>
+                        <option value="1">1명 — 기본 한도 350만 원</option>
+                        <option value="2">2명 이상 — 기본 한도 400만 원</option>
+                      </select>
+                    </div>
+                    <p class="field__hint">2026년 사용분부터 자녀 수에 따라 기본 한도가 늘어납니다(총급여 7,000만 원 초과는 250·275·300만 원).</p>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="card-credit">신용카드 사용액</label>
+                    <div class="inputwrap">
+                      <input id="card-credit" name="card-credit" type="text" inputmode="numeric" value="15,000,000">
+                      <span class="unit">원</span>
+                    </div>
+                    <p class="field__hint">공제율 15%. 총급여의 25%까지는 신용카드로 채우는 편이 유리합니다.</p>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="card-debit">체크카드·현금영수증</label>
+                    <div class="inputwrap">
+                      <input id="card-debit" name="card-debit" type="text" inputmode="numeric" value="6,000,000">
+                      <span class="unit">원</span>
+                    </div>
+                    <p class="field__hint">공제율 30%. 25% 초과분은 체크카드·현금영수증이 두 배 유리합니다.</p>
+                  </div>
+
+                  <div class="field-row">
+                    <div class="field">
+                      <label class="field__label" for="card-market">전통시장</label>
+                      <div class="inputwrap">
+                        <input id="card-market" name="card-market" type="text" inputmode="numeric" value="1,000,000">
+                        <span class="unit">원</span>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="card-transit">대중교통</label>
+                      <div class="inputwrap">
+                        <input id="card-transit" name="card-transit" type="text" inputmode="numeric" value="500,000">
+                        <span class="unit">원</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="field__hint">전통시장·대중교통은 공제율 40%이고, 기본 한도와 별도로 최대 300만 원까지 추가공제됩니다.</p>
+
+                  <div class="field">
+                    <label class="field__label" for="card-culture">문화체육 사용액 (도서·공연·헬스장)</label>
+                    <div class="inputwrap">
+                      <input id="card-culture" name="card-culture" type="text" inputmode="numeric" value="0">
+                      <span class="unit">원</span>
+                    </div>
+                    <p class="field__hint">도서·신문·공연·박물관·미술관·영화·수영장·체력단련장. 총급여 7,000만 원 이하만 30% 공제됩니다.</p>
+                  </div>
+
+                  <div class="alert alert--info" style="margin-top:18px">
+                    공제액 = (신용 15% + 체크·현금 30% + 전통시장 40% + 대중교통 40% + 문화체육 30%) − 최저사용금액(총급여 25%) 차감분.<br>
+                    기본 한도를 넘는 금액은 전통시장·대중교통·문화체육분 범위에서 추가공제(최대 300만 원)됩니다.
+                  </div>
+                </form>
+
+                <div class="calc-result">
+                  <p class="result-head"><span>계산 결과</span><span>2026년 귀속 소득공제</span></p>
+                  <p class="hero-number">
+                    <span class="hn-label">카드 소득공제 예상액</span>
+                    <span class="hn-value" id="out-card-deduction" aria-live="polite">—</span>
+                    <span class="hn-sub" id="out-card-deduction-sub"></span>
+                  </p>
+                  <div class="stat-grid">
+                    <div class="stat">
+                      <span class="stat__label">최저사용금액 (총급여 25%)</span>
+                      <span class="stat__value" id="out-card-threshold">0원</span>
+                    </div>
+                    <div class="stat">
+                      <span class="stat__label">공제대상 사용액 합계</span>
+                      <span class="stat__value" id="out-card-used">0원</span>
+                    </div>
+                    <div class="stat">
+                      <span class="stat__label">기본 한도</span>
+                      <span class="stat__value" id="out-card-limit">0원</span>
+                    </div>
+                    <div class="stat">
+                      <span class="stat__label">추가공제 (전통시장·대중교통)</span>
+                      <span class="stat__value" id="out-card-extra">0원</span>
+                    </div>
+                    <div class="stat" style="grid-column:1/-1">
+                      <span class="stat__label">사용액 대비 공제율</span>
+                      <span class="stat__value" id="out-card-effective">0%</span>
+                    </div>
+                  </div>
+                  <div id="out-card-warning" class="alert" hidden></div>
+                  <p class="result-note" id="out-card-parts"></p>
+                  <p class="result-note" id="out-card-threshold-note"></p>
+                  <p class="result-note" id="out-card-tax-note"></p>
+                </div>
+              </div>
+            </div>
+
+            <div id="panel-rent" hidden>
+              <div class="calc-grid">
+                <form id="rent-form" class="calc-form" autocomplete="off" novalidate>
+                  <div class="field">
+                    <label class="field__label" for="rent-salary">총급여</label>
+                    <div class="inputwrap">
+                      <input id="rent-salary" name="rent-salary" type="text" inputmode="numeric" value="48,000,000">
+                      <span class="unit">원</span>
+                    </div>
+                    <p class="field__hint">5,500만 원 이하면 17%, 5,500만~8,000만 원이면 15%, 8,000만 원을 넘으면 대상이 아닙니다.</p>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="rent-monthly">월세액 (한 달)</label>
+                    <div class="inputwrap">
+                      <input id="rent-monthly" name="rent-monthly" type="text" inputmode="numeric" value="600,000">
+                      <span class="unit">원</span>
+                    </div>
+                    <p class="field__hint">관리비를 뺀 계약서상 임대료입니다. 공제 대상은 부부 합산 연 1,000만 원까지입니다.</p>
+                    <div class="chips">
+                      <button type="button" class="chip" data-set="rent-monthly" data-value="400000">40만</button>
+                      <button type="button" class="chip" data-set="rent-monthly" data-value="600000">60만</button>
+                      <button type="button" class="chip" data-set="rent-monthly" data-value="800000">80만</button>
+                      <button type="button" class="chip" data-set="rent-monthly" data-value="1000000">100만</button>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="rent-months">월세를 낸 개월 수</label>
+                    <div class="inputwrap">
+                      <input id="rent-months" name="rent-months" type="text" inputmode="numeric" value="12">
+                      <span class="unit">개월</span>
+                    </div>
+                    <p class="field__hint">연말정산은 1월 1일~12월 31일에 낸 월세가 대상입니다. 중간에 이사했다면 합산해 넣으세요.</p>
+                  </div>
+                  <div class="alert alert--info" style="margin-top:18px">
+                    세액공제액 = min(연간 월세액, 1,000만 원) × 17% 또는 15%.<br>
+                    무주택 세대의 세대주(요건을 갖춘 세대원·배우자)이면서 임대차계약서 주소와 주민등록 주소가 같아야 합니다.
+                  </div>
+                </form>
+
+                <div class="calc-result">
+                  <p class="result-head"><span>계산 결과</span><span>2026년 귀속 세액공제</span></p>
+                  <p class="hero-number">
+                    <span class="hn-label">월세 세액공제 예상액</span>
+                    <span class="hn-value" id="out-rent-credit" aria-live="polite">—</span>
+                    <span class="hn-sub" id="out-rent-credit-sub"></span>
+                  </p>
+                  <div class="stat-grid">
+                    <div class="stat">
+                      <span class="stat__label">적용 공제율</span>
+                      <span class="stat__value" id="out-rent-rate">0%</span>
+                    </div>
+                    <div class="stat">
+                      <span class="stat__label">공제 대상 월세액</span>
+                      <span class="stat__value" id="out-rent-base">0원</span>
+                    </div>
+                    <div class="stat" style="grid-column:1/-1">
+                      <span class="stat__label">연간 월세액</span>
+                      <span class="stat__value" id="out-rent-annual">0원</span>
+                    </div>
+                  </div>
+                  <div id="out-rent-warning" class="alert" hidden></div>
+                  <p class="result-note" id="out-rent-note"></p>
+                </div>
+              </div>
+            </div>
+            <p class="table-note" style="margin-top:12px">
+              두 계산은 연말정산 전체 환급액이 아니라 해당 항목의 공제액만 보여줍니다. 실제 환급액은 결정세액과 다른 공제·감면에 따라 달라집니다.
+            </p>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="reco-h">
+          <div class="card reco" id="reco-list">
+            <div class="reco__head">
+              <h2 id="reco-h">다음에 많이 보는 계산기</h2>
+              <p>지금 입력한 금액을 그대로 넘겨 이어서 계산할 수 있습니다. 카드를 누르면 조건이 채워진 채로 열립니다.</p>
+            </div>
+            <div class="reco-grid">
+              <a class="reco__card" href="salary.html" data-map="mode=~annual,amount=salary">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">연봉 실수령액 계산기</span>
+                <span class="reco__desc">총급여가 5,500만 원을 넘는지 애매하다면, 4대 보험과 세금을 뺀 월 실수령액부터 확인하세요.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="savings.html" data-map="type=~installment,amount=monthly">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">예·적금 이자 계산기</span>
+                <span class="reco__desc">연금계좌에 넣는 돈을 적금으로 굴렸다면 얼마가 되는지 세후 만기 수령액으로 비교합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="dividend.html" data-map="mode=~reverse,period=~month,target=pension">
+                <span class="reco__icon" aria-hidden="true">📈</span>
+                <span class="reco__title">배당금 계산기</span>
+                <span class="reco__desc">은퇴 후 월 연금과 같은 금액을 배당으로 받으려면 투자 원금이 얼마나 필요한지 역산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="ad-slot ad-slot--banner" aria-label="광고 영역">
+        <!-- AdSense Slot: 계산기 아래 본문 상단 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+        <small>AdSense 승인 후 이 자리에 광고가 표시됩니다</small>
+      </div>
+
+      <section class="section" aria-labelledby="promo-h">
+        <div class="card promo">
+          <div class="promo__head">
+            <h2 id="promo-h">쿠팡 추천 상품</h2>
+            <p class="promo__sub">쿠팡에서 지금 많이 찾는 상품을 모아 두었습니다.</p>
+          </div>
+          <div class="coupang-banner">
+            <iframe class="coupang-banner__frame"
+                    src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=&amp;width=680&amp;height=140&amp;tsource="
+                    width="680" height="140" frameborder="0" scrolling="no"
+                    referrerpolicy="unsafe-url" loading="lazy"
+                    title="쿠팡 추천 상품 배너"></iframe>
+          </div>
+          <p class="promo__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>연금저축과 IRP, 무엇이 다른가</h2>
+            <p>
+              두 계좌 모두 <strong>납입할 때 세액공제, 수령할 때 연금소득세</strong>라는 같은 세제를 적용받습니다.
+              차이는 공제 한도와 돈을 꺼내는 자유도입니다. 연금저축은 단독으로 연 600만 원까지 공제되고,
+              IRP는 단독으로도 900만 원까지 채울 수 있습니다. 둘을 합치면 900만 원이 한도입니다.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <caption>연금저축과 IRP 비교 (2026년 귀속)</caption>
+                <thead>
+                  <tr><th scope="col">구분</th><th scope="col">연금저축</th><th scope="col">IRP·퇴직연금(DC)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>세액공제 한도</td><td>연 600만 원</td><td>연금저축과 합산 900만 원</td></tr>
+                  <tr><td>공제율</td><td>16.5% / 13.2%</td><td>16.5% / 13.2%</td></tr>
+                  <tr><td>연 납입한도</td><td>연 1,800만 원(합산)</td><td>연 1,800만 원(합산)</td></tr>
+                  <tr><td>중도 인출</td><td>세액공제 안 받은 원금은 비교적 자유</td><td>법정 사유가 있어야 가능</td></tr>
+                  <tr><td>수령 조건</td><td>만 55세 이후·가입 5년 경과</td><td>만 55세 이후(퇴직금 재원은 5년 요건 없음)</td></tr>
+                  <tr><td>수령 세율</td><td>3.3~5.5%</td><td>3.3~5.5%(퇴직금 재원은 퇴직소득세 30~50% 감면)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              그래서 흔히 <strong>연금저축 600만 원 + IRP 300만 원</strong>을 조합합니다. 연금저축으로 공제 한도를 먼저 채우고,
+              남은 300만 원을 IRP로 채우는 방식입니다. 인출이 비교적 자유로운 연금저축에 돈을 더 두는 셈입니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>900만 원을 채우면 148만 5,000원, 못 채우면 그만큼 줄어듭니다</h2>
+            <p>
+              세액공제는 <strong>납입액 × 공제율</strong>로 정해지고, 공제율은 총급여 5,500만 원을 기준으로 갈립니다.
+              총급여 5,500만 원 이하는 소득세 15%에 지방소득세 1.5%를 더해 16.5%, 초과는 12% + 1.2%로 13.2%입니다.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <caption>공제 대상 납입액별 환급액 (지방소득세 포함, 원)</caption>
+                <thead>
+                  <tr><th scope="col">공제 대상</th><th scope="col">16.5%</th><th scope="col">13.2%</th><th scope="col">차이</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>300만 원</td><td>495,000</td><td>396,000</td><td>99,000</td></tr>
+                  <tr><td>600만 원</td><td>990,000</td><td>792,000</td><td>198,000</td></tr>
+                  <tr><td>900만 원</td><td>1,485,000</td><td>1,188,000</td><td>297,000</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout">
+              <span class="callout__title">환급액은 결정세액 범위 안에서만</span>
+              세액공제는 낼 세금을 줄이는 제도입니다. 다른 공제로 결정세액이 이미 적다면 계산된 공제액을 다 쓰지 못할 수 있습니다.
+              국세청 홈택스의 <strong>연말정산 미리보기</strong>로 예상 결정세액을 먼저 확인한 뒤 납입액을 정하는 편이 안전합니다.
+            </div>
+            <p>
+              한도를 넘긴 납입액은 그해 공제를 받지 못하고 <strong>다음 해로 자동 이월되지도 않습니다</strong>.
+              금융회사에 신청하면 다음 해 납입액으로 넘길 수 있지만 자동 처리가 아니므로, 12월에 몰아 넣기 전에 한도를 먼저 확인하세요.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>수령할 때 붙는 세금 — 3.3%에서 16.5%까지</h2>
+            <ul class="assumptions">
+              <li><strong>연금소득세 3.3~5.5%</strong> — 세액공제받은 납입금과 운용수익을 연금으로 받을 때 붙습니다. 만 55~69세 5.5%, 70~79세 4.4%, 80세 이상 3.3%이고 지방소득세를 포함한 세율입니다.</li>
+              <li><strong>연 1,500만 원 기준선</strong> — 사적연금 소득이 연 1,500만 원을 넘으면 저율 분리과세가 적용되지 않고, 종합과세와 16.5% 분리과세 중 유리한 쪽을 선택해야 합니다. 국민연금 같은 공적연금은 이 계산에 들어가지 않습니다.</li>
+              <li><strong>연금 외 수령 16.5%</strong> — 만 55세 이전이거나 연금 수령 요건을 채우지 못하고 중도에 빼면 기타소득세 16.5%가 붙습니다. 부득이한 사유(요양·파산 등)는 예외입니다.</li>
+              <li><strong>퇴직금 재원</strong> — 회사에서 IRP로 넘어온 퇴직금은 연금으로 받으면 퇴직소득세의 30~50%를 감면받습니다. 내가 넣은 돈과 세금 기준이 다릅니다.</li>
+            </ul>
+            <p>
+              월 연금이 많아 연 1,500만 원을 넘을 것 같다면, 수령 기간을 늘려 한 해 수령액을 낮추는 방법이 있습니다.
+              계산기의 수령 기간을 10년에서 30년으로 바꿔 보면 월 연금은 줄지만 저율 과세를 유지할 수 있습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>연말정산에서 함께 챙길 것 — 카드와 월세</h2>
+            <p>
+              연금계좌 세액공제는 <strong>세금을 직접 깎는 세액공제</strong>이고, 카드 사용액은 <strong>과세표준을 낮추는 소득공제</strong>입니다.
+              둘은 서로 경쟁하지 않고 함께 적용됩니다.
+            </p>
+            <ul class="assumptions">
+              <li><strong>카드 소득공제</strong> — 총급여의 25%를 넘는 사용액에 신용 15%, 체크·현금 30%, 전통시장·대중교통 40%, 문화체육 30%를 적용합니다. 기본 한도는 300만 원(총급여 7,000만 원 이하·자녀 없음)이고 자녀가 있으면 350만·400만 원으로 늘어납니다.</li>
+              <li><strong>월세 세액공제</strong> — 총급여 8,000만 원 이하 무주택 세대주가 대상이고, 월세액의 17% 또는 15%를 세액공제합니다. 연 1,000만 원까지 인정됩니다.</li>
+            </ul>
+            <p>
+              두 항목 모두 <a href="#yearend-h">위의 연말정산 핵심 체크</a>에서 바로 계산할 수 있습니다.
+              전세와 월세 중 어느 쪽이 유리한지까지 비교하려면 <a href="rent.html">전세 vs 월세 계산기</a>를 이어서 보세요.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>계산기에 담지 못한 것들</h2>
+            <ul class="assumptions">
+              <li><strong>결정세액 한도</strong> — 세액공제는 결정세액 범위 안에서만 적용됩니다. 다른 공제·감면이 많은 경우 실제 환급액은 계산보다 적습니다.</li>
+              <li><strong>ISA 전환 추가한도</strong> — ISA 만기자금을 연금계좌로 옮기면 전환금액의 10%, 최대 300만 원까지 공제 한도가 늘어납니다. 이 계산에는 넣지 않았습니다.</li>
+              <li><strong>수익률과 수수료</strong> — 연 수익률은 가정값입니다. 실제 적립금은 운용 성과와 계좌 수수료에 따라 달라지며, 원금 손실이 날 수 있습니다.</li>
+              <li><strong>연금수령한도</strong> — 연금은 계좌 평가액과 수령 연차로 정해지는 연간 한도 안에서 받아야 합니다. 한도를 넘으면 연금 외 수령으로 처리될 수 있습니다.</li>
+              <li><strong>중도 인출·해지</strong> — 세액공제받은 금액을 연금 외로 빼면 16.5% 기타소득세가 붙습니다. 계산 결과는 만기까지 유지한다는 가정입니다.</li>
+              <li><strong>납입 시점</strong> — 매년 말에 같은 금액을 넣는다고 가정했습니다. 실제로는 매월 나눠 넣는 경우가 많아 적립금이 조금 더 커질 수 있습니다.</li>
+              <li><strong>카드·월세 공제의 부양가족 요건</strong> — 가족 카드 합산, 세대원·배우자 요건, 주택 면적·기준시가 조건은 계산에 반영하지 않았습니다.</li>
+            </ul>
+            <p class="table-note">
+              계산 기준과 출처는 <a href="about.html">사이트 소개 및 계산 기준</a>에 정리해 두었습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details open>
+              <summary>연금저축 600만 원과 IRP 300만 원을 넣으면 얼마를 돌려받나요?</summary>
+              <p class="faq-a">총급여 5,500만 원 이하라면 공제 대상 900만 원에 16.5%(소득세 15% + 지방소득세 1.5%)를 적용해 148만 5,000원입니다. 총급여가 5,500만 원을 넘으면 13.2%가 적용되어 118만 8,000원입니다. 다만 세액공제는 그해 결정세액 범위 안에서만 적용되므로, 다른 공제로 결정세액이 이미 적다면 실제 환급액은 줄어듭니다.</p>
+            </details>
+            <details>
+              <summary>공제 한도를 넘겨 납입하면 어떻게 되나요?</summary>
+              <p class="faq-a">한도를 넘긴 금액은 그해 세액공제를 받지 못하고 다음 해로 자동 이월되지 않습니다. 다만 연금계좌에 그대로 두면 납입 시점의 세금이 미뤄지는 과세이연과 수령 시 3.3~5.5% 연금소득세는 그대로 적용됩니다. 공제를 받으려면 연금저축 600만 원 + IRP 300만 원처럼 합산 900만 원 안에서 나눠 납입하세요.</p>
+            </details>
+            <details>
+              <summary>연금을 받을 때 세금은 얼마인가요?</summary>
+              <p class="faq-a">세액공제받은 납입금과 운용수익을 연금으로 받으면 나이에 따라 연금소득세가 붙습니다. 만 55~69세 5.5%, 70~79세 4.4%, 80세 이상 3.3%이며 모두 지방소득세를 포함한 세율입니다. 연간 사적연금 소득이 1,500만 원을 넘으면 이 저율 대신 종합과세와 16.5% 분리과세 중 유리한 쪽을 선택해야 합니다.</p>
+            </details>
+            <details>
+              <summary>신용카드 소득공제는 얼마부터 받을 수 있나요?</summary>
+              <p class="faq-a">신용카드·체크카드·현금영수증 사용액 합계가 총급여의 25%(최저사용금액)를 넘어야 공제가 시작됩니다. 넘는 금액에 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%, 문화체육 30%(총급여 7,000만 원 이하)를 적용합니다. 기본 한도는 총급여 7,000만 원 이하 300만 원(자녀 1명 350만 원, 2명 이상 400만 원)이고, 전통시장·대중교통분은 별도로 최대 300만 원까지 추가공제됩니다.</p>
+            </details>
+            <details>
+              <summary>월세 세액공제는 누가 얼마까지 받을 수 있나요?</summary>
+              <p class="faq-a">총급여 8,000만 원 이하인 무주택 세대의 세대주(요건을 갖춘 세대원·배우자 포함)가 대상입니다. 월세액의 17%(총급여 5,500만 원 이하) 또는 15%(5,500만~8,000만 원)를 세액공제하고, 공제 대상 월세액은 부부 합산 연 1,000만 원까지입니다. 임대차계약서 주소와 주민등록 주소가 같아야 하고, 국민주택규모(85㎡) 이하 또는 기준시가 4억 원 이하 주택이어야 합니다.</p>
+            </details>
+            <details>
+              <summary>카드 공제는 체크카드만 쓰는 게 유리한가요?</summary>
+              <p class="faq-a">아닙니다. 총급여의 25%까지는 어차피 공제가 시작되지 않고, 이 구간은 신용카드 사용분부터 채운 것으로 계산합니다. 그래서 25%까지는 신용카드로, 25%를 넘는 지출은 공제율이 두 배인 체크카드·현금영수증(30%)으로 쓰는 조합이 유리합니다. 계산기에서 신용카드 사용액을 바꿔 보면 공제액이 어떻게 달라지는지 바로 확인할 수 있습니다.</p>
+            </details>
+            <details>
+              <summary>연금저축과 IRP 중 어디에 먼저 넣어야 하나요?</summary>
+              <p class="faq-a">세액공제만 놓고 보면 차이가 없습니다. 둘 다 같은 공제율이 적용됩니다. 다만 연금저축은 세액공제받지 않은 원금을 비교적 자유롭게 인출할 수 있고, IRP는 법정 사유가 있어야 중도 인출이 됩니다. 그래서 연금저축으로 600만 원을 먼저 채우고, 남은 300만 원을 IRP로 채우는 순서가 일반적입니다.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="next-tools">
+          <a href="salary.html">연봉 실수령액 계산기 <span>총급여 구간 확인 →</span></a>
+          <a href="rent.html">전세 vs 월세 계산기 <span>월세 세액공제 반영 비교 →</span></a>
+          <a href="savings.html">예·적금 이자 계산기 <span>세후 수령액 비교 →</span></a>
+          <a href="guide.html">실전 금융·절세 가이드 <span>연말정산 체크리스트 →</span></a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sidebar">
+      <div class="ad-slot ad-slot--sidebar" aria-label="광고 영역">
+        <!-- AdSense Slot: 사이드바 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+        <small>AdSense 승인 후 표시됩니다</small>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3 style="font-size:.95rem;margin-bottom:8px">바로가기</h3>
+        <ul class="assumptions">
+          <li><a href="#calc-h">연금저축·IRP 계산기로</a></li>
+          <li><a href="#yearend-h">카드 소득공제·월세 세액공제</a></li>
+          <li><a href="guide.html#yearend">연말정산 체크리스트</a></li>
+          <li><a href="about.html">계산 기준 안내</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer__brand">머니랩 계산기</p>
+      <p class="footer__desc">배당·절세·연봉·전월세·퇴직금·대출이자·예적금·연금처럼 숫자로 판단해야 하는 돈 문제를 위한 계산기 모음입니다.</p>
+    </div>
+    <nav class="footer__links" aria-label="바닥글 메뉴">
+      <a href="dividend.html">배당·ISA 절세 계산기</a>
+      <a href="salary.html">연봉 실수령액 계산기</a>
+      <a href="freelance.html">프리랜서 원천징수 계산기</a>
+      <a href="rent.html">전세 vs 월세 계산기</a>
+      <a href="severance.html">퇴직금·실업급여 계산기</a>
+      <a href="loan.html">대출 이자 계산기</a>
+      <a href="savings.html">예·적금 이자 계산기</a>
+      <a href="pension.html">연금저축·IRP·연말정산 계산기</a>
+      <a href="guide.html">실전 금융·절세 가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="footer__note">
+      본 사이트의 계산 결과는 입력값과 공개된 세율·제도를 바탕으로 한 참고용 추정치이며, 투자·세무·법률 자문이 아닙니다.
+      실제 세액과 수익은 개인 상황과 제도 변경에 따라 달라질 수 있습니다.
+    </p>
+    <p class="footer__copy">© 2026 머니랩 계산기</p>
+  </div>
+</footer>
+
+<script src="assets/calc-core.js?v=5"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/card.js?v=4"></script>
+<script src="assets/share.js?v=1"></script>
+<script src="assets/pension.js?v=1"></script>
+<script>
+(function () {
+  var box = document.querySelector('.coupang-banner');
+  if (!box) return;
+  var frame = box.querySelector('iframe');
+  if (!frame) return;
+  var W = 680, H = 140;
+  function fit() {
+    var avail = box.clientWidth;
+    if (!avail) return;
+    var s = Math.min(1, avail / W);
+    frame.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.ceil(H * s) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+})();
+</script>
+</body>
+</html>

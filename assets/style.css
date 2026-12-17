@@ -95,6 +95,14 @@ body.page-salary {
   --focus-ring: 0 0 0 4px rgba(79, 70, 229, .18);
 }
 
+body.page-pension {
+  --accent: #4f46e5;
+  --accent-dark: #4338ca;
+  --accent-soft: #eef2ff;
+  --accent-line: #cbd5fb;
+  --focus-ring: 0 0 0 4px rgba(79, 70, 229, .18);
+}
+
 /* ---------- 기본 요소 ---------- */
 * { box-sizing: border-box; }
 
@@ -1561,6 +1569,66 @@ details.data-table summary::marker { color: var(--faint); }
 .tool:nth-child(4) { --t: #d97706; --t-dark: #b45309; --t-soft: #fffbeb; --t-line: #f5d9a8; }
 .tool:nth-child(5) { --t: #0f766e; --t-dark: #115e59; --t-soft: #f0fdfa; --t-line: #b9e7df; }
 .tool:nth-child(6) { --t: #7c3aed; --t-dark: #6d28d9; --t-soft: #f5f3ff; --t-line: #ddd6fe; }
+.tool:nth-child(7) { --t: #0d9488; --t-dark: #0f766e; --t-soft: #f0fdfa; --t-line: #b9e7df; }
+.tool:nth-child(8) { --t: #4f46e5; --t-dark: #4338ca; --t-soft: #eef2ff; --t-line: #cbd5fb; }
+
+/* 홈 화면 상황별 빠른 필터 */
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.filter__chip {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: .42rem .92rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: .87rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.filter__chip:hover { background: var(--bg-soft); color: var(--ink); }
+
+.filter__chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 12px -6px rgba(37, 99, 235, .6);
+}
+
+.filter__count {
+  font-size: .74rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  opacity: .75;
+}
+
+.filter__note {
+  margin: 0 0 18px;
+  font-size: .84rem;
+  color: var(--muted);
+}
+
+.tool[hidden] { display: none !important; }
+
+@media (max-width: 560px) {
+  .filter { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .filter::-webkit-scrollbar { display: none; }
+  .filter__chip { flex: none; font-size: .83rem; }
+}
 
 .tool:hover {
   transform: translateY(-3px);
