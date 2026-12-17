@@ -2487,10 +2487,10 @@
       { key: 'wage', label: '근로소득세액공제', amount: wageCredit, note: '산출세액의 55%·30%, 총급여별 한도' },
       { key: 'child', label: '자녀세액공제', amount: childCredit, note: '자녀 ' + children + '명' },
       { key: 'pension', label: '연금계좌 세액공제', amount: pension.incomeTax, note: '공제 대상 ' + comma(pension.eligible) + '원 × ' + pension.bracket.incomePct + '%' },
-      { key: 'rent', label: '월세 세액공제', amount: rent.credit, note: rent.bracketLabel },
-      { key: 'medical', label: '의료비 세액공제', amount: medicalCredit, note: '총급여 3% 초과 ' + comma(medicalBase) + '원 × 15%' },
-      { key: 'education', label: '교육비 세액공제', amount: educationCredit, note: '공제 대상 ' + comma(education) + '원 × 15%' },
-      { key: 'donation', label: '기부금 세액공제', amount: donationCredit, note: '1,000만 원 초과분 30%' },
+      { key: 'rent', label: '월세 세액공제', amount: rent.credit, note: rent.credit > 0 ? rent.bracketLabel : (nonNeg(input.monthlyRent) > 0 ? '대상 아님' : '월세 입력 없음') },
+      { key: 'medical', label: '의료비 세액공제', amount: medicalCredit, note: medical > 0 ? '총급여 3% 초과 ' + comma(medicalBase) + '원 × 15%' : '의료비 입력 없음' },
+      { key: 'education', label: '교육비 세액공제', amount: educationCredit, note: education > 0 ? '공제 대상 ' + comma(education) + '원 × 15%' : '교육비 입력 없음' },
+      { key: 'donation', label: '기부금 세액공제', amount: donationCredit, note: donation > 0 ? '1,000만 원 초과분 30%' : '기부금 입력 없음' },
       { key: 'standard', label: '표준세액공제', amount: standardCredit, note: '특별세액공제가 13만 원 미만일 때' }
     ];
     var creditTotal = 0;
