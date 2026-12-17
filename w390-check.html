@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>390px 점검용 임시 페이지</title>
+<style>
+  html, body { margin: 0; background: #dfe4ea; }
+  #wrap { width: 390px; margin: 0 auto; background: #fff; }
+  iframe { display: block; width: 390px; height: 1200px; border: 0; background: #fff; }
+  #out { display: none; }
+</style>
+</head>
+<body>
+<div id="wrap"><iframe id="f"></iframe></div>
+<pre id="out"></pre>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var page = q.get('p') || 'dsr';
+  var openMenu = q.get('menu') === '1';
+  var h = parseInt(q.get('h') || '1200', 10);
+  var f = document.getElementById('f');
+  f.style.height = h + 'px';
+  f.src = page + '.html?cb=' + Date.now();
+  function measure() {
+    var d = f.contentDocument, w = f.contentWindow;
+    if (!d || !d.documentElement) return null;
+    var de = d.documentElement;
+    var r = {
+      page: page,
+      scrollWidth: de.scrollWidth,
+      clientWidth: de.clientWidth,
+      bodyScrollWidth: d.body.scrollWidth,
+      docHeight: de.scrollHeight,
+      headerH: Math.round(d.querySelector('.site-header').getBoundingClientRect().height),
+      navItems: Array.prototype.map.call(d.querySelectorAll('.nav > *'), function (el) {
+        var b = el.getBoundingClientRect();
+        return { tag: el.tagName, txt: (el.textContent || '').trim().slice(0, 8), left: Math.round(b.left), right: Math.round(b.right), display: w.getComputedStyle(el).display };
+      })
+    };
+    if (openMenu) {
+      var det = d.querySelector('.nav-more');
+      if (det && !det.open) det.open = true;
+      var panel = d.querySelector('.nav-more__panel');
+      if (panel) {
+        var pb = panel.getBoundingClientRect();
+        r.panel = { left: Math.round(pb.left), right: Math.round(pb.right), width: Math.round(pb.width), height: Math.round(pb.height), scrollW: panel.scrollWidth, clientW: panel.clientWidth };
+      }
+    }
+    r.overflowing = Array.prototype.filter.call(d.querySelectorAll('body *'), function (el) {
+      var b = el.getBoundingClientRect();
+      if (b.width === 0 && b.height === 0) return false;
+      return b.right > de.clientWidth + 0.5;
+    }).slice(0, 6).map(function (el) {
+      return el.tagName + '.' + (el.className || '') + ':' + Math.round(el.getBoundingClientRect().right);
+    });
+    return r;
+  }
+  f.addEventListener('load', function () {
+    setTimeout(function () {
+      var m = measure();
+      document.getElementById('out').textContent = 'MEASURE ' + JSON.stringify(m);
+    }, 1200);
+  });
+})();
+</script>
+</body>
+</html>
