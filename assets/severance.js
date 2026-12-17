@@ -13,6 +13,151 @@
   function val(id) { return UI.parse($(id) ? $(id).value : ''); }
   function checked(id) { var el = $(id); return !!(el && el.checked); }
 
+  var SHARE = (typeof MoneyShare !== 'undefined') ? MoneyShare : null;
+  var lastSev = null;
+  var lastUnemp = null;
+  var lastSummary = '';
+  var lastCard = null;
+
+  /* ---------- 공유 링크 ---------- */
+  function contextParams() {
+    return {
+      tab: readTab(),
+      start: $('sev-start') ? $('sev-start').value : '',
+      end: $('sev-end') ? $('sev-end').value : '',
+      wage: val('sev-wage'),
+      uWage: val('unemp-wage'),
+      hours: $('unemp-hours') ? $('unemp-hours').value : '',
+      age: val('unemp-age'),
+      insured: val('unemp-years'),
+      disabled: checked('unemp-disabled') ? 1 : 0
+    };
+  }
+
+  function applyParams(q) {
+    var applied = false;
+    if (q.tab === 'severance' || q.tab === 'unemployment') {
+      var tabRadio = $(q.tab === 'unemployment' ? 'tab-unemployment' : 'tab-severance');
+      if (tabRadio) tabRadio.checked = true;
+      applied = true;
+    }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(String(q.start || '')) && $('sev-start')) {
+      $('sev-start').value = String(q.start);
+      applied = true;
+    }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(String(q.end || '')) && $('sev-end')) {
+      $('sev-end').value = String(q.end);
+      applied = true;
+    }
+    var money = { wage: 'sev-wage', uWage: 'unemp-wage', age: 'unemp-age', insured: 'unemp-years' };
+    for (var key in money) {
+      if (!Object.prototype.hasOwnProperty.call(money, key)) continue;
+      if (q[key] == null) continue;
+      var n = UI.parse(q[key]);
+      if (n <= 0) continue;
+      var el = $(money[key]);
+      if (!el) continue;
+      el.value = UI.won(n);
+      applied = true;
+    }
+    if (q.hours && $('unemp-hours')) {
+      $('unemp-hours').value = String(q.hours);
+      applied = true;
+    }
+    if (q.disabled != null && $('unemp-disabled')) {
+      $('unemp-disabled').checked = String(q.disabled) === '1' || String(q.disabled) === 'true';
+      applied = true;
+    }
+    return applied;
+  }
+
+  function recoValues() {
+    var out = {};
+    if (readTab() === 'unemployment') {
+      if (lastUnemp && lastUnemp.valid && lastUnemp.total > 0) out.net = lastUnemp.total;
+    } else if (lastSev && lastSev.valid && lastSev.net > 0) {
+      out.net = lastSev.net;
+    }
+    var wage = val('sev-wage');
+    if (wage > 0) out.wage = wage;
+    return out;
+  }
+
+  /* ---------- 결과 요약 텍스트·이미지 카드 ---------- */
+  function buildShare() {
+    var tab = readTab();
+    if (tab === 'unemployment') {
+      var u = lastUnemp;
+      if (!u || !u.valid) { lastSummary = ''; lastCard = null; return; }
+      var condU = '월평균 임금 ' + UI.won(u.monthlyWage) + '원 · ' + u.hours + '시간 · 만 ' + u.age + '세 · 가입 ' + u.insuredYears + '년';
+      lastSummary =
+        '[머니랩 실업급여(구직급여) 계산기]\n' +
+        '조건: ' + condU + '\n' +
+        '· 총 예상 수급액: ' + UI.won(u.total) + '원\n' +
+        '· 1일 구직급여액: ' + UI.won(u.daily) + '원\n' +
+        '· 소정급여일수: ' + u.days + '일 (7일 대기기간 제외)\n' +
+        '· 30일 환산: ' + UI.won(u.monthly30) + '원\n' +
+        '· 1일 평균임금: ' + UI.won(u.avgDaily) + '원';
+      lastCard = {
+        title: '실업급여(구직급여)',
+        subtitle: condU + ' · 2026년 이직 기준',
+        headline: {
+          label: '총 예상 수급액',
+          value: UI.won(u.total) + '원',
+          sub: '1일 ' + UI.won(u.daily) + '원 × ' + u.days + '일'
+        },
+        rows: [
+          { label: '1일 구직급여액', value: UI.won(u.daily) + '원' },
+          { label: '소정급여일수', value: u.days + '일' },
+          { label: '30일 환산 수급액', value: UI.won(u.monthly30) + '원' },
+          { label: '1일 평균임금', value: UI.won(u.avgDaily) + '원' }
+        ],
+        notes: [
+          '하한액은 최저임금 기준, 상한액은 2026년 기준 1일 68,100원입니다.',
+          '수급 자격에는 피보험단위기간 180일 이상 등 별도 요건이 있습니다.'
+        ],
+        dateLabel: (SHARE ? SHARE.koToday() : '')
+      };
+      return;
+    }
+
+    var r = lastSev;
+    if (!r || !r.valid) { lastSummary = ''; lastCard = null; return; }
+    var cond = ($('sev-start') ? $('sev-start').value : '') + ' ~ ' + ($('sev-end') ? $('sev-end').value : '') +
+      ' · 3개월 임금 ' + UI.won(r.wage3m) + '원';
+    lastSummary =
+      '[머니랩 퇴직금 실수령액 계산기]\n' +
+      '조건: ' + cond + '\n' +
+      '· 실수령액(세후): ' + UI.won(r.net) + '원\n' +
+      '· 퇴직금(세전): ' + UI.won(r.severance) + '원\n' +
+      '· 퇴직소득세: ' + UI.won(r.incomeTax) + '원\n' +
+      '· 지방소득세: ' + UI.won(r.localTax) + '원\n' +
+      '· 재직일수: ' + r.workDays + '일 · 근속 ' + r.years + '년';
+    lastCard = {
+      title: '퇴직금 실수령액',
+      subtitle: cond,
+      headline: {
+        label: '실수령액 (세후)',
+        value: UI.won(r.net) + '원',
+        sub: r.eligible
+          ? '퇴직금 ' + UI.won(r.severance) + '원 − 세금 ' + UI.won(r.totalTax) + '원'
+          : '계속근로 1년 미만으로 법정 퇴직금 0원'
+      },
+      rows: [
+        { label: '퇴직금 (세전)', value: UI.won(r.severance) + '원' },
+        { label: '퇴직소득세', value: UI.won(r.incomeTax) + '원' },
+        { label: '지방소득세', value: UI.won(r.localTax) + '원' },
+        { label: '재직일수', value: UI.won(r.workDays) + '일' },
+        { label: '1일 평균임금', value: UI.won(r.avgDaily) + '원' }
+      ],
+      notes: [
+        '퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)로 계산했습니다.',
+        '상여·연차수당의 산입 범위와 통상임금 판단에 따라 실제 금액은 달라질 수 있습니다.'
+      ],
+      dateLabel: (SHARE ? SHARE.koToday() : '')
+    };
+  }
+
   function tr(label, value, strong) {
     return '<tr' + (strong ? ' style="font-weight:750;color:var(--accent-dark)"' : '') +
       '><td>' + label + '</td><td>' + value + '</td></tr>';
@@ -37,6 +182,7 @@
       endDate: $('sev-end') ? $('sev-end').value : '',
       wage3m: val('sev-wage')
     });
+    lastSev = r;
 
     UI.text('out-sev-net', UI.won(r.net) + '원');
     UI.text('out-sev-gross', UI.won(r.severance) + '원');
@@ -99,6 +245,7 @@
       disabled: checked('unemp-disabled'),
       insuredYears: val('unemp-years')
     });
+    lastUnemp = r;
 
     UI.text('out-unemp-total', UI.won(r.total) + '원');
     UI.text('out-unemp-daily', UI.won(r.daily) + '원');
@@ -174,6 +321,8 @@
     });
     renderSeverance();
     renderUnemployment();
+    buildShare();
+    if (SHARE) SHARE.syncReco();
   }
 
   function init() {
@@ -196,6 +345,28 @@
       var el = $(id);
       if (el) el.addEventListener('change', render);
     });
+
+    if (SHARE) {
+      SHARE.init({
+        page: 'severance.html',
+        context: contextParams,
+        apply: applyParams,
+        summary: function () { return lastSummary; },
+        card: function () { return lastCard; },
+        values: recoValues,
+        filename: function () { return 'moneylab-severance-' + SHARE.stamp() + '.png'; },
+        ids: {
+          png: 'result-save-png',
+          share: 'result-share-link',
+          copy: 'result-copy-text',
+          status: 'result-status',
+          url: 'result-share-url',
+          preview: 'result-card-preview',
+          img: 'result-card-img',
+          reco: 'reco-list'
+        }
+      });
+    }
 
     render();
   }

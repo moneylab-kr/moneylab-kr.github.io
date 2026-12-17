@@ -3,6 +3,16 @@
    ---------------------------------------------------------
    HTML5 Canvas 로 요약 카드를 그려 PNG 로 저장합니다.
    - 계산은 하지 않습니다. 넘겨받은 값만 그립니다.
+
+   MoneyCard.renderCard(spec)  범용 카드 (7개 계산기 공통)
+     spec = {
+       title:    '연봉 실수령액',
+       subtitle: '연봉 6,000만 원 · 부양가족 1명',   // 조건 한 줄 (길면 자동 줄바꿈)
+       headline: { label: '월 실수령액', value: '4,231,540원', sub: '연 50,778,480원' },
+       rows:     [{label, value}, ...]  최대 6줄,
+       notes:    ['...'] 최대 3줄,
+       dateLabel:'2026년 12월 17일 기준'
+     }
    - 캔버스를 쓸 수 없는 환경(테스트 스텁 등)에서는 조용히 실패를
      돌려주고 화면은 그대로 둡니다.
    ========================================================= */
@@ -10,8 +20,8 @@
   'use strict';
 
   var W = 1080;
-  var H = 1350;
-  var PAD = 72;
+  var M = 76;              /* 카드 안쪽 여백 */
+  var CARD_INSET = 40;     /* 캔버스 가장자리에서 카드까지 */
 
   var MoneyCard = {};
 
@@ -61,203 +71,243 @@
     return (weight || 600) + ' ' + size + "px 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
   }
 
-  /**
-   * 요약 카드 캔버스를 만듭니다.
-   * @param {Object} d
-   *   targetLabel  '월 500,000원' 처럼 목표를 그대로 적은 문구
-   *   targetSub    '연 6,000,000원' 보조 문구
-   *   principal    필요 투자 원금(원)
-   *   rows         [{label, value}] 최대 3개
-   *   healthPct    건보료 기준선 대비 위치(%)
-   *   compPct      종합과세 기준선 대비 위치(%)
-   *   healthNote   기준선 아래 문구
-   *   compNote
-   *   dateLabel    '2026년 12월 17일'
-   * @returns {HTMLCanvasElement|null}
-   */
-  MoneyCard.build = function (d) {
-    d = d || {};
+  /** 글자 단위로 줄바꿈 (한글·URL 모두 안전) */
+  function wrap(ctx, text, maxW) {
+    var s = String(text == null ? '' : text);
+    if (!s) return [];
+    var out = [];
+    var line = '';
+    for (var i = 0; i < s.length; i++) {
+      var next = line + s.charAt(i);
+      if (line && ctx.measureText(next).width > maxW) {
+        out.push(line);
+        line = s.charAt(i);
+      } else {
+        line = next;
+      }
+    }
+    if (line) out.push(line);
+    return out;
+  }
+
+  function getCanvas() {
     var doc = global.document;
     if (!doc || typeof doc.createElement !== 'function') return null;
     var canvas = doc.createElement('canvas');
     if (!canvas || typeof canvas.getContext !== 'function') return null;
     var ctx = canvas.getContext('2d');
     if (!ctx) return null;
+    return { canvas: canvas, ctx: ctx };
+  }
+
+  /**
+   * 범용 결과 카드 캔버스를 만듭니다. (7개 계산기 공통 레이아웃)
+   * @returns {HTMLCanvasElement|null}
+   */
+  MoneyCard.renderCard = function (spec) {
+    spec = spec || {};
+    var made = getCanvas();
+    if (!made) return null;
+    var canvas = made.canvas;
+    var ctx = made.ctx;
+
+    var innerW = W - M * 2;
+    var rows = (spec.rows || []).slice(0, 6);
+    var notes = (spec.notes || []).slice(0, 3);
+    var headline = spec.headline || {};
+    var title = String(spec.title || '머니랩 계산 결과');
+
+    /* --- 높이 계산 (먼저 폰트를 잡고 줄 수를 셉니다) --- */
+    ctx.font = font(24, 500);
+    var subLines = wrap(ctx, spec.subtitle || '', innerW);
+    if (subLines.length > 3) subLines = subLines.slice(0, 3);
+    ctx.font = font(21, 500);
+    var noteLines = [];
+    for (var n = 0; n < notes.length; n++) {
+      noteLines = noteLines.concat(wrap(ctx, notes[n], innerW));
+    }
+
+    var headH = 176;
+    var titleH = 74;
+    var subH = subLines.length * 36;
+    var boxH = 214;
+    var rowsH = rows.length * 88;
+    var notesH = noteLines.length * 32 + (noteLines.length ? 18 : 0);
+    var footH = 168;
+    var innerH = headH + titleH + subH + 28 + boxH + 44 + rowsH + notesH + footH;
+    var H = Math.round(Math.max(1120, innerH + CARD_INSET * 2));
 
     canvas.width = W;
     canvas.height = H;
 
-    // 배경
-    ctx.fillStyle = '#eef2f8';
+    /* --- 배경 --- */
+    var bg = ctx.createLinearGradient ? ctx.createLinearGradient(0, 0, W, H) : null;
+    if (bg) {
+      bg.addColorStop(0, '#eef2f8');
+      bg.addColorStop(1, '#e6edf7');
+      ctx.fillStyle = bg;
+    } else {
+      ctx.fillStyle = '#eef2f8';
+    }
     ctx.fillRect(0, 0, W, H);
 
-    // 카드
+    /* --- 카드 --- */
     ctx.save();
-    ctx.shadowColor = 'rgba(16, 24, 40, .10)';
-    ctx.shadowBlur = 40;
-    ctx.shadowOffsetY = 12;
+    if ('shadowColor' in ctx) {
+      ctx.shadowColor = 'rgba(16, 24, 40, .10)';
+      ctx.shadowBlur = 40;
+      ctx.shadowOffsetY = 12;
+    }
     ctx.fillStyle = '#ffffff';
-    roundRect(ctx, 48, 48, W - 96, H - 96, 40);
+    roundRect(ctx, CARD_INSET, CARD_INSET, W - CARD_INSET * 2, H - CARD_INSET * 2, 40);
     ctx.fill();
     ctx.restore();
 
-    var x = PAD;
-    var innerW = W - PAD * 2;
-    var y = 132;
-
-    // 브랜드
+    /* 브랜드 상단 띠 */
+    ctx.save();
+    roundRect(ctx, CARD_INSET, CARD_INSET, W - CARD_INSET * 2, 10, 6);
     ctx.fillStyle = '#0d9488';
-    roundRect(ctx, x, y - 34, 52, 52, 14);
+    ctx.fill();
+    ctx.restore();
+
+    var x = CARD_INSET + M - 40;
+    var y = CARD_INSET + 92;
+
+    /* --- 브랜드 --- */
+    ctx.fillStyle = '#0d9488';
+    roundRect(ctx, x, y - 36, 56, 56, 15);
     ctx.fill();
     ctx.fillStyle = '#ffffff';
-    ctx.font = font(30, 700);
+    ctx.font = font(32, 800);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('₩', x + 26, y - 6);
+    ctx.fillText('₩', x + 28, y - 6);
 
     ctx.textAlign = 'left';
     ctx.fillStyle = '#191f28';
-    ctx.font = font(30, 700);
-    ctx.fillText('머니랩 계산기', x + 70, y - 8);
-    ctx.fillStyle = '#5d6878';
-    ctx.font = font(22, 500);
+    ctx.font = font(31, 800);
+    ctx.fillText('머니랩', x + 74, y - 12);
+    ctx.fillStyle = '#7b8794';
+    ctx.font = font(21, 600);
+    ctx.fillText('moneylab-kr.github.io', x + 74, y + 20);
     ctx.textBaseline = 'alphabetic';
-    ctx.fillText('목표 배당금 역산', x + 70, y + 26);
 
-    y += 96;
-
-    // 제목
-    ctx.fillStyle = '#0f766e';
-    ctx.font = font(24, 700);
-    ctx.fillText('목표 세후 배당금', x, y);
-    y += 62;
+    /* --- 제목·조건 --- */
+    y = CARD_INSET + 92 + headH;
     ctx.fillStyle = '#191f28';
-    ctx.font = font(60, 800);
-    ctx.fillText(String(d.targetLabel || '—'), x, y);
-    y += 38;
-    if (d.targetSub) {
-      ctx.fillStyle = '#5d6878';
-      ctx.font = font(24, 500);
-      ctx.fillText(String(d.targetSub), x, y);
-      y += 44;
-    }
+    ctx.font = font(40, 800);
+    ctx.fillText(title, x, y);
 
-    y += 24;
-    // 필요 원금 박스
-    var boxH = 176;
+    y += 46;
+    ctx.fillStyle = '#5d6878';
+    ctx.font = font(24, 500);
+    for (var s = 0; s < subLines.length; s++) {
+      y += 34;
+      ctx.fillText(subLines[s], x, y);
+    }
+    if (subLines.length) y += 4;
+
+    /* --- 핵심 결과 박스 --- */
+    y += 30;
     ctx.fillStyle = '#f0fdfa';
-    roundRect(ctx, x, y, innerW, boxH, 24);
+    roundRect(ctx, x, y, innerW, boxH, 26);
     ctx.fill();
     ctx.strokeStyle = '#b9e7df';
     ctx.lineWidth = 2;
     ctx.stroke();
 
     ctx.fillStyle = '#0f766e';
-    ctx.font = font(24, 700);
-    ctx.fillText('필요한 투자 원금', x + 36, y + 52);
+    ctx.font = font(25, 700);
+    ctx.fillText(String(headline.label || '결과'), x + 38, y + 58);
+
     ctx.fillStyle = '#134e4a';
-    ctx.font = font(56, 800);
-    ctx.fillText(String(d.principalLabel || '—'), x + 36, y + 124);
+    ctx.font = font(62, 800);
+    var valueText = String(headline.value == null ? '—' : headline.value);
+    /* 값이 너무 길면 살짝 줄여서 한 줄에 담습니다 */
+    while (ctx.measureText(valueText).width > innerW - 76 && valueText.length > 4) {
+      var size = parseInt(/(\d+)px/.exec(ctx.font)[1], 10) - 2;
+      if (size < 40) break;
+      ctx.font = font(size, 800);
+    }
+    ctx.fillText(valueText, x + 38, y + 134);
 
-    y += boxH + 56;
+    if (headline.sub) {
+      ctx.fillStyle = '#4e5968';
+      ctx.font = font(24, 600);
+      ctx.fillText(String(headline.sub), x + 38, y + 180);
+    }
 
-    // 요약 행
-    var rows = (d.rows || []).slice(0, 3);
+    /* --- 요약 행 --- */
+    y += boxH + 44;
     ctx.font = font(26, 500);
-    for (var i = 0; i < rows.length; i++) {
-      ctx.fillStyle = '#5d6878';
+    for (var r = 0; r < rows.length; r++) {
       ctx.textAlign = 'left';
-      ctx.fillText(String(rows[i].label || ''), x, y);
-      ctx.fillStyle = '#191f28';
-      ctx.font = font(28, 700);
+      ctx.fillStyle = '#5d6878';
+      ctx.fillText(String(rows[r].label || ''), x, y + 30);
       ctx.textAlign = 'right';
-      ctx.fillText(String(rows[i].value || ''), x + innerW, y);
+      ctx.fillStyle = '#191f28';
+      ctx.font = font(29, 700);
+      ctx.fillText(String(rows[r].value || ''), x + innerW, y + 30);
       ctx.font = font(26, 500);
-      y += 22;
       ctx.strokeStyle = '#eef2f8';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(x, y);
-      ctx.lineTo(x + innerW, y);
+      ctx.moveTo(x, y + 52);
+      ctx.lineTo(x + innerW, y + 52);
       ctx.stroke();
-      y += 44;
+      y += 88;
     }
 
-    y += 8;
-
-    // 기준선 게이지
-    function gauge(label, pct, note, yTop) {
-      var p = Math.max(0, Math.min(100, Number(pct) || 0));
+    /* --- 안내 문구 --- */
+    if (noteLines.length) {
+      y += 26;
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#191f28';
-      ctx.font = font(24, 700);
-      ctx.fillText(label, x, yTop);
-      ctx.fillStyle = p >= 100 ? '#b45309' : '#5d6878';
-      ctx.font = font(22, 600);
-      ctx.textAlign = 'right';
-      ctx.fillText(Math.round(p) + '%', x + innerW, yTop);
-      var barY = yTop + 18;
-      ctx.fillStyle = '#e5ebf3';
-      roundRect(ctx, x, barY, innerW, 20, 10);
-      ctx.fill();
-      var w = Math.max(0, innerW * Math.min(1, p / 100));
-      if (w > 6) {
-        ctx.fillStyle = p >= 100 ? '#d97706' : '#0d9488';
-        roundRect(ctx, x, barY, w, 20, 10);
-        ctx.fill();
+      ctx.fillStyle = '#8b95a5';
+      ctx.font = font(21, 500);
+      for (var t = 0; t < noteLines.length; t++) {
+        y += 32;
+        ctx.fillText(noteLines[t], x, y);
       }
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#5d6878';
-      ctx.font = font(22, 500);
-      ctx.fillText(note, x, barY + 56);
-      return barY + 56 + 44;
     }
 
-    y = gauge('건강보험료 기준 1,000만 원', d.healthPct, d.healthNote || '', y);
-    y = gauge('금융소득종합과세 2,000만 원', d.compPct, d.compNote || '', y);
+    /* --- 푸터 --- */
+    var footY = H - CARD_INSET - 122;
+    ctx.strokeStyle = '#e5ebf3';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x, footY - 30);
+    ctx.lineTo(x + innerW, footY - 30);
+    ctx.stroke();
 
-    // 안내 문구
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#4e5968';
-    ctx.font = font(21, 500);
-    ctx.fillText('※ 배당률이 유지된다는 가정의 계산입니다.', x, y + 6);
-    ctx.fillStyle = '#8b95a5';
-    ctx.font = font(21, 500);
-    ctx.fillText('목표의 1.2~1.5배 원금을 잡으면 배당 삭감·주가 변동에 대비할 수 있습니다.', x, y + 38);
+    ctx.fillStyle = '#0f766e';
+    ctx.font = font(23, 700);
+    ctx.fillText('머니랩 · moneylab-kr.github.io', x, footY + 4);
 
-    // 푸터
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#8b95a5';
-    ctx.font = font(21, 500);
-    ctx.fillText('moneylab-kr.github.io', x, H - 118);
     ctx.textAlign = 'right';
-    ctx.fillText(d.dateLabel || '', x + innerW, H - 118);
-    ctx.textAlign = 'left';
     ctx.fillStyle = '#8b95a5';
+    ctx.font = font(21, 500);
+    ctx.fillText(String(spec.dateLabel || ''), x + innerW, footY + 4);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#a2acb9';
     ctx.font = font(19, 500);
-    ctx.fillText('2026년 기준 공개 세율로 계산한 참고용 추정치 · 투자 권유가 아닙니다', x, H - 80);
+    ctx.fillText('공개된 세율·금리 기준으로 계산한 참고용 추정치입니다.', x, footY + 44);
 
     return canvas;
   };
 
-  /**
-   * 카드를 PNG 로 저장합니다.
-   * @returns {{ok:boolean, reason?:string, filename?:string, dataUrl?:string}}
-   */
-  MoneyCard.save = function (d, filename) {
-    var canvas;
-    try {
-      canvas = MoneyCard.build(d);
-    } catch (e) {
-      return { ok: false, reason: 'canvas' };
-    }
-    if (!canvas) return { ok: false, reason: 'canvas' };
+  /** 예전 이름 호환 */
+  MoneyCard.build = function (spec) {
+    return MoneyCard.renderCard(spec);
+  };
 
+  function download(canvas, filename) {
     var name = filename || 'moneylab-result.png';
     var url;
     try {
       url = canvas.toDataURL('image/png');
-    } catch (e2) {
+    } catch (e) {
       return { ok: false, reason: 'encode' };
     }
     if (!url) return { ok: false, reason: 'encode' };
@@ -270,16 +320,38 @@
         a.download = name;
         if (a.style) a.style.display = 'none';
         doc.body.appendChild(a);
-        a.click();
+        if (typeof a.click === 'function') a.click();
         if (a.parentNode && a.parentNode.removeChild) a.parentNode.removeChild(a);
-      } catch (e3) {
+      } catch (e) {
         /* 다운로드 차단 환경 — dataUrl 은 그대로 돌려줍니다 */
       }
     }
     return { ok: true, filename: name, dataUrl: url };
+  }
+
+  /**
+   * 범용 카드를 그려 PNG 로 저장합니다.
+   * @returns {{ok:boolean, reason?:string, filename?:string, dataUrl?:string}}
+   */
+  MoneyCard.saveCard = function (spec, filename) {
+    var canvas;
+    try {
+      canvas = MoneyCard.renderCard(spec);
+    } catch (e) {
+      return { ok: false, reason: 'canvas' };
+    }
+    if (!canvas) return { ok: false, reason: 'canvas' };
+    return download(canvas, filename);
+  };
+
+  /** 예전 이름 호환 */
+  MoneyCard.save = function (spec, filename) {
+    return MoneyCard.saveCard(spec, filename);
   };
 
   MoneyCard.short = short;
+  MoneyCard.num = num;
+  MoneyCard.wrap = wrap;
 
   global.MoneyCard = MoneyCard;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

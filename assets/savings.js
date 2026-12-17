@@ -8,6 +8,69 @@
   function val(id) { return UI.parse($(id) ? $(id).value : ''); }
   function checked(id) { var el = $(id); return !!(el && el.checked); }
 
+  var SHARE = (typeof MoneyShare !== 'undefined') ? MoneyShare : null;
+  var lastPlan = null;
+  var lastSummary = '';
+  var lastCard = null;
+
+  /* ---------- 공유 링크에 담을 현재 조건 ---------- */
+  function contextParams() {
+    return {
+      type: currentType(),
+      amount: val('savings-amount'),
+      rate: val('savings-rate'),
+      months: val('savings-months'),
+      method: currentMethod(),
+      tax: currentTax()
+    };
+  }
+
+  /* ---------- 공유 링크로 들어온 조건 복원 ---------- */
+  function applyParams(q) {
+    var applied = false;
+    if (q.type === 'deposit' || q.type === 'installment') {
+      var typeRadio = $(q.type === 'installment' ? 'type-installment' : 'type-deposit');
+      if (typeRadio) typeRadio.checked = true;
+      applyType(q.type, false);
+      applied = true;
+    }
+    var amount = UI.parse(q.amount);
+    if (q.amount != null && amount > 0 && $('savings-amount')) {
+      $('savings-amount').value = UI.won(amount);
+      applied = true;
+    }
+    var rate = UI.parse(q.rate);
+    if (q.rate != null && rate > 0) {
+      if ($('savings-rate')) $('savings-rate').value = String(rate);
+      applied = true;
+    }
+    var months = UI.parse(q.months);
+    if (q.months != null && months > 0 && $('savings-months')) {
+      $('savings-months').value = UI.won(months);
+      applied = true;
+    }
+    if (q.method === 'simple' || q.method === 'compound') {
+      var methodRadio = $(q.method === 'compound' ? 'method-compound' : 'method-simple');
+      if (methodRadio) methodRadio.checked = true;
+      applied = true;
+    }
+    if (q.tax && Calc.SAVINGS_TAX_TYPES[q.tax] && $('savings-tax')) {
+      $('savings-tax').value = q.tax;
+      applied = true;
+    }
+    return applied;
+  }
+
+  /* ---------- 교차 추천에 넘길 값 ---------- */
+  function recoValues() {
+    var plan = lastPlan;
+    if (!plan) return {};
+    var out = { principal: plan.principalTotal };
+    var perMonth = Math.round(plan.netInterest / Math.max(1, plan.months));
+    if (perMonth > 0) out.money = perMonth;
+    return out;
+  }
+
   var TYPE_DEFAULTS = {
     deposit: { amount: 10000000, label: '예치 원금', hint: '만기까지 한 번 맡기는 목돈을 넣으세요.' },
     installment: { amount: 300000, label: '월 납입액', hint: '매월 초에 같은 금액을 넣는 것으로 계산합니다.' }
@@ -141,6 +204,7 @@
       taxKey: currentTax()
     });
     var plan = result.plan;
+    lastPlan = result.valid ? plan : null;
 
     UI.text('out-label', '세후 만기 수령액');
     UI.text('out-basis', plan.methodLabel + ' · ' + plan.taxLabel + ' 기준');
@@ -294,6 +358,49 @@
     } else {
       UI.text('savings-summary', '모든 결과는 입력값과 공개된 세율을 바탕으로 한 참고용 추정치입니다. 실제 수령액은 금융기관의 일할 계산·우대금리 조건에 따라 달라집니다.');
     }
+
+    /* 결과 요약 텍스트·이미지 카드 */
+    if (result.valid) {
+      var cond = (type === 'installment'
+        ? '적금 월 ' + UI.won(plan.amount) + '원'
+        : '예금 ' + UI.won(plan.principalTotal) + '원') +
+        ' × ' + plan.months + '개월 · 연 ' + UI.pct(plan.ratePct, 2) + ' ' + plan.methodLabel + ' · ' + plan.taxLabel;
+      lastSummary =
+        '[머니랩 예·적금 이자 계산기]\n' +
+        '조건: ' + cond + '\n' +
+        '· 세후 만기 수령액: ' + UI.won(plan.netMaturity) + '원\n' +
+        '· 총 납입 원금: ' + UI.won(plan.principalTotal) + '원\n' +
+        '· 세전 이자: ' + UI.won(plan.grossInterest) + '원\n' +
+        '· 이자소득세: ' + UI.won(plan.tax) + '원\n' +
+        '· 세후 이자: ' + UI.won(plan.netInterest) + '원\n' +
+        '· 실질 연이율(세후): ' + UI.pct(plan.effectiveAnnualPct, 2);
+      lastCard = {
+        title: '예·적금 이자',
+        subtitle: cond,
+        headline: {
+          label: '세후 만기 수령액',
+          value: UI.won(plan.netMaturity) + '원',
+          sub: '세후 이자 ' + UI.won(plan.netInterest) + '원 포함'
+        },
+        rows: [
+          { label: '총 납입 원금', value: UI.won(plan.principalTotal) + '원' },
+          { label: '세전 이자', value: UI.won(plan.grossInterest) + '원' },
+          { label: '이자소득세 · 지방소득세', value: UI.won(plan.tax) + '원' },
+          { label: '세후 이자', value: UI.won(plan.netInterest) + '원' },
+          { label: '실질 연이율 (세후)', value: UI.pct(plan.effectiveAnnualPct, 2) }
+        ],
+        notes: [
+          '금융기관의 일할 계산·우대금리 조건에 따라 실제 수령액은 달라질 수 있습니다.',
+          '만기 일시 지급, 매월 초 납입을 가정한 계산입니다.'
+        ],
+        dateLabel: (SHARE ? SHARE.koToday() : '')
+      };
+    } else {
+      lastSummary = '';
+      lastCard = null;
+    }
+
+    if (SHARE) SHARE.syncReco();
   }
 
   function init() {
@@ -319,6 +426,28 @@
     form.addEventListener('input', render);
     form.addEventListener('change', render);
     UI.bindChips(form, render);
+
+    if (SHARE) {
+      SHARE.init({
+        page: 'savings.html',
+        context: contextParams,
+        apply: applyParams,
+        summary: function () { return lastSummary; },
+        card: function () { return lastCard; },
+        values: recoValues,
+        filename: function () { return 'moneylab-savings-' + SHARE.stamp() + '.png'; },
+        ids: {
+          png: 'result-save-png',
+          share: 'result-share-link',
+          copy: 'result-copy-text',
+          status: 'result-status',
+          url: 'result-share-url',
+          preview: 'result-card-preview',
+          img: 'result-card-img',
+          reco: 'reco-list'
+        }
+      });
+    }
 
     render();
   }

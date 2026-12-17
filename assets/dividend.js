@@ -33,6 +33,125 @@
     return v ? v : fallback;
   }
 
+  var SHARE = (typeof MoneyShare !== 'undefined') ? MoneyShare : null;
+  var lastSummary = '';
+  var lastCard = null;
+  var lastForwardMine = null;
+
+  /* ---------- 공유 링크에 담을 현재 조건 ---------- */
+  function contextParams() {
+    return {
+      mode: readMode(),
+      account: readAccount(),
+      amount: val('principal'),
+      monthly: val('monthly'),
+      rate: val('yield-rate'),
+      growth: val('growth-rate'),
+      years: val('years'),
+      target: val('rev-target'),
+      revRate: val('rev-yield-rate'),
+      revTax: selVal('rev-tax', 'general'),
+      period: readPeriod(),
+      price: val('stock-price'),
+      shares: val('stock-shares'),
+      dps: val('dps'),
+      pay: selVal('pay-count', '4'),
+      market: selVal('yield-market', 'domestic'),
+      now: val('stock-current-price'),
+      record: $('record-date') ? String($('record-date').value || '') : '',
+      exdateMarket: selVal('exdate-market', 'kr')
+    };
+  }
+
+  /* ---------- 공유 링크로 들어온 조건 복원 ---------- */
+  function applyParams(q) {
+    var applied = false;
+
+    if (q.mode && MODE_IDS[q.mode]) {
+      var modeRadio = $(MODE_IDS[q.mode]);
+      if (modeRadio) modeRadio.checked = true;
+      applied = true;
+    }
+    if (q.account && ACCOUNT_IDS[q.account]) {
+      var accRadio = $(ACCOUNT_IDS[q.account]);
+      if (accRadio) accRadio.checked = true;
+      applied = true;
+    }
+
+    var money = {
+      amount: 'principal',
+      monthly: 'monthly',
+      years: 'years',
+      target: 'rev-target',
+      price: 'stock-price',
+      shares: 'stock-shares',
+      dps: 'dps',
+      now: 'stock-current-price'
+    };
+    for (var key in money) {
+      if (!Object.prototype.hasOwnProperty.call(money, key)) continue;
+      if (q[key] == null || q[key] === '') continue;
+      var el = $(money[key]);
+      if (!el) continue;
+      var n = UI.parse(q[key]);
+      if (n < 0) continue;
+      el.value = UI.won(n);
+      applied = true;
+    }
+
+    var decimals = { rate: 'yield-rate', growth: 'growth-rate', revRate: 'rev-yield-rate' };
+    for (var d in decimals) {
+      if (!Object.prototype.hasOwnProperty.call(decimals, d)) continue;
+      if (q[d] == null || q[d] === '') continue;
+      var elD = $(decimals[d]);
+      if (!elD) continue;
+      elD.value = String(UI.parse(q[d]));
+      applied = true;
+    }
+
+    var selects = { revTax: 'rev-tax', pay: 'pay-count', market: 'yield-market', exdateMarket: 'exdate-market' };
+    for (var sk in selects) {
+      if (!Object.prototype.hasOwnProperty.call(selects, sk)) continue;
+      if (q[sk] == null || q[sk] === '') continue;
+      var elS = $(selects[sk]);
+      if (!elS) continue;
+      elS.value = String(q[sk]);
+      applied = true;
+    }
+
+    if (q.period === 'year' || q.period === 'month') {
+      var periodRadio = $(q.period === 'year' ? 'rev-period-year' : 'rev-period-month');
+      if (periodRadio) periodRadio.checked = true;
+      applied = true;
+    }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(String(q.record || '')) && $('record-date')) {
+      $('record-date').value = String(q.record);
+      applied = true;
+    }
+    return applied;
+  }
+
+  /* ---------- 교차 추천에 넘길 값 ---------- */
+  function recoValues() {
+    var out = {};
+    if (readMode() === 'reverse' && lastRevPlan) {
+      out.amount = lastRevPlan.principalRounded;
+      out.target = lastRevPlan.targetMonthlyNet;
+    } else if (lastForwardMine) {
+      out.amount = lastForwardMine.invested;
+      out.target = lastForwardMine.monthlyNetLast;
+    }
+    if (!out.amount) {
+      var p = val('principal');
+      if (p > 0) out.amount = p;
+    }
+    if (!out.target) {
+      var t = val('rev-target');
+      if (t > 0) out.target = t;
+    }
+    return out;
+  }
+
   function readAccount() {
     if (checked(ACCOUNT_IDS.isa400)) return 'isa400';
     if (checked(ACCOUNT_IDS.isa200)) return 'isa200';
@@ -348,20 +467,51 @@
     UI.text('div-summary', summary);
 
     renderWarnings(buildWarnings(input.account, input));
+
+    /* 결과 요약 텍스트·이미지 카드 */
+    lastForwardMine = mine;
+    if (mine.years > 0) {
+      var cond = '원금 ' + UI.won(input.principal) + '원 + 월 ' + UI.won(input.monthly) + '원 · 연 배당률 ' + UI.pct(input.annualYieldPct, 2) +
+        ' · 성장 ' + UI.pct(input.growthPct, 2) + ' · ' + input.years + '년 · ' + Calc.ACCOUNTS[input.account].label +
+        (input.drip ? ' · 배당 재투자' : '');
+      lastSummary =
+        '[머니랩 배당금 계산기]\n' +
+        '조건: ' + cond + '\n' +
+        '· 세후 월배당(마지막 해): ' + UI.won(mine.monthlyNetLast) + '원\n' +
+        '· 세후 연배당: ' + UI.won(mine.yearlyNetLast) + '원\n' +
+        '· 세전 연배당: ' + UI.won(mine.yearlyGrossLast) + '원\n' +
+        '· 총 투입 원금: ' + UI.won(mine.invested) + '원\n' +
+        '· 세금 합계: ' + UI.won(mine.taxTotal) + '원\n' +
+        '· 원금 + 세후 배당: ' + UI.won(mine.finalValue) + '원';
+      lastCard = {
+        title: '배당금 계산',
+        subtitle: cond,
+        headline: {
+          label: '세후 월배당 (마지막 해)',
+          value: UI.won(mine.monthlyNetLast) + '원',
+          sub: '세후 연배당 ' + UI.won(mine.yearlyNetLast) + '원 · 세전 월배당 ' + UI.won(mine.monthlyGrossLast) + '원'
+        },
+        rows: [
+          { label: '총 투입 원금', value: UI.won(mine.invested) + '원' },
+          { label: '총 배당금 (세전)', value: UI.won(mine.dividendGross) + '원' },
+          { label: '세금 합계', value: UI.won(mine.taxTotal) + '원' },
+          { label: '세후 배당 합계', value: UI.won(mine.dividendNet) + '원' },
+          { label: '원금 + 세후 배당', value: UI.won(mine.finalValue) + '원' }
+        ],
+        notes: [
+          '배당률과 배당 성장률이 그대로 유지되고 ' + (input.drip ? '배당을 재투자한다' : '배당을 재투자하지 않는다') + '는 가정입니다.',
+          'ISA·미국 직투는 과세 구조가 달라 실제 수령액이 다를 수 있습니다.'
+        ],
+        dateLabel: (SHARE ? SHARE.koToday() : '')
+      };
+    } else {
+      lastSummary = '';
+      lastCard = null;
+    }
   }
 
   /* ---------- 역산(목표 배당금) ---------- */
   var lastRevPlan = null;
-
-  function clearRevCardPreview() {
-    var status = $('rev-save-status');
-    if (status) {
-      status.hidden = true;
-      status.textContent = '';
-    }
-    var box = $('rev-card-preview');
-    if (box) box.hidden = true;
-  }
 
   function renderReverse() {
     var period = readPeriod();
@@ -409,7 +559,8 @@
       paintBar('rev-th-comp-fill', 0, 'safe');
       UI.text('rev-th-comp-note', '');
       UI.text('rev-th-foot', '');
-      clearRevCardPreview();
+      lastSummary = '';
+      lastCard = null;
       return;
     }
 
@@ -420,7 +571,6 @@
       taxType: taxType
     });
     lastRevPlan = plan;
-    clearRevCardPreview();
 
     // 과세 방식별(계좌별) 필요한 원금 비교
     var monthlyNet = plan.targetMonthlyNet;
@@ -492,73 +642,41 @@
       monthly: 0,
       years: 0
     }));
-  }
 
-  /* ---------- 결과 이미지(PNG) 저장 ---------- */
-  function saveReverseCard() {
-    var status = $('rev-save-status');
-    var plan = lastRevPlan;
-
-    function say(msg, ok) {
-      if (!status) return;
-      status.hidden = false;
-      status.textContent = msg;
-      if (status.style) status.style.color = ok === false ? 'var(--warn)' : '';
-    }
-
-    if (!plan || !plan.feasible) {
-      say('목표 배당금과 예상 배당률을 먼저 입력하세요.', false);
-      return;
-    }
-    if (typeof MoneyCard === 'undefined') {
-      say('이미지 저장 기능을 불러오지 못했습니다. 페이지를 새로고침해 주세요.', false);
-      return;
-    }
-
+    /* 결과 요약 텍스트·이미지 카드 */
     var periodLabel = plan.period === 'year' ? '연 ' : '월 ';
-    var otherLabel = plan.period === 'year'
-      ? '월 ' + UI.won(plan.targetMonthlyNet) + '원'
-      : '연 ' + UI.won(plan.targetYearlyNet) + '원';
-
-    var data = {
-      targetLabel: periodLabel + UI.won(plan.period === 'year' ? plan.targetYearlyNet : plan.targetMonthlyNet) + '원',
-      targetSub: otherLabel + ' · ' + plan.taxTypeLabel,
-      principalLabel: UI.won(plan.principalRounded) + '원',
+    var condRev = '목표 ' + periodLabel + '세후 배당 ' + UI.won(plan.period === 'year' ? plan.targetYearlyNet : plan.targetMonthlyNet) +
+      '원 · 연 배당률 ' + UI.pct(yPct, 2) + ' · ' + plan.taxTypeLabel;
+    lastSummary =
+      '[머니랩 목표 배당금 역산]\n' +
+      '조건: ' + condRev + '\n' +
+      '· 필요한 투자 원금: ' + UI.won(plan.principalRounded) + '원\n' +
+      '· 세전 월배당: ' + UI.won(plan.grossMonthly) + '원\n' +
+      '· 연 세금: ' + UI.won(plan.taxYearly) + '원\n' +
+      '· 세후 월배당: ' + UI.won(plan.targetMonthlyNet) + '원\n' +
+      '· 건보료 기준(1,000만 원) 대비: ' + UI.pct(plan.threshold.health.ratioPct, 1) + '\n' +
+      '· 종합과세 기준(2,000만 원) 대비: ' + UI.pct(plan.threshold.comprehensive.ratioPct, 1);
+    lastCard = {
+      title: '목표 배당금 역산',
+      subtitle: condRev,
+      headline: {
+        label: '필요한 투자 원금',
+        value: UI.won(plan.principalRounded) + '원',
+        sub: '세전 월배당 ' + UI.won(plan.grossMonthly) + '원 · 연 세금 ' + UI.won(plan.taxYearly) + '원'
+      },
       rows: [
-        { label: '예상 배당률', value: UI.pct(val('rev-yield-rate'), 2) },
-        { label: '예상 세전 배당금 (월)', value: UI.won(plan.grossMonthly) + '원' },
-        { label: '연 세금', value: UI.won(plan.taxYearly) + '원' }
+        { label: '목표 세후 월배당', value: UI.won(plan.targetMonthlyNet) + '원' },
+        { label: '세전 월배당', value: UI.won(plan.grossMonthly) + '원' },
+        { label: '연 세금', value: UI.won(plan.taxYearly) + '원' },
+        { label: '건보료 기준(1,000만) 대비', value: UI.pct(plan.threshold.health.ratioPct, 1) },
+        { label: '종합과세 기준(2,000만) 대비', value: UI.pct(plan.threshold.comprehensive.ratioPct, 1) }
       ],
-      healthPct: plan.threshold.health.ratioPct,
-      compPct: plan.threshold.comprehensive.ratioPct,
-      healthNote: plan.threshold.health.exceeded
-        ? '기준을 ' + UI.won(plan.threshold.health.excess) + '원 넘었습니다'
-        : UI.won(plan.threshold.health.remaining) + '원 여유',
-      compNote: plan.threshold.comprehensive.exceeded
-        ? '기준을 ' + UI.won(plan.threshold.comprehensive.excess) + '원 넘었습니다'
-        : UI.won(plan.threshold.comprehensive.remaining) + '원 여유',
-      dateLabel: koToday()
+      notes: [
+        '배당률이 유지되고 배당 성장·재투자가 없다는 가정의 계산입니다.',
+        '목표의 1.2~1.5배 원금을 잡으면 배당 삭감·주가 변동에 대비할 수 있습니다.'
+      ],
+      dateLabel: (SHARE ? SHARE.koToday() : '')
     };
-
-    var stamp = todayISO().replace(/-/g, '');
-    var res = MoneyCard.save(data, 'moneylab-target-dividend-' + stamp + '.png');
-    if (!res || !res.ok) {
-      say('이 브라우저에서는 이미지 저장이 막혔습니다. 화면을 캡처해 주세요.', false);
-      return;
-    }
-
-    var img = $('rev-card-img');
-    if (img && res.dataUrl) {
-      img.src = res.dataUrl;
-      var box = $('rev-card-preview');
-      if (box) box.hidden = false;
-    }
-    say('저장했습니다 · ' + res.filename);
-  }
-
-  function koToday() {
-    var d = new Date();
-    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 기준';
   }
 
   /* ---------- 배당률·수익률 ---------- */
@@ -590,6 +708,8 @@
       UI.text('out-total-return', '—');
       UI.text('out-total-return-net', '—');
       UI.text('yield-note', '매수가와 보유 수량을 입력하면 시가배당률과 세후 배당금을 계산합니다.');
+      lastSummary = '';
+      lastCard = null;
       return;
     }
 
@@ -629,6 +749,38 @@
         UI.pct(res.totalReturnPct, 2) + ', 세후 배당 기준은 ' + UI.pct(res.totalReturnNetPct, 2) + '입니다.'
       : ' 현재가를 넣으면 주가 차익까지 더한 총수익률을 함께 볼 수 있습니다.';
     UI.text('yield-note', note);
+
+    /* 결과 요약 텍스트·이미지 카드 */
+    var condYield = '매수가 ' + UI.won(res.price) + '원 × ' + res.shares + '주 · 1주당 연 배당 ' + UI.won(res.annualDps) + '원 · ' + res.marketLabel;
+    lastSummary =
+      '[머니랩 배당률·수익률 계산기]\n' +
+      '조건: ' + condYield + '\n' +
+      '· 시가배당률(세전): ' + UI.pct(res.yieldPct, 2) + '\n' +
+      '· 세후 배당수익률: ' + UI.pct(res.netYieldPct, 2) + '\n' +
+      '· 세전 배당금(연): ' + UI.won(res.grossDividend) + '원\n' +
+      '· 배당소득세: ' + UI.won(res.tax) + '원\n' +
+      '· 세후 실수령 배당금: ' + UI.won(res.netDividend) + '원';
+    lastCard = {
+      title: '배당률·수익률',
+      subtitle: condYield,
+      headline: {
+        label: '시가배당률 (세전)',
+        value: UI.pct(res.yieldPct, 2),
+        sub: '세후 ' + UI.pct(res.netYieldPct, 2) + ' · 세후 배당 ' + UI.won(res.netDividend) + '원'
+      },
+      rows: [
+        { label: '1주당 연간 배당금', value: UI.won(res.annualDps) + '원' },
+        { label: '매수 금액', value: UI.won(res.buyAmount) + '원' },
+        { label: '세전 배당금 (연)', value: UI.won(res.grossDividend) + '원' },
+        { label: '배당소득세', value: UI.won(res.tax) + '원' },
+        { label: '세후 실수령 배당금', value: UI.won(res.netDividend) + '원' }
+      ],
+      notes: [
+        res.marketLabel + ' 기준 ' + UI.pct(res.taxRatePct, 1) + ' 원천징수로 계산했습니다.',
+        '주가 차익은 반영하지 않은 배당만의 수익률입니다.'
+      ],
+      dateLabel: (SHARE ? SHARE.koToday() : '')
+    };
   }
 
   /* ---------- 배당락일·마지막 매수일 ---------- */
@@ -651,6 +803,8 @@
       UI.text('out-days-left', '—');
       UI.text('exdate-note', '배당기준일을 정확한 날짜로 입력하세요. 배당공고의 기준일을 그대로 넣으면 됩니다.');
       UI.text('exdate-caution', '주말만 건너뜁니다. 공휴일·휴장일이 끼면 실제 마감일은 하루 더 앞당겨질 수 있습니다.');
+      lastSummary = '';
+      lastCard = null;
       return;
     }
 
@@ -690,6 +844,36 @@
     UI.text('exdate-note', note);
 
     UI.text('exdate-caution', '주말만 건너뛰었습니다. 공휴일·휴장일이 끼면 실제 마감일이 하루 더 앞당겨질 수 있으니, 주문 전 증권사 휴장일 안내와 배당공고를 함께 확인하세요.');
+
+    /* 결과 요약 텍스트·이미지 카드 */
+    var condDate = '배당기준일 ' + koDate(res.recordDate) + ' · ' + res.marketLabel;
+    lastSummary =
+      '[머니랩 배당락일·마지막 매수일]\n' +
+      '조건: ' + condDate + '\n' +
+      '· 마지막 매수 가능일: ' + koDate(res.lastBuyDate, res.lastBuyWeekday) + '\n' +
+      '· 배당락일: ' + koDate(res.exDate, res.exWeekday) + '\n' +
+      '· 결제 주기: ' + res.settlement + '\n' +
+      '· 오늘부터: ' + left;
+    lastCard = {
+      title: '배당락일·마지막 매수일',
+      subtitle: condDate,
+      headline: {
+        label: '마지막 매수 가능일',
+        value: koDate(res.lastBuyDate, res.lastBuyWeekday),
+        sub: '배당락일 ' + koDate(res.exDate, res.exWeekday) + ' · ' + left
+      },
+      rows: [
+        { label: '배당기준일', value: koDate(res.recordDate, res.recordWeekday) },
+        { label: '배당락일', value: koDate(res.exDate, res.exWeekday) },
+        { label: '결제 주기', value: res.settlement },
+        { label: '오늘부터 마지막 매수일', value: left }
+      ],
+      notes: [
+        '주말만 건너뛰었습니다. 공휴일·휴장일이 끼면 실제 마감일이 하루 더 앞당겨질 수 있습니다.',
+        '주문 전 증권사 휴장일 안내와 배당공고를 함께 확인하세요.'
+      ],
+      dateLabel: (SHARE ? SHARE.koToday() : '')
+    };
   }
 
   function render() {
@@ -713,6 +897,8 @@
     else if (mode === 'yield') renderYield();
     else if (mode === 'exdate') renderExDate();
     else renderForward();
+
+    if (SHARE) SHARE.syncReco();
   }
 
   function init() {
@@ -748,8 +934,27 @@
       if (el) el.addEventListener('change', render);
     });
 
-    var saveBtn = $('rev-save-png');
-    if (saveBtn) saveBtn.addEventListener('click', saveReverseCard);
+    if (SHARE) {
+      SHARE.init({
+        page: 'dividend.html',
+        context: contextParams,
+        apply: applyParams,
+        summary: function () { return lastSummary; },
+        card: function () { return lastCard; },
+        values: recoValues,
+        filename: function () { return 'moneylab-dividend-' + SHARE.stamp() + '.png'; },
+        ids: {
+          png: 'result-save-png',
+          share: 'result-share-link',
+          copy: 'result-copy-text',
+          status: 'result-status',
+          url: 'result-share-url',
+          preview: 'result-card-preview',
+          img: 'result-card-img',
+          reco: 'reco-list'
+        }
+      });
+    }
 
     render();
   }

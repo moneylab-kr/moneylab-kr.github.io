@@ -9,6 +9,11 @@
 
   var $ = function (id) { return document.getElementById(id); };
 
+  var SHARE = (typeof MoneyShare !== 'undefined') ? MoneyShare : null;
+  var lastSummary = '';
+  var lastCard = null;
+  var lastRes = null;
+
   function val(id) { return UI.parse($(id) ? $(id).value : ''); }
   function selVal(id, fallback) {
     var el = $(id);
@@ -22,6 +27,61 @@
   }
 
   function fmtWon(n) { return UI.won(n) + '원'; }
+
+  /* ---------- 공유 링크 ---------- */
+  function contextParams() {
+    return {
+      mode: readMode(),
+      amount: val('sal-amount'),
+      nontax: val('sal-nontax'),
+      dependents: selVal('sal-dependents', '1'),
+      children: selVal('sal-children', '0')
+    };
+  }
+
+  function applyParams(q) {
+    var applied = false;
+    var mode = q.mode === 'monthly' ? 'monthly' : (q.mode === 'annual' ? 'annual' : '');
+    var amount = UI.parse(q.amount);
+    if (mode) {
+      var radio = $(mode === 'monthly' ? 'sal-mode-monthly' : 'sal-mode-annual');
+      if (radio) radio.checked = true;
+      activeMode = mode;
+      if (amount > 0) lastAmount[mode] = amount;
+      applied = true;
+    }
+    if (q.amount != null && amount > 0 && $('sal-amount')) {
+      $('sal-amount').value = UI.won(amount);
+      lastAmount[readMode()] = amount;
+      applied = true;
+    }
+    var nontax = UI.parse(q.nontax);
+    if (q.nontax != null && nontax >= 0 && $('sal-nontax')) {
+      $('sal-nontax').value = UI.won(nontax);
+      applied = true;
+    }
+    if (q.dependents && $('sal-dependents')) {
+      $('sal-dependents').value = String(q.dependents);
+      applied = true;
+    }
+    if (q.children && $('sal-children')) {
+      $('sal-children').value = String(q.children);
+      applied = true;
+    }
+    return applied;
+  }
+
+  /* ---------- 교차 추천에 넘길 값 ---------- */
+  function recoValues() {
+    var res = lastRes;
+    if (!res || res.monthlyGross <= 0) return {};
+    var bracket = res.annualGross <= 55000000 ? '5500' : (res.annualGross <= 80000000 ? '8000' : 'over');
+    return {
+      amount: res.netMonthly,
+      wage: res.monthlyGross * 3,
+      salary: bracket
+    };
+  }
 
   function setAmountLabel(mode) {
     var label = $('sal-amount-label');
@@ -145,6 +205,7 @@
     };
 
     var res = Calc.salaryNetPay(input);
+    lastRes = (res && res.monthlyGross > 0) ? res : null;
 
     UI.text('out-sal-net', res.monthlyGross > 0 ? fmtWon(res.netMonthly) : '—');
     UI.text('out-sal-net-sub', res.monthlyGross > 0
@@ -179,6 +240,49 @@
         UI.shortWon(res.netMonthly * 12) + '입니다.';
     }
     UI.text('sal-note', note);
+
+    /* 결과 요약 텍스트·이미지 카드 */
+    if (res.monthlyGross > 0) {
+      var cond = (mode === 'monthly' ? '월급 ' : '연봉 ') + fmtWon(mode === 'monthly' ? res.monthlyGross : res.annualGross) +
+        ' · 비과세 월 ' + fmtWon(res.monthlyNonTaxable) +
+        ' · 부양가족 ' + res.dependents + '명 · 자녀 ' + res.children + '명 (2026년 기준)';
+      var insTax = res.tax.monthlyIncomeTax + res.tax.monthlyLocalTax;
+      lastSummary =
+        '[머니랩 연봉 실수령액 계산기]\n' +
+        '조건: ' + cond + '\n' +
+        '· 월 실수령액: ' + fmtWon(res.netMonthly) + '\n' +
+        '· 연 실수령액: ' + fmtWon(res.netMonthly * 12) + '\n' +
+        '· 월 공제 합계: ' + fmtWon(res.totalDeductionMonthly) + '\n' +
+        '· 4대 보험(본인): ' + fmtWon(res.insurance.total) + '\n' +
+        '· 소득세·지방소득세: ' + fmtWon(insTax) + '\n' +
+        '· 공제율: ' + UI.pct(res.deductionRatePct, 2);
+      lastCard = {
+        title: '연봉 실수령액',
+        subtitle: cond,
+        headline: {
+          label: '월 실수령액',
+          value: fmtWon(res.netMonthly),
+          sub: '연 ' + fmtWon(res.netMonthly * 12) + ' (세전 월급 ' + fmtWon(res.monthlyGross) + ')'
+        },
+        rows: [
+          { label: '월 공제 합계', value: fmtWon(res.totalDeductionMonthly) },
+          { label: '4대 보험 (본인)', value: fmtWon(res.insurance.total) },
+          { label: '소득세 + 지방소득세', value: fmtWon(insTax) },
+          { label: '공제율', value: UI.pct(res.deductionRatePct, 2) },
+          { label: '연간 실수령액', value: fmtWon(res.netMonthly * 12) }
+        ],
+        notes: [
+          '4대 보험료율과 근로소득 간이세액표 구조로 계산한 참고용 추정치입니다.',
+          '상여·식대 등 비과세 항목과 부양가족 변동에 따라 실제 금액은 달라질 수 있습니다.'
+        ],
+        dateLabel: (SHARE ? SHARE.koToday() : '')
+      };
+    } else {
+      lastSummary = '';
+      lastCard = null;
+    }
+
+    if (SHARE) SHARE.syncReco();
   }
 
   function init() {
@@ -207,6 +311,28 @@
         render();
       });
     });
+
+    if (SHARE) {
+      SHARE.init({
+        page: 'salary.html',
+        context: contextParams,
+        apply: applyParams,
+        summary: function () { return lastSummary; },
+        card: function () { return lastCard; },
+        values: recoValues,
+        filename: function () { return 'moneylab-salary-' + SHARE.stamp() + '.png'; },
+        ids: {
+          png: 'result-save-png',
+          share: 'result-share-link',
+          copy: 'result-copy-text',
+          status: 'result-status',
+          url: 'result-share-url',
+          preview: 'result-card-preview',
+          img: 'result-card-img',
+          reco: 'reco-list'
+        }
+      });
+    }
 
     render();
   }

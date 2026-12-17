@@ -26,7 +26,7 @@
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<link rel="stylesheet" href="assets/style.css?v=13">
+<link rel="stylesheet" href="assets/style.css?v=14">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -533,14 +533,6 @@
                   <p class="threshold__foot" id="rev-th-foot"></p>
                 </div>
 
-                <div class="result-actions">
-                  <button type="button" class="btn" id="rev-save-png">결과 이미지로 저장 (PNG)</button>
-                  <span class="save-status" id="rev-save-status" hidden></span>
-                </div>
-                <figure class="card-preview" id="rev-card-preview" hidden>
-                  <img id="rev-card-img" alt="목표 배당금 역산 결과 요약 카드">
-                  <figcaption>계산 결과를 그대로 담은 요약 카드입니다. 버튼을 다시 누르면 같은 이미지를 새로 저장합니다.</figcaption>
-                </figure>
               </div>
 
               <div class="calc-result" id="result-yield" hidden>
@@ -628,6 +620,24 @@
           </div>
         </div>
 
+        <div class="card result-tools" id="result-tools">
+          <div class="result-tools__head">
+            <h3 id="result-tools-title">결과 저장·공유</h3>
+            <p>지금 계산한 조건을 이미지나 링크로 남겨 두면, 나중에 같은 조건으로 다시 열어 볼 수 있습니다.</p>
+          </div>
+          <div class="result-actions" role="group" aria-label="결과 저장과 공유">
+            <button type="button" class="btn" id="result-save-png">결과 이미지로 저장 (PNG)</button>
+            <button type="button" class="btn btn--ghost" id="result-share-link">조건이 담긴 링크 복사</button>
+            <button type="button" class="btn btn--ghost" id="result-copy-text">결과 요약 복사</button>
+          </div>
+          <p class="save-status" id="result-status" role="status" aria-live="polite" hidden></p>
+          <p class="share-url" id="result-share-url" hidden></p>
+          <figure class="card-preview" id="result-card-preview" hidden>
+            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy">
+            <figcaption>계산 결과를 그대로 담은 요약 카드입니다. 버튼을 다시 누르면 같은 이미지를 새로 저장합니다.</figcaption>
+          </figure>
+        </div>
+
         <div class="card" id="compare-card" style="margin-top:16px">
           <h3 style="margin-bottom:10px">계좌 유형별 비교</h3>
           <div class="table-wrap">
@@ -685,6 +695,35 @@
             </div>
           </details>
         </div>
+      <section class="section" aria-labelledby="reco-h">
+        <div class="card reco" id="reco-list">
+          <div class="reco__head">
+            <h2 id="reco-h">다음에 많이 보는 계산기</h2>
+            <p>지금 입력한 금액을 그대로 넘겨 이어서 계산할 수 있습니다. 카드를 누르면 조건이 채워진 채로 열립니다.</p>
+          </div>
+          <div class="reco-grid">
+            <a class="reco__card" href="savings.html" data-map="type=~deposit,amount=amount">
+              <span class="reco__icon" aria-hidden="true">₩</span>
+              <span class="reco__title">예·적금 이자 계산기</span>
+              <span class="reco__desc">배당에 넣은 투자 원금을 예금에 넣었다면 세후 이자가 얼마인지 같은 금액으로 비교합니다.</span>
+              <span class="reco__more">이어서 계산 →</span>
+            </a>
+            <a class="reco__card" href="freelance.html" data-map="mode=~reverse,target=target">
+              <span class="reco__icon" aria-hidden="true">3.3</span>
+              <span class="reco__title">프리랜서 원천징수 계산기</span>
+              <span class="reco__desc">지금 받는 세후 월배당과 같은 금액을 프리랜서 계약으로 받으려면 세전 얼마를 불러야 하는지 계산합니다.</span>
+              <span class="reco__more">이어서 계산 →</span>
+            </a>
+            <a class="reco__card" href="rent.html" data-map="deposit=amount">
+              <span class="reco__icon" aria-hidden="true">⌂</span>
+              <span class="reco__title">전세 vs 월세 계산기</span>
+              <span class="reco__desc">같은 돈을 전세보증금으로 넣었을 때의 연간 비용과 비교해 보세요.</span>
+              <span class="reco__more">이어서 계산 →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       </section>
 
       <div class="ad-slot ad-slot--banner" aria-label="광고 영역">
@@ -1002,8 +1041,9 @@
 
 <script src="assets/calc-core.js?v=4"></script>
 <script src="assets/ui.js"></script>
-<script src="assets/card.js?v=2"></script>
-<script src="assets/dividend.js?v=6"></script>
+<script src="assets/card.js?v=3"></script>
+<script src="assets/share.js?v=1"></script>
+<script src="assets/dividend.js?v=7"></script>
 <script>
 (function () {
   var box = document.querySelector('.coupang-banner');

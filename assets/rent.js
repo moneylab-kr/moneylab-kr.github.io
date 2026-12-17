@@ -8,6 +8,82 @@
   function val(id) { return UI.parse($(id) ? $(id).value : ''); }
   function checked(id) { var el = $(id); return !!(el && el.checked); }
 
+  var SHARE = (typeof MoneyShare !== 'undefined') ? MoneyShare : null;
+  var lastSummary = '';
+  var lastCard = null;
+  var lastResult = null;
+
+  /* ---------- 공유 링크 ---------- */
+  function contextParams() {
+    return {
+      deposit: val('j-deposit'),
+      loan: val('j-loan'),
+      rate: val('j-rate'),
+      opp: val('opp-rate'),
+      wdeposit: val('w-deposit'),
+      rent: val('w-rent'),
+      maint: val('w-maint'),
+      salary: $('salary') ? $('salary').value : '',
+      credit: checked('use-credit') ? 1 : 0
+    };
+  }
+
+  function applyParams(q) {
+    var applied = false;
+    var money = {
+      deposit: 'j-deposit',
+      loan: 'j-loan',
+      wdeposit: 'w-deposit',
+      rent: 'w-rent'
+    };
+    for (var key in money) {
+      if (!Object.prototype.hasOwnProperty.call(money, key)) continue;
+      if (q[key] == null) continue;
+      var el = $(money[key]);
+      if (!el) continue;
+      var n = UI.parse(q[key]);
+      if (n < 0) continue;
+      el.value = UI.won(n);
+      applied = true;
+    }
+    var decimals = { rate: 'j-rate', opp: 'opp-rate' };
+    for (var d in decimals) {
+      if (!Object.prototype.hasOwnProperty.call(decimals, d)) continue;
+      if (q[d] == null) continue;
+      var elD = $(decimals[d]);
+      if (!elD) continue;
+      var v = UI.parse(q[d]);
+      if (v < 0) continue;
+      elD.value = String(v);
+      applied = true;
+    }
+    var maint = q.maint != null ? UI.parse(q.maint) : null;
+    if (maint !== null && $('w-maint')) {
+      $('w-maint').value = (maint < 0 ? '-' : '') + UI.won(Math.abs(maint));
+      applied = true;
+    }
+    if (q.salary && $('salary')) {
+      $('salary').value = String(q.salary);
+      applied = true;
+    }
+    if (q.credit != null && $('use-credit')) {
+      $('use-credit').checked = String(q.credit) === '1' || String(q.credit) === 'true';
+      applied = true;
+    }
+    return applied;
+  }
+
+  function recoValues() {
+    var out = {};
+    var loan = val('j-loan');
+    var rent = val('w-rent');
+    var rate = val('j-rate');
+    if (loan > 0) out.loan = loan;
+    if (rent > 0) out.rent = rent;
+    if (rate > 0) out.rate = rate;
+    return out;
+  }
+
   function render() {
     var input = {
       jeonseDeposit: val('j-deposit'),
@@ -24,6 +100,7 @@
     var r = Calc.compareRent(input);
     var j = r.jeonse;
     var w = r.monthly;
+    lastResult = r;
 
     /* 판정 */
     if (r.winner === 'monthly') {
@@ -114,6 +191,42 @@
     }
     summary += '관리비 차이는 월세 쪽 관리비에서 전세 쪽 관리비를 뺀 금액으로 넣었습니다.';
     UI.text('rent-summary', summary);
+
+    /* 결과 요약 텍스트·이미지 카드 */
+    var winnerText = r.winner === 'monthly' ? '월세가 유리' : (r.winner === 'jeonse' ? '전세가 유리' : '비슷함');
+    var cond = '전세 보증금 ' + UI.won(input.jeonseDeposit) + '원(대출 ' + UI.won(input.jeonseLoan) + '원 · 연 ' + UI.pct(input.jeonseRatePct, 2) + ')' +
+      ' vs 월세 보증금 ' + UI.won(input.monthlyDeposit) + '원 · 월 ' + UI.won(input.monthlyRent) + '원';
+    lastSummary =
+      '[머니랩 전세 vs 월세 계산기]\n' +
+      '조건: ' + cond + '\n' +
+      '· 판정: ' + winnerText + (r.winner === 'tie' ? '' : ' (연 ' + UI.won(r.winnerAmountYear) + '원 차이)') + '\n' +
+      '· 전세 월 비용: ' + UI.won(j.totalMonth) + '원 (연 ' + UI.won(j.totalYear) + '원)\n' +
+      '· 월세 월 비용: ' + UI.won(w.totalMonth) + '원 (연 ' + UI.won(w.totalYear) + '원)\n' +
+      '· 손익분기 전세대출 금리: ' + (r.breakEvenRatePct === null ? '해당 없음' : UI.pct(r.breakEvenRatePct, 2)) + '\n' +
+      '· 월세 세액공제: ' + UI.won(w.credit) + '원';
+    lastCard = {
+      title: '전세 vs 월세',
+      subtitle: cond,
+      headline: {
+        label: '연간 비용 차이',
+        value: (r.winner === 'tie' ? '차이 없음' : UI.won(r.winnerAmountYear) + '원'),
+        sub: winnerText + (r.winner === 'tie' ? '' : ' · 월 ' + UI.won(r.winnerAmountMonth) + '원')
+      },
+      rows: [
+        { label: '전세 월 비용', value: UI.won(j.totalMonth) + '원' },
+        { label: '월세 월 비용', value: UI.won(w.totalMonth) + '원' },
+        { label: '전세 연 비용', value: UI.won(j.totalYear) + '원' },
+        { label: '월세 연 비용', value: UI.won(w.totalYear) + '원' },
+        { label: '손익분기 금리', value: r.breakEvenRatePct === null ? '—' : UI.pct(r.breakEvenRatePct, 2) }
+      ],
+      notes: [
+        '전세 비용은 대출 이자와 (보증금 − 대출)의 기회비용, 월세 비용은 월세와 기회비용·관리비 차이를 더한 값입니다.',
+        '월세 세액공제는 요건을 갖춘 무주택 세대주 기준으로 반영했습니다.'
+      ],
+      dateLabel: (SHARE ? SHARE.koToday() : '')
+    };
+
+    if (SHARE) SHARE.syncReco();
   }
 
   function init() {
@@ -130,6 +243,28 @@
     form.addEventListener('input', render);
     form.addEventListener('change', render);
     UI.bindChips(form, render);
+
+    if (SHARE) {
+      SHARE.init({
+        page: 'rent.html',
+        context: contextParams,
+        apply: applyParams,
+        summary: function () { return lastSummary; },
+        card: function () { return lastCard; },
+        values: recoValues,
+        filename: function () { return 'moneylab-rent-' + SHARE.stamp() + '.png'; },
+        ids: {
+          png: 'result-save-png',
+          share: 'result-share-link',
+          copy: 'result-copy-text',
+          status: 'result-status',
+          url: 'result-share-url',
+          preview: 'result-card-preview',
+          img: 'result-card-img',
+          reco: 'reco-list'
+        }
+      });
+    }
 
     render();
   }

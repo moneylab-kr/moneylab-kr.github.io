@@ -21,9 +21,11 @@
 | `assets/calc-core.js` | **계산 로직 전부** (DOM 비의존, 브라우저·Node 공용) |
 | `assets/ui.js` | 숫자 포맷·입력 바인딩·SVG 차트 |
 | `assets/dividend.js`, `salary.js`, `freelance.js`, `rent.js`, `severance.js`, `loan.js`, `savings.js` | 각 페이지의 화면 연결 |
-| `assets/card.js` | 계산 결과를 PNG 요약 카드로 그려 저장 |
+| `assets/card.js` | 계산 결과를 PNG 요약 카드로 그려 저장 (7개 계산기 공통 레이아웃) |
+| `assets/share.js` | 조건이 담긴 공유 링크(쿼리스트링) 복원·복사, 결과 요약 텍스트 복사, 교차 추천 링크에 현재 조건 전달 |
 | `tests/calc.test.js` | 계산 로직 단위 테스트 340여 건 |
-| `tests/verify_site.py` | HTTP·HTML·링크·id 바인딩·실행 검증 |
+| `tests/verify_site.py` | HTTP·HTML·링크·id 바인딩·실행·공유 URL 복원·PNG 카드 검증 |
+| `tests/share.test.js` | 공유 링크(직렬화·파싱·교차 추천 매핑)·요약 복사 단위 테스트 |
 | `tests/dom-stub.js` | 검증용 최소 DOM 스텁 |
 
 ---

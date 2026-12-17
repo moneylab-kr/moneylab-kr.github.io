@@ -14,6 +14,73 @@
     interestOnly: '#f0a020'
   };
 
+  var SHARE = (typeof MoneyShare !== 'undefined') ? MoneyShare : null;
+  var lastSummary = '';
+  var lastCard = null;
+  var lastResult = null;
+  var lastPlan = null;
+
+  /* ---------- 공유 링크 ---------- */
+  function contextParams() {
+    return {
+      amount: val('loan-amount'),
+      rate: val('loan-rate'),
+      term: val('loan-term'),
+      unit: termUnit(),
+      method: currentMethod()
+    };
+  }
+
+  function applyParams(q) {
+    var applied = false;
+    var amount = UI.parse(q.amount);
+    if (q.amount != null && amount > 0 && $('loan-amount')) {
+      $('loan-amount').value = UI.won(amount);
+      applied = true;
+    }
+    var rate = UI.parse(q.rate);
+    if (q.rate != null && rate >= 0 && $('loan-rate')) {
+      $('loan-rate').value = String(rate);
+      applied = true;
+    }
+    var unit = (q.unit === 'month' || q.unit === 'year') ? q.unit : '';
+    if (unit) {
+      var unitRadio = $(unit === 'month' ? 'term-month' : 'term-year');
+      if (unitRadio) unitRadio.checked = true;
+      currentUnit = unit;
+      applied = true;
+    }
+    var term = UI.parse(q.term);
+    if (q.term != null && term > 0 && $('loan-term')) {
+      $('loan-term').value = String(term);
+      applied = true;
+    }
+    var methodMap = {
+      equalPayment: 'method-equal-payment',
+      equalPrincipal: 'method-equal-principal',
+      interestOnly: 'method-interest-only'
+    };
+    if (q.method && methodMap[q.method]) {
+      var methodRadio = $(methodMap[q.method]);
+      if (methodRadio) methodRadio.checked = true;
+      applied = true;
+    }
+    return applied;
+  }
+
+  function recoValues() {
+    var out = {};
+    var principal = val('loan-amount');
+    var rate = val('loan-rate');
+    if (principal > 0) out.amount = principal;
+    if (rate > 0) out.rate = rate;
+    if (lastPlan) {
+      var monthly = lastPlan.fixedPayment || lastPlan.firstPayment || 0;
+      if (monthly > 0) out.monthly = Math.round(monthly);
+    }
+    return out;
+  }
+
   /* ---------- 입력 상태 ---------- */
   var currentUnit = 'year';
 
@@ -124,6 +191,8 @@
     var r = Calc.compareLoan(input);
     var key = currentMethod();
     var plan = r.plans[key];
+    lastResult = r;
+    lastPlan = r.valid ? plan : null;
     var pct = function (n, d) { return UI.pct(n, d); };
 
     UI.text('term-unit-label', unit === 'year' ? '년' : '개월');
@@ -262,6 +331,57 @@
     } else {
       UI.text('loan-summary', '모든 결과는 입력값을 바탕으로 한 참고용 추정치입니다. 실제 조건은 금융기관 약정서와 상환계획표를 확인하세요.');
     }
+
+    /* 결과 요약 텍스트·이미지 카드 */
+    if (r.valid) {
+      var heroValue;
+      var heroSub;
+      if (key === 'equalPayment') {
+        heroValue = UI.won(plan.fixedPayment) + '원';
+        heroSub = '매월 같은 금액 · 총 ' + r.months + '회';
+      } else if (key === 'equalPrincipal') {
+        heroValue = UI.won(plan.firstPayment) + '원';
+        heroSub = '첫 달 기준 · 마지막 달 ' + UI.won(plan.lastPayment) + '원';
+      } else {
+        heroValue = UI.won(plan.rows.length ? plan.rows[0].interest : 0) + '원';
+        heroSub = '매월 이자 · 만기에 원금 ' + UI.won(plan.principal) + '원 상환';
+      }
+      var cond = UI.won(r.principal) + '원 · 연 ' + pct(r.ratePct, 2) + ' · ' + r.months + '개월 · ' + plan.methodLabel;
+      lastSummary =
+        '[머니랩 대출 이자 계산기]\n' +
+        '조건: ' + cond + '\n' +
+        '· 월 상환금: ' + heroValue + ' (' + heroSub + ')\n' +
+        '· 총 이자: ' + UI.won(plan.totalInterest) + '원\n' +
+        '· 총 상환액: ' + UI.won(plan.totalPayment) + '원\n' +
+        '· 상환액 중 이자 비중: ' + pct(plan.interestRatioPct, 1) + '\n' +
+        '· 월 평균 상환액: ' + UI.won(plan.avgPayment) + '원';
+      lastCard = {
+        title: '대출 이자·상환 방식',
+        subtitle: cond,
+        headline: {
+          label: plan.methodLabel + ' 월 상환금',
+          value: heroValue,
+          sub: heroSub
+        },
+        rows: [
+          { label: '총 이자', value: UI.won(plan.totalInterest) + '원' },
+          { label: '총 상환액 (원금+이자)', value: UI.won(plan.totalPayment) + '원' },
+          { label: '상환액 중 이자 비중', value: pct(plan.interestRatioPct, 1) },
+          { label: '월 평균 상환액', value: UI.won(plan.avgPayment) + '원' },
+          { label: '만기까지', value: r.months + '개월' }
+        ],
+        notes: [
+          '월 이자 = 남은 원금 × 연이자율 ÷ 12, 원 단위 반올림 후 마지막 회차에서 정리했습니다.',
+          '실제 조건은 금융기관 약정서와 상환계획표를 확인하세요.'
+        ],
+        dateLabel: (SHARE ? SHARE.koToday() : '')
+      };
+    } else {
+      lastSummary = '';
+      lastCard = null;
+    }
+
+    if (SHARE) SHARE.syncReco();
   }
 
   function init() {
@@ -304,6 +424,28 @@
     form.addEventListener('input', render);
     form.addEventListener('change', render);
     UI.bindChips(form, render);
+
+    if (SHARE) {
+      SHARE.init({
+        page: 'loan.html',
+        context: contextParams,
+        apply: applyParams,
+        summary: function () { return lastSummary; },
+        card: function () { return lastCard; },
+        values: recoValues,
+        filename: function () { return 'moneylab-loan-' + SHARE.stamp() + '.png'; },
+        ids: {
+          png: 'result-save-png',
+          share: 'result-share-link',
+          copy: 'result-copy-text',
+          status: 'result-status',
+          url: 'result-share-url',
+          preview: 'result-card-preview',
+          img: 'result-card-img',
+          reco: 'reco-list'
+        }
+      });
+    }
 
     render();
   }
