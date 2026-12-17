@@ -106,7 +106,7 @@ body {
   line-height: 1.72;
   letter-spacing: -0.011em;
   word-break: keep-all;
-  overflow-wrap: break-word;
+  overflow-wrap: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -894,7 +894,6 @@ select {
   color: var(--ink);
   font-variant-numeric: tabular-nums;
   word-break: keep-all;
-  overflow-wrap: break-word;
 }
 
 .hero-number .hn-sub {
@@ -948,11 +947,15 @@ select {
   letter-spacing: -0.02em;
   line-height: 1.35;
   word-break: keep-all;
-  overflow-wrap: break-word;
 }
 
 @media (max-width: 400px) {
   .stat__value { font-size: .95rem; }
+}
+
+/* 아주 좁은 화면에서 히어로 금액이 넘치지 않도록 */
+@media (max-width: 360px) {
+  .hero-number .hn-value { font-size: 1.62rem; }
 }
 
 .stat--accent .stat__value { color: var(--accent-dark); }
@@ -1307,7 +1310,7 @@ details.data-table summary::marker { color: var(--faint); }
 
 .prose .table-wrap { margin: 1.1rem 0; }
 
-.prose a { font-weight: 600; }
+.prose a { font-weight: 600; overflow-wrap: break-word; }
 
 .callout {
   margin: 1.3rem 0;
