@@ -112,6 +112,15 @@ body.page-yearend {
   --focus-ring: 0 0 0 4px rgba(217, 38, 38, .16);
 }
 
+/* 주담대 DSR 한도 — 대출 계열의 딥 인디고 포인트 */
+body.page-dsr {
+  --accent: #1d4ed8;
+  --accent-dark: #1e40af;
+  --accent-soft: #eef4ff;
+  --accent-line: #c7d9fb;
+  --focus-ring: 0 0 0 4px rgba(29, 78, 216, .16);
+}
+
 /* ---------- 기본 요소 ---------- */
 * { box-sizing: border-box; }
 
@@ -274,43 +283,94 @@ hr {
   display: flex;
   align-items: center;
   gap: 2px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
   margin-right: -6px;
 }
-.nav::-webkit-scrollbar { display: none; }
 
-.nav a {
+.nav > a,
+.nav-more__btn {
   flex: none;
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   min-height: 38px;
-  padding: .4rem .7rem;
+  padding: .4rem .72rem;
   border-radius: var(--radius-pill);
   color: var(--ink-2);
-  font-size: .9rem;
+  font-size: .91rem;
   font-weight: 650;
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
   transition: background .15s ease, color .15s ease;
 }
+.nav > a:hover,
+.nav-more__btn:hover { background: var(--bg-soft); color: var(--ink); }
+.nav-more__btn::-webkit-details-marker { display: none; }
+.nav-more { position: relative; }
+.nav-more[open] .nav-more__btn { background: var(--bg-soft); color: var(--ink); }
+.nav-more__caret { width: 12px; height: 12px; transition: transform .15s ease; }
+.nav-more[open] .nav-more__caret { transform: rotate(180deg); }
 
-.nav a:hover { background: var(--bg-soft); color: var(--ink); }
-
-/* 좁은 화면에서는 짧은 라벨로 바꿔 메뉴 11개가 한 줄에 모두 보이게 함 */
-.nav__short { display: none; }
-
-@media (max-width: 1180px) {
-  .nav__full { display: none; }
-  .nav__short { display: inline; }
-}
-
-.nav a[aria-current="page"] {
+.nav > a[aria-current="page"] {
   background: var(--accent-soft);
   color: var(--accent-dark);
   font-weight: 750;
   box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+
+/* '계산기 전체' 드롭다운 패널 */
+.nav-more__panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.nav-more__group { display: grid; align-content: start; gap: 1px; min-width: 0; }
+
+.nav-more__title {
+  margin: 0 0 4px;
+  padding: 0 10px;
+  color: var(--muted);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+
+.nav-more__panel a {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 10px;
+  color: var(--ink-2);
+  font-size: .89rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nav-more__panel a:hover { background: var(--bg-soft); color: var(--ink); }
+.nav-more__panel a[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-weight: 750;
+}
+
+/* 좁은 화면에서는 대표 메뉴를 숨기고 '계산기 전체'만 남김 */
+@media (max-width: 900px) {
+  .nav > a.nav__primary { display: none; }
 }
 
 /* ---------- 레이아웃 ---------- */
@@ -403,7 +463,7 @@ hr {
   .card { padding: 32px 34px; }
 }
 
-.section { margin-top: 36px; }
+.section { margin-top: 44px; }
 .section:first-child { margin-top: 0; }
 
 .section-title {
@@ -411,7 +471,7 @@ hr {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 10px;
-  margin: 0 0 18px;
+  margin: 0 0 20px;
 }
 
 .section-title h2 { flex: none; }
@@ -1063,8 +1123,6 @@ select {
 /* 아주 좁은 화면에서 히어로 금액이 넘치지 않도록 */
 @media (max-width: 360px) {
   .hero-number .hn-value { font-size: 1.62rem; }
-  /* 메뉴 8개가 한 줄에 들어가도록 한 단계 더 줄임 */
-  .nav a { padding: .32rem .26rem; font-size: .745rem; letter-spacing: -0.045em; }
 }
 
 .stat--accent .stat__value { color: var(--accent-dark); }
@@ -1552,17 +1610,17 @@ details.data-table summary::marker { color: var(--faint); }
 }
 
 .tool {
-  --t: #0d9488;
-  --t-dark: #0f766e;
-  --t-soft: #ecfdf5;
-  --t-line: #b9e7df;
+  --t: var(--primary);
+  --t-dark: var(--primary-dark);
+  --t-soft: #f3f6fb;
+  --t-line: #dde5f1;
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  padding: 26px 22px 22px;
+  gap: 8px;
+  padding: 26px 24px 24px;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 16px;
   background: var(--surface);
   box-shadow: var(--shadow-sm);
   text-decoration: none;
@@ -1575,19 +1633,17 @@ details.data-table summary::marker { color: var(--faint); }
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--t) 0%, var(--t) 30%, rgba(255, 255, 255, 0) 100%);
-  opacity: .9;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary) 0%, rgba(37, 99, 235, 0) 100%);
+  opacity: .45;
 }
 
-.tool:nth-child(1) { --t: #0d9488; --t-dark: #0f766e; --t-soft: #ecfdf5; --t-line: #b9e7df; }
-.tool:nth-child(2) { --t: #4f46e5; --t-dark: #4338ca; --t-soft: #eef2ff; --t-line: #cbd5fb; }
-.tool:nth-child(3) { --t: #2563eb; --t-dark: #1d4ed8; --t-soft: #eff6ff; --t-line: #c7d9fb; }
-.tool:nth-child(4) { --t: #d97706; --t-dark: #b45309; --t-soft: #fffbeb; --t-line: #f5d9a8; }
-.tool:nth-child(5) { --t: #0f766e; --t-dark: #115e59; --t-soft: #f0fdfa; --t-line: #b9e7df; }
-.tool:nth-child(6) { --t: #7c3aed; --t-dark: #6d28d9; --t-soft: #f5f3ff; --t-line: #ddd6fe; }
-.tool:nth-child(7) { --t: #0d9488; --t-dark: #0f766e; --t-soft: #f0fdfa; --t-line: #b9e7df; }
-.tool:nth-child(8) { --t: #4f46e5; --t-dark: #4338ca; --t-soft: #eef2ff; --t-line: #cbd5fb; }
+.tool:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
+  color: inherit;
+}
 
 /* 홈 화면 상황별 빠른 필터 */
 .filter {
@@ -1646,33 +1702,26 @@ details.data-table summary::marker { color: var(--faint); }
   .filter__chip { font-size: .83rem; padding: .4rem .8rem; }
 }
 
-.tool:hover {
-  transform: translateY(-3px);
-  border-color: var(--t-line);
-  box-shadow: var(--shadow-md);
-  color: inherit;
-}
-
 .tool__icon {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
   background: var(--t-soft);
   color: var(--t-dark);
-  font-size: 1.02rem;
-  font-weight: 800;
+  font-size: .92rem;
+  font-weight: 750;
   box-shadow: inset 0 0 0 1px var(--t-line);
 }
 
-.tool h3 { margin: 4px 0 0; font-size: 1.06rem; letter-spacing: -0.03em; }
+.tool h3 { margin: 4px 0 0; font-size: 1.04rem; letter-spacing: -0.03em; }
 
 .tool p {
   margin: 0;
-  font-size: .88rem;
+  font-size: .87rem;
   color: var(--muted);
-  line-height: 1.68;
+  line-height: 1.7;
 }
 
 .tool__tags {
@@ -1686,10 +1735,11 @@ details.data-table summary::marker { color: var(--faint); }
 .tag {
   padding: .2rem .55rem;
   border-radius: var(--radius-pill);
-  background: var(--t-soft);
-  color: var(--t-dark);
-  font-size: .73rem;
-  font-weight: 700;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: .72rem;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 
@@ -1981,12 +2031,22 @@ details.data-table summary::marker { color: var(--faint); }
   .hero { padding: 8px 0 26px; }
   .card { border-radius: 16px; }
   .calc-result { border-radius: 14px; }
-  .header-inner { flex-wrap: wrap; padding: 8px 0 6px; gap: 2px; min-height: 0; }
+  .header-inner { min-height: 54px; padding: 0; gap: 10px; }
   .brand__mark { width: 30px; height: 30px; border-radius: 9px; font-size: .95rem; }
   .brand__text { font-size: 1rem; }
-  .nav { width: 100%; justify-content: space-between; gap: 0; margin: 0; }
-  .nav a { min-height: 36px; padding: .26rem .26rem; font-size: .75rem; letter-spacing: -0.05em; }
-  [id] { scroll-margin-top: 122px; }
+  .nav { margin-right: -4px; }
+  .nav-more__btn { min-height: 36px; padding: .32rem .55rem; font-size: .84rem; }
+  .nav-more__panel {
+    top: calc(100% + 8px);
+    right: -4px;
+    width: min(340px, calc(100vw - 24px));
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 14px 12px;
+    border-radius: 16px;
+  }
+  .nav-more__panel a { padding: 7px 8px; font-size: .85rem; }
+  [id] { scroll-margin-top: 76px; }
   /* 좁은 화면에서 표가 덜 잘리도록 셀 여백·글자 크기 조정 */
   th, td { padding: 9px 10px; }
   table { font-size: .84rem; }
@@ -2530,3 +2590,80 @@ html.xmas-season .xmas-ribbon__santa {
   body { background: #fff; }
   .card, .calc-result { box-shadow: none; break-inside: avoid; }
 }
+
+/* =========================================================
+   주담대 DSR 한도 계산기 (dsr.html)
+   ========================================================= */
+.dsr-gauge { margin-top: 18px; }
+.dsr-gauge__track {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: #eaeff6;
+}
+.dsr-gauge__bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 0;
+  transition: width .2s ease;
+}
+.dsr-gauge__bar--existing {
+  left: 0;
+  border-radius: 999px 0 0 999px;
+  background: #aab7c8;
+}
+.dsr-gauge__bar--new {
+  border-radius: 0 999px 999px 0;
+  background: var(--accent);
+}
+.dsr-gauge__limit {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+.dsr-gauge__limit span {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translate(-50%, -3px);
+  font-size: .7rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.dsr-gauge__axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 7px;
+  font-size: .72rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.dsr-gauge__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .82rem;
+  color: var(--ink-2);
+}
+.dsr-gauge__legend li { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+.dsr-gauge__legend b { font-weight: 750; color: var(--ink); font-variant-numeric: tabular-nums; }
+.dsr-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+.dsr-dot--existing { background: #aab7c8; }
+.dsr-dot--new { background: var(--accent); }
+
+.dsr-compare td:last-child,
+.dsr-compare th:last-child { text-align: right; }
+.dsr-compare tr.is-current td { background: var(--accent-soft); font-weight: 700; }
+.dsr-compare .diff-up { color: var(--good); font-weight: 700; }
+.dsr-compare .diff-down { color: var(--warn); font-weight: 700; }
+
+.dsr-rules td:first-child { white-space: nowrap; font-weight: 650; color: var(--ink); }
+

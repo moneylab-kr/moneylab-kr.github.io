@@ -2606,6 +2606,280 @@
     };
   }
 
+  /* =========================================================
+     11) 주담대 DSR·스트레스 DSR 한도
+     ---------------------------------------------------------
+     · DSR(총부채원리금상환비율) = (기존 대출 연 원리금 + 신규 주담대 연 원리금) ÷ 연소득
+       규제 한도: 은행권 40% · 2금융권(상호·저축·여전·보험) 50%
+       차주단위 DSR은 총대출액이 1억 원을 초과할 때 적용
+     · 스트레스 DSR — 금융위원회 「3단계 스트레스 DSR」 행정지도
+       (2026년 하반기: 2026.7.1 ~ 2026.12.31 기준)
+         - 수도권·규제지역 주담대: 스트레스 금리 3.0%p
+         - 그 밖의 주담대(지방 비규제지역): 산출 스트레스 금리 1.5% × 50% = 0.75%p
+         - 금리 유형별 반영 비율
+             변동형  100%
+             혼합형  고정기간 5년 미만 100 / 30% 미만 80 / 30~50% 60 / 50~70% 40 / 70% 이상 0
+             주기형  고정기간 5년 미만 100 / 30% 미만 40 / 30~50% 30 / 50~70% 20 / 70% 이상 0
+           (지방 비규제지역은 2단계 비율: 혼합형 60·40·20, 주기형 30·20·10)
+         - 고정기간·금리변동주기 비중은 만기 대비 
+         - 스트레스 금리는 한도 심사에만 쓰고 실제 이자에는 붙지 않음
+     · 연간 원리금(은행업감독업무시행세칙 별표18 기준)
+         - 원리금균등: 매월 상환액 × 12
+         - 원금균등: 첫 12개월 실제 상환액 합계 = P × (12/n + i × (12 − 66/n))
+     · 최대 한도: 스트레스 금리로 계산한 연 원리금이
+       (연소득 × DSR 한도 − 기존 대출 연 원리금)에 닿는 원금
+     ========================================================= */
+  var DSR_REGIONS = {
+    capital: { key: 'capital', label: '수도권·규제지역', stage: 3 },
+    local: { key: 'local', label: '지방(비규제지역)', stage: 2 }
+  };
+
+  var DSR_RATE_TYPES = {
+    variable: { key: 'variable', label: '변동금리' },
+    mixed: { key: 'mixed', label: '혼합형' },
+    periodic: { key: 'periodic', label: '주기형' }
+  };
+
+  var DSR_METHODS = {
+    equalPayment: { key: 'equalPayment', label: '원리금균등' },
+    equalPrincipal: { key: 'equalPrincipal', label: '원금균등' }
+  };
+
+  var DSR_SECTORS = {
+    bank: { key: 'bank', label: '은행권', limitPct: 40 },
+    nonBank: { key: 'nonBank', label: '2금융권', limitPct: 50 }
+  };
+
+  var DSR_LIMITS = {
+    maxIncome: 10000000000,      // 100억 원
+    maxRatePct: 30,
+    minTermYears: 1,
+    maxTermYears: 50,
+    defaultTermYears: 30,
+    fixedYearOptions: [5, 10, 15, 20, 30],
+    rateDeltas: [-1.0, -0.5, 0, 0.5, 1.0]
+  };
+
+  /* 2026년 하반기(2026.7.1~12.31) 금융위원회 행정지도 기준 */
+  var DSR_STRESS = {
+    asOf: '2026년 하반기 (2026.7.1~12.31 시행)',
+    capitalBasePct: 3.0,
+    localBasePct: 1.5,
+    localFactor: 0.5,
+    ratios: {
+      capital: {
+        mixed: { lt5: 1.0, lt30: 0.8, mid: 0.6, high: 0.4, over: 0 },
+        periodic: { lt5: 1.0, lt30: 0.4, mid: 0.3, high: 0.2, over: 0 }
+      },
+      local: {
+        mixed: { lt5: 1.0, lt30: 0.6, mid: 0.4, high: 0.2, over: 0 },
+        periodic: { lt5: 1.0, lt30: 0.3, mid: 0.2, high: 0.1, over: 0 }
+      }
+    }
+  };
+
+  function roundPct(v) {
+    return Math.round((Number(v) || 0) * 1000) / 1000;
+  }
+
+  /**
+   * 스트레스 금리 가산폭
+   * @param {String} region    'capital' | 'local'
+   * @param {String} rateType  'variable' | 'mixed' | 'periodic'
+   * @param {Number} termMonths  대출 만기(개월)
+   * @param {Number} fixedMonths 고정금리 기간 또는 금리변동주기(개월)
+   */
+  function dsrStressOf(region, rateType, termMonths, fixedMonths) {
+    var reg = region === 'local' ? 'local' : 'capital';
+    var type = (rateType === 'mixed' || rateType === 'periodic') ? rateType : 'variable';
+    var months = Math.round(nonNeg(termMonths)) || DSR_LIMITS.defaultTermYears * 12;
+    var fixed = Math.round(nonNeg(fixedMonths)) || 60;
+    var base = reg === 'local'
+      ? DSR_STRESS.localBasePct * DSR_STRESS.localFactor
+      : DSR_STRESS.capitalBasePct;
+    var ratio = 1;
+    var band = 'variable';
+    if (type !== 'variable') {
+      var table = DSR_STRESS.ratios[reg][type];
+      if (fixed < 60) {
+        ratio = table.lt5;
+        band = 'lt5';
+      } else {
+        var share = fixed / months;
+        if (share >= 0.7) { ratio = table.over; band = 'over'; }
+        else if (share >= 0.5) { ratio = table.high; band = 'high'; }
+        else if (share >= 0.3) { ratio = table.mid; band = 'mid'; }
+        else { ratio = table.lt30; band = 'lt30'; }
+      }
+    }
+    return {
+      region: reg,
+      rateType: type,
+      termMonths: months,
+      fixedMonths: fixed,
+      fixedSharePct: fixed / months * 100,
+      stage: reg === 'local' ? 2 : 3,
+      basePct: base,
+      ratio: ratio,
+      ratioPct: ratio * 100,
+      addPct: roundPct(base * ratio),
+      band: band
+    };
+  }
+
+  /**
+   * 신규 주담대의 연간 원리금 상환액 (DSR 산정 기준)
+   *  - 원리금균등: 매월 상환액 × 12
+   *  - 원금균등  : 첫 12개월 실제 상환액 합계 = P × (12/n + i × (12 − 66/n))
+   */
+  function dsrAnnualPayment(principal, ratePct, months, method) {
+    var p = nonNeg(principal);
+    if (p <= 0) return 0;
+    var n = Math.max(12, Math.round(nonNeg(months)));
+    var rate = Math.max(0, toNum(ratePct, 0));
+    var i = rate / 12 / 100;
+    if (method === 'equalPrincipal') {
+      return p * (12 / n + i * (12 - 66 / n));
+    }
+    if (i <= 0) return p * 12 / n;
+    var monthly = p * i / (1 - Math.pow(1 + i, -n));
+    return monthly * 12;
+  }
+
+  /** 연간 원리금 예산으로 빌릴 수 있는 최대 원금 (위 공식의 역산) */
+  function dsrMaxPrincipal(annualBudget, ratePct, months, method) {
+    var budget = nonNeg(annualBudget);
+    if (budget <= 0) return 0;
+    var n = Math.max(12, Math.round(nonNeg(months)));
+    var rate = Math.max(0, toNum(ratePct, 0));
+    var i = rate / 12 / 100;
+    if (method === 'equalPrincipal') {
+      var factor = 12 / n + i * (12 - 66 / n);
+      return factor > 0 ? budget / factor : 0;
+    }
+    if (i <= 0) return budget * n / 12;
+    return budget * (1 - Math.pow(1 + i, -n)) / (12 * i);
+  }
+
+  /**
+   * 주담대 DSR·스트레스 DSR 한도 계산
+   * @param {Object} input
+   *   income          세전 연봉(연소득, 원)
+   *   existingAnnual  기존 대출의 연 원리금 상환액(원)
+   *   ratePct         주담대 예상 금리(연 %)
+   *   termYears       대출 만기(년) 30·40·50
+   *   method          'equalPayment' | 'equalPrincipal'
+   *   rateType        'variable' | 'mixed' | 'periodic'
+   *   fixedYears      고정금리 기간·금리변동주기(년, 혼합·주기형)
+   *   region          'capital' | 'local'
+   *   sector          'bank' | 'nonBank'
+   */
+  function dsrLimit(input) {
+    input = input || {};
+    var income = won(Math.min(nonNeg(input.income), DSR_LIMITS.maxIncome));
+    var existing = won(Math.min(nonNeg(input.existingAnnual), DSR_LIMITS.maxIncome));
+    var ratePct = Math.max(0, Math.min(toNum(input.ratePct, 0), DSR_LIMITS.maxRatePct));
+    var termYears = Math.round(nonNeg(input.termYears));
+    if (termYears < DSR_LIMITS.minTermYears) termYears = DSR_LIMITS.defaultTermYears;
+    if (termYears > DSR_LIMITS.maxTermYears) termYears = DSR_LIMITS.maxTermYears;
+    var months = termYears * 12;
+    var method = input.method === 'equalPrincipal' ? 'equalPrincipal' : 'equalPayment';
+    var sector = input.sector === 'nonBank' ? 'nonBank' : 'bank';
+    var sectorInfo = DSR_SECTORS[sector];
+    var limitPct = sectorInfo.limitPct;
+    var fixedYears = Math.round(nonNeg(input.fixedYears));
+    if (!fixedYears) fixedYears = 5;
+    if (fixedYears > termYears) fixedYears = termYears;
+
+    var stress = dsrStressOf(input.region, input.rateType, months, fixedYears * 12);
+    var stressRatePct = roundPct(ratePct + stress.addPct);
+
+    var annualCap = income * limitPct / 100;
+    var annualBudget = Math.max(0, annualCap - existing);
+    var maxLoanRaw = income > 0 ? dsrMaxPrincipal(annualBudget, stressRatePct, months, method) : 0;
+    var maxLoan = Math.floor(maxLoanRaw / 10000) * 10000;
+
+    var monthlyActual = 0;
+    if (maxLoan > 0) {
+      var iRate = ratePct / 12 / 100;
+      if (method === 'equalPrincipal') {
+        monthlyActual = maxLoan / months + maxLoan * iRate;
+      } else {
+        monthlyActual = iRate > 0 ? maxLoan * iRate / (1 - Math.pow(1 + iRate, -months)) : maxLoan / months;
+      }
+    }
+    var annualActual = dsrAnnualPayment(maxLoan, ratePct, months, method);
+    var annualStress = dsrAnnualPayment(maxLoan, stressRatePct, months, method);
+    var generalDsrPct = income > 0 ? (existing + annualActual) / income * 100 : 0;
+    var stressDsrPct = income > 0 ? (existing + annualStress) / income * 100 : 0;
+    var existingDsrPct = income > 0 ? existing / income * 100 : 0;
+
+    /* 금리 ±0.5%p·±1.0%p 변동 시 한도 */
+    var comparison = [];
+    for (var k = 0; k < DSR_LIMITS.rateDeltas.length; k++) {
+      var delta = DSR_LIMITS.rateDeltas[k];
+      var r2 = Math.max(0, roundPct(ratePct + delta));
+      var sr2 = roundPct(r2 + stress.addPct);
+      var raw2 = income > 0 ? dsrMaxPrincipal(annualBudget, sr2, months, method) : 0;
+      var loan2 = Math.floor(raw2 / 10000) * 10000;
+      comparison.push({
+        deltaPct: delta,
+        ratePct: r2,
+        stressRatePct: sr2,
+        maxLoan: loan2,
+        diff: loan2 - maxLoan,
+        isCurrent: delta === 0
+      });
+    }
+
+    var warnings = [];
+    if (income <= 0) {
+      warnings.push('세전 연봉을 입력하면 DSR 한도를 계산합니다.');
+    } else if (existing >= annualCap) {
+      warnings.push('기존 대출의 연 원리금 상환액만으로 연소득의 ' + limitPct + '% 한도(연 ' +
+        comma(Math.floor(annualCap)) + '원)를 넘습니다. 신규 주담대 한도가 0원으로 계산됩니다.');
+    }
+
+    return {
+      valid: income > 0,
+      income: income,
+      existingAnnual: existing,
+      ratePct: ratePct,
+      termYears: termYears,
+      termMonths: months,
+      method: method,
+      methodLabel: DSR_METHODS[method].label,
+      sector: sector,
+      sectorLabel: sectorInfo.label,
+      limitPct: limitPct,
+      region: stress.region,
+      regionLabel: DSR_REGIONS[stress.region].label,
+      rateType: stress.rateType,
+      rateTypeLabel: DSR_RATE_TYPES[stress.rateType].label,
+      fixedYears: fixedYears,
+      fixedSharePct: stress.fixedSharePct,
+      stressStage: stress.stage,
+      stressBasePct: stress.basePct,
+      stressRatio: stress.ratio,
+      stressRatioPct: stress.ratioPct,
+      stressAddPct: stress.addPct,
+      stressRatePct: stressRatePct,
+      annualCap: won(annualCap),
+      annualBudget: won(annualBudget),
+      monthlyBudget: won(annualBudget / 12),
+      maxLoanRaw: won(maxLoanRaw),
+      maxLoan: maxLoan,
+      monthlyPayment: won(monthlyActual),
+      annualPaymentActual: won(annualActual),
+      annualPaymentStress: won(annualStress),
+      generalDsrPct: generalDsrPct,
+      stressDsrPct: stressDsrPct,
+      existingDsrPct: existingDsrPct,
+      comparison: comparison,
+      warnings: warnings
+    };
+  }
+
   /* ---------- 내보내기 ---------- */
   var Calc = { 
     version: '1.0.0',
@@ -2690,6 +2964,17 @@
     yearendInsuranceEstimate: yearendInsuranceEstimate,
     yearendPaidEstimate: yearendPaidEstimate,
     yearendSettlement: yearendSettlement,
+    // 주담대 DSR·스트레스 DSR
+    DSR_REGIONS: DSR_REGIONS,
+    DSR_RATE_TYPES: DSR_RATE_TYPES,
+    DSR_METHODS: DSR_METHODS,
+    DSR_SECTORS: DSR_SECTORS,
+    DSR_LIMITS: DSR_LIMITS,
+    DSR_STRESS: DSR_STRESS,
+    dsrStressOf: dsrStressOf,
+    dsrAnnualPayment: dsrAnnualPayment,
+    dsrMaxPrincipal: dsrMaxPrincipal,
+    dsrLimit: dsrLimit,
     // 유틸
     floorTo: floorTo
   };
