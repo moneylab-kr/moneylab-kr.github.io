@@ -2314,8 +2314,11 @@ html.xmas-season .calc-card__head h2::before {
   background: linear-gradient(180deg, #dc2626 0%, #ea580c 58%, #f59e0b 100%);
 }
 
-/* 연말정산 카드 시즌 배지 */
+/* 연말정산 카드 시즌 배지 — 시즌 밖(12/27 이후)에는 완전히 숨김 */
+.tool__spark { display: none; }
+
 html.xmas-season .tool__spark {
+  display: inline-block;
   position: absolute;
   top: 12px;
   right: 12px;
