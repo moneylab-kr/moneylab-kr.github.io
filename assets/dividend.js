@@ -60,6 +60,26 @@
   }
 
   /** 목표 기간에 맞춰 라벨·단위·빠른 선택 금액을 바꿉니다 */
+  var lastTarget = { month: null, year: null };
+  var activePeriod = 'month';
+
+  /** 월/연 목표를 전환할 때 금액을 환산합니다 (이전 입력값이 있으면 그대로 복원) */
+  function switchPeriod() {
+    var period = readPeriod();
+    var el = $('rev-target');
+    if (!el) return;
+    lastTarget[activePeriod] = UI.parse(el.value);
+    if (lastTarget[period] != null) {
+      el.value = UI.won(lastTarget[period]);
+    } else {
+      var n = UI.parse(el.value);
+      var next = period === 'year' ? Math.round(n * 12) : Math.round(n / 12);
+      lastTarget[period] = next;
+      el.value = UI.won(next);
+    }
+    activePeriod = period;
+  }
+
   function syncRevPeriod(period) {
     var label = $('rev-target-label');
     if (label) label.textContent = period === 'year' ? '목표 연 세후 배당금' : '목표 월 세후 배당금';
@@ -368,6 +388,8 @@
     var yPct = val('rev-yield-rate');
     var taxType = readRevTax();
     var revBox = $('rev-threshold');
+    lastTarget[period] = target;
+    activePeriod = period;
 
     if (target <= 0 || yPct <= 0) {
       lastRevPlan = null;
@@ -732,6 +754,16 @@
 
     var saveBtn = $('rev-save-png');
     if (saveBtn) saveBtn.addEventListener('click', saveReverseCard);
+
+    // 목표 기간(월/연) 전환 — 금액을 환산한 뒤 다시 그립니다.
+    ['rev-period-month', 'rev-period-year'].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('change', function () {
+        switchPeriod();
+        render();
+      });
+    });
 
     render();
   }
