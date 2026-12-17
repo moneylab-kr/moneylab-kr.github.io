@@ -1901,7 +1901,7 @@ details.data-table summary::marker { color: var(--faint); }
   .brand__mark { width: 30px; height: 30px; border-radius: 9px; font-size: .95rem; }
   .brand__text { font-size: 1rem; }
   .nav { width: 100%; justify-content: space-between; gap: 0; margin: 0; }
-  .nav a { min-height: 36px; padding: .34rem .34rem; font-size: .78rem; letter-spacing: -0.035em; }
+  .nav a { min-height: 36px; padding: .26rem .26rem; font-size: .75rem; letter-spacing: -0.05em; }
   [id] { scroll-margin-top: 122px; }
   /* 좁은 화면에서 표가 덜 잘리도록 셀 여백·글자 크기 조정 */
   th, td { padding: 9px 10px; }

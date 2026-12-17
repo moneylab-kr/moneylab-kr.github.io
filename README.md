@@ -1,17 +1,18 @@
 # 머니랩 계산기 (money-calc-site)
 
-연봉 실수령액·배당·절세·전월세·퇴직금·실업급여를 다루는 **정적 금융 계산기 6종** 사이트입니다. 빌드 도구 없이 HTML·CSS·바닐라 JS만으로 동작하므로 어떤 정적 호스팅에도 그대로 올릴 수 있습니다.
+연봉 실수령액·배당·절세·전월세·퇴직금·실업급여·대출·예적금을 다루는 **정적 금융 계산기 7종** 사이트입니다. 빌드 도구 없이 HTML·CSS·바닐라 JS만으로 동작하므로 어떤 정적 호스팅에도 그대로 올릴 수 있습니다.
 
 | 파일 | 역할 |
 | --- | --- |
-| `index.html` | 허브(홈). 계산기 6종 소개 |
+| `index.html` | 허브(홈). 계산기 7종 소개 |
 | `dividend.html` | 배당금·월배당 ETF 복리 & ISA 절세 계산기 (목표 배당금 역산·결과 이미지 저장·배당률/수익률·배당락일·금융소득 기준선 포함) |
 | `salary.html` | 연봉 실수령액 (4대 보험·근로소득세·지방소득세, 부양가족·자녀 수 반영) |
 | `freelance.html` | 프리랜서 3.3% 원천징수 & 견적 역산 + 연간 종소세 정산 |
 | `rent.html` | 전세 vs 월세 손익분기점 & 월세 세액공제 비교 |
 | `severance.html` | 퇴직금 실수령액(퇴직소득세) & 실업급여(구직급여) 예상 수령액·수급기간 (2026년 기준) |
 | `loan.html` | 대출 이자·상환 방식 비교 (원리금균등·원금균등·만기일시 3종 동시 비교, 연도별 잔액 추이·초기 12개월 스케줄) |
-| `guide.html` | 실전 금융·절세 가이드 (배당세·4대 보험·3.3%·전월세 전환율·퇴직금·실업급여·대출 상환 방식, 각 장에서 계산기로 연결) |
+| `savings.html` | 예·적금 이자 (정기예금·정기적금, 단리·월복리 동시 비교, 일반과세 15.4%·세금우대 9.5%·비과세·농특세 1.4%, 세후 만기 수령액·실질 연이율·월별/연차별 추이) |
+| `guide.html` | 실전 금융·절세 가이드 (배당세·4대 보험·3.3%·전월세 전환율·퇴직금·실업급여·대출 상환 방식·예적금 이자와 과세, 각 장에서 계산기로 연결) |
 | `about.html` | 사이트 소개·계산 기준·출처 |
 | `privacy.html` | 개인정보처리방침 (쿠키·AdSense 안내 포함) |
 | `404.html` | 오류 페이지 (noindex) |
@@ -19,9 +20,9 @@
 | `assets/style.css` | 전체 디자인(라이트/다크, 반응형) |
 | `assets/calc-core.js` | **계산 로직 전부** (DOM 비의존, 브라우저·Node 공용) |
 | `assets/ui.js` | 숫자 포맷·입력 바인딩·SVG 차트 |
-| `assets/dividend.js`, `salary.js`, `freelance.js`, `rent.js`, `severance.js`, `loan.js` | 각 페이지의 화면 연결 |
+| `assets/dividend.js`, `salary.js`, `freelance.js`, `rent.js`, `severance.js`, `loan.js`, `savings.js` | 각 페이지의 화면 연결 |
 | `assets/card.js` | 계산 결과를 PNG 요약 카드로 그려 저장 |
-| `tests/calc.test.js` | 계산 로직 단위 테스트 300건 |
+| `tests/calc.test.js` | 계산 로직 단위 테스트 340여 건 |
 | `tests/verify_site.py` | HTTP·HTML·링크·id 바인딩·실행 검증 |
 | `tests/dom-stub.js` | 검증용 최소 DOM 스텁 |
 
@@ -52,18 +53,18 @@ python3 -m http.server 8000
 
 ## 3. 배포 후 남은 작업 (AdSense)
 
-- [x] **도메인 치환** — 6개 HTML의 `canonical`·`og:url`·JSON-LD, `sitemap.xml`, `robots.txt` → `https://moneylab-kr.github.io`
+- [x] **도메인 치환** — 7개 HTML의 `canonical`·`og:url`·JSON-LD, `sitemap.xml`, `robots.txt` → `https://moneylab-kr.github.io`
 - [x] **운영자 정보** — `about.html`, `privacy.html`의 운영·문의 항목을 머니랩(MoneyLab)/ksakist4@gmail.com으로 기재 (AdSense 심사에서 확인합니다).
 - [x] **AdSense 게시자 ID** — 게시자 ID `ca-pub-2802554156227715`로 모든 페이지 `<head>`에 스크립트 적용(404 제외).
 - [ ] **광고 슬롯** — `<!-- AdSense Slot: ... -->` 주석 자리의 `.ad-slot` 박스를 `<ins class="adsbygoogle" ...>`로 바꿉니다. 위치: 홈 배너 / 각 계산기 본문 상단 / 데스크톱 사이드바.
 - [x] **ads.txt** — `google.com, pub-2802554156227715, DIRECT, f08c47fec0942fa0` 저장.
 - [ ] `robots.txt`의 `Sitemap:` 주소 확인, 배포 후 Search Console·네이버 서치어드바이저에 `sitemap.xml` 제출.
-- [ ] 모바일에서 계산기 6종을 한 번씩 직접 만져 보기 (입력 → 결과 → 차트).
+- [ ] 모바일에서 계산기 7종을 한 번씩 직접 만져 보기 (입력 → 결과 → 차트).
 
 ### AdSense 관점에서 갖춘 것
 
 - 정책 페이지: 개인정보처리방침(쿠키·제3자 광고·맞춤 광고 해제 링크), 사이트 소개(운영 주체·연락처·계산 기준)
-- 계산기마다 **충분한 설명 콘텐츠**(계산 기준·가정·해설·FAQ 6문항)와 `FAQPage` 구조화 데이터
+- 계산기마다 **충분한 설명 콘텐츠**(계산 기준·가정·해설·FAQ 6~7문항)와 `FAQPage` 구조화 데이터
 - 광고가 없어도 레이아웃이 깨지지 않는 자리(빈 상태에서 점선 박스로 표시)
 - 회원가입·개인정보 수집 없음 → 개인정보 처리 부담이 적음
 
