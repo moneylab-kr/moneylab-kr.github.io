@@ -779,6 +779,32 @@ select.select:focus {
   background: var(--surface);
 }
 
+.threshold-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.threshold-card__title {
+  font-size: .79rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: .02em;
+}
+
+.threshold-card__gross {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-number .hn-value--date {
+  font-size: clamp(1.35rem, 3.3vw, 1.9rem);
+  word-break: keep-all;
+}
+
 .threshold {
   display: grid;
   gap: 2px;

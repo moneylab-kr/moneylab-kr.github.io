@@ -396,7 +396,10 @@
                 <div id="div-warning" class="alert" hidden></div>
 
                 <div class="threshold-card" id="threshold-card">
-                  <p class="result-head" style="margin-bottom:0"><span>금융소득 기준선 체크</span><span id="th-gross">세전 연배당 0원</span></p>
+                  <div class="threshold-card__head">
+                    <span class="threshold-card__title">금융소득 기준선 체크</span>
+                    <span class="threshold-card__gross" id="th-gross">세전 연배당 0원</span>
+                  </div>
                   <p class="result-note" id="th-scope"></p>
 
                   <div class="threshold">
@@ -499,7 +502,7 @@
                 <p class="result-head"><span>배당락일·마지막 매수일</span><span id="out-exdate-market">국내주식 (T+2)</span></p>
                 <p class="hero-number">
                   <span class="hn-label">마지막 매수 가능일</span>
-                  <span class="hn-value" id="out-last-buy" aria-live="polite">—</span>
+                  <span class="hn-value hn-value--date" id="out-last-buy" aria-live="polite">—</span>
                   <span class="hn-sub" id="out-last-buy-sub"></span>
                 </p>
 
