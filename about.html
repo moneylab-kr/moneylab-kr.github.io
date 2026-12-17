@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>사이트 소개 및 계산 기준 | 머니랩 계산기</title>
-<meta name="description" content="머니랩 계산기가 무엇을 계산하고 무엇을 계산하지 않는지, 어떤 세율과 제도를 어느 시점 기준으로 반영했는지 정리했습니다. 연봉 실수령액(4대 보험·근로소득세), 배당·프리랜서·전월세·퇴직금·실업급여 계산의 가정과 출처를 확인하세요.">
+<meta name="description" content="머니랩 계산기가 무엇을 계산하고 무엇을 계산하지 않는지, 어떤 세율과 제도를 어느 시점 기준으로 반영했는지 정리했습니다. 연봉 실수령액(4대 보험·근로소득세), 배당·프리랜서·전월세·퇴직금·실업급여·대출 이자 계산의 가정과 출처를 확인하세요.">
 <link rel="canonical" href="https://moneylab-kr.github.io/about.html">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#ffffff">
@@ -15,10 +15,18 @@
 <meta property="og:description" content="무엇을 계산하고 무엇을 계산하지 않는지, 세율과 제도의 기준 시점을 정리했습니다.">
 <meta property="og:url" content="https://moneylab-kr.github.io/about.html">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="머니랩 계산기 — 돈 문제를 숫자로 결정하는 금융 계산기 6종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="사이트 소개 및 계산 기준 | 머니랩 계산기">
+<meta name="twitter:description" content="무엇을 계산하고 무엇을 계산하지 않는지, 세율과 제도의 기준 시점을 정리했습니다.">
+<meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/style.css?v=10">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -51,6 +59,7 @@
       <a href="freelance.html">프리랜서 계산기</a>
       <a href="rent.html">전월세 계산기</a>
       <a href="severance.html">퇴직금·실업급여</a>
+      <a href="loan.html">대출 이자</a>
       <a href="about.html" aria-current="page">사이트 소개</a>
     </nav>
   </div>
@@ -64,7 +73,7 @@
         <li>사이트 소개</li>
       </ol>
       <h1>사이트 소개 및 계산 기준</h1>
-      <p>머니랩 계산기는 배당·절세·전월세·퇴직금처럼 숫자로 판단해야 하는 돈 문제를 위한 무료 계산기 모음입니다.</p>
+      <p>머니랩 계산기는 배당·절세·연봉·전월세·퇴직금·대출이자처럼 숫자로 판단해야 하는 돈 문제를 위한 무료 계산기 모음입니다.</p>
     </div>
 
     <section class="section">
@@ -126,6 +135,11 @@
                   <td>퇴직소득세 근속연수공제·환산급여공제·기본세율 6~45%·지방소득세 10%, 구직급여 60%·하한 66,048원·상한 68,100원(2026년), 소정급여일수 120~270일</td>
                   <td>소득세법 제48조·제55조, 근로자퇴직급여 보장법 제8조, 고용보험법 제46조·별표 1, 2026년 적용 최저임금 고시</td>
                 </tr>
+                <tr>
+                  <td>대출 이자·상환</td>
+                  <td>원리금균등·원금균등·만기일시 회차별 계산, 월 이자율 = 연이자율 ÷ 12, 원 단위 반올림 후 마지막 회차 잔액 정리</td>
+                  <td>은행 여신거래 기본약관·상환방식 안내, 소비자 보호를 위한 금융상품 설명서</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -169,6 +183,7 @@
         <a href="freelance.html">프리랜서 3.3% 원천징수 계산기 <span>바로가기 →</span></a>
         <a href="rent.html">전세 vs 월세 손익분기점 계산기 <span>바로가기 →</span></a>
         <a href="severance.html">퇴직금 실수령액·실업급여 계산기 <span>바로가기 →</span></a>
+        <a href="loan.html">대출 이자·상환 방식 비교 계산기 <span>바로가기 →</span></a>
       </div>
     </section>
   </div>
@@ -186,6 +201,7 @@
       <a href="freelance.html">프리랜서 원천징수 계산기</a>
       <a href="rent.html">전세 vs 월세 계산기</a>
       <a href="severance.html">퇴직금·실업급여 계산기</a>
+      <a href="loan.html">대출 이자 계산기</a>
       <a href="about.html">사이트 소개</a>
       <a href="privacy.html">개인정보처리방침</a>
     </nav>

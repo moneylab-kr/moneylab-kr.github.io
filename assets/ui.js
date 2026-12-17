@@ -134,7 +134,10 @@
       if (!target) return;
       var input = global.document.getElementById(target);
       if (!input) return;
-      input.value = UI.won(UI.parse(value));
+      var raw = value == null ? '' : String(value);
+      // 소수 입력창(금리·배당률)은 반올림하지 않고 그대로 — 4.5% 칩이 5%로 바뀌지 않도록
+      var isDecimal = input.getAttribute && input.getAttribute('inputmode') === 'decimal';
+      input.value = isDecimal ? raw : UI.won(UI.parse(raw));
       if (typeof onChange === 'function') onChange();
     });
   };
