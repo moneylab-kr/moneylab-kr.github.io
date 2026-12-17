@@ -73,9 +73,9 @@
 
   function recoValues() {
     var out = {};
-    if (readTab() === 'unemployment') {
-      if (lastUnemp && lastUnemp.valid && lastUnemp.total > 0) out.net = lastUnemp.total;
-    } else if (lastSev && lastSev.valid && lastSev.net > 0) {
+    /* 다른 계산기로 넘기는 금액은 '퇴직금 실수령액'만 씁니다.
+       실업급여 탭에서는 금액의 성격이 달라 넘기지 않습니다. */
+    if (readTab() !== 'unemployment' && lastSev && lastSev.valid && lastSev.net > 0) {
       out.net = lastSev.net;
     }
     var wage = val('sev-wage');
