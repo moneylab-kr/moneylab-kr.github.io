@@ -2355,12 +2355,17 @@ html.xmas-season .tool__spark {
 }
 
 @media (max-width: 560px) {
+  /* 좁은 화면에서는 리본을 두 줄로 나눠 꽉 찬 느낌을 없앱니다 */
   html.xmas-season .xmas-ribbon__inner {
-    min-height: 38px;
-    padding: .45rem 14px;
-    font-size: .75rem;
-    row-gap: .1rem;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+    padding: .46rem 14px;
+    font-size: .76rem;
+    line-height: 1.45;
+    row-gap: .06rem;
   }
+  html.xmas-season .xmas-ribbon__sep { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
