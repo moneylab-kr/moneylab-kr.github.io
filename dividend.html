@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배당금·월배당 ETF 복리 계산기 (ISA 절세 비교) | 머니랩</title>
+<meta name="description" content="투자 원금과 월 적립금, 연 배당률, 배당 성장률을 넣으면 세전·세후 월배당과 연도별 복리 결과를 계산합니다. 일반계좌 15.4%와 ISA 200만/400만 원 비과세·9.9% 분리과세를 비교하고, 목표 월배당에서 필요한 원금을 역산할 수 있습니다.">
+<link rel="canonical" href="https://parkhyeonsu364.github.io/dividend.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="머니랩 계산기">
+<meta property="og:title" content="배당금·월배당 ETF 복리 계산기 (ISA 절세 비교)">
+<meta property="og:description" content="세후 월배당과 연도별 복리, 일반계좌 vs ISA 절세액, 목표 월배당 역산까지 한 화면에서.">
+<meta property="og:url" content="https://parkhyeonsu364.github.io/dividend.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%230f766e"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="assets/style.css">
+<!-- AdSense: 승인 후 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX 를 본인 게시자 ID로 바꾸세요.
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "배당금·월배당 ETF 복리 & ISA 절세 계산기",
+      "url": "https://parkhyeonsu364.github.io/dividend.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "투자 원금·월 적립금·연 배당률·배당 성장률로 세전/세후 월배당과 ISA 절세액을 계산하고, 목표 월배당에서 필요한 원금을 역산하는 계산기."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://parkhyeonsu364.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "배당금·ISA 계산기", "item": "https://parkhyeonsu364.github.io/dividend.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ISA 비과세 한도는 매년 200만 원씩 주어지나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. ISA 비과세 한도는 계좌 단위로 한 번만 적용됩니다. 일반형 200만 원, 서민형·농어민형 400만 원까지가 비과세이고, 계좌를 해지(만기)할 때 계좌 전체 순이익에 대해 한 번 정산합니다. 이 계산기도 같은 방식으로 누적 순이익에 한도를 한 번 적용합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "배당 재투자(DRIP)를 켜고 끄면 왜 차이가 큰가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "배당을 다시 사면 그만큼 잔액이 커져 다음 배당이 늘어나는 복리가 생기기 때문입니다. 10년 이상 굴리면 원금만 넣었을 때와 누적 배당에서 두 자릿수 퍼센트 차이가 나기도 합니다. 다만 실제 ETF의 분배금은 매년 달라지고 주가도 움직이므로 계산 결과는 가정에 따른 추정치입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "배당률 5%면 연 수익률도 5%인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 배당률(배당수익률)은 배당금을 주가로 나눈 비율이고, 투자 수익률은 주가 등락까지 포함한 총수익률입니다. 이 계산기는 배당금 흐름만 계산하며 주가 상승·하락은 반영하지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "ISA에서는 배당세를 아예 안 내나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "비과세 한도까지는 내지 않습니다. 한도를 넘는 순이익에는 9.9%(소득세 9% + 지방소득세 0.9%)가 분리과세되고, 이 금액은 금융소득종합과세 대상에 합산되지 않습니다. 다만 의무가입기간 3년을 채우지 못하면 혜택이 사라질 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "목표 월배당 역산 결과와 실제 투자금이 다른 이유는 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "역산은 '연 배당률이 그대로 유지되고 배당 성장·재투자가 없다'는 정상 상태를 가정합니다. 실제로는 배당이 늘거나 줄고 주가가 변해 같은 원금에서도 월배당이 달라집니다. 목표 금액의 1.2~1.5배 여유를 두는 편이 안전합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "해외 배당 ETF나 미국 배당주도 같은 세율인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "세금이 두 번 걸릴 수 있습니다. 미국 배당은 현지에서 15%가 원천징수된 뒤 국내에서 배당소득세 15.4%가 부과되며, 외국납부세액공제로 일부를 돌려받습니다. ISA에서는 국내 상장 ETF가 유리한 경우가 많고, 해외 직접 투자분은 ISA 편입이 제한됩니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<noscript><p class="noscript-note">이 계산기는 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 허용하면 결과가 자동으로 계산됩니다.</p></noscript>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">₩</span>
+      <span class="brand__text">머니랩<span class="brand__sub">계산기</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="dividend.html" aria-current="page">배당 계산기</a>
+      <a href="freelance.html">프리랜서 계산기</a>
+      <a href="rent.html">전월세 계산기</a>
+      <a href="about.html">사이트 소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="container layout">
+    <div class="main">
+      <div class="page-head">
+        <ol class="breadcrumb">
+          <li><a href="index.html">홈</a></li>
+          <li>배당금·ISA 절세 계산기</li>
+        </ol>
+        <h1>배당금·월배당 ETF 복리 &amp; ISA 절세 계산기</h1>
+        <p>
+          투자 원금과 매달 넣는 돈, 연 배당률, 배당 성장률을 넣으면 <strong>세금을 떼고 남는 월배당</strong>을 계산합니다.
+          일반계좌(15.4%)와 ISA(200만·400만 원 비과세, 초과분 9.9%)를 같은 조건으로 나란히 비교하고,
+          원하는 월배당에서 필요한 원금을 거꾸로 구할 수도 있습니다.
+        </p>
+      </div>
+
+      <section class="section" aria-labelledby="calc-h">
+        <div class="card calc-card">
+          <div class="calc-card__head">
+            <h2 id="calc-h">계산기</h2>
+            <div class="segmented" role="group" aria-label="계산 방식">
+              <label><input type="radio" id="mode-forward" name="mode" value="forward" checked><span>배당금 계산</span></label>
+              <label><input type="radio" id="mode-reverse" name="mode" value="reverse"><span>목표 월배당 역산</span></label>
+            </div>
+          </div>
+
+          <div class="calc-grid">
+            <form id="div-form" class="calc-form" autocomplete="off" novalidate>
+              <div id="panel-forward">
+                <div class="field">
+                  <label class="field__label" for="principal">투자 원금</label>
+                  <div class="inputwrap">
+                    <input id="principal" name="principal" type="text" inputmode="numeric" value="30,000,000">
+                    <span class="unit">원</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="principal" data-value="10000000">1,000만</button>
+                    <button type="button" class="chip" data-set="principal" data-value="30000000">3,000만</button>
+                    <button type="button" class="chip" data-set="principal" data-value="50000000">5,000만</button>
+                    <button type="button" class="chip" data-set="principal" data-value="100000000">1억</button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="monthly">월 추가 적립금</label>
+                  <div class="inputwrap">
+                    <input id="monthly" name="monthly" type="text" inputmode="numeric" value="300,000">
+                    <span class="unit">원</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="monthly" data-value="0">적립 안 함</button>
+                    <button type="button" class="chip" data-set="monthly" data-value="300000">30만</button>
+                    <button type="button" class="chip" data-set="monthly" data-value="500000">50만</button>
+                    <button type="button" class="chip" data-set="monthly" data-value="1000000">100만</button>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field__label" for="yield-rate">연 배당률</label>
+                    <div class="inputwrap">
+                      <input id="yield-rate" name="yield-rate" type="text" inputmode="decimal" value="5">
+                      <span class="unit">%</span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="growth-rate">배당 성장률</label>
+                    <div class="inputwrap">
+                      <input id="growth-rate" name="growth-rate" type="text" inputmode="decimal" value="0">
+                      <span class="unit">%</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip" data-set="yield-rate" data-value="3">배당률 3%</button>
+                  <button type="button" class="chip" data-set="yield-rate" data-value="4">4%</button>
+                  <button type="button" class="chip" data-set="yield-rate" data-value="5">5%</button>
+                  <button type="button" class="chip" data-set="yield-rate" data-value="7">7%</button>
+                  <button type="button" class="chip" data-set="growth-rate" data-value="3">성장 3%</button>
+                </div>
+
+                <div class="field" style="margin-top:14px">
+                  <label class="field__label" for="years">투자 기간</label>
+                  <div class="inputwrap">
+                    <input id="years" name="years" type="text" inputmode="numeric" value="10">
+                    <span class="unit">년</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="years" data-value="5">5년</button>
+                    <button type="button" class="chip" data-set="years" data-value="10">10년</button>
+                    <button type="button" class="chip" data-set="years" data-value="20">20년</button>
+                    <button type="button" class="chip" data-set="years" data-value="30">30년</button>
+                  </div>
+                </div>
+
+                <label class="switch" for="drip" style="margin-top:14px">
+                  <span class="switch__text">배당 재투자 (DRIP)</span>
+                  <input type="checkbox" id="drip" name="drip" checked>
+                </label>
+                <p class="field__hint">켜면 받은 배당으로 같은 종목을 더 사서 복리로 굴립니다. 일반계좌는 원천징수된 세후 금액만 재투자되고, ISA는 만기 과세라 세전 금액이 재투자됩니다.</p>
+              </div>
+
+              <div id="panel-reverse" hidden>
+                <div class="field">
+                  <label class="field__label" for="rev-target">목표 월 세후 배당금</label>
+                  <div class="inputwrap">
+                    <input id="rev-target" name="rev-target" type="text" inputmode="numeric" value="500,000">
+                    <span class="unit">원</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="rev-target" data-value="300000">30만</button>
+                    <button type="button" class="chip" data-set="rev-target" data-value="500000">50만</button>
+                    <button type="button" class="chip" data-set="rev-target" data-value="1000000">100만</button>
+                    <button type="button" class="chip" data-set="rev-target" data-value="2000000">200만</button>
+                  </div>
+                  <p class="field__hint">세금을 떼고 손에 남는 월 금액을 넣으세요. 이 금액을 매달 받으려면 원금이 얼마나 필요한지 계산합니다.</p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="rev-yield-rate">연 배당률</label>
+                  <div class="inputwrap">
+                    <input id="rev-yield-rate" name="rev-yield-rate" type="text" inputmode="decimal" value="5">
+                    <span class="unit">%</span>
+                  </div>
+                  <p class="field__hint">역산은 배당률이 유지되고 배당 성장·재투자가 없다고 보고 계산합니다.</p>
+                </div>
+              </div>
+
+              <div class="field" style="margin-top:6px">
+                <span class="field__label" id="account-label">계좌 유형</span>
+                <div class="radio-cards" role="radiogroup" aria-labelledby="account-label">
+                  <label>
+                    <input type="radio" id="acc-general" name="account" value="general" checked>
+                    <span><span class="rc-title">일반계좌</span><span class="rc-desc">배당마다 15.4% 원천징수 (소득세 14% + 지방소득세 1.4%)</span></span>
+                  </label>
+                  <label>
+                    <input type="radio" id="acc-isa200" name="account" value="isa200">
+                    <span><span class="rc-title">ISA 일반형</span><span class="rc-desc">200만 원까지 비과세, 초과분 9.9% 분리과세</span></span>
+                  </label>
+                  <label>
+                    <input type="radio" id="acc-isa400" name="account" value="isa400">
+                    <span><span class="rc-title">ISA 서민형·농어민형</span><span class="rc-desc">400만 원까지 비과세, 초과분 9.9% 분리과세</span></span>
+                  </label>
+                </div>
+              </div>
+            </form>
+
+            <div>
+              <div class="calc-result" id="result-forward">
+                <p class="result-head"><span>계산 결과</span><span id="out-account-label">일반계좌</span></p>
+                <p class="hero-number">
+                  <span class="hn-label">세후 월배당 (마지막 해)</span>
+                  <span class="hn-value" id="out-net-monthly" aria-live="polite">0원</span>
+                  <span class="hn-sub" id="out-net-monthly-sub"></span>
+                </p>
+
+                <div class="stat-grid">
+                  <div class="stat">
+                    <span class="stat__label">세전 월배당</span>
+                    <span class="stat__value" id="out-gross-monthly">0원</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat__label">세후 연배당</span>
+                    <span class="stat__value" id="out-net-yearly">0원</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat__label">세전 연배당</span>
+                    <span class="stat__value" id="out-gross-yearly">0원</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat__label">총 투입 원금</span>
+                    <span class="stat__value" id="out-invested">0원</span>
+                    <span class="stat__sub" id="out-invested-sub"></span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat__label">총 배당금 (세전)</span>
+                    <span class="stat__value" id="out-total-gross">0원</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat__label">세금 합계</span>
+                    <span class="stat__value" id="out-total-tax">0원</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat__label">세후 배당 합계</span>
+                    <span class="stat__value" id="out-total-net">0원</span>
+                  </div>
+                  <div class="stat stat--accent">
+                    <span class="stat__label">원금 + 세후 배당</span>
+                    <span class="stat__value" id="out-final">0원</span>
+                    <span class="stat__sub" id="out-final-sub"></span>
+                  </div>
+                </div>
+
+                <div id="div-warning" class="alert" hidden></div>
+
+                <div>
+                  <p class="result-head" style="margin-bottom:6px"><span>ISA 절세 효과</span></p>
+                  <p class="hero-number" style="margin-bottom:4px">
+                    <span class="hn-value" id="out-isa-saving" style="font-size:1.5rem">0원</span>
+                  </p>
+                  <p class="result-note" id="out-isa-saving-note"></p>
+                </div>
+
+                <p class="result-note" id="div-summary"></p>
+              </div>
+
+              <div class="calc-result" id="result-reverse" hidden>
+                <p class="result-head"><span>목표 월배당 역산</span><span>세후 기준</span></p>
+                <p class="hero-number">
+                  <span class="hn-label">필요한 투자 원금</span>
+                  <span class="hn-value" id="out-required" aria-live="polite">0원</span>
+                  <span class="hn-sub" id="out-required-sub"></span>
+                </p>
+                <p class="result-note" id="rev-note"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="compare-card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">계좌 유형별 비교</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>같은 투자 조건에서 계좌만 바꿨을 때 (원)</caption>
+              <thead>
+                <tr><th scope="col">계좌</th><th scope="col">세금 합계</th><th scope="col">세후 배당</th><th scope="col">원금+배당</th></tr>
+              </thead>
+              <tbody id="compare-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note">ISA는 만기(해지) 시점에 손익을 통산해 세금을 한 번에 정산하는 구조라, 중간에 해지하면 결과가 달라집니다.</p>
+        </div>
+
+        <div class="card" id="rev-card" style="margin-top:16px" hidden>
+          <h3 style="margin-bottom:10px">목표 월배당 역산 결과</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>세후 월배당 목표를 채우는 데 필요한 원금 (배당 성장·재투자 미반영)</caption>
+              <thead>
+                <tr><th scope="col">계좌</th><th scope="col">필요 원금</th><th scope="col">세전 월배당</th><th scope="col">연 세금</th></tr>
+              </thead>
+              <tbody id="rev-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note">역산은 1년차 정상 상태를 가정합니다. 실제로는 배당이 매년 달라지고 주가 등락이 있어, 목표의 1.2~1.5배 원금을 잡는 편이 안전합니다.</p>
+        </div>
+
+        <div class="card" id="chart-card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">연도별 누적 원금과 배당금</h3>
+          <div class="chart-box">
+            <div id="div-chart"></div>
+          </div>
+          <ul class="chart-legend">
+            <li><span class="swatch" style="background:#0f766e"></span>누적 투입 원금</li>
+            <li><span class="swatch" style="background:#e0a020"></span>누적 세후 배당금</li>
+          </ul>
+          <details class="data-table">
+            <summary>연도별 상세 표 보기</summary>
+            <div class="table-wrap" style="margin-top:8px">
+              <table>
+                <caption>선택한 계좌 기준 (원)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">연차</th>
+                    <th scope="col">누적 원금</th>
+                    <th scope="col">연 배당(세전)</th>
+                    <th scope="col">세금</th>
+                    <th scope="col">연 배당(세후)</th>
+                    <th scope="col">원금+세후 배당</th>
+                  </tr>
+                </thead>
+                <tbody id="yearly-body"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <div class="ad-slot ad-slot--banner" aria-label="광고 영역">
+        <!-- AdSense Slot: 계산기 아래 본문 상단 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+        <small>AdSense 승인 후 이 자리에 광고가 표시됩니다</small>
+      </div>
+
+      <section class="section" aria-labelledby="basis-h">
+        <div class="card">
+          <h2 id="basis-h">계산 기준과 가정</h2>
+          <div class="prose">
+            <p>결과를 과신하지 않으려면 무엇을 계산했고 무엇을 빼놓았는지 먼저 보는 게 좋습니다.</p>
+            <ul class="assumptions">
+              <li><strong>적립은 월 1회, 배당은 매달 발생</strong>한다고 봅니다. 그 달의 잔액에 연 배당률의 12분의 1을 적용합니다.</li>
+              <li><strong>배당 성장률</strong>은 연 배당률 자체를 매년 그 비율만큼 키우는 방식입니다(주당 배당금이 늘어나는 상황). 마이너스도 입력할 수 있습니다.</li>
+              <li><strong>주가 등락은 반영하지 않습니다.</strong> 배당수익률만 계산하므로, 실제 총수익률은 주가 변동에 따라 더 높거나 낮습니다.</li>
+              <li><strong>일반계좌</strong>는 배당 지급 시 15.4%(소득세 14% + 지방소득세 1.4%)를 원천징수하고, 재투자도 세후 금액으로 합니다.</li>
+              <li><strong>ISA</strong>는 만기 정산을 가정합니다. 배당금을 계좌의 순이익으로 보고(주가 변동 없음), 비과세 한도(일반형 200만 원 / 서민형·농어민형 400만 원)를 누적 순이익에 한 번 적용한 뒤 초과분에 9.9%를 매깁니다. 재투자는 세전 금액으로 합니다.</li>
+              <li><strong>반영하지 않은 것</strong>: 금융소득종합과세(연 2,000만 원 초과), 고배당기업 분리과세 특례, 해외 배당의 외국납부세액공제, ETF 분배금 변동, 환율, 매매 수수료와 세금.</li>
+              <li><strong>ISA 납입한도</strong>(연 2,000만 원·총 1억 원)는 계산에 강제하지 않고 경고로만 표시합니다.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="drip-h">
+        <div class="card">
+          <div class="prose">
+            <h2 id="drip-h">배당 재투자(DRIP)를 켜면 왜 결과가 달라지나</h2>
+            <p>
+              배당을 현금으로 받아 쓰면 원금이 그대로이므로, 원금을 늘리지 않으면 매년 받는 배당도 거의 같습니다.
+              반대로 배당으로 같은 종목을 더 사면 <strong>주식 수가 늘고, 다음 배당은 늘어난 주식 수에 붙습니다.</strong>
+              이 차이는 10년을 넘기면 무시하기 어려운 크기가 됩니다.
+            </p>
+            <p>
+              예를 들어 원금 3,000만 원, 월 30만 원 적립, 연 배당률 5% 조건으로 15년을 굴리면,
+              배당을 재투자하지 않을 때 15년 누적 배당은 약 4,300만 원, 재투자하면 약 5,700만~6,000만 원이 됩니다(계좌 유형에 따라 다름).
+              마지막 해 월배당도 29만 원과 45만~52만 원으로 벌어집니다. 위 계산기에서 스위치만 껐다 켜 보면 바로 확인할 수 있습니다.
+            </p>
+            <p>
+              다만 실제 ETF의 분배금은 고정이 아닙니다. 커버드콜·리츠·배당주 ETF는 분배 정책이 다르고,
+              분배금이 줄어드는 해도 있습니다. 계산기는 '배당률이 유지된다'는 가정 위에서만 정확합니다.
+            </p>
+            <div class="callout">
+              <span class="callout__title">세금이 재투자에도 영향을 줍니다</span>
+              일반계좌는 배당을 받을 때마다 15.4%가 빠져나가므로 재투자되는 금액이 줄어듭니다.
+              ISA는 만기까지 과세가 미뤄져 배당 전액이 재투자됩니다. 그래서 장기로 갈수록
+              ISA의 유리함은 '세율 차이'보다 '세금을 늦게 내는 효과'에서 더 크게 나옵니다.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="isa-h">
+        <div class="card">
+          <div class="prose">
+            <h2 id="isa-h">일반계좌와 ISA, 숫자로 보는 차이</h2>
+            <p>
+              배당소득은 다른 소득과 합쳐 연 2,000만 원을 넘으면 종합과세 대상이 되고, 그 아래에서는
+              14% 원천징수에 지방소득세 1.4%가 붙어 <strong>15.4%</strong>가 됩니다.
+              ISA는 계좌 안에서 발생한 이익과 손실을 통산한 뒤, 비과세 한도까지 세금을 매기지 않습니다.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <caption>2026년 기준 배당소득 과세 구조</caption>
+                <thead>
+                  <tr><th scope="col">구분</th><th scope="col">비과세 한도</th><th scope="col">초과분 세율</th><th scope="col">종합과세 합산</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>일반계좌</td><td>없음</td><td>15.4%</td><td>연 2,000만 원 초과 시</td></tr>
+                  <tr><td>ISA 일반형</td><td>200만 원</td><td>9.9% (분리과세)</td><td>합산되지 않음</td></tr>
+                  <tr><td>ISA 서민형·농어민형</td><td>400만 원</td><td>9.9% (분리과세)</td><td>합산되지 않음</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">서민형은 직전연도 총급여 5,000만 원 또는 종합소득 3,800만 원 이하인 경우 가입할 수 있습니다.</p>
+            <h3>ISA를 쓸 때 알아야 할 제약</h3>
+            <ul>
+              <li><strong>의무가입기간 3년.</strong> 채우지 못하고 해지하면 비과세·분리과세 혜택이 적용되지 않습니다.</li>
+              <li><strong>납입한도 연 2,000만 원, 총 1억 원.</strong> 쓰지 않은 한도는 다음 해로 넘어갑니다.</li>
+              <li><strong>1인 1계좌.</strong> 금융기관을 옮길 수는 있지만 여러 개를 동시에 유지할 수는 없습니다.</li>
+              <li><strong>만기 후 60일 안에 연금계좌로 옮기면</strong> 전환 금액의 10%(최대 300만 원)를 추가로 세액공제받을 수 있습니다.</li>
+              <li><strong>손익통산.</strong> 계좌 안에서 번 돈과 잃은 돈을 합쳐 순이익에만 과세합니다. 개별 종목으로 굴릴 때보다 유리한 지점입니다.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="tax2026-h">
+        <div class="card">
+          <div class="prose">
+            <h2 id="tax2026-h">2026년에 달라진 배당 과세</h2>
+            <p>
+              2026년 1월 1일 이후 지급받는 배당부터 <strong>고배당기업 배당소득 분리과세</strong> 제도가 시행됩니다.
+              배당성향 40% 이상이거나, 배당성향 25% 이상이면서 전년 대비 현금배당을 10% 이상 늘린 상장법인의 배당은
+              금융소득종합과세 대상에서 빠지고 14%·20%·25%·30%의 4단계 분리과세가 적용됩니다.
+            </p>
+            <ul>
+              <li>적용 기간은 2026년 지급분부터 2028년 사업연도 귀속분까지입니다.</li>
+              <li>자동 적용이 아닙니다. 종합소득세 신고 때 분리과세 신청서를 내야 혜택을 받습니다.</li>
+              <li>대상 기업인지는 거래소 공시(기업 밸류업 정보)에서 확인할 수 있습니다.</li>
+            </ul>
+            <p>
+              즉, 배당이 연 2,000만 원을 넘어 종합과세가 걱정되는 경우에는 ISA와 고배당 분리과세를 함께 검토할 이유가 생겼습니다.
+              이 계산기는 두 제도를 모두 반영하지 않으므로, 해당된다면 결과보다 세금이 적을 수 있습니다.
+            </p>
+            <div class="callout callout--warn">
+              <span class="callout__title">세율은 바뀝니다</span>
+              이 페이지의 수치는 2026년 12월 기준 공개 자료(소득세법, 조세특례제한법, 국세청 안내)를 따랐습니다.
+              신고·투자 결정 전에는 국세청 홈택스와 금융기관 안내에서 최신 기준을 확인하세요.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="etf-h">
+        <div class="card">
+          <div class="prose">
+            <h2 id="etf-h">월배당 ETF를 고를 때 확인할 것</h2>
+            <ul>
+              <li><strong>분배금과 수익률을 구분하세요.</strong> 월 1%를 분배해도 주가가 그만큼 빠지면 총수익은 0입니다. 배당률이 높은 ETF일수록 총수익률을 같이 봐야 합니다.</li>
+              <li><strong>분배 재원을 확인하세요.</strong> 배당·이자로 주는지, 커버드콜 프리미엄인지, 원금을 일부 녹여서 주는지에 따라 지속 가능성이 다릅니다.</li>
+              <li><strong>환율과 세금.</strong> 해외 자산에 투자하는 ETF는 환율에 따라 원화 분배금이 달라지고, 국내 상장 해외 ETF도 배당 원천징수 구조가 다를 수 있습니다.</li>
+              <li><strong>ISA 편입 가능 여부.</strong> 국내 상장 주식형 ETF는 대부분 ISA에 담을 수 있지만, 해외 직접 투자와 일부 상품은 제한됩니다.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="faq-h">
+        <div class="card">
+          <h2 id="faq-h">자주 묻는 질문</h2>
+          <div class="faq">
+            <details open>
+              <summary>ISA 비과세 한도는 매년 200만 원씩 주어지나요?</summary>
+              <p class="faq-a">아닙니다. 계좌 단위로 한 번만 적용됩니다. 일반형 200만 원, 서민형·농어민형 400만 원까지가 비과세이고, 계좌를 해지(만기)할 때 계좌 전체 순이익에 대해 한 번 정산합니다. 이 계산기도 같은 방식으로 누적 순이익에 한도를 한 번만 적용합니다.</p>
+            </details>
+            <details>
+              <summary>배당 재투자를 켜고 끄면 왜 차이가 큰가요?</summary>
+              <p class="faq-a">배당을 다시 사면 잔액이 커져 다음 배당이 늘어나는 복리가 생기기 때문입니다. 기간이 길수록 차이가 커집니다. 다만 실제 분배금은 매년 달라지므로 결과는 가정에 따른 추정치입니다.</p>
+            </details>
+            <details>
+              <summary>배당률 5%면 연 수익률도 5%인가요?</summary>
+              <p class="faq-a">아닙니다. 배당률은 배당금을 주가로 나눈 비율이고, 투자 수익률은 주가 등락까지 포함한 총수익률입니다. 이 계산기는 배당금 흐름만 계산하며 주가 상승·하락은 반영하지 않습니다.</p>
+            </details>
+            <details>
+              <summary>ISA에서는 배당세를 아예 안 내나요?</summary>
+              <p class="faq-a">비과세 한도까지는 내지 않습니다. 한도를 넘는 순이익에는 9.9%가 분리과세되고, 이 금액은 금융소득종합과세에 합산되지 않습니다. 의무가입기간 3년을 채우지 못하면 혜택이 사라질 수 있습니다.</p>
+            </details>
+            <details>
+              <summary>목표 월배당 역산 결과와 실제 투자금이 다른 이유는 무엇인가요?</summary>
+              <p class="faq-a">역산은 배당률이 그대로 유지되고 배당 성장·재투자가 없다는 정상 상태를 가정합니다. 실제로는 배당이 늘거나 줄고 주가가 변해 같은 원금에서도 월배당이 달라집니다. 목표의 1.2~1.5배 원금을 잡는 편이 안전합니다.</p>
+            </details>
+            <details>
+              <summary>해외 배당 ETF나 미국 배당주도 같은 세율인가요?</summary>
+              <p class="faq-a">세금이 두 번 걸릴 수 있습니다. 미국 배당은 현지에서 15%가 원천징수된 뒤 국내에서 배당소득세 15.4%가 부과되며, 외국납부세액공제로 일부를 돌려받습니다. ISA에는 해외 직접 투자분을 담을 수 없어 국내 상장 ETF를 주로 쓰게 됩니다.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="next-tools">
+          <a href="freelance.html">프리랜서 3.3% 원천징수·견적 역산 계산기 <span>세전·세후 바로 보기 →</span></a>
+          <a href="rent.html">전세 vs 월세 손익분기점 계산기 <span>월 주거비 비교 →</span></a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sidebar">
+      <div class="ad-slot ad-slot--sidebar" aria-label="광고 영역">
+        <!-- AdSense Slot: 사이드바 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+        <small>AdSense 승인 후 표시됩니다</small>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3 style="font-size:.95rem;margin-bottom:8px">바로가기</h3>
+        <ul class="assumptions">
+          <li><a href="#calc-h">계산기로 돌아가기</a></li>
+          <li><a href="#basis-h">계산 기준과 가정</a></li>
+          <li><a href="#isa-h">일반계좌 vs ISA</a></li>
+          <li><a href="#faq-h">자주 묻는 질문</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer__brand">머니랩 계산기</p>
+      <p class="footer__desc">배당·절세·전월세처럼 숫자로 판단해야 하는 돈 문제를 위한 계산기 모음입니다.</p>
+    </div>
+    <nav class="footer__links" aria-label="바닥글 메뉴">
+      <a href="dividend.html">배당·ISA 절세 계산기</a>
+      <a href="freelance.html">프리랜서 원천징수 계산기</a>
+      <a href="rent.html">전세 vs 월세 계산기</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="footer__note">
+      본 사이트의 계산 결과는 입력값과 공개된 세율·제도를 바탕으로 한 참고용 추정치이며, 투자·세무·법률 자문이 아닙니다.
+      실제 세액과 수익은 개인 상황과 제도 변경에 따라 달라질 수 있습니다.
+    </p>
+    <p class="footer__copy">© 2026 머니랩 계산기</p>
+  </div>
+</footer>
+
+<script src="assets/calc-core.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/dividend.js"></script>
+</body>
+</html>

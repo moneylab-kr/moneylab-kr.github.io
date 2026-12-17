@@ -1,0 +1,9 @@
+# 머니랩 계산기 — robots.txt
+# 배포 전: Sitemap 주소의 도메인을 실제 도메인으로 바꾸세요.
+
+User-agent: *
+Allow: /
+Disallow: /tests/
+Disallow: /README.md
+
+Sitemap: https://parkhyeonsu364.github.io/sitemap.xml

@@ -1,0 +1,105 @@
+# 머니랩 계산기 (money-calc-site)
+
+배당·절세·전월세를 다루는 **정적 금융 계산기 3종** 사이트입니다. 빌드 도구 없이 HTML·CSS·바닐라 JS만으로 동작하므로 어떤 정적 호스팅에도 그대로 올릴 수 있습니다.
+
+| 파일 | 역할 |
+| --- | --- |
+| `index.html` | 허브(홈). 계산기 3종 소개 |
+| `dividend.html` | 배당금·월배당 ETF 복리 & ISA 절세 계산기 (역산 포함) |
+| `freelance.html` | 프리랜서 3.3% 원천징수 & 견적 역산 + 연간 종소세 정산 |
+| `rent.html` | 전세 vs 월세 손익분기점 & 월세 세액공제 비교 |
+| `about.html` | 사이트 소개·계산 기준·출처 |
+| `privacy.html` | 개인정보처리방침 (쿠키·AdSense 안내 포함) |
+| `404.html` | 오류 페이지 (noindex) |
+| `sitemap.xml`, `robots.txt` | 검색엔진용 |
+| `assets/style.css` | 전체 디자인(라이트/다크, 반응형) |
+| `assets/calc-core.js` | **계산 로직 전부** (DOM 비의존, 브라우저·Node 공용) |
+| `assets/ui.js` | 숫자 포맷·입력 바인딩·SVG 차트 |
+| `assets/dividend.js`, `freelance.js`, `rent.js` | 각 페이지의 화면 연결 |
+| `tests/calc.test.js` | 계산 로직 단위 테스트 120건 |
+| `tests/verify_site.py` | HTTP·HTML·링크·id 바인딩·실행 검증 |
+| `tests/dom-stub.js` | 검증용 최소 DOM 스텁 |
+
+---
+
+## 1. 로컬 미리보기
+
+```bash
+cd money-calc-site
+python3 -m http.server 8000
+# 브라우저에서 http://localhost:8000
+```
+
+`index.html`을 파일로 바로 열어도 계산은 동작하지만, 상대 경로 확인은 서버로 여는 편이 정확합니다.
+
+## 2. 배포 (정적 호스팅)
+
+**GitHub Pages**
+1. 이 폴더를 저장소 루트(또는 `docs/`)로 올립니다.
+2. Settings → Pages → Branch `main`, 폴더 `/ (root)` 선택.
+3. `https://<아이디>.github.io/<저장소>/`로 게시됩니다.
+
+**Cloudflare Pages**
+1. 저장소 연결 → Build command 없음, Output directory `money-calc-site`(저장소 루트가 이 폴더라면 `/`).
+2. `https://<프로젝트>.pages.dev/`로 게시됩니다.
+
+**Netlify**: 드래그 앤 드롭 배포(Drag & drop your site folder)로 끝납니다. 커스텀 도메인을 붙이면 `https`가 자동 적용됩니다.
+
+## 3. 배포 전 체크리스트
+
+- [ ] **도메인 치환** — 아래 문자열을 실제 도메인으로 모두 바꿉니다.
+      `https://moneylab-calc.pages.dev` → 6개 HTML의 `canonical`·`og:url`·JSON-LD, `sitemap.xml`, `robots.txt`
+      검색: `grep -rl "moneylab-calc.pages.dev" .`
+- [ ] **운영자 정보** — `about.html`, `privacy.html`의 `○○○`, `contact@example.com`을 실제 이름·연락처로 교체 (AdSense 심사에서 확인합니다).
+- [ ] **AdSense 게시자 ID** — 6개 HTML 상단의 주석 처리된 스크립트를 풀고 `ca-pub-XXXXXXXXXXXXXXXX`을 실제 ID로 교체.
+- [ ] **광고 슬롯** — `<!-- AdSense Slot: ... -->` 주석 자리의 `.ad-slot` 박스를 `<ins class="adsbygoogle" ...>`로 바꿉니다. 위치: 홈 배너 / 각 계산기 본문 상단 / 데스크톱 사이드바.
+- [ ] **ads.txt** — AdSense 승인 후 안내되는 한 줄을 `ads.txt`로 저장해 사이트 루트에 둡니다.
+- [ ] `robots.txt`의 `Sitemap:` 주소 확인, 배포 후 Search Console·네이버 서치어드바이저에 `sitemap.xml` 제출.
+- [ ] 모바일에서 계산기 3종을 한 번씩 직접 만져 보기 (입력 → 결과 → 차트).
+
+### AdSense 관점에서 갖춘 것
+
+- 정책 페이지: 개인정보처리방침(쿠키·제3자 광고·맞춤 광고 해제 링크), 사이트 소개(운영 주체·연락처·계산 기준)
+- 계산기마다 **충분한 설명 콘텐츠**(계산 기준·가정·해설·FAQ 6문항)와 `FAQPage` 구조화 데이터
+- 광고가 없어도 레이아웃이 깨지지 않는 자리(빈 상태에서 점선 박스로 표시)
+- 회원가입·개인정보 수집 없음 → 개인정보 처리 부담이 적음
+
+> EEA·영국 트래픽이 많다면 Google의 동의 관리 플랫폼(CMP) 연동이 필요합니다. 국내 트래픽만 대상이면 현재 구성으로 충분합니다.
+
+## 4. 계산 로직과 테스트
+
+계산은 전부 `assets/calc-core.js`에 있습니다. 화면(HTML)과 분리되어 있어 숫자만 따로 검증할 수 있습니다.
+
+```bash
+# 1) 로직 단위 테스트 (Node.js가 있을 때)
+node tests/calc.test.js
+
+# 2) 전체 검증: HTTP 200 · HTML 구조 · 내부 링크 · id 바인딩 · 실제 실행 결과 대조
+python3 tests/verify_site.py
+```
+
+`verify_site.py`는 quickjs가 있으면 페이지 스크립트를 실제로 실행해 화면 출력값을 독립 계산 결과와 비교합니다.
+
+```bash
+pip install quickjs        # 선택(있으면 JS 실행 검증까지 수행)
+```
+
+최근 실행 결과: **56개 검사 전부 통과**, 단위 테스트 120건 통과.
+
+### 세율·제도가 바뀌면 고칠 곳
+
+| 항목 | 위치 |
+| --- | --- |
+| 배당소득세 15.4%, ISA 비과세 한도·9.9% | `calc-core.js` → `ACCOUNTS` |
+| 원천징수 세율(3% / 2%), 지방소득세 10% | `calc-core.js` → `WITHHOLDING_RATES` |
+| 종합소득세 기본세율표 | `calc-core.js` → `INCOME_TAX_BRACKETS` |
+| 월세 세액공제율·한도 | `calc-core.js` → `RENT_CREDIT`, `RENT_CREDIT_LIMIT` |
+| 화면에 적힌 설명 문구 | 각 HTML의 '계산 기준과 가정' 절 |
+
+정책이 바뀌면 **로직 + 안내 문구 + `about.html`의 기준 표**를 함께 고치고, `html`의 `lastmod`(사이트맵)도 갱신하세요.
+
+## 5. 주의
+
+이 사이트의 계산 결과는 입력값과 공개된 세율·제도에 근거한 **참고용 추정치**이며 투자·세무·법률 자문이 아닙니다. 실제 세액은 개인별 공제·감면과 제도 변경에 따라 달라집니다. 세율·한도를 수정할 때는 국세청·법령 원문을 확인하세요.
+
+© 2026 머니랩 계산기

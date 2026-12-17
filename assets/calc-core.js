@@ -1,0 +1,529 @@
+/* =========================================================
+   머니랩 계산기 — 계산 로직 (DOM 비의존)
+   ---------------------------------------------------------
+   이 파일은 화면과 분리된 순수 계산 모듈입니다.
+   - 브라우저: window.Calc 로 노출 (일반 <script>)
+   - Node.js : require('../assets/calc-core.js')
+   로직을 바꾸면 tests/calc.test.js 로 검증하세요.
+   ========================================================= */
+(function (root) {
+  'use strict';
+
+  /* ---------- 공통 유틸 ---------- */
+  function toNum(v, fallback) {
+    var n = typeof v === 'number' ? v : parseFloat(String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''));
+    return isFinite(n) ? n : (fallback || 0);
+  }
+
+  function nonNeg(v) {
+    var n = toNum(v, 0);
+    return n < 0 ? 0 : n;
+  }
+
+  function floorTo(n, unit) {
+    return Math.floor(n / unit) * unit;
+  }
+
+  /** 억/만 단위는 화면에서만 다루고, 계산은 원 단위 정수 반올림 */
+  function won(n) {
+    if (!isFinite(n)) return 0;
+    return Math.round(n);
+  }
+
+  /* =========================================================
+     1) 배당금 · 월배당 ETF 복리 & ISA 절세 계산기
+     ---------------------------------------------------------
+     - 월 단위로 적립하고, 그 달의 잔액에 연 배당률/12 를 적용
+     - 배당 성장률은 "연 배당률" 자체를 매년 성장시킴 (주당 배당 증가 가정)
+     - DRIP ON : 배당을 재투자해 잔액을 키움
+       · 일반계좌는 배당 지급 시 15.4% 원천징수되므로 세후 금액만 재투자
+       · ISA는 만기까지 과세가 이연되므로 세전 금액을 재투자
+     - ISA 세금: 계좌 단위 비과세 한도(일반형 200만/서민형 400만)를
+       누적 순이익에 1회 적용하고, 초과분에 9.9% 분리과세 (만기 정산 가정)
+     ========================================================= */
+  var ACCOUNTS = {
+    general: {
+      key: 'general',
+      label: '일반계좌',
+      shortLabel: '일반',
+      taxRate: 0.154,          // 소득세 14% + 지방소득세 1.4%
+      exemption: 0,
+      withholding: 0.154,      // 지급 시 원천징수 → 재투자 금액에서 차감
+      desc: '배당마다 15.4% 원천징수'
+    },
+    isa200: {
+      key: 'isa200',
+      label: 'ISA 일반형',
+      shortLabel: 'ISA 일반형',
+      taxRate: 0.099,          // 9% + 지방소득세 0.9%
+      exemption: 2000000,
+      withholding: 0,
+      desc: '200만 원 비과세, 초과분 9.9%'
+    },
+    isa400: {
+      key: 'isa400',
+      label: 'ISA 서민형·농어민형',
+      shortLabel: 'ISA 서민형',
+      taxRate: 0.099,
+      exemption: 4000000,
+      withholding: 0,
+      desc: '400만 원 비과세, 초과분 9.9%'
+    }
+  };
+
+  function accountOf(key) {
+    return ACCOUNTS[key] || ACCOUNTS.general;
+  }
+
+  /** 누적 배당(순이익)에 대한 세금 합계 */
+  function taxOnCumulative(cumulativeGross, account) {
+    var acc = accountOf(account);
+    var taxable = Math.max(0, cumulativeGross - acc.exemption);
+    return won(taxable * acc.taxRate);
+  }
+
+  /**
+   * 배당 시뮬레이션
+   * @param {Object} input
+   *   principal      초기 투자 원금(원)
+   *   monthly        월 추가 적립금(원)
+   *   annualYieldPct 연 배당률(%)
+   *   growthPct      배당 성장률(%)
+   *   years          투자 기간(년)
+   *   drip           배당 재투자 여부
+   *   account        'general' | 'isa200' | 'isa400'
+   */
+  function simulateDividend(input) {
+    var principal = nonNeg(input.principal);
+    var monthly = nonNeg(input.monthly);
+    var yPct = Math.min(nonNeg(input.annualYieldPct), 100);
+    var gPct = Math.max(-100, Math.min(toNum(input.growthPct, 0), 100));
+    var years = Math.floor(nonNeg(input.years));
+    if (years > 60) years = 60;
+    var drip = !!input.drip;
+    var acc = accountOf(input.account);
+
+    var balance = principal;
+    var invested = principal;
+    var grossCum = 0;
+    var taxCum = 0;
+    var rows = [];
+
+    for (var y = 1; y <= years; y++) {
+      var yearYield = (yPct / 100) * Math.pow(1 + gPct / 100, y - 1);
+      var grossYear = 0;
+
+      for (var m = 0; m < 12; m++) {
+        if (monthly > 0) {
+          balance += monthly;
+          invested += monthly;
+        }
+        var div = balance * yearYield / 12;
+        if (div > 0) {
+          grossYear += div;
+          if (drip) balance += div * (1 - acc.withholding);
+        }
+      }
+
+      grossCum += grossYear;
+      var taxCumNow = taxOnCumulative(grossCum, acc.key);
+      var taxYear = taxCumNow - taxCum;
+      taxCum = taxCumNow;
+
+      rows.push({
+        year: y,
+        invested: won(invested),
+        dividendGrossYear: won(grossYear),
+        dividendNetYear: won(grossYear - taxYear),
+        taxYear: won(taxYear),
+        dividendGrossCum: won(grossCum),
+        dividendNetCum: won(grossCum - taxCum),
+        taxCum: won(taxCum),
+        // 원금 + 세후 배당 누적 = 세금을 내고 손에 남는 총액(주가 변동 제외)
+        valueAfterTax: won(invested + (grossCum - taxCum))
+      });
+    }
+
+    var last = rows[rows.length - 1] || null;
+    var finalValue = won(invested + (grossCum - taxCum));
+
+    return {
+      account: acc.key,
+      accountLabel: acc.label,
+      years: years,
+      rows: rows,
+      invested: won(invested),
+      dividendGross: won(grossCum),
+      taxTotal: won(taxCum),
+      dividendNet: won(grossCum - taxCum),
+      finalValue: finalValue,
+      profitAfterTax: won(grossCum - taxCum),
+      lastYear: last,
+      monthlyGrossLast: last ? won(last.dividendGrossYear / 12) : 0,
+      monthlyNetLast: last ? won(last.dividendNetYear / 12) : 0,
+      yearlyGrossLast: last ? last.dividendGrossYear : 0,
+      yearlyNetLast: last ? last.dividendNetYear : 0,
+      // 첫해 기준(적립을 1년 채우는 동안의 평균 흐름) 참고값
+      monthlyGrossFirst: rows.length ? won(rows[0].dividendGrossYear / 12) : 0,
+      monthlyNetFirst: rows.length ? won(rows[0].dividendNetYear / 12) : 0
+    };
+  }
+
+  /** 세 계좌를 같은 조건으로 비교 */
+  function compareAccounts(input) {
+    var keys = ['general', 'isa200', 'isa400'];
+    var out = {};
+    for (var i = 0; i < keys.length; i++) {
+      var opt = {};
+      for (var k in input) if (Object.prototype.hasOwnProperty.call(input, k)) opt[k] = input[k];
+      opt.account = keys[i];
+      out[keys[i]] = simulateDividend(opt);
+    }
+    return out;
+  }
+
+  /** 선택 계좌가 일반계좌 대비 아끼는 세금 */
+  function isaSaving(comparison, accountKey) {
+    var base = comparison.general.taxTotal;
+    var target = comparison[accountKey] || comparison.general;
+    return {
+      taxSaving: base - target.taxTotal,
+      dividendExtra: target.dividendNet - comparison.general.dividendNet,
+      valueExtra: target.finalValue - comparison.general.finalValue
+    };
+  }
+
+  /**
+   * 목표 월 세후 배당금에서 필요한 투자 원금 역산
+   * 배당 성장률·기간과 무관한 "1년차 정상 상태" 가정으로 계산합니다.
+   */
+  function requiredPrincipal(input) {
+    var targetMonthly = nonNeg(input.targetMonthlyNet);
+    var yPct = Math.min(nonNeg(input.annualYieldPct), 100);
+    var acc = accountOf(input.account);
+
+    if (targetMonthly <= 0 || yPct <= 0) {
+      return {
+        feasible: false,
+        reason: targetMonthly <= 0 ? 'target' : 'yield',
+        targetMonthlyNet: targetMonthly,
+        grossMonthly: 0,
+        grossYearly: 0,
+        netYearly: 0,
+        principal: 0,
+        principalRounded: 0,
+        taxYearly: 0
+      };
+    }
+
+    var netYearly = targetMonthly * 12;
+    var grossYearly;
+
+    if (acc.exemption > 0) {
+      // net = gross - 9.9% x max(0, gross - 비과세한도)
+      if (netYearly <= acc.exemption) grossYearly = netYearly;
+      else grossYearly = (netYearly - acc.taxRate * acc.exemption) / (1 - acc.taxRate);
+    } else {
+      grossYearly = netYearly / (1 - acc.taxRate);
+    }
+
+    var principal = grossYearly / (yPct / 100);
+
+    return {
+      feasible: true,
+      reason: null,
+      account: acc.key,
+      accountLabel: acc.label,
+      targetMonthlyNet: won(targetMonthly),
+      grossMonthly: won(grossYearly / 12),
+      grossYearly: won(grossYearly),
+      netYearly: won(netYearly),
+      principal: won(principal),
+      // 만 원 단위로 올림해서 제시 (실제로는 이보다 조금 더 필요할 수 있음)
+      principalRounded: Math.ceil(principal / 10000) * 10000,
+      taxYearly: won(grossYearly - netYearly)
+    };
+  }
+
+  /* =========================================================
+     2) 프리랜서 · N잡러 3.3% 원천징수 계산기
+     ---------------------------------------------------------
+     - 소득세 = 지급액 x 3%  (10원 미만 절사)
+     - 지방소득세 = 소득세 x 10% (10원 미만 절사)
+     - 2027년 1월 1일 이후 지급분은 소득세율 2% (합계 2.2%) 적용
+       (2026년 12월 국회 통과 개정안, 일부 직종은 3% 유지)
+     ========================================================= */
+  var WITHHOLDING_RATES = {
+    r33: { key: 'r33', incomeRate: 0.03, label: '3.3%', period: '2026년 12월 31일까지 지급분' },
+    r22: { key: 'r22', incomeRate: 0.02, label: '2.2%', period: '2027년 1월 1일 이후 지급분' }
+  };
+
+  function withholdingOf(gross, rateKey) {
+    var g = Math.max(0, toNum(gross, 0));
+    var rate = (WITHHOLDING_RATES[rateKey] || WITHHOLDING_RATES.r33).incomeRate;
+    var incomeTax = floorTo(g * rate, 10);       // 10원 미만 절사
+    var localTax = floorTo(incomeTax * 0.1, 10); // 10원 미만 절사
+    var total = incomeTax + localTax;
+    return {
+      gross: won(g),
+      rateKey: (WITHHOLDING_RATES[rateKey] ? rateKey : 'r33'),
+      incomeRatePct: rate * 100,
+      incomeTax: won(incomeTax),
+      localTax: won(localTax),
+      totalTax: won(total),
+      net: won(g - total),
+      effectiveRatePct: g > 0 ? (total / g) * 100 : 0
+    };
+  }
+
+  /**
+   * 목표 실수령액을 만족하는 "가장 작은" 계약 금액 찾기
+   * 10원 절사 때문에 실수령액이 단조 증가하지 않으므로,
+   * 이진 탐색 후 앞쪽으로 되짚어 최소값을 확정합니다.
+   */
+  function grossFromNet(targetNet, rateKey) {
+    var target = Math.max(0, Math.round(toNum(targetNet, 0)));
+    if (target <= 0) {
+      var zero = withholdingOf(0, rateKey);
+      zero.targetNet = target;
+      zero.feasible = target === 0;
+      return zero;
+    }
+
+    var lo = target;
+    var hi = Math.ceil(target / 0.9) + 1000;
+    // 상한에서 조건 만족 보장
+    var guard = 0;
+    while (withholdingOf(hi, rateKey).net < target && guard < 60) {
+      hi = Math.ceil(hi * 1.05) + 1000;
+      guard++;
+    }
+
+    while (lo < hi) {
+      var mid = Math.floor((lo + hi) / 2);
+      if (withholdingOf(mid, rateKey).net >= target) hi = mid;
+      else lo = mid + 1;
+    }
+
+    // 절사 구간 때문에 더 작은 금액이 답일 수 있어 최대 400원 되짚기
+    var best = lo;
+    for (var i = 1; i <= 400; i++) {
+      var cand = best - i;
+      if (cand < target) break;
+      if (withholdingOf(cand, rateKey).net >= target) best = cand;
+    }
+
+    var res = withholdingOf(best, rateKey);
+    res.targetNet = target;
+    res.feasible = true;
+    res.surplus = res.net - target;
+    return res;
+  }
+
+  /* ---------- 종합소득세 기본세율 (소득세법 제55조, 2026년 귀속) ---------- */
+  var INCOME_TAX_BRACKETS = [
+    { limit: 14000000, rate: 0.06, deduction: 0 },
+    { limit: 50000000, rate: 0.15, deduction: 1260000 },
+    { limit: 88000000, rate: 0.24, deduction: 5760000 },
+    { limit: 150000000, rate: 0.35, deduction: 15440000 },
+    { limit: 300000000, rate: 0.38, deduction: 19940000 },
+    { limit: 500000000, rate: 0.40, deduction: 25940000 },
+    { limit: 1000000000, rate: 0.42, deduction: 35940000 },
+    { limit: Infinity, rate: 0.45, deduction: 65940000 }
+  ];
+
+  function incomeTaxOf(taxBase) {
+    var base = Math.max(0, toNum(taxBase, 0));
+    for (var i = 0; i < INCOME_TAX_BRACKETS.length; i++) {
+      var b = INCOME_TAX_BRACKETS[i];
+      if (base <= b.limit) {
+        return {
+          tax: Math.max(0, won(base * b.rate - b.deduction)),
+          ratePct: b.rate * 100,
+          deduction: b.deduction,
+          limit: b.limit
+        };
+      }
+    }
+    return { tax: 0, ratePct: 6, deduction: 0, limit: 14000000 };
+  }
+
+  /**
+   * 연간 프리랜서 소득의 종합소득세 대략 정산
+   * @param {Object} input
+   *   annualRevenue      연간 총 수입(세전, 원)
+   *   expenseRatePct     경비율(%) — 단순경비율/실제 경비율
+   *   deduction          종합소득공제 합계(원)
+   *   rateKey            원천징수 세율 구분 ('r33' | 'r22')
+   */
+  function annualSettlement(input) {
+    var revenue = nonNeg(input.annualRevenue);
+    var expenseRate = Math.min(Math.max(toNum(input.expenseRatePct, 0), 0), 100);
+    var deduction = nonNeg(input.deduction);
+    var rateKey = WITHHOLDING_RATES[input.rateKey] ? input.rateKey : 'r33';
+
+    var expense = won(revenue * expenseRate / 100);
+    var businessIncome = Math.max(0, revenue - expense);
+    var taxBase = Math.max(0, businessIncome - deduction);
+    var calc = incomeTaxOf(taxBase);
+    var localTax = won(calc.tax * 0.1);
+    var totalTax = calc.tax + localTax;
+
+    // 기납부세액: 실제 지급 건별 절사 때문에 총액의 3.3%와 소폭 다를 수 있음
+    var prepaid = withholdingOf(revenue, rateKey).totalTax;
+
+    var diff = totalTax - prepaid; // 양수면 추가 납부, 음수면 환급
+
+    return {
+      rateKey: rateKey,
+      revenue: won(revenue),
+      expenseRatePct: expenseRate,
+      expense: expense,
+      businessIncome: businessIncome,
+      deduction: won(deduction),
+      taxBase: won(taxBase),
+      incomeTax: calc.tax,
+      marginalRatePct: calc.ratePct,
+      localTax: localTax,
+      totalTax: totalTax,
+      prepaid: prepaid,
+      settle: won(diff),
+      refund: diff < 0,
+      effectiveRatePct: revenue > 0 ? (totalTax / revenue) * 100 : 0
+    };
+  }
+
+  /* =========================================================
+     3) 전세 vs 월세 손익분기점 & 세액공제 비교
+     ---------------------------------------------------------
+     양쪽 모두 "1년 동안 실제로 나가는 돈"으로 비교합니다.
+       전세: 전세대출 이자 + (보증금 - 대출) x 예금금리
+       월세: 월세 x 12 + 관리비 차이 x 12 + 월세보증금 x 예금금리
+             - 월세 세액공제
+     월세 세액공제: 연 월세 1,000만 원 한도, 총급여 구간별 17%/15%
+     ========================================================= */
+  var RENT_CREDIT = {
+    '5500': { key: '5500', rate: 0.17, label: '총급여 5,500만 원 이하 (17%)' },
+    '8000': { key: '8000', rate: 0.15, label: '총급여 5,500만~8,000만 원 (15%)' },
+    'over': { key: 'over', rate: 0, label: '총급여 8,000만 원 초과 (해당 없음)' }
+  };
+
+  var RENT_CREDIT_LIMIT = 10000000; // 연 1,000만 원
+
+  function compareRent(input) {
+    var jDeposit = nonNeg(input.jeonseDeposit);
+    var jLoanRaw = nonNeg(input.jeonseLoan);
+    var jRatePct = Math.max(0, Math.min(toNum(input.jeonseRatePct, 0), 30));
+    var oppPct = Math.max(0, Math.min(toNum(input.opportunityPct, 0), 20));
+    var wDeposit = nonNeg(input.monthlyDeposit);
+    var wRent = nonNeg(input.monthlyRent);
+    var wMaint = toNum(input.maintDiff, 0); // 관리비 차이(월). 음수 가능
+    var bracket = RENT_CREDIT[input.salaryBracket] || RENT_CREDIT['5500'];
+    var useCredit = input.useRentCredit !== false;
+
+    var warnings = [];
+    var jLoan = jLoanRaw;
+    if (jLoan > jDeposit && jDeposit > 0) {
+      jLoan = jDeposit;
+      warnings.push('전세대출이 보증금보다 큽니다. 보증금과 같은 금액으로 계산했습니다.');
+    }
+    if (jDeposit === 0 && jLoanRaw > 0) {
+      jLoan = 0;
+      warnings.push('전세 보증금이 0원이면 전세대출도 0원으로 계산됩니다.');
+    }
+
+    var jInterestYear = jLoan * jRatePct / 100;
+    var jOwnCapital = Math.max(0, jDeposit - jLoan);
+    var jOpportunityYear = jOwnCapital * oppPct / 100;
+    var jYear = jInterestYear + jOpportunityYear;
+
+    var wRentYear = wRent * 12;
+    var wMaintYear = wMaint * 12;
+    var wOpportunityYear = wDeposit * oppPct / 100;
+    var creditBase = Math.min(wRentYear, RENT_CREDIT_LIMIT);
+    var credit = useCredit ? won(creditBase * bracket.rate) : 0;
+    var creditCapped = useCredit && wRentYear > RENT_CREDIT_LIMIT;
+    var wYear = wRentYear + wMaintYear + wOpportunityYear - credit;
+
+    // 원 단위로 맞춘 뒤 비교 (부동소수 오차로 '동률'이 뒤집히지 않도록)
+    var jYearR = won(jYear);
+    var wYearR = won(wYear);
+    var diffYear = jYearR - wYearR;   // 양수면 월세가 유리
+    var diffMonth = diffYear / 12;
+
+    // 전세대출 금리 손익분기점: 전세 총비용 == 월세 총비용 이 되는 금리
+    var breakEvenRatePct = null;
+    if (jLoan > 0) {
+      breakEvenRatePct = ((wYearR - won(jOpportunityYear)) / jLoan) * 100;
+    }
+
+    return {
+      warnings: warnings,
+      jeonse: {
+        deposit: won(jDeposit),
+        loan: won(jLoan),
+        ratePct: jRatePct,
+        ownCapital: won(jOwnCapital),
+        interestYear: won(jInterestYear),
+        opportunityYear: won(jOpportunityYear),
+        totalYear: jYearR,
+        totalMonth: won(jYearR / 12)
+      },
+      monthly: {
+        deposit: won(wDeposit),
+        rent: won(wRent),
+        maintDiff: won(wMaint),
+        rentYear: won(wRentYear),
+        maintYear: won(wMaintYear),
+        opportunityYear: won(wOpportunityYear),
+        credit: won(credit),
+        creditRatePct: useCredit ? bracket.rate * 100 : 0,
+        creditCapped: creditCapped,
+        creditLimit: RENT_CREDIT_LIMIT,
+        totalYear: wYearR,
+        totalMonth: won(wYearR / 12)
+      },
+      diffYear: won(diffYear),
+      diffMonth: won(diffMonth),
+      // 양수면 월세가 유리, 음수면 전세가 유리
+      winner: diffYear > 0 ? 'monthly' : (diffYear < 0 ? 'jeonse' : 'tie'),
+      winnerAmountYear: won(Math.abs(diffYear)),
+      winnerAmountMonth: won(Math.abs(diffMonth)),
+      breakEvenRatePct: breakEvenRatePct === null ? null : breakEvenRatePct,
+      salaryBracket: bracket.key,
+      creditApplied: useCredit,
+      opportunityPct: oppPct
+    };
+  }
+
+  /* ---------- 내보내기 ---------- */
+  var Calc = {
+    version: '1.0.0',
+    // 배당
+    ACCOUNTS: ACCOUNTS,
+    simulateDividend: simulateDividend,
+    compareAccounts: compareAccounts,
+    isaSaving: isaSaving,
+    requiredPrincipal: requiredPrincipal,
+    taxOnCumulative: taxOnCumulative,
+    // 프리랜서
+    WITHHOLDING_RATES: WITHHOLDING_RATES,
+    withholdingOf: withholdingOf,
+    grossFromNet: grossFromNet,
+    annualSettlement: annualSettlement,
+    incomeTaxOf: incomeTaxOf,
+    INCOME_TAX_BRACKETS: INCOME_TAX_BRACKETS,
+    // 전월세
+    RENT_CREDIT: RENT_CREDIT,
+    RENT_CREDIT_LIMIT: RENT_CREDIT_LIMIT,
+    compareRent: compareRent,
+    // 유틸
+    floorTo: floorTo
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = Calc;
+  } else {
+    root.Calc = Calc;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this);
