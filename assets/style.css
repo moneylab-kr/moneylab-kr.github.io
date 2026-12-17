@@ -405,7 +405,16 @@ hr {
 }
 
 /* 계산기 카드 */
-.calc-card { padding: 22px 18px; }
+.calc-card {
+  padding: 22px 18px;
+  container-type: inline-size;
+}
+
+/* 카드 폭이 좁아지면(사이드바가 있는 데스크톱 포함) 2열 필드를 한 줄로 펼쳐
+   금액 입력값이 잘리지 않게 함 */
+@container (max-width: 899px) {
+  .calc-form .field-row { grid-template-columns: minmax(0, 1fr); }
+}
 
 @media (min-width: 720px) {
   .calc-card { padding: 30px 32px 34px; }
@@ -1223,7 +1232,11 @@ tbody tr.is-highlight td {
   color: var(--ink-2);
 }
 
-.chart-box svg { width: 100%; height: auto; color: var(--ink-2); }
+.chart-box svg { width: 100%; height: auto; color: var(--ink); }
+
+/* 차트 추가 설명 텍스트(축 눈금) 대비를 올림 — 장식 요소는 그대로 */
+.chart-box svg text { fill-opacity: .92; }
+.chart-box svg line { stroke-opacity: .2; }
 
 /* 차트 기본색(스크립트 기본값)을 새 팔레트로 맞춤 */
 #div-chart svg rect[fill="#0f766e"] { fill: #0d9488; }
@@ -1258,7 +1271,7 @@ details.data-table summary {
   gap: 6px;
   font-size: .85rem;
   font-weight: 700;
-  color: var(--primary-dark);
+  color: var(--accent-dark);
   padding: .5rem 0;
 }
 
@@ -1564,7 +1577,22 @@ details.data-table summary::marker { color: var(--faint); }
 .ad-slot p { margin: 0; font-size: .78rem; }
 .ad-slot small { color: var(--muted); opacity: .85; font-size: .74rem; }
 
-/* 다음 계산기 */
+/* 사이드바 바로가기·목록 안의 링크는 본문 링크가 아니라 목록 항목처럼 */
+.sidebar .assumptions a {
+  color: var(--ink-2);
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.sidebar .assumptions a:hover {
+  color: var(--accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sidebar .assumptions li::before { background: var(--accent); opacity: .7; }
+
+/* 바로가기 */
 .next-tools {
   display: grid;
   gap: 10px;
@@ -1714,10 +1742,12 @@ details.data-table summary::marker { color: var(--faint); }
   .hero { padding: 8px 0 26px; }
   .card { border-radius: 16px; }
   .calc-result { border-radius: 14px; }
-  .header-inner { min-height: 58px; gap: 10px; }
+  .header-inner { flex-wrap: wrap; padding: 8px 0 6px; gap: 2px; min-height: 0; }
   .brand__mark { width: 30px; height: 30px; border-radius: 9px; font-size: .95rem; }
   .brand__text { font-size: 1rem; }
-  .nav a { min-height: 34px; padding: .35rem .6rem; font-size: .86rem; }
+  .nav { width: 100%; justify-content: space-between; gap: 0; margin: 0; }
+  .nav a { min-height: 36px; padding: .35rem .5rem; font-size: .84rem; }
+  [id] { scroll-margin-top: 122px; }
   .section { margin-top: 28px; }
   .prose { font-size: .96rem; }
   .callout { padding: 13px 14px; }
