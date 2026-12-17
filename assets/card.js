@@ -195,7 +195,7 @@
       ctx.fillStyle = p >= 100 ? '#b45309' : '#5d6878';
       ctx.font = font(22, 600);
       ctx.textAlign = 'right';
-      ctx.fillText(Math.round(p) + '', x + innerW, yTop);
+      ctx.fillText(Math.round(p) + '%', x + innerW, yTop);
       var barY = yTop + 18;
       ctx.fillStyle = '#e5ebf3';
       roundRect(ctx, x, barY, innerW, 20, 10);
@@ -215,6 +215,15 @@
 
     y = gauge('건강보험료 기준 1,000만 원', d.healthPct, d.healthNote || '', y);
     y = gauge('금융소득종합과세 2,000만 원', d.compPct, d.compNote || '', y);
+
+    // 안내 문구
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#4e5968';
+    ctx.font = font(21, 500);
+    ctx.fillText('※ 배당률이 유지된다는 가정의 계산입니다.', x, y + 6);
+    ctx.fillStyle = '#8b95a5';
+    ctx.font = font(21, 500);
+    ctx.fillText('목표의 1.2~1.5배 원금을 잡으면 배당 삭감·주가 변동에 대비할 수 있습니다.', x, y + 38);
 
     // 푸터
     ctx.textAlign = 'left';
