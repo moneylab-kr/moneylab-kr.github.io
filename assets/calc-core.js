@@ -30,6 +30,14 @@
     return Math.round(n);
   }
 
+  /** 안내 문구에 넣을 콤마 표기 (화면 포맷터와 같은 규칙) */
+  function comma(n) {
+    var v = won(n);
+    var neg = v < 0;
+    var s = String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + s;
+  }
+
   /* =========================================================
      1) 배당금 · 월배당 ETF 복리 & ISA 절세 계산기
      ---------------------------------------------------------
@@ -2096,10 +2104,10 @@
       warnings.push('연금저축·IRP 납입액을 입력하면 세액공제액과 적립금이 계산됩니다.');
     }
     if (credit.savingsUnused > 0) {
-      warnings.push('연금저축은 단독으로 연 600만 원까지만 세액공제됩니다. 600만 원을 넘긴 ' + won(credit.savingsUnused) + '원은 공제 대상이 아닙니다.');
+      warnings.push('연금저축은 단독으로 연 600만 원까지만 세액공제됩니다. 600만 원을 넘긴 ' + comma(credit.savingsUnused) + '원은 공제 대상이 아닙니다.');
     }
     if (credit.irpUnused > 0) {
-      warnings.push('연금저축과 IRP를 합친 공제 한도(900만 원)를 넘은 ' + won(credit.irpUnused) + '원은 올해 세액공제 대상이 아닙니다. 계좌에 그대로 두면 과세이연 혜택은 유지됩니다.');
+      warnings.push('연금저축과 IRP를 합친 공제 한도(900만 원)를 넘은 ' + comma(credit.irpUnused) + '원은 올해 세액공제 대상이 아닙니다. 계좌에 그대로 두면 과세이연 혜택은 유지됩니다.');
     }
     if (years < 1) {
       warnings.push('은퇴 나이는 현재 나이보다 커야 적립금을 계산할 수 있습니다.');
@@ -2108,7 +2116,7 @@
       warnings.push('만 55세 이전에는 연금으로 받을 수 없어, 연금 외 수령으로 보고 기타소득세 16.5%를 적용했습니다.');
     }
     if (overLowLimit) {
-      warnings.push('연 수령액 ' + won(annualPension) + '원이 1,500만 원을 넘어, 3.3~5.5% 저율 분리과세 대신 종합과세 또는 16.5% 분리과세를 선택해야 합니다.');
+      warnings.push('연 수령액 ' + comma(annualPension) + '원이 1,500만 원을 넘어, 3.3~5.5% 저율 분리과세 대신 종합과세 또는 16.5% 분리과세를 선택해야 합니다.');
     }
     if (ratePct > 10) {
       warnings.push('연 ' + ratePct + '%는 장기 평균 수익률로 보기 어려운 값입니다. 입력값을 확인하세요.');
@@ -2247,13 +2255,13 @@
       warnings.push('총급여를 입력하면 최저사용금액(총급여의 25%)과 기본 한도가 정해집니다.');
     }
     if (salary > 0 && totalSpent < threshold) {
-      warnings.push('사용액이 총급여의 25%(' + won(threshold) + '원)에 ' + won(threshold - totalSpent) + '원 모자라 소득공제가 0원입니다.');
+      warnings.push('사용액이 총급여의 25%(' + comma(threshold) + '원)에 ' + comma(threshold - totalSpent) + '원 모자라 소득공제가 0원입니다.');
     }
     if (salary > CARD_DEDUCTION.cultureSalaryLimit && culture > 0) {
       warnings.push('총급여가 7,000만 원을 넘으면 문화체육 사용분은 별도 30%로 공제되지 않습니다. 결제 수단별 금액(신용카드·체크카드)에 넣어 주세요.');
     }
     if (excessOverLimit > extra) {
-      warnings.push('기본 한도를 넘은 ' + won(excessOverLimit) + '원 가운데 ' + won(extra) + '원만 추가공제되었습니다. 남은 ' + won(excessOverLimit - extra) + '원은 공제되지 않습니다.');
+      warnings.push('기본 한도를 넘은 ' + comma(excessOverLimit) + '원 가운데 ' + comma(extra) + '원만 추가공제되었습니다. 남은 ' + comma(excessOverLimit - extra) + '원은 공제되지 않습니다.');
     }
 
     return {
@@ -2315,7 +2323,7 @@
       warnings.push('총급여를 입력하면 17%·15% 구간이 정해집니다.');
     }
     if (annualRent > RENT_CREDIT_LIMIT) {
-      warnings.push('월세액이 연 1,000만 원을 넘어, 1,000만 원까지의 월세만 공제 대상입니다(초과 ' + won(annualRent - RENT_CREDIT_LIMIT) + '원).');
+      warnings.push('월세액이 연 1,000만 원을 넘어, 1,000만 원까지의 월세만 공제 대상입니다(초과 ' + comma(annualRent - RENT_CREDIT_LIMIT) + '원).');
     }
     if (monthlyRent <= 0) {
       warnings.push('월세액을 입력하면 세액공제액이 계산됩니다.');
