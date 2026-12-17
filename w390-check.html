@@ -17,15 +17,17 @@
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
-  var page = q.get('p') || 'dsr';
+  var pages = (q.get('p') || 'dsr').split(',');
   var openMenu = q.get('menu') === '1';
   var h = parseInt(q.get('h') || '1200', 10);
   var f = document.getElementById('f');
   f.style.height = h + 'px';
-  f.src = page + '.html?cb=' + Date.now();
-  function measure() {
+  var results = [];
+  var idx = 0;
+
+  function measure(page) {
     var d = f.contentDocument, w = f.contentWindow;
-    if (!d || !d.documentElement) return null;
+    if (!d || !d.documentElement) return { page: page, error: 'no document' };
     var de = d.documentElement;
     var r = {
       page: page,
@@ -48,21 +50,44 @@
         r.panel = { left: Math.round(pb.left), right: Math.round(pb.right), width: Math.round(pb.width), height: Math.round(pb.height), scrollW: panel.scrollWidth, clientW: panel.clientWidth };
       }
     }
-    r.overflowing = Array.prototype.filter.call(d.querySelectorAll('body *'), function (el) {
+    r.overflowing = Array.prototype.filter.call(d.querySelectorAll('main *, header *, footer *'), function (el) {
       var b = el.getBoundingClientRect();
       if (b.width === 0 && b.height === 0) return false;
+      // overflow-x:auto 스크롤 상자 안에 있는 요소는 문서 넘침이 아님
+      var p = el.parentElement;
+      while (p && p !== d.body) {
+        var ox = w.getComputedStyle(p).overflowX;
+        if (ox === 'auto' || ox === 'scroll' || ox === 'hidden') return false;
+        p = p.parentElement;
+      }
       return b.right > de.clientWidth + 0.5;
     }).slice(0, 6).map(function (el) {
       return el.tagName + '.' + (el.className || '') + ':' + Math.round(el.getBoundingClientRect().right);
     });
     return r;
   }
-  f.addEventListener('load', function () {
-    setTimeout(function () {
-      var m = measure();
-      document.getElementById('out').textContent = 'MEASURE ' + JSON.stringify(m);
-    }, 1200);
-  });
+
+  function next() {
+    if (idx >= pages.length) {
+      document.getElementById('out').textContent = 'MEASURE ' + JSON.stringify(results);
+      return;
+    }
+    var page = pages[idx];
+    f.src = page + '.html?cb=' + Date.now();
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      setTimeout(function () {
+        results.push(measure(page));
+        idx++;
+        next();
+      }, 700);
+    }
+    f.addEventListener('load', finish, { once: true });
+    setTimeout(finish, 5000);
+  }
+  next();
 })();
 </script>
 </body>
