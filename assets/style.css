@@ -103,6 +103,15 @@ body.page-pension {
   --focus-ring: 0 0 0 4px rgba(79, 70, 229, .18);
 }
 
+/* 연말정산 환급 — 13월의 월급(환급)을 상징하는 크림슨 포인트 */
+body.page-yearend {
+  --accent: #d92626;
+  --accent-dark: #b91c1c;
+  --accent-soft: #fef2f2;
+  --accent-line: #f6cfcf;
+  --focus-ring: 0 0 0 4px rgba(217, 38, 38, .16);
+}
+
 /* ---------- 기본 요소 ---------- */
 * { box-sizing: border-box; }
 

@@ -2345,8 +2345,269 @@
     };
   }
 
+  /* =========================================================
+     2026년 귀속 연말정산 — 예상 환급액 · 추가납부액 모의 계산
+     ---------------------------------------------------------
+     흐름: 총급여 → 근로소득공제 → 소득공제(인적·4대보험·카드)
+           → 과세표준 → 산출세액 → 세액공제 → 결정세액
+           → 기납부세액과 비교(환급/추가납부)
+     · 모든 세액공제는 소득세 기준으로 계산하고, 지방소득세는
+       결정세액(소득세)의 10%로 따로 더합니다.
+       (연금계좌 16.5%·13.2%처럼 지방을 포함해 안내되는 세율은
+        소득세 15%·12% + 지방 1.5%·1.2%로 나눠 적용합니다.)
+     ========================================================= */
+  var YEAREND = {
+    year: 2026,
+    basicPerPerson: 1500000,        // 기본공제 1명당 150만 원
+    basicPerPersonExtra: 2000000,   // 8명 초과분 1명당 200만 원
+    basicMaxCount: 8,
+    maxDependents: 11,
+    standardCredit: 130000,         // 표준세액공제 13만 원
+    localTaxRatePct: 10,
+    medicalRatePct: 15,
+    medicalThresholdPct: 3,         // 총급여의 3% 초과분부터
+    educationRatePct: 15,
+    donationRatePct: 15,
+    donationHighRatePct: 30,
+    donationHighThreshold: 10000000 // 1,000만 원 초과분 30%
+  };
+
+  /** 4대 보험료(본인 부담) 소득공제 자동 추정 — 2026년 요율(PAYROLL)과 같은 기준 */
+  function yearendInsuranceEstimate(gross) {
+    var g = won(nonNeg(gross));
+    var monthlyBase = g / 12;
+    var pensionMonthly = monthlyBase > 0 ? pensionBase(monthlyBase) : 0;
+    var pension = pensionMonthly * PAYROLL.pension.employeeRate * 12;
+    var health = g * PAYROLL.health.employeeRate;
+    if (health > PAYROLL.health.maxPremium) health = PAYROLL.health.maxPremium;
+    var longTerm = health * PAYROLL.ltc.ratioOfHealth;
+    var employment = g * PAYROLL.employment.employeeRate;
+    var ratePct = (PAYROLL.pension.employeeRate + PAYROLL.health.employeeRate +
+      PAYROLL.health.employeeRate * PAYROLL.ltc.ratioOfHealth + PAYROLL.employment.employeeRate) * 100;
+    return {
+      pension: won(pension),
+      health: won(health),
+      longTerm: won(longTerm),
+      employment: won(employment),
+      total: won(pension + health + longTerm + employment),
+      ratePct: ratePct,
+      capped: monthlyBase > PAYROLL.pension.maxBase
+    };
+  }
+
+  /** 기납부 소득세 자동 추정 — 연봉 실수령액 계산기의 간이세액 구조를 그대로 사용 */
+  function yearendPaidEstimate(gross, dependents, children) {
+    var pay = salaryNetPay({
+      annualSalary: nonNeg(gross),
+      monthlyNonTaxable: 0,
+      dependents: dependents,
+      children: children
+    });
+    return won(pay.tax.monthlyIncomeTax * 12);
+  }
+
+  /**
+   * 2026년 귀속 연말정산 환급·추가납부 모의 계산
+   * @param {Object} input
+   *   gross           총급여(비과세 제외, 원)
+   *   dependents      부양가족 수(본인 포함)
+   *   children        20세 이하 자녀 수
+   *   paidTax         기납부 소득세(원천징수영수증)
+   *   paidAuto        true면 기납부세액을 간이세액으로 추정
+   *   credit/debit/market/transit/culture  카드 사용액
+   *   savings/irp     연금저축·IRP 연 납입액
+   *   monthlyRent/rentMonths  월세액·개월 수
+   *   medical/education/donation  의료비·교육비·기부금
+   *   insuranceAuto / insurance   4대 보험료 소득공제(자동/직접 입력)
+   */
+  function yearendSettlement(input) {
+    input = input || {};
+    var gross = won(nonNeg(input.gross));
+
+    var deps = Math.round(toNum(input.dependents, 1));
+    if (deps < 1) deps = 1;
+    if (deps > YEAREND.maxDependents) deps = YEAREND.maxDependents;
+    var children = Math.round(toNum(input.children, 0));
+    if (children < 0) children = 0;
+    if (children > deps - 1) children = Math.max(0, deps - 1);
+
+    /* --- 1) 소득공제 --- */
+    var earnedDeduction = earnedIncomeDeduction(gross);
+    var basicCount = Math.min(deps, YEAREND.basicMaxCount);
+    var personalDeduction = basicCount * YEAREND.basicPerPerson +
+      Math.max(0, deps - YEAREND.basicMaxCount) * YEAREND.basicPerPersonExtra;
+
+    var insuranceAuto = input.insuranceAuto === undefined ? true : !!input.insuranceAuto;
+    var insuranceParts = yearendInsuranceEstimate(gross);
+    var insurance = insuranceAuto ? insuranceParts.total : won(nonNeg(input.insurance));
+
+    var card = cardDeductionCalc({
+      salary: gross,
+      children: children,
+      credit: input.credit,
+      debit: input.debit,
+      market: input.market,
+      transit: input.transit,
+      culture: input.culture
+    });
+
+    var deductionTotal = earnedDeduction + personalDeduction + insurance + card.deductible;
+    var taxBase = Math.max(0, gross - deductionTotal);
+    var calc = incomeTaxOf(taxBase);
+
+    /* --- 2) 세액공제 (모두 소득세 기준) --- */
+    var wageCredit = wageTaxCredit(calc.tax, gross);
+    var childCredit = childTaxCredit(children);
+    var pension = pensionCredit(input.savings, input.irp, gross);
+    var rent = rentCreditCalc({
+      salary: gross,
+      monthlyRent: input.monthlyRent,
+      months: input.rentMonths
+    });
+
+    var medical = won(nonNeg(input.medical));
+    var medicalThreshold = won(gross * YEAREND.medicalThresholdPct / 100);
+    var medicalBase = Math.max(0, medical - medicalThreshold);
+    var medicalCredit = Math.floor(medicalBase * YEAREND.medicalRatePct / 100);
+
+    var education = won(nonNeg(input.education));
+    var educationCredit = Math.floor(education * YEAREND.educationRatePct / 100);
+
+    var donation = won(nonNeg(input.donation));
+    var donationCredit = donation <= YEAREND.donationHighThreshold
+      ? Math.floor(donation * YEAREND.donationRatePct / 100)
+      : Math.floor(YEAREND.donationHighThreshold * YEAREND.donationRatePct / 100 +
+        (donation - YEAREND.donationHighThreshold) * YEAREND.donationHighRatePct / 100);
+
+    var specialCredit = medicalCredit + educationCredit + donationCredit;
+    /* 특별세액공제(의료비·교육비·기부금) 합계가 13만 원보다 적으면 표준세액공제 13만 원을 대신 적용 */
+    var standardCredit = specialCredit >= YEAREND.standardCredit ? 0 : YEAREND.standardCredit;
+
+    var creditItems = [
+      { key: 'wage', label: '근로소득세액공제', amount: wageCredit, note: '산출세액의 55%·30%, 총급여별 한도' },
+      { key: 'child', label: '자녀세액공제', amount: childCredit, note: '자녀 ' + children + '명' },
+      { key: 'pension', label: '연금계좌 세액공제', amount: pension.incomeTax, note: '공제 대상 ' + comma(pension.eligible) + '원 × ' + pension.bracket.incomePct + '%' },
+      { key: 'rent', label: '월세 세액공제', amount: rent.credit, note: rent.bracketLabel },
+      { key: 'medical', label: '의료비 세액공제', amount: medicalCredit, note: '총급여 3% 초과 ' + comma(medicalBase) + '원 × 15%' },
+      { key: 'education', label: '교육비 세액공제', amount: educationCredit, note: '공제 대상 ' + comma(education) + '원 × 15%' },
+      { key: 'donation', label: '기부금 세액공제', amount: donationCredit, note: '1,000만 원 초과분 30%' },
+      { key: 'standard', label: '표준세액공제', amount: standardCredit, note: '특별세액공제가 13만 원 미만일 때' }
+    ];
+    var creditTotal = 0;
+    for (var i = 0; i < creditItems.length; i++) creditTotal += creditItems[i].amount;
+
+    var usedCredit = Math.min(creditTotal, calc.tax);
+    var unusedCredit = Math.max(0, creditTotal - calc.tax);
+    var determined = Math.max(0, calc.tax - creditTotal);  // 결정세액(소득세)
+    var localTax = won(determined * YEAREND.localTaxRatePct / 100);
+    var determinedTotal = determined + localTax;
+
+    /* --- 3) 기납부세액과 비교 --- */
+    var paidAuto = input.paidAuto === undefined ? true : !!input.paidAuto;
+    var paidEstimate = yearendPaidEstimate(gross, deps, children);
+    var paidIncome = paidAuto ? paidEstimate : won(nonNeg(input.paidTax));
+    var paidLocal = won(paidIncome * YEAREND.localTaxRatePct / 100);
+    var paidTotal = paidIncome + paidLocal;
+
+    var diff = paidTotal - determinedTotal;   // 양수면 환급, 음수면 추가납부
+    var refund = diff > 0 ? diff : 0;
+    var additional = diff < 0 ? -diff : 0;
+
+    var deductionItems = [
+      { key: 'earned', label: '근로소득공제', amount: earnedDeduction },
+      { key: 'personal', label: '인적공제 (' + deps + '명)', amount: personalDeduction },
+      { key: 'insurance', label: '4대 보험료' + (insuranceAuto ? ' (추정)' : ''), amount: insurance },
+      { key: 'card', label: '카드 등 소득공제', amount: card.deductible }
+    ];
+
+    /* --- 4) 절세·점검 안내 --- */
+    var messages = [];
+    if (gross <= 0) {
+      messages.push('총급여를 입력하면 예상 환급액과 추가납부액이 계산됩니다.');
+    }
+    if (unusedCredit > 0) {
+      messages.push('세액공제 ' + comma(unusedCredit) + '원이 산출세액을 넘어 쓰이지 못했습니다. 결정세액이 0원이므로 연금저축을 더 넣어도 환급은 늘지 않습니다.');
+    }
+    var pensionRoom = PENSION_LIMITS.combinedLimit - pension.eligible;
+    if (pensionRoom > 0 && gross > 0 && unusedCredit === 0) {
+      var extraCredit = Math.floor(pensionRoom * pension.bracket.incomePct / 100);
+      messages.push('연금계좌 세액공제 한도가 ' + comma(pensionRoom) + '원 남았습니다. 채우면 세금이 ' + comma(extraCredit) + '원 줄어듭니다(지방소득세 포함 시 ' + comma(won(extraCredit * 1.1)) + '원).');
+    }
+    if (card.remainingToThreshold > 0 && gross > 0) {
+      messages.push('카드 사용액이 총급여의 25%(' + comma(card.threshold) + '원)에 ' + comma(card.remainingToThreshold) + '원 모자라 소득공제가 0원입니다. 남은 지출은 신용카드로 채우면 공제가 시작됩니다.');
+    }
+    if (rent.bracketKey === 'over' && nonNeg(input.monthlyRent) > 0) {
+      messages.push('총급여 8,000만 원을 넘어 월세 세액공제 대상이 아닙니다. 월세는 소득공제가 아니라 세액공제라 소득이 높으면 받을 수 없습니다.');
+    }
+    if (medical > 0 && medicalCredit === 0) {
+      messages.push('의료비가 총급여의 3%(' + comma(medicalThreshold) + '원)를 넘지 않아 세액공제가 없습니다. 3%를 넘는 금액에만 15%가 적용됩니다.');
+    }
+    if (additional > 0) {
+      messages.push('연말정산에서 ' + comma(additional) + '원을 더 내야 합니다. 원천징수(간이세액)가 실제 공제보다 적었기 때문이니, 2월 급여에서 차감되는 금액으로 확인하세요.');
+    }
+
+    return {
+      valid: gross > 0,
+      year: YEAREND.year,
+      gross: gross,
+      dependents: deps,
+      children: children,
+      earnedDeduction: earnedDeduction,
+      personalDeduction: personalDeduction,
+      insuranceAuto: insuranceAuto,
+      insurance: insurance,
+      insuranceParts: insuranceParts,
+      deductionItems: deductionItems,
+      deductionTotal: deductionTotal,
+      card: card,
+      cardDeduction: card.deductible,
+      taxBase: taxBase,
+      calcTax: calc.tax,
+      marginalRatePct: calc.ratePct,
+      creditItems: creditItems,
+      creditTotal: creditTotal,
+      creditUsed: usedCredit,
+      creditUnused: unusedCredit,
+      creditDetail: {
+        wage: wageCredit,
+        child: childCredit,
+        pension: pension.incomeTax,
+        pensionLocal: pension.localTax,
+        pensionEligible: pension.eligible,
+        pensionBracket: pension.bracket,
+        pensionExcess: pension.excess,
+        rent: rent.credit,
+        rentRatePct: rent.ratePct,
+        rentBase: rent.creditBase,
+        rentKey: rent.bracketKey,
+        medical: medicalCredit,
+        medicalThreshold: medicalThreshold,
+        medicalBase: medicalBase,
+        education: educationCredit,
+        educationBase: education,
+        donation: donationCredit,
+        donationBase: donation,
+        special: specialCredit,
+        standard: standardCredit
+      },
+      determined: determined,
+      localTax: localTax,
+      determinedTotal: determinedTotal,
+      paidAuto: paidAuto,
+      paidEstimate: paidEstimate,
+      paidIncome: paidIncome,
+      paidLocal: paidLocal,
+      paidTotal: paidTotal,
+      netDiff: diff,
+      refund: refund,
+      additional: additional,
+      effectiveRatePct: gross > 0 ? (determinedTotal / gross * 100) : 0,
+      messages: messages
+    };
+  }
+
   /* ---------- 내보내기 ---------- */
-  var Calc = {
+  var Calc = { 
     version: '1.0.0',
     // 배당
     ACCOUNTS: ACCOUNTS,
@@ -2424,6 +2685,11 @@
     CARD_DEDUCTION: CARD_DEDUCTION,
     cardDeductionCalc: cardDeductionCalc,
     rentCreditCalc: rentCreditCalc,
+    // 연말정산 환급·추가납부 모의 계산
+    YEAREND: YEAREND,
+    yearendInsuranceEstimate: yearendInsuranceEstimate,
+    yearendPaidEstimate: yearendPaidEstimate,
+    yearendSettlement: yearendSettlement,
     // 유틸
     floorTo: floorTo
   };
