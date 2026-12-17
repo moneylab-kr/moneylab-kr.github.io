@@ -19,7 +19,7 @@
   var params = new URLSearchParams(location.search);
   var page = params.get('p') || 'pension.html';
   var frame = document.getElementById('target');
-  frame.src = page;
+  frame.src = page + (page.indexOf('?') >= 0 ? '&' : '?') + 'cb=' + Date.now();
   frame.addEventListener('load', function () {
     var d = frame.contentDocument;
     var de = d.documentElement;
