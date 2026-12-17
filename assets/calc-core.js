@@ -1320,7 +1320,7 @@
     return {
       year: PAYROLL.year,
       monthlyGross: monthlyGross,
-      annualGross: won(monthlyGross * 12),
+      annualGross: won(annual),
       monthlyNonTaxable: won(monthlyNonTaxable),
       annualNonTaxable: annualNonTaxable,
       monthlyBase: monthlyBase,

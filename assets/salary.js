@@ -164,7 +164,7 @@
       note = '세전 월급 ' + UI.shortWon(res.monthlyGross) + '에서 4대 보험 ' +
         UI.shortWon(res.insurance.total) + ', 소득세·지방소득세 ' +
         UI.shortWon(res.tax.monthlyIncomeTax + res.tax.monthlyLocalTax) +
-        '를 빼면 월 ' + UI.shortWon(res.netMonthly) + '이 남습니다. 연간으로는 ' +
+        '을 빼면 월 ' + UI.shortWon(res.netMonthly) + '이 남습니다. 연간으로는 ' +
         UI.shortWon(res.netMonthly * 12) + '입니다.';
     }
     UI.text('sal-note', note);
