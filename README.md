@@ -1,14 +1,15 @@
 # 머니랩 계산기 (money-calc-site)
 
-연봉 실수령액·배당·절세·전월세·퇴직금·실업급여·대출·DSR·예적금·연금저축·IRP와 연말정산을 다루는 **정적 금융 계산기 10종** 사이트입니다. 빌드 도구 없이 HTML·CSS·바닐라 JS만으로 동작하므로 어떤 정적 호스팅에도 그대로 올릴 수 있습니다.
+연봉 실수령액·배당·절세·전월세·부동산 취득세·중개보수·퇴직금·실업급여·대출·DSR·예적금·연금저축·IRP와 연말정산을 다루는 **정적 금융 계산기 11종** 사이트입니다. 빌드 도구 없이 HTML·CSS·바닐라 JS만으로 동작하므로 어떤 정적 호스팅에도 그대로 올릴 수 있습니다.
 
 | 파일 | 역할 |
 | --- | --- |
-| `index.html` | 허브(홈). 계산기 10종 소개 · 상황별 빠른 필터 |
+| `index.html` | 허브(홈). 계산기 11종 소개 · 상황별 빠른 필터 |
 | `dividend.html` | 배당금·월배당 ETF 복리 & ISA 절세 계산기 (목표 배당금 역산·결과 이미지 저장·배당률/수익률·배당락일·금융소득 기준선 포함) |
 | `salary.html` | 연봉 실수령액 (4대 보험·근로소득세·지방소득세, 부양가족·자녀 수 반영) |
 | `freelance.html` | 프리랜서 3.3% 원천징수 & 견적 역산 + 연간 종소세 정산 |
 | `rent.html` | 전세 vs 월세 손익분기점 & 월세 세액공제 비교 |
+| `realestate.html` | 부동산 취득세·중개보수 (취득세·지방교육세·농어촌특별세, 표준 1~3%·중과 8%·12%, 생애최초 감면 200만·300만 원, 매매·전월세 상한요율과 한도액, 월세 환산보증금, 부가세 10%·4%, 총 필요 현금) |
 | `severance.html` | 퇴직금 실수령액(퇴직소득세) & 실업급여(구직급여) 예상 수령액·수급기간 (2026년 기준) |
 | `loan.html` | 대출 이자·상환 방식 비교 (원리금균등·원금균등·만기일시 3종 동시 비교, 연도별 잔액 추이·초기 12개월 스케줄) |
 | `dsr.html` | 주담대 DSR·스트레스 DSR 한도 (2026년 하반기 행정지도 기준, 수도권·지방·변동·혼합·주기형·은행 40%·2금융 50%, DSR 비율 게이지, 금리 0.5%p 변동 비교) |
@@ -22,11 +23,11 @@
 | `assets/style.css` | 전체 디자인(라이트/다크, 반응형) |
 | `assets/calc-core.js` | **계산 로직 전부** (DOM 비의존, 브라우저·Node 공용) |
 | `assets/ui.js` | 숫자 포맷·입력 바인딩·SVG 차트 |
-| `assets/dividend.js`, `salary.js`, `freelance.js`, `rent.js`, `severance.js`, `loan.js`, `dsr.js`, `savings.js`, `pension.js`, `yearend.js` | 각 페이지의 화면 연결 (pension.js는 연말정산 카드·월세 탭 포함) |
+| `assets/dividend.js`, `salary.js`, `freelance.js`, `rent.js`, `realestate.js`, `severance.js`, `loan.js`, `dsr.js`, `savings.js`, `pension.js`, `yearend.js` | 각 페이지의 화면 연결 (pension.js는 연말정산 카드·월세 탭 포함) |
 | `assets/nav.js` | 상단 '계산기 전체' 드롭다운(<details>) 바깥 클릭·Esc 닫기 |
 | `assets/card.js` | 계산 결과를 PNG 요약 카드로 그려 저장 (계산기 공통 레이아웃) |
 | `assets/share.js` | 조건이 담긴 공유 링크(쿼리스트링) 복원·복사, 결과 요약 텍스트 복사, 교차 추천 링크에 현재 조건 전달 |
-| `tests/calc.test.js` | 계산 로직 단위 테스트 650여 건 (DSR·스트레스 DSR 포함) |
+| `tests/calc.test.js` | 계산 로직 단위 테스트 744건 (DSR·스트레스 DSR, 취득세·중개보수 포함) |
 | `tests/verify_site.py` | HTTP·HTML·링크·id 바인딩·실행·공유 URL 복원·PNG 카드 검증 |
 | `tests/share.test.js` | 공유 링크(직렬화·파싱·교차 추천 매핑)·요약 복사 단위 테스트 |
 | `tests/dom-stub.js` | 검증용 최소 DOM 스텁 |
@@ -64,7 +65,7 @@ python3 -m http.server 8000
 - [ ] **광고 슬롯** — `<!-- AdSense Slot: ... -->` 주석 자리의 `.ad-slot` 박스를 `<ins class="adsbygoogle" ...>`로 바꿉니다. 위치: 홈 배너 / 각 계산기 본문 상단 / 데스크톱 사이드바.
 - [x] **ads.txt** — `google.com, pub-2802554156227715, DIRECT, f08c47fec0942fa0` 저장.
 - [ ] `robots.txt`의 `Sitemap:` 주소 확인, 배포 후 Search Console·네이버 서치어드바이저에 `sitemap.xml` 제출.
-- [x] 모바일에서 계산기 10종을 한 번씩 직접 만져 보기 (입력 → 결과 → 차트).
+- [x] 모바일에서 계산기 11종을 한 번씩 직접 만져 보기 (입력 → 결과 → 차트).
 
 ### AdSense 관점에서 갖춘 것
 
@@ -93,7 +94,7 @@ python3 tests/verify_site.py
 pip install quickjs        # 선택(있으면 JS 실행 검증까지 수행)
 ```
 
-최근 실행 결과: **232개 검사 전부 통과**, 단위 테스트 552건·공유 단위 테스트 33건 통과.
+최근 실행 결과: **299개 검사 전부 통과**, 단위 테스트 744건·공유 단위 테스트 33건 통과.
 
 ### 세율·제도가 바뀌면 고칠 곳
 
@@ -110,6 +111,8 @@ pip install quickjs        # 선택(있으면 JS 실행 검증까지 수행)
 | 연금저축·IRP 세액공제 한도·공제율, 연금소득세 | `calc-core.js` → `PENSION_LIMITS`, `PENSION_CREDIT`, `PENSION_PAYOUT_TAX` |
 | 카드 소득공제 공제율·기본 한도(자녀 수)·추가공제 한도 | `calc-core.js` → `CARD_DEDUCTION` |
 | 월세 세액공제 공제율·한도 | `calc-core.js` → `RENT_CREDIT`, `RENT_CREDIT_LIMIT` |
+| 취득세율·중과·지방교육세·농특세·생애최초 감면 | `calc-core.js` → `ACQ_TAX`, `ACQ_HOUSES`, `standardAcqRatePct()`, `acquisitionTaxOf()` |
+| 중개보수 상한요율·한도액·부가세 | `calc-core.js` → `BROKER_BANDS`, `BROKER_VAT`, `brokerageFeeOf()` |
 | 화면에 적힌 설명 문구 | 각 HTML의 '계산 기준과 가정' 절 |
 
 정책이 바뀌면 **로직 + 안내 문구 + `about.html`의 기준 표**를 함께 고치고, `html`의 `lastmod`(사이트맵)도 갱신하세요.

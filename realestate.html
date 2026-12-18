@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>부동산 취득세·중개보수(복비) 계산기 — 집 살 때 필요한 현금 | 머니랩</title>
+<meta name="description" content="2026년 12월 기준 세법으로 주택 취득세·지방교육세·농어촌특별세와 매매·전월세 중개보수 상한을 한 번에 계산합니다. 취득가액 6억·9억 구간 세율, 다주택 중과 8%·12%, 생애최초 감면 200만·300만 원, 월세 환산보증금과 부가세까지 반영해 총 필요 현금을 보여줍니다.">
+<link rel="canonical" href="https://moneylab-kr.github.io/realestate.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="머니랩 계산기">
+<meta property="og:title" content="부동산 취득세·중개보수(복비) 계산기">
+<meta property="og:description" content="주택 취득세·지방교육세·농어촌특별세와 매매·전월세 중개보수 상한을 2026년 12월 기준으로 계산합니다. 다주택 중과, 생애최초 감면, 월세 환산보증금, 부가세 포함 총 필요 현금까지.">
+<meta property="og:url" content="https://moneylab-kr.github.io/realestate.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="머니랩 계산기 — 돈 문제를 숫자로 결정하는 금융 계산기 11종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="부동산 취득세·중개보수(복비) 계산기 | 머니랩">
+<meta name="twitter:description" content="취득세·지방교육세·농어촌특별세와 매매·전월세 중개보수 상한을 함께 계산하고, 매매가에 이 돈을 더한 총 필요 현금을 보여줍니다.">
+<meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="assets/style.css?v=25">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "부동산 취득세·중개보수(복비) 계산기",
+      "url": "https://moneylab-kr.github.io/realestate.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "취득가액과 취득 후 주택 수·지역, 전용면적, 생애최초 감면 여부를 넣으면 2026년 지방세법 기준 취득세·지방교육세·농어촌특별세를 계산하고, 매매·전세·월세 거래금액에 공인중개사법 시행규칙 상한요율을 적용해 중개보수 상한과 부가세를 더한 금액을 보여주는 계산기."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://moneylab-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "부동산 취득세·중개보수 계산기",
+          "item": "https://moneylab-kr.github.io/realestate.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "취득세는 언제 내나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "잔금을 치른 날(취득일)부터 60일 안에 신고하고 납부합니다. 상속은 6개월(외국에 있으면 9개월)입니다. 취득세·지방교육세·농어촌특별세가 한 장의 납부서에 함께 찍히고, 위택스나 관할 시·군·구청에서 신고할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "6억~9억 구간 세율은 왜 소수점이 붙나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주택 유상취득 표준세율은 6억 원 이하 1%, 9억 원 초과 3%이고, 그 사이는 (취득가액 × 2 ÷ 3억 원 − 3)% 식으로 계산해 소수점 다섯째 자리에서 반올림한 넷째 자리까지를 씁니다. 7억 원은 1.6667%, 8억 원은 2.3333%입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "다주택 중과는 무엇을 기준으로 판정하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이번에 취득하는 주택을 포함한 세대의 주택 수와 조정대상지역 여부로 정합니다. 조정대상지역은 2주택 8%·3주택 이상 12%, 그 밖의 지역은 3주택 8%·4주택 이상 12%입니다. 이사 때문에 새 집을 먼저 사고 종전 집을 정해진 기간(3년, 두 집 모두 조정대상지역이면 2년) 안에 팔면 일시적 2주택으로 보아 표준세율을 적용합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "생애최초 취득세 감면은 얼마까지 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "취득당시가액 12억 원 이하 주택을 유상거래로 취득하고 본인과 배우자가 주택을 소유한 사실이 없으면, 산출 취득세에서 200만 원(그 밖의 주택) 또는 300만 원(전용 60㎡ 이하 소형 공동주택·도시형 생활주택·다가구주택 일부, 인구감소지역 주택)을 뺍니다. 감면을 받으면 중과세율 대신 1주택 표준세율을 적용하고, 2028년 12월 31일까지 취득분이 대상입니다. 취득일부터 3년 안에 팔거나 임대하면 감면액을 추징합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "중개보수는 상한보다 더 낼 수도 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 법정 상한요율을 넘겨 받을 수 없고, 상한 안에서 중개사와 협의해 정합니다. 상한요율은 공인중개사법 시행규칙 별표 1의 범위 안에서 시·도 조례로 정합니다. 부가가치세는 상한과 별도로 붙습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월세 계약의 복비는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보증금 + (월세 × 100)을 거래금액으로 보고 임대차 상한요율을 적용합니다. 이 값이 5천만 원 미만이면 보증금 + (월세 × 70)으로 다시 계산합니다. 예를 들어 보증금 500만 원·월세 30만 원이면 2,600만 원이 거래금액입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- 🎄 xmas-season: 2026 연말·크리스마스 시즌 에디션 (2026-12-26까지 노출 / 2026-12-27 00:00 KST 자동 해제) -->
+<script>
+/* 🎄 xmas-season — 시즌 에디션 자동 원복: 2026-12-27 00:00 KST 이후에는 클래스를 붙이지 않습니다. */
+(function () {
+  if (Date.now() < Date.UTC(2026, 11, 26, 15, 0, 0)) {
+    document.documentElement.classList.add("xmas-season");
+  }
+})();
+</script>
+</head>
+<body class="page-realestate">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<noscript><p class="noscript-note">이 계산기는 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 허용하면 결과가 자동으로 계산됩니다.</p></noscript>
+
+<!-- 🎄 xmas-season: 연말·크리스마스 시즌 리본 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
+<div class="xmas-ribbon" role="note">
+  <p class="container xmas-ribbon__inner">
+    <span class="xmas-ribbon__tag"><svg class="xmas-ribbon__santa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13.4" r="6" fill="#f7c9a3"/><path d="M6.4 12.6c.7 4.7 2.8 7.2 5.6 7.2s4.9-2.5 5.6-7.2c-1.8 1-9.4 1-11.2 0z" fill="#ffffff"/><circle cx="12" cy="13" r="1.7" fill="#ef8f7a"/><circle cx="9.7" cy="11.4" r=".85" fill="#2f2320"/><circle cx="14.3" cy="11.4" r=".85" fill="#2f2320"/><path d="M12 2.4c3.9 0 6.3 2.8 6.7 6.2H5.3C5.7 5.2 8.1 2.4 12 2.4z" fill="#d92b2b"/><rect x="4.6" y="7.9" width="14.8" height="3.2" rx="1.6" fill="#ffffff"/><path d="M18.1 5.9c1.5-1.4 2.6-.5 2.2.8-.4 1.1-1.5 1.6-2.5 1.1" fill="#d92b2b"/><circle cx="21.1" cy="4.6" r="2.3" fill="#ffffff"/></svg>연말·크리스마스 시즌 에디션</span>
+    <span class="xmas-ribbon__sep" aria-hidden="true">·</span>
+    <span class="xmas-ribbon__year">2026 연말정산 시즌 · 환급액 계산</span>
+  </p>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">₩</span>
+      <span class="brand__text">머니랩<span class="brand__sub">계산기</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav__primary" href="salary.html">연봉 실수령액</a>
+      <a class="nav__primary" href="yearend.html">연말정산</a>
+      <a class="nav__primary" href="loan.html">대출 이자</a>
+      <a class="nav__primary" href="dsr.html">DSR 한도</a>
+      <details class="nav-more">
+        <summary class="nav-more__btn">계산기 전체<svg class="nav-more__caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="nav-more__panel">
+          <div class="nav-more__group">
+            <p class="nav-more__title">소득·세금</p>
+            <a href="salary.html">연봉 실수령액</a>
+            <a href="yearend.html">2026 연말정산 환급</a>
+            <a href="freelance.html">프리랜서 원천징수</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">대출·주거</p>
+            <a href="realestate.html" aria-current="page">취득세·중개보수</a>
+            <a href="dsr.html">주담대 DSR 한도</a>
+            <a href="loan.html">대출 이자·상환 방식</a>
+            <a href="rent.html">전세 vs 월세</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">저축·투자</p>
+            <a href="savings.html">예·적금 이자</a>
+            <a href="dividend.html">배당금·ISA 절세</a>
+            <a href="pension.html">연금저축·IRP</a>
+            <a href="severance.html">퇴직금·실업급여</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">머니랩</p>
+            <a href="guide.html">실전 금융 가이드</a>
+            <a href="about.html">사이트 소개</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav__primary" href="guide.html">가이드</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="container layout">
+    <div class="main">
+      <div class="page-head">
+        <ol class="breadcrumb">
+          <li><a href="index.html">홈</a></li>
+          <li>부동산 취득세·중개보수 계산기</li>
+        </ol>
+        <h1>부동산 취득세·중개보수(복비) 계산기</h1>
+        <p>
+          집을 살 때 취득세를 내고, 계약할 때 중개보수를 냅니다. 두 돈은 같이 나가지만 근거가 다릅니다.
+          이 계산기는 <strong>2026년 12월 기준 세율</strong>로 취득세·지방교육세·농어촌특별세를 계산하고,
+          <strong>공인중개사법 상한요율</strong>로 매매·전월세 중개보수를 계산해
+          매매가에 이 돈을 더한 <strong>총 필요 현금</strong>까지 보여줍니다.
+        </p>
+      </div>
+
+      <section class="section" aria-labelledby="calc-h">
+        <div class="card calc-card">
+          <div class="calc-card__head">
+            <h2 id="calc-h">취득세·중개보수 계산</h2>
+            <span style="font-size:.8rem;color:var(--muted)">2026년 12월 기준</span>
+          </div>
+
+          <div class="calc-grid">
+            <form id="re-form" class="calc-form" autocomplete="off" novalidate>
+              <div class="segmented" role="group" aria-label="거래 유형" style="margin-bottom:2px">
+                <label><input type="radio" name="re-mode" id="mode-sale" value="sale" checked><span>매매로 살 때</span></label>
+                <label><input type="radio" name="re-mode" id="mode-rent" value="rent"><span>전월세로 들 때</span></label>
+              </div>
+              <p class="field__hint">매매는 취득세와 중개보수를, 전월세는 중개보수만 계산합니다.</p>
+
+              <div id="panel-sale">
+                <div class="field">
+                  <label class="field__label" for="re-price">취득가액 (매매가)</label>
+                  <div class="inputwrap">
+                    <input id="re-price" name="re-price" type="text" inputmode="numeric" value="800,000,000">
+                    <span class="unit">원</span>
+                  </div>
+                  <p class="field__hint">계약서상 매매가액입니다. 취득세는 사실상 취득가격(매매가에 부대비용을 더한 금액)을 과세표준으로 봅니다.</p>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="re-price" data-value="300000000">3억</button>
+                    <button type="button" class="chip" data-set="re-price" data-value="500000000">5억</button>
+                    <button type="button" class="chip" data-set="re-price" data-value="700000000">7억</button>
+                    <button type="button" class="chip" data-set="re-price" data-value="900000000">9억</button>
+                    <button type="button" class="chip" data-set="re-price" data-value="1200000000">12억</button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="re-house">취득 후 주택 수 · 지역</label>
+                  <div class="inputwrap inputwrap--plain">
+                    <select id="re-house" name="re-house">
+                      <option value="one" selected>1주택 · 중과 없음 (표준 1~3%)</option>
+                      <option value="adj2">조정대상지역 2주택 (8%)</option>
+                      <option value="nonAdj3">비조정대상지역 3주택 (8%)</option>
+                      <option value="adj3">조정대상지역 3주택 이상 (12%)</option>
+                      <option value="nonAdj4">비조정대상지역 4주택 이상 (12%)</option>
+                    </select>
+                  </div>
+                  <p class="field__hint">이번에 사는 집을 포함한 세대 주택 수로 판정합니다. 일시적 2주택과 비조정대상지역 2주택은 중과 없이 표준세율입니다.</p>
+                </div>
+
+                <p class="field-group">전용면적</p>
+                <div class="segmented" role="group" aria-label="전용면적" style="margin-bottom:2px">
+                  <label><input type="radio" name="re-area" id="area-under" value="under" checked><span>85㎡ 이하</span></label>
+                  <label><input type="radio" name="re-area" id="area-over" value="over"><span>85㎡ 초과</span></label>
+                </div>
+                <p class="field__hint">85㎡를 넘으면 농어촌특별세가 붙습니다. 수도권 밖 도시지역이 아닌 읍·면은 100㎡까지 비과세입니다.</p>
+
+                <div class="field">
+                  <label class="field__label" for="re-first">생애최초 주택 구입 감면</label>
+                  <div class="inputwrap inputwrap--plain">
+                    <select id="re-first" name="re-first">
+                      <option value="none" selected>해당 없음 (감면 미적용)</option>
+                      <option value="200">생애최초 · 한도 200만 원 (일반 주택)</option>
+                      <option value="300">생애최초 · 한도 300만 원 (소형·인구감소지역)</option>
+                    </select>
+                  </div>
+                  <p class="field__hint">취득당시가액 12억 원 이하, 본인과 배우자가 무주택일 때만 해당합니다. 300만 원 한도는 전용 60㎡ 이하 공동주택(아파트 제외)·도시형 생활주택·다가구주택 일부와 인구감소지역 주택에 적용됩니다.</p>
+                </div>
+              </div>
+
+              <div id="panel-rent" hidden>
+                <div class="field">
+                  <label class="field__label" for="re-deposit">보증금 (전세금)</label>
+                  <div class="inputwrap">
+                    <input id="re-deposit" name="re-deposit" type="text" inputmode="numeric" value="300,000,000">
+                    <span class="unit">원</span>
+                  </div>
+                  <p class="field__hint">전세는 보증금이 곧 거래금액입니다. 월세는 보증금에 월세를 환산해 더합니다.</p>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="re-deposit" data-value="100000000">1억</button>
+                    <button type="button" class="chip" data-set="re-deposit" data-value="200000000">2억</button>
+                    <button type="button" class="chip" data-set="re-deposit" data-value="300000000">3억</button>
+                    <button type="button" class="chip" data-set="re-deposit" data-value="500000000">5억</button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="re-monthly">월세 (전세면 0원)</label>
+                  <div class="inputwrap">
+                    <input id="re-monthly" name="re-monthly" type="text" inputmode="numeric" value="0">
+                    <span class="unit">원 / 월</span>
+                  </div>
+                  <p class="field__hint">거래금액은 보증금 + 월세 × 100입니다. 이 값이 5천만 원 미만이면 보증금 + 월세 × 70으로 다시 계산합니다.</p>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="re-monthly" data-value="0">전세</button>
+                    <button type="button" class="chip" data-set="re-monthly" data-value="500000">50만</button>
+                    <button type="button" class="chip" data-set="re-monthly" data-value="1000000">100만</button>
+                    <button type="button" class="chip" data-set="re-monthly" data-value="1500000">150만</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="vat-general">중개사무소 과세 유형</label>
+                <div class="segmented" role="group" aria-label="중개사무소 과세 유형" style="margin-bottom:2px">
+                  <label><input type="radio" name="re-vat" id="vat-general" value="general" checked><span>일반과세 10%</span></label>
+                  <label><input type="radio" name="re-vat" id="vat-simple" value="simple"><span>간이과세 4%</span></label>
+                </div>
+                <p class="field__hint">중개보수 상한에는 부가가치세가 포함되지 않습니다. 사무소에 걸린 과세 유형을 확인해 고르세요.</p>
+              </div>
+
+              <div class="alert alert--info" style="margin-top:18px">
+                계산하는 중개보수는 법이 정한 상한입니다. 실제 금액은 이 범위 안에서 중개사와 협의해 정하고, 상한요율은 시·도 조례로 조금씩 다릅니다.
+              </div>
+            </form>
+
+            <div class="calc-result">
+              <p class="result-head"><span>계산 결과</span><span id="out-cond">중과 없음 · 85㎡ 초과 · 일반과세 10%</span></p>
+              <p class="hero-number">
+                <span class="hn-label" id="out-hero-label">총 필요 현금</span>
+                <span class="hn-value" id="out-hero" aria-live="polite">—</span>
+                <span class="hn-sub" id="out-hero-sub"></span>
+              </p>
+
+              <div class="stat-grid">
+                <div class="stat stat--accent">
+                  <span class="stat__label" id="out-acq-label">취득세 등 합계</span>
+                  <span class="stat__value" id="out-acq-total">—</span>
+                  <span class="stat__sub" id="out-acq-sub"></span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label" id="out-rate-label">적용 취득세율</span>
+                  <span class="stat__value" id="out-acq-rate">—</span>
+                  <span class="stat__sub" id="out-acq-rate-sub"></span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label" id="out-fee-label">중개보수 (부가세 포함)</span>
+                  <span class="stat__value" id="out-fee-total">—</span>
+                  <span class="stat__sub" id="out-fee-sub"></span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label" id="out-cash-label">총 필요 현금</span>
+                  <span class="stat__value" id="out-cash">—</span>
+                  <span class="stat__sub" id="out-cash-sub"></span>
+                </div>
+              </div>
+
+              <div id="re-warning" class="alert" hidden></div>
+              <p class="result-note" id="out-rule" style="margin-top:14px"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card result-tools" id="result-tools" style="margin-top:16px">
+          <div class="result-tools__head">
+            <h3 id="result-tools-title">결과 저장·공유</h3>
+            <p>지금 계산한 조건을 이미지나 링크로 남겨 두면, 나중에 같은 조건으로 다시 열어 볼 수 있습니다.</p>
+          </div>
+          <div class="result-actions" role="group" aria-label="결과 저장과 공유">
+            <button type="button" class="btn" id="result-save-png">결과 이미지로 저장 (PNG)</button>
+            <button type="button" class="btn btn--ghost" id="result-share-link">조건이 담긴 링크 복사</button>
+            <button type="button" class="btn btn--ghost" id="result-copy-text">결과 요약 복사</button>
+          </div>
+          <p class="save-status" id="result-status" role="status" aria-live="polite" hidden></p>
+          <p class="share-url" id="result-share-url" hidden></p>
+          <figure class="card-preview" id="result-card-preview" hidden>
+            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy">
+            <figcaption>계산 결과를 그대로 담은 요약 카드입니다. 버튼을 다시 누르면 같은 이미지를 새로 저장합니다.</figcaption>
+          </figure>
+        </div>
+
+        <div class="card" id="acq-detail" style="margin-top:16px">
+          <h3 style="margin-bottom:6px">취득세 상세 내역</h3>
+          <p class="table-note" style="margin-top:0;margin-bottom:10px">취득세·지방교육세·농어촌특별세를 세목별로 나눈 값입니다. 세목마다 10원 단위로 반올림합니다.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>취득세 등 세목별 내역 (2026년 지방세법 기준)</caption>
+              <thead>
+                <tr><th scope="col">구분</th><th scope="col">금액</th><th scope="col">계산 근거</th></tr>
+              </thead>
+              <tbody id="acq-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note">취득세는 잔금일부터 60일 안에 신고·납부합니다. 지방교육세는 취득세율의 10%(중과는 0.4%), 농어촌특별세는 전용 85㎡ 초과 주택에만 붙습니다.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:6px">중개보수 계산 내역</h3>
+          <p class="table-note" style="margin-top:0;margin-bottom:10px">거래금액에 상한요율을 곱하고, 한도액이 있는 구간은 한도액까지만 인정합니다.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>중개보수 상한 계산 (공인중개사법 시행규칙 제20조·별표 1)</caption>
+              <thead>
+                <tr><th scope="col">구분</th><th scope="col">금액</th><th scope="col">계산 근거</th></tr>
+              </thead>
+              <tbody id="fee-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note">매도인과 매수인(임대인과 임차인)이 각각 상한까지 부담합니다. 이 표는 한쪽이 내는 금액입니다.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:6px">집값별 취득세 (1주택 · 중과 없음)</h3>
+          <p class="table-note" style="margin-top:0;margin-bottom:10px">생애최초 감면을 받지 않았을 때 취득세·지방교육세·농어촌특별세를 더한 금액입니다.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>취득가액별 취득세 등 합계 (2026년 12월 기준)</caption>
+              <thead>
+                <tr><th scope="col">취득가액</th><th scope="col">취득세율</th><th scope="col">85㎡ 이하</th><th scope="col">85㎡ 초과</th></tr>
+              </thead>
+              <tbody id="price-table-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note">6억 원을 조금 넘으면 세율이 1%에서 구간식으로 올라가고, 9억 원을 넘으면 3%가 됩니다.</p>
+        </div>
+
+        <p class="result-note" id="re-summary" style="margin-top:14px"></p>
+
+        <section class="section" aria-labelledby="reco-h">
+          <div class="card reco" id="reco-list">
+            <div class="reco__head">
+              <h2 id="reco-h">다음에 많이 보는 계산기</h2>
+              <p>지금 입력한 금액을 그대로 넘겨 이어서 계산할 수 있습니다. 카드를 누르면 조건이 채워진 채로 열립니다.</p>
+            </div>
+            <div class="reco-grid">
+              <a class="reco__card" href="dsr.html">
+                <span class="reco__icon" aria-hidden="true">↗</span>
+                <span class="reco__title">주담대 DSR 한도 계산기</span>
+                <span class="reco__desc">연봉과 기존 대출을 넣으면 이 집을 살 때 빌릴 수 있는 주담대 한도를 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="loan.html" data-map="amount=price">
+                <span class="reco__icon" aria-hidden="true">%</span>
+                <span class="reco__title">대출 이자 계산기</span>
+                <span class="reco__desc">매매가만큼 빌리면 월 상환액과 총이자가 얼마인지 상환 방식별로 비교합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="rent.html" data-map="deposit=deposit,rent=rent">
+                <span class="reco__icon" aria-hidden="true">⌂</span>
+                <span class="reco__title">전세 vs 월세 계산기</span>
+                <span class="reco__desc">보증금과 월세를 그대로 넘겨 전세와 월세의 연간 비용을 비교합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <div class="ad-slot ad-slot--banner" aria-label="광고 영역">
+        <!-- AdSense Slot: 계산기 아래 본문 상단 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+        <small>AdSense 승인 후 이 자리에 광고가 표시됩니다</small>
+      </div>
+
+      <section class="section" aria-labelledby="promo-h">
+        <div class="card promo">
+          <div class="promo__head">
+            <h2 id="promo-h">쿠팡 추천 상품</h2>
+            <p class="promo__sub">쿠팡에서 지금 많이 찾는 상품을 모아 두었습니다.</p>
+          </div>
+          <div class="coupang-banner">
+            <iframe class="coupang-banner__frame"
+                    src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=&amp;width=680&amp;height=140&amp;tsource="
+                    width="680" height="140" frameborder="0" scrolling="no"
+                    referrerpolicy="unsafe-url" loading="lazy"
+                    title="쿠팡 추천 상품 배너"></iframe>
+          </div>
+          <p class="promo__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>취득세는 세금 세 가지가 한 장에 찍힙니다</h2>
+            <p>
+              취득세만 생각하고 잔금 날짜를 잡으면 예상보다 많이 나옵니다. 주택을 유상으로 취득하면
+              <strong>취득세</strong>에 <strong>지방교육세</strong>가 붙고, 전용면적 85㎡를 넘으면
+              <strong>농어촌특별세</strong>까지 더해집니다. 세목이 셋이지만 신고와 납부는 한 번에 합니다.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <caption>2026년 주택 취득 세율 합계 (취득세 + 지방교육세 + 농어촌특별세)</caption>
+                <thead>
+                  <tr><th scope="col">구분</th><th scope="col">85㎡ 이하</th><th scope="col">85㎡ 초과</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1주택 · 6억 원 이하</td><td>1.1%</td><td>1.3%</td></tr>
+                  <tr><td>1주택 · 6억~9억 원</td><td>1.1~3.3%</td><td>1.3~3.5%</td></tr>
+                  <tr><td>1주택 · 9억 원 초과</td><td>3.3%</td><td>3.5%</td></tr>
+                  <tr><td>8% 중과 (조정 2주택 · 비조정 3주택)</td><td>8.4%</td><td>9.0%</td></tr>
+                  <tr><td>12% 중과 (조정 3주택 · 비조정 4주택)</td><td>12.4%</td><td>13.4%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              지방교육세는 표준세율 구간에서 취득세율의 10%이고, 중과 구간에서는 0.4%로 고정됩니다.
+              농어촌특별세는 85㎡ 이하 주택이면 비과세이고, 85㎡를 넘으면 표준 0.2%, 8% 중과 0.6%,
+              12% 중과 1.0%입니다.
+            </p>
+            <ul class="assumptions">
+              <li><strong>표준세율</strong> — 6억 원 이하 1%, 6억~9억 원은 (취득가액 × 2 ÷ 3억 원 − 3)%, 9억 원 초과 3%입니다. 6억 원에서 1원만 넘어도 세율이 두 배가 되던 문턱을 없앤 구조입니다.</li>
+              <li><strong>중과</strong> — 조정대상지역 2주택과 비조정대상지역 3주택이 8%, 조정대상지역 3주택 이상과 비조정대상지역 4주택 이상이 12%입니다. 중과세율은 표준세율에 더하는 것이 아니라 표준세율을 대체합니다.</li>
+              <li><strong>주택 수 판정</strong> — 이번에 취득하는 주택을 포함한 세대의 주택 수로 봅니다. 분양권과 입주권, 주거용 오피스텔도 주택 수에 들어갑니다.</li>
+              <li><strong>납부 기한</strong> — 취득일(잔금일)부터 60일 안에 신고·납부합니다. 상속은 6개월, 외국에 있으면 9개월입니다.</li>
+            </ul>
+            <div class="callout">
+              <span class="callout__title">생애최초 감면은 신청해야 받습니다</span>
+              취득세를 신고할 때 관할 시·군·구청에 감면 신청을 함께 내야 합니다. 감면을 받은 뒤 3년 안에 그 집을 팔거나 임대하면 감면액을 다시 냅니다.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>중개보수는 상한요율과 한도액으로 정해집니다</h2>
+            <p>
+              중개보수는 협의로 정하지만 <strong>법정 상한</strong>을 넘을 수 없습니다. 상한은 거래금액이 속한 구간의
+              상한요율을 곱해 구하고, 구간에 한도액이 있으면 그 금액까지만 받을 수 있습니다.
+              아래 두 구간은 계산해 보면 한도액이 먼저 걸리는 경우가 많습니다.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <caption>주택 매매·교환 중개보수 상한요율</caption>
+                <thead>
+                  <tr><th scope="col">거래금액</th><th scope="col">상한요율</th><th scope="col">한도액</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>5,000만 원 미만</td><td>0.6%</td><td>25만 원</td></tr>
+                  <tr><td>5,000만 원 이상 2억 원 미만</td><td>0.5%</td><td>80만 원</td></tr>
+                  <tr><td>2억 원 이상 9억 원 미만</td><td>0.4%</td><td>없음</td></tr>
+                  <tr><td>9억 원 이상 12억 원 미만</td><td>0.5%</td><td>없음</td></tr>
+                  <tr><td>12억 원 이상 15억 원 미만</td><td>0.6%</td><td>없음</td></tr>
+                  <tr><td>15억 원 이상</td><td>0.7%</td><td>없음</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap" style="margin-top:12px">
+              <table>
+                <caption>주택 임대차(전세·월세) 중개보수 상한요율</caption>
+                <thead>
+                  <tr><th scope="col">거래금액</th><th scope="col">상한요율</th><th scope="col">한도액</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>5,000만 원 미만</td><td>0.5%</td><td>20만 원</td></tr>
+                  <tr><td>5,000만 원 이상 1억 원 미만</td><td>0.4%</td><td>30만 원</td></tr>
+                  <tr><td>1억 원 이상 6억 원 미만</td><td>0.3%</td><td>없음</td></tr>
+                  <tr><td>6억 원 이상 12억 원 미만</td><td>0.4%</td><td>없음</td></tr>
+                  <tr><td>12억 원 이상 15억 원 미만</td><td>0.5%</td><td>없음</td></tr>
+                  <tr><td>15억 원 이상</td><td>0.6%</td><td>없음</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:14px">
+              월세는 보증금과 월세를 하나의 금액으로 바꿔서 구간을 찾습니다.
+              <strong>보증금 + (월세 × 100)</strong>이 거래금액이고, 이 값이 5천만 원에 못 미치면
+              <strong>보증금 + (월세 × 70)</strong>으로 다시 계산합니다.
+            </p>
+            <ul class="assumptions">
+              <li><strong>부가가치세</strong> — 상한요율로 계산한 중개보수에는 부가세가 포함되지 않습니다. 일반과세 사무소는 10%, 간이과세 사무소는 4%를 더합니다.</li>
+              <li><strong>시·도 조례</strong> — 상한요율과 한도액은 공인중개사법 시행규칙 별표 1의 범위 안에서 시·도 조례로 정합니다. 이 계산기는 시행규칙 상한을 씁니다.</li>
+              <li><strong>양쪽 각각</strong> — 매도인과 매수인, 임대인과 임차인이 각각 상한까지 부담합니다. 한 건에 두 사람이 내는 금액을 합치면 표의 두 배가 될 수 있습니다.</li>
+              <li><strong>주택 외</strong> — 오피스텔·상가·토지는 별표 2의 다른 요율(0.4~0.9%)을 적용하므로 이 계산기로는 계산하지 않습니다.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>계산에 담지 못한 것들</h2>
+            <ul class="assumptions">
+              <li><strong>시가표준액과 실제 과세표준</strong> — 취득세 과세표준은 사실상 취득가격입니다. 특수관계인 거래나 저가 신고처럼 시가인정액으로 다시 정해지는 경우는 반영하지 않았습니다.</li>
+              <li><strong>중과 제외 주택</strong> — 시가표준액이 수도권 1억 원·그 밖 2억 원 이하인 주택, 상속개시일부터 5년이 지나지 않은 상속주택, 시가표준액 1억 원 이하 주거용 오피스텔 등은 주택 수에서 빠질 수 있습니다.</li>
+              <li><strong>일시적 2주택</strong> — 종전 주택을 기한 안에 처분하면 표준세율을 적용하지만, 기한을 넘기면 중과세율과의 차액을 추가로 냅니다. 계산기에서는 1주택을 골라 표준세율로 확인하세요.</li>
+              <li><strong>법인·상속·증여</strong> — 법인 취득(12%), 상속(2.8%), 증여(3.5%)는 세율 구조가 달라 이 계산기에서 다루지 않습니다.</li>
+              <li><strong>지방교육세·농특세 감면 범위</strong> — 생애최초 감면에서 취득세가 전액 면제되면 지방교육세도 함께 감면되지만, 한도만큼만 공제되는 경우의 지방교육세는 관할 지방자치단체의 고지 방식에 따라 원 단위가 달라질 수 있습니다.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details open>
+              <summary>취득세는 언제 내나요?</summary>
+              <p class="faq-a">잔금을 치른 날(취득일)부터 60일 안에 신고하고 납부합니다. 상속은 6개월(외국에 있으면 9개월)입니다. 취득세·지방교육세·농어촌특별세가 한 장의 납부서에 함께 찍히고, 위택스나 관할 시·군·구청에서 신고할 수 있습니다.</p>
+            </details>
+            <details>
+              <summary>6억~9억 구간 세율은 왜 소수점이 붙나요?</summary>
+              <p class="faq-a">주택 유상취득 표준세율은 6억 원 이하 1%, 9억 원 초과 3%이고, 그 사이는 (취득가액 × 2 ÷ 3억 원 − 3)% 식으로 계산해 소수점 다섯째 자리에서 반올림한 넷째 자리까지를 씁니다. 7억 원은 1.6667%, 8억 원은 2.3333%입니다.</p>
+            </details>
+            <details>
+              <summary>다주택 중과는 무엇을 기준으로 판정하나요?</summary>
+              <p class="faq-a">이번에 취득하는 주택을 포함한 세대의 주택 수와 조정대상지역 여부로 정합니다. 조정대상지역은 2주택 8%·3주택 이상 12%, 그 밖의 지역은 3주택 8%·4주택 이상 12%입니다. 이사 때문에 새 집을 먼저 사고 종전 집을 정해진 기간(3년, 두 집 모두 조정대상지역이면 2년) 안에 팔면 일시적 2주택으로 보아 표준세율을 적용합니다.</p>
+            </details>
+            <details>
+              <summary>생애최초 취득세 감면은 얼마까지 받나요?</summary>
+              <p class="faq-a">취득당시가액 12억 원 이하 주택을 유상거래로 취득하고 본인과 배우자가 주택을 소유한 사실이 없으면, 산출 취득세에서 200만 원(그 밖의 주택) 또는 300만 원(전용 60㎡ 이하 소형 공동주택·도시형 생활주택·다가구주택 일부, 인구감소지역 주택)을 뺍니다. 감면을 받으면 중과세율 대신 1주택 표준세율을 적용하고, 2028년 12월 31일까지 취득분이 대상입니다. 취득일부터 3년 안에 팔거나 임대하면 감면액을 추징합니다.</p>
+            </details>
+            <details>
+              <summary>중개보수는 상한보다 더 낼 수도 있나요?</summary>
+              <p class="faq-a">아닙니다. 법정 상한요율을 넘겨 받을 수 없고, 상한 안에서 중개사와 협의해 정합니다. 상한요율은 공인중개사법 시행규칙 별표 1의 범위 안에서 시·도 조례로 정합니다. 부가가치세는 상한과 별도로 붙습니다.</p>
+            </details>
+            <details>
+              <summary>월세 계약의 복비는 어떻게 계산하나요?</summary>
+              <p class="faq-a">보증금 + (월세 × 100)을 거래금액으로 보고 임대차 상한요율을 적용합니다. 이 값이 5천만 원 미만이면 보증금 + (월세 × 70)으로 다시 계산합니다. 예를 들어 보증금 500만 원·월세 30만 원이면 2,600만 원이 거래금액입니다.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="next-tools">
+          <a href="dsr.html">주담대 DSR·스트레스 DSR 한도 계산기 <span>빌릴 수 있는 금액 보기 →</span></a>
+          <a href="loan.html">대출 이자·상환 방식 비교 계산기 <span>월 상환액·총이자 보기 →</span></a>
+          <a href="rent.html">전세 vs 월세 계산기 <span>주거 비용 비교 →</span></a>
+          <a href="guide.html">실전 금융·절세 가이드 <span>기준과 해설 읽기 →</span></a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sidebar">
+      <div class="ad-slot ad-slot--sidebar" aria-label="광고 영역">
+        <!-- AdSense Slot: 사이드바 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+        <small>AdSense 승인 후 표시됩니다</small>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3 style="font-size:.95rem;margin-bottom:8px">바로가기</h3>
+        <ul class="assumptions">
+          <li><a href="#calc-h">계산기로 돌아가기</a></li>
+          <li><a href="dsr.html">주담대 DSR 한도</a></li>
+          <li><a href="about.html">계산 기준 안내</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer__brand">머니랩 계산기</p>
+      <p class="footer__desc">배당·절세·연봉·전월세·퇴직금·대출이자·예적금·취득세처럼 숫자로 판단해야 하는 돈 문제를 위한 계산기 모음입니다.</p>
+    </div>
+    <nav class="footer__links" aria-label="바닥글 메뉴">
+      <a href="yearend.html">2026 연말정산 환급 계산기</a>
+      <a href="dividend.html">배당·ISA 절세 계산기</a>
+      <a href="salary.html">연봉 실수령액 계산기</a>
+      <a href="freelance.html">프리랜서 원천징수 계산기</a>
+      <a href="rent.html">전세 vs 월세 계산기</a>
+      <a href="severance.html">퇴직금·실업급여 계산기</a>
+      <a href="loan.html">대출 이자 계산기</a>
+      <a href="realestate.html">부동산 취득세·중개보수 계산기</a>
+      <a href="dsr.html">주담대 DSR 한도 계산기</a>
+      <a href="savings.html">예·적금 이자 계산기</a>
+      <a href="pension.html">연금저축·IRP·연말정산 계산기</a>
+      <a href="guide.html">실전 금융·절세 가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="footer__note">
+      본 사이트의 계산 결과는 입력값과 공개된 세율·제도를 바탕으로 한 참고용 추정치이며, 투자·세무·법률 자문이 아닙니다.
+      실제 세액과 수익은 개인 상황과 제도 변경에 따라 달라질 수 있습니다.
+    </p>
+    <p class="footer__copy">© 2026 머니랩 계산기</p>
+  </div>
+</footer>
+
+<script src="assets/calc-core.js?v=10"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/card.js?v=4"></script>
+<script src="assets/share.js?v=1"></script>
+<script src="assets/realestate.js?v=1"></script>
+<script>
+(function () {
+  var box = document.querySelector('.coupang-banner');
+  if (!box) return;
+  var frame = box.querySelector('iframe');
+  if (!frame) return;
+  var W = 680, H = 140;
+  function fit() {
+    var avail = box.clientWidth;
+    if (!avail) return;
+    var s = Math.min(1, avail / W);
+    frame.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.ceil(H * s) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+})();
+</script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

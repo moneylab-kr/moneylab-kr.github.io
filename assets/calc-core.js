@@ -30,6 +30,12 @@
     return Math.round(n);
   }
 
+  /** 10원 단위로 반올림 (지방세 납부 단위) */
+  function roundTo10(n) {
+    if (!isFinite(n)) return 0;
+    return Math.round(n / 10) * 10;
+  }
+
   /** 안내 문구에 넣을 콤마 표기 (화면 포맷터와 같은 규칙) */
   function comma(n) {
     var v = won(n);
@@ -2880,9 +2886,380 @@
     };
   }
 
+  /* =========================================================
+     12) 부동산 취득세 + 중개보수(복비)
+     ---------------------------------------------------------
+     [취득세] 2026년 지방세법·농어촌특별세법·지방세특례제한법 기준
+       · 주택 유상취득 표준세율 (지방세법 제11조제1항제8호)
+           6억 원 이하 1%
+           6억 원 초과 9억 원 이하 (취득가액 × 2 ÷ 3억 − 3)%
+             — 소수점 다섯째 자리에서 반올림해 넷째 자리까지
+           9억 원 초과 3%
+       · 다주택 중과 (지방세법 제13조의2)
+           조정대상지역 2주택 8% · 조정대상지역 3주택 이상 12%
+           비조정대상지역 3주택 8% · 비조정대상지역 4주택 이상 12%
+           법인 12% (이 계산기에서는 다루지 않음)
+       · 지방교육세 (지방세법 제151조제1항제1호)
+           표준세율 구간: 취득세율의 10% (1% → 0.1%, 3% → 0.3%)
+           중과 구간: 0.4% 고정
+       · 농어촌특별세 (농어촌특별세법 제4조·제5조)
+           전용 85㎡ 이하(수도권 밖 읍·면은 100㎡) 비과세
+           85㎡ 초과: 표준 0.2% · 8% 중과 0.6% · 12% 중과 1.0%
+           감면을 받으면 감면세액의 20%를 추가 부과
+       · 생애최초 주택 구입 감면 (지방세특례제한법 제36조의3,
+         2028년 12월 31일까지 취득분)
+           취득당시가액 12억 원 이하, 본인·배우자 무주택, 본인 거주,
+           유상거래(부담부증여 제외), 미성년자 제외
+           한도 200만 원 (그 밖의 주택)
+           한도 300만 원 (전용 60㎡ 이하 공동주택 중 아파트 제외·
+             도시형 생활주택·다가구주택 60㎡ 이하 호 — 3억 원,
+             수도권 6억 원 이하 / 인구감소지역 주택)
+           감면을 받으면 중과세율 대신 1주택 표준세율을 적용하고,
+           지방교육세도 같은 감면율로 함께 감면합니다.
+       · 세목마다 10원 단위로 반올림해 표시합니다.
+     [중개보수] 공인중개사법 시행규칙 제20조·별표 1 상한요율
+       · 매매·교환: 0.6%(한도 25만) / 0.5%(한도 80만) / 0.4% /
+         0.5% / 0.6% / 0.7%
+       · 임대차  : 0.5%(한도 20만) / 0.4%(한도 30만) / 0.3% /
+         0.4% / 0.5% / 0.6%
+       · 월세 거래금액 = 보증금 + 월세 × 100,
+         이 값이 5천만 원 미만이면 보증금 + 월세 × 70
+       · 상한요율은 시·도 조례로 정하며 이 계산기는 시행규칙 상한을 씁니다.
+       · 부가가치세: 일반과세 10% / 간이과세 4%
+     ========================================================= */
+  var ACQ_TAX = {
+    firstTimeMaxPrice: 1200000000,   // 생애최초 감면 취득당시가액 기준
+    standardMidBase: 300000000,      // 6억~9억 구간식의 기준금액(3억 원)
+    standardLowPrice: 600000000,     // 1% 구간 상한
+    standardHighPrice: 900000000,    // 3% 구간 시작
+    eduSurchargePct: 0.4,            // 중과 구간 지방교육세율
+    ruralStandardPct: 0.2,           // 85㎡ 초과 표준 농특세율
+    ruralRate8Pct: 0.6,
+    ruralRate12Pct: 1.0,
+    reliefNormal: 2000000,           // 생애최초 감면 한도(일반)
+    reliefSmall: 3000000,            // 생애최초 감면 한도(소형·인구감소지역)
+    reliefRuralPct: 20               // 감면세액의 20% → 농특세
+  };
+
+  var ACQ_HOUSES = {
+    one: {
+      key: 'one',
+      label: '1주택 · 중과 없음',
+      shortLabel: '중과 없음',
+      ratePct: 0,
+      desc: '1주택, 일시적 2주택, 비조정대상지역 2주택은 표준세율(1~3%)입니다.'
+    },
+    adj2: {
+      key: 'adj2',
+      label: '조정대상지역 2주택',
+      shortLabel: '조정 2주택',
+      ratePct: 8,
+      desc: '조정대상지역에서 두 번째 집을 사면 8% 중과입니다. 일시적 2주택은 표준세율입니다.'
+    },
+    nonAdj3: {
+      key: 'nonAdj3',
+      label: '비조정대상지역 3주택',
+      shortLabel: '비조정 3주택',
+      ratePct: 8,
+      desc: '조정대상지역 밖에서 세 번째 집을 사면 8% 중과입니다.'
+    },
+    adj3: {
+      key: 'adj3',
+      label: '조정대상지역 3주택 이상',
+      shortLabel: '조정 3주택 이상',
+      ratePct: 12,
+      desc: '조정대상지역에서 세 번째 집부터는 12% 중과입니다.'
+    },
+    nonAdj4: {
+      key: 'nonAdj4',
+      label: '비조정대상지역 4주택 이상',
+      shortLabel: '비조정 4주택 이상',
+      ratePct: 12,
+      desc: '조정대상지역 밖에서 네 번째 집부터는 12% 중과입니다.'
+    }
+  };
+
+  /**
+   * 주택 유상취득 표준세율(%)
+   * 6억 이하 1%, 6억~9억은 (취득가액 × 2 ÷ 3억 − 3)%, 9억 초과 3%
+   */
+  function standardAcqRatePct(price) {
+    var p = nonNeg(price);
+    if (p <= 0) return 0;
+    if (p <= ACQ_TAX.standardLowPrice) return 1;
+    if (p <= ACQ_TAX.standardHighPrice) {
+      var r = p * 2 / ACQ_TAX.standardMidBase - 3;
+      return Math.round(r * 10000) / 10000;   // 넷째 자리까지
+    }
+    return 3;
+  }
+
+  /**
+   * 주택 취득세(취득세 + 지방교육세 + 농어촌특별세)
+   * @param {Object} input
+   *   price      취득가액(원)
+   *   houseKey   'one' | 'adj2' | 'nonAdj3' | 'adj3' | 'nonAdj4'
+   *   areaOver85 전용면적 85㎡ 초과 여부
+   *   firstTime  생애최초 주택 구입 감면 대상 여부
+   *   firstLimit 감면 한도(원). 생략하면 200만 원
+   */
+  function acquisitionTaxOf(input) {
+    input = input || {};
+    var price = won(nonNeg(input.price));
+    var house = ACQ_HOUSES[input.houseKey] || ACQ_HOUSES.one;
+    var areaOver85 = !!input.areaOver85;
+    var firstTime = !!input.firstTime;
+    var firstLimit = toNum(input.firstLimit, ACQ_TAX.reliefNormal);
+    firstLimit = firstLimit === ACQ_TAX.reliefSmall ? ACQ_TAX.reliefSmall : ACQ_TAX.reliefNormal;
+
+    var standardRatePct = standardAcqRatePct(price);
+    var surcharge = !!house.ratePct && !firstTime;
+    var ratePct = surcharge ? house.ratePct : standardRatePct;
+
+    /* 세율을 1만분율 정수(rateUnits)로 바꿔 계산해 부동소수 오차를 없앱니다.
+       2.3333% → 23333, 취득세 = 취득가액 × rateUnits ÷ 1,000,000 */
+    var rateUnits = Math.round(ratePct * 10000);
+    var acquisitionTax = roundTo10(price * rateUnits / 1000000);
+    var eduRatePct = surcharge ? ACQ_TAX.eduSurchargePct : ratePct / 10;
+    var eduUnits = surcharge ? Math.round(ACQ_TAX.eduSurchargePct * 10000) : rateUnits / 10;
+
+    var reliefEligible = firstTime && price > 0 && price <= ACQ_TAX.firstTimeMaxPrice;
+    var relief = reliefEligible ? Math.min(firstLimit, acquisitionTax) : 0;
+    var taxAfterRelief = acquisitionTax - relief;
+    var reliefRatio = acquisitionTax > 0 ? relief / acquisitionTax : 0;
+
+    var educationTax = roundTo10(price * eduUnits / 1000000 * (1 - reliefRatio));
+
+    var ruralRatePct = 0;
+    if (areaOver85 && price > 0) {
+      if (!surcharge) ruralRatePct = ACQ_TAX.ruralStandardPct;
+      else ruralRatePct = ratePct >= 12 ? ACQ_TAX.ruralRate12Pct : ACQ_TAX.ruralRate8Pct;
+    }
+    var ruralTaxBase = roundTo10(price * Math.round(ruralRatePct * 10000) / 1000000);
+    // 85㎡ 이하 서민주택은 감면분 농특세도 비과세입니다(농특세법 제4조).
+    var ruralReliefTax = areaOver85 ? roundTo10(relief * ACQ_TAX.reliefRuralPct / 100) : 0;
+    var ruralTax = ruralTaxBase + ruralReliefTax;
+
+    var total = taxAfterRelief + educationTax + ruralTax;
+
+    var warnings = [];
+    if (price <= 0) {
+      warnings.push('취득가액을 입력하면 취득세·지방교육세·농어촌특별세를 계산합니다.');
+    }
+    if (firstTime && price > ACQ_TAX.firstTimeMaxPrice) {
+      warnings.push('생애최초 감면은 취득당시가액 12억 원 이하일 때만 받을 수 있습니다. 이 조건에서는 감면 없이 표준세율로 계산했습니다.');
+    }
+    if (firstTime && house.ratePct) {
+      warnings.push('생애최초 감면은 본인과 배우자가 무주택일 때만 받을 수 있습니다. 주택 수 선택과 관계없이 1주택 표준세율과 감면으로 계산했습니다.');
+    }
+    if (relief > 0 && relief === firstLimit && acquisitionTax > firstLimit) {
+      warnings.push('산출 취득세가 감면 한도(' + comma(firstLimit) + '원)를 넘어 한도만큼만 감면했습니다.');
+    }
+    if (relief > 0 && areaOver85) {
+      warnings.push('전용 85㎡를 넘는 주택은 감면받은 세액의 20%(' + comma(ruralReliefTax) + '원)가 농어촌특별세로 다시 부과됩니다.');
+    }
+
+    return {
+      valid: price > 0,
+      price: price,
+      houseKey: house.key,
+      houseLabel: house.label,
+      houseShortLabel: house.shortLabel,
+      houseDesc: house.desc,
+      areaOver85: areaOver85,
+      surcharge: surcharge,
+      standardRatePct: standardRatePct,
+      ratePct: ratePct,
+      eduRatePct: eduRatePct,
+      ruralRatePct: ruralRatePct,
+      firstTime: firstTime,
+      firstLimit: firstLimit,
+      reliefEligible: reliefEligible,
+      relief: relief,
+      reliefRatio: reliefRatio,
+      acquisitionTax: acquisitionTax,
+      taxAfterRelief: taxAfterRelief,
+      educationTax: educationTax,
+      ruralTaxBase: ruralTaxBase,
+      ruralReliefTax: ruralReliefTax,
+      ruralTax: ruralTax,
+      total: total,
+      totalRatePct: price > 0 ? total / price * 100 : 0,
+      warnings: warnings
+    };
+  }
+
+  /* ---------- 중개보수(복비) 상한요율 ---------- */
+  var BROKER_BANDS = {
+    sale: [
+      { max: 50000000, ratePct: 0.6, cap: 250000, label: '5,000만 원 미만' },
+      { max: 200000000, ratePct: 0.5, cap: 800000, label: '5,000만 원 이상 2억 원 미만' },
+      { max: 900000000, ratePct: 0.4, cap: null, label: '2억 원 이상 9억 원 미만' },
+      { max: 1200000000, ratePct: 0.5, cap: null, label: '9억 원 이상 12억 원 미만' },
+      { max: 1500000000, ratePct: 0.6, cap: null, label: '12억 원 이상 15억 원 미만' },
+      { max: Infinity, ratePct: 0.7, cap: null, label: '15억 원 이상' }
+    ],
+    rent: [
+      { max: 50000000, ratePct: 0.5, cap: 200000, label: '5,000만 원 미만' },
+      { max: 100000000, ratePct: 0.4, cap: 300000, label: '5,000만 원 이상 1억 원 미만' },
+      { max: 600000000, ratePct: 0.3, cap: null, label: '1억 원 이상 6억 원 미만' },
+      { max: 1200000000, ratePct: 0.4, cap: null, label: '6억 원 이상 12억 원 미만' },
+      { max: 1500000000, ratePct: 0.5, cap: null, label: '12억 원 이상 15억 원 미만' },
+      { max: Infinity, ratePct: 0.6, cap: null, label: '15억 원 이상' }
+    ]
+  };
+
+  var BROKER_VAT = {
+    general: { key: 'general', label: '일반과세 10%', ratePct: 10 },
+    simple: { key: 'simple', label: '간이과세 4%', ratePct: 4 }
+  };
+
+  /** 월세 환산 거래금액 — 보증금 + 월세×100, 5천만 원 미만이면 보증금 + 월세×70 */
+  function brokerDealAmount(input) {
+    input = input || {};
+    var deposit = won(nonNeg(input.deposit));
+    var monthlyRent = won(nonNeg(input.monthlyRent));
+    if (monthlyRent <= 0) {
+      // 전세는 보증금이 그대로 거래금액입니다.
+      return { amount: deposit, factor: 0, converted: false, by100: deposit };
+    }
+    var by100 = deposit + monthlyRent * 100;
+    if (by100 < 50000000) {
+      return { amount: deposit + monthlyRent * 70, factor: 70, converted: true, by100: by100 };
+    }
+    return { amount: by100, factor: 100, converted: true, by100: by100 };
+  }
+
+  /**
+   * 중개보수 상한
+   * @param {Object} input
+   *   mode        'sale' | 'rent'
+   *   price       매매가(원)
+   *   deposit     보증금(원)
+   *   monthlyRent 월세(원)
+   *   vatKey      'general' | 'simple'
+   */
+  function brokerageFeeOf(input) {
+    input = input || {};
+    var mode = input.mode === 'rent' ? 'rent' : 'sale';
+    var vat = BROKER_VAT[input.vatKey] || BROKER_VAT.general;
+    var deal;
+    var dealAmount;
+
+    if (mode === 'rent') {
+      deal = brokerDealAmount({ deposit: input.deposit, monthlyRent: input.monthlyRent });
+      dealAmount = deal.amount;
+    } else {
+      dealAmount = won(nonNeg(input.price));
+      deal = { amount: dealAmount, factor: 0, converted: false, by100: dealAmount };
+    }
+
+    var bands = BROKER_BANDS[mode];
+    var band = bands[bands.length - 1];
+    for (var i = 0; i < bands.length; i++) {
+      if (dealAmount < bands[i].max) { band = bands[i]; break; }
+    }
+
+    var raw = dealAmount * band.ratePct / 100;
+    var capApplied = band.cap != null && raw > band.cap;
+    var fee = won(capApplied ? band.cap : raw);
+    var vatAmount = won(fee * vat.ratePct / 100);
+    var total = fee + vatAmount;
+
+    var warnings = [];
+    if (mode === 'rent' && nonNeg(input.deposit) <= 0 && nonNeg(input.monthlyRent) <= 0) {
+      warnings.push('보증금이나 월세를 입력하면 중개보수 상한이 계산됩니다.');
+    }
+    if (mode === 'sale' && nonNeg(input.price) <= 0) {
+      warnings.push('취득가액을 입력하면 중개보수 상한이 계산됩니다.');
+    }
+
+    return {
+      mode: mode,
+      modeLabel: mode === 'rent' ? '임대차' : '매매·교환',
+      dealAmount: dealAmount,
+      rentFactor: deal.factor,
+      rentConverted: !!deal.converted,
+      bandLabel: band.label,
+      ratePct: band.ratePct,
+      cap: band.cap,
+      capApplied: capApplied,
+      rawFee: won(raw),
+      fee: fee,
+      vatKey: vat.key,
+      vatLabel: vat.label,
+      vatRatePct: vat.ratePct,
+      vat: vatAmount,
+      total: total,
+      effectiveRatePct: dealAmount > 0 ? fee / dealAmount * 100 : 0,
+      warnings: warnings
+    };
+  }
+
+  /**
+   * 부동산 취득세·중개보수 한 번에 계산
+   * @param {Object} input
+   *   mode        'sale' | 'rent'
+   *   price       매매가·취득가액(원)
+   *   houseKey    주택 수·지역 구분
+   *   areaOver85  전용면적 85㎡ 초과 여부
+   *   firstTime   생애최초 감면 여부
+   *   firstLimit  감면 한도(원)
+   *   deposit     보증금(원)
+   *   monthlyRent 월세(원)
+   *   vatKey      'general' | 'simple'
+   */
+  function realestateCalc(input) {
+    input = input || {};
+    var mode = input.mode === 'rent' ? 'rent' : 'sale';
+
+    var acq = acquisitionTaxOf({
+      price: input.price,
+      houseKey: input.houseKey,
+      areaOver85: input.areaOver85,
+      firstTime: input.firstTime,
+      firstLimit: input.firstLimit
+    });
+
+    var fee = brokerageFeeOf({
+      mode: mode,
+      price: input.price,
+      deposit: input.deposit,
+      monthlyRent: input.monthlyRent,
+      vatKey: input.vatKey
+    });
+
+    var cash = null;
+    if (mode === 'sale') {
+      var total = acq.price + acq.total + fee.total;
+      cash = {
+        price: acq.price,
+        acquisitionTax: acq.taxAfterRelief,
+        educationTax: acq.educationTax,
+        ruralTax: acq.ruralTax,
+        taxTotal: acq.total,
+        fee: fee.fee,
+        vat: fee.vat,
+        feeTotal: fee.total,
+        total: total,
+        extraTotal: acq.total + fee.total,
+        extraRatePct: acq.price > 0 ? (acq.total + fee.total) / acq.price * 100 : 0
+      };
+    }
+
+    return {
+      mode: mode,
+      modeLabel: mode === 'rent' ? '전월세' : '매매',
+      acq: acq,
+      fee: fee,
+      cash: cash,
+      warnings: acq.warnings.concat(fee.warnings)
+    };
+  }
+
   /* ---------- 내보내기 ---------- */
   var Calc = { 
-    version: '1.0.0',
+    version: '1.1.0',
     // 배당
     ACCOUNTS: ACCOUNTS,
     simulateDividend: simulateDividend,
@@ -2975,6 +3352,16 @@
     dsrAnnualPayment: dsrAnnualPayment,
     dsrMaxPrincipal: dsrMaxPrincipal,
     dsrLimit: dsrLimit,
+    // 부동산 취득세·중개보수
+    ACQ_TAX: ACQ_TAX,
+    ACQ_HOUSES: ACQ_HOUSES,
+    standardAcqRatePct: standardAcqRatePct,
+    acquisitionTaxOf: acquisitionTaxOf,
+    BROKER_BANDS: BROKER_BANDS,
+    BROKER_VAT: BROKER_VAT,
+    brokerDealAmount: brokerDealAmount,
+    brokerageFeeOf: brokerageFeeOf,
+    realestateCalc: realestateCalc,
     // 유틸
     floorTo: floorTo
   };
