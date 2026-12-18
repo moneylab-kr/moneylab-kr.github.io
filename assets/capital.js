@@ -281,7 +281,7 @@
           UI.won(r.expense) + '원을 빼면 양도차익은 ' + UI.won(r.gain) + '원입니다. ';
         if (r.exemptEligible && r.highPrice) {
           rule += '양도가액이 12억 원을 넘는 고가주택이라 (양도가액 − 12억 원) ÷ 양도가액 = ' + UI.pct(r.taxableRatioPct, 2) +
-            '을 곱한 ' + UI.won(r.taxableGain) + '원만 과세하고, ';
+            '를 곱한 ' + UI.won(r.taxableGain) + '원만 과세하고, ';
         } else if (r.isOneHouse) {
           rule += '1세대 1주택 비과세 요건을 충족하지 못해 양도차익 전액이 과세되며, ';
         }
