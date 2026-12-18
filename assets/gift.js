@@ -431,6 +431,16 @@
           '· 신고세액공제(3%): − ' + UI.won(g.filingCredit) + '원\n' +
           '· 최종 납부세액: ' + UI.won(g.finalTax) + '원';
 
+        var giftCardRows = [
+          { label: '증여재산공제' + (g.marriageBirthDeduction > 0 ? ' + 혼인·출산' : ''), value: UI.won(g.deduction + g.marriageBirthDeduction) + '원' },
+          { label: '과세표준', value: UI.won(g.taxBase) + '원' },
+          { label: '산출세액' + (g.surcharge > 0 ? ' + 세대생략 할증(' + g.surchargeRatePct + '%)' : ''),
+            value: UI.won(g.taxBeforeCredit) + '원' }
+        ];
+        if (g.priorPaidCredit > 0) giftCardRows.push({ label: '기납부세액 차감', value: '− ' + UI.won(g.priorPaidCredit) + '원' });
+        giftCardRows.push({ label: '신고세액공제 (3%)', value: '− ' + UI.won(g.filingCredit) + '원' });
+        giftCardRows.push({ label: '최종 납부세액', value: UI.won(g.finalTax) + '원' });
+
         lastCard = {
           title: '증여세',
           subtitle: '증여재산 ' + UI.won(g.totalGift) + '원 · ' + g.relationShort +
@@ -440,14 +450,7 @@
             value: UI.won(g.finalTax) + '원',
             sub: '과세표준 ' + UI.won(g.taxBase) + '원 · 세율 ' + UI.pct(g.bracket.ratePct, 0)
           },
-          rows: [
-            { label: '증여재산공제' + (g.marriageBirthDeduction > 0 ? ' + 혼인·출산' : ''), value: UI.won(g.deduction + g.marriageBirthDeduction) + '원' },
-            { label: '과세표준', value: UI.won(g.taxBase) + '원' },
-            { label: '산출세액', value: UI.won(g.computedTax) + '원' },
-            { label: g.surcharge > 0 ? '세대생략 할증 (' + g.surchargeRatePct + '%)' : '신고세액공제 (3%)',
-              value: g.surcharge > 0 ? '+' + UI.won(g.surcharge) + '원' : '− ' + UI.won(g.filingCredit) + '원' },
-            { label: '최종 납부세액', value: UI.won(g.finalTax) + '원' }
-          ],
+          rows: giftCardRows,
           notes: [
             '2026년 12월 기준 상속세 및 증여세법(시행 2026. 1. 2.)으로 계산한 참고용 추정치입니다.',
             '재산 평가액과 공제 요건, 신고 기한에 따라 실제 세액은 달라질 수 있습니다.'
