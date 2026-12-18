@@ -63,7 +63,7 @@
 
   function setMoney(id, raw) {
     var el = $(id);
-    if (!el) return false;
+    if (!el || raw === undefined || raw === null || String(raw).trim() === '') return false;
     var n = UI.parse(raw);
     if (!isFinite(n) || n < 0) return false;
     el.value = UI.won(n);
@@ -72,7 +72,7 @@
 
   function setPlainNumber(id, raw) {
     var el = $(id);
-    if (!el) return false;
+    if (!el || raw === undefined || raw === null || String(raw).trim() === '') return false;
     var n = UI.parse(raw);
     if (!isFinite(n) || n < 0) return false;
     el.value = String(Math.floor(n));
