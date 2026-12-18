@@ -278,8 +278,8 @@
     if (mode === 'sale') {
       UI.text('out-acq-total', acq.valid ? UI.won(acq.total) + '원' : '—');
       UI.text('out-acq-sub', acq.valid
-        ? '취득세 ' + UI.won(acq.taxAfterRelief) + ' · 지방교육세 ' + UI.won(acq.educationTax) +
-          (acq.areaOver85 ? ' · 농특세 ' + UI.won(acq.ruralTax) : ' · 농특세 비과세')
+        ? '취득세 ' + UI.won(acq.taxAfterRelief) + ' · 교육세 ' + UI.won(acq.educationTax) +
+          (acq.ruralTax > 0 ? ' · 농특세 ' + UI.won(acq.ruralTax) : '')
         : '취득가액을 입력하세요');
     } else {
       UI.text('out-acq-total', UI.won(fee.fee) + '원');
