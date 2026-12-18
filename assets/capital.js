@@ -325,6 +325,44 @@
         ' · 보유 ' + periodText(r.holdTotalMonths) + (r.assetType === 'house' ? ' · 거주 ' + periodText(r.liveTotalMonths) : '') +
         ' 기준으로 1세대 1주택 비과세 요건을 충족해 양도소득세는 0원이고, 세후 양도차익은 ' +
         UI.won(r.netGain) + '원입니다. 2026년 12월 기준 소득세법으로 계산한 참고값입니다.';
+
+      lastSummary =
+        '[머니랩 양도소득세 계산기]\n' +
+        '조건: ' + r.assetLabel + ' · ' + houseCountText(r) +
+        ' · 보유 ' + periodText(r.holdTotalMonths) +
+        ' · 거주 ' + periodText(r.liveTotalMonths) +
+        (r.acquireAdjusted ? ' · 취득 당시 조정대상지역' : '') + '\n' +
+        '· 양도가액: ' + UI.won(r.salePrice) + '원\n' +
+        '· 취득가액: ' + UI.won(r.acquirePrice) + '원 · 필요경비: ' + UI.won(r.expense) + '원\n' +
+        '· 양도차익: ' + UI.won(r.gain) + '원\n' +
+        '· 1세대 1주택 비과세: 양도소득세 0원 (양도가액 12억 원 이하)\n' +
+        '· 세후 양도차익: ' + UI.won(r.netGain) + '원';
+
+      lastCard = {
+        title: '양도소득세',
+        subtitle: r.assetLabel + ' · ' + houseCountText(r) +
+          ' · 보유 ' + periodText(r.holdTotalMonths) +
+          ' · 거주 ' + periodText(r.liveTotalMonths) +
+          ' · 양도 ' + UI.shortWon(r.salePrice),
+        headline: {
+          label: '세후 양도차익',
+          value: UI.won(r.netGain) + '원',
+          sub: '1세대 1주택 비과세 · 양도소득세 0원'
+        },
+        rows: [
+          { label: '양도차익', value: UI.won(r.gain) + '원' },
+          { label: '1세대 1주택 비과세', value: '비과세' },
+          { label: '과세표준', value: '0원' },
+          { label: '양도소득세', value: '0원' },
+          { label: '지방소득세', value: '0원' },
+          { label: '세후 양도차익', value: UI.won(r.netGain) + '원' }
+        ],
+        notes: [
+          '2026년 12월 기준 소득세법(시행 2026. 7. 1.)으로 계산한 참고용 추정치입니다.',
+          '1세대 1주택 비과세: 보유 2년 이상(취득 당시 조정대상지역은 거주 2년 이상)·양도가액 12억 원 이하.'
+        ],
+        dateLabel: (SHARE ? SHARE.koToday() : '')
+      };
     } else {
       summaryText = r.assetLabel + (r.assetType === 'house' ? ' · ' + houseCountText(r) : '') +
         ' · 보유 ' + periodText(r.holdTotalMonths) +
