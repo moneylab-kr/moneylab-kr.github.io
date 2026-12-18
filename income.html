@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>종합소득세 계산기 (직장인 N잡·부업 5월 정산) | 머니랩</title>
+<meta name="description" content="연봉과 부업(3.3% 사업소득), 기타소득, 이자·배당을 합쳐 5월 종합소득세 신고 때 추가로 낼지 돌려받을지 계산합니다. 업종별 단순경비율, 기타소득 300만 원, 금융소득 2,000만 원 기준과 지방소득세까지 반영합니다.">
+<link rel="canonical" href="https://moneylab-kr.github.io/income.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="머니랩 계산기">
+<meta property="og:title" content="종합소득세 계산기 (직장인 N잡·부업 5월 정산)">
+<meta property="og:description" content="근로 + 부업 + 기타 + 금융소득을 합산해 과세표준·산출세액·기납부세액을 거쳐 환급 또는 추가 납부액을 계산합니다.">
+<meta property="og:url" content="https://moneylab-kr.github.io/income.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="머니랩 계산기 — 돈 문제를 숫자로 결정하는 금융 계산기 14종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="종합소득세 계산기 (직장인 N잡·부업 5월 정산)">
+<meta name="twitter:description" content="근로·사업·기타·금융소득을 합산해 5월 종합소득세 환급액·추가납부액을 계산합니다.">
+<meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="%23ffffff">5월</text></svg>'>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="assets/style.css?v=26">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "종합소득세 계산기 (직장인 N잡·부업 정산)",
+      "url": "https://moneylab-kr.github.io/income.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "근로소득(연봉)과 사업소득(3.3% 부업), 기타소득, 이자·배당 금융소득을 합산해 종합소득금액·과세표준·산출세액·세액공제·기납부세액을 거쳐 5월 종합소득세 추가 납부액 또는 환급액을 계산하는 계산기."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://moneylab-kr.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "종합소득세 계산기", "item": "https://moneylab-kr.github.io/income.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "직장인인데 부업 소득이 있으면 5월에 세금을 더 내나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "대부분 더 냅니다. 회사 연말정산은 근로소득만 반영하는데, 5월에는 부업 소득을 근로소득에 합쳐 과세표준을 다시 계산하기 때문입니다. 연봉 5,000만 원(부양가족 본인 포함 2명·자녀 1명)에 소프트웨어 프리랜서 수입 1,500만 원(3.3% 원천징수)이 있으면 5월 추가 납부액은 약 38만 6,100원입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "3.3%를 이미 뗐는데 왜 또 내나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "3.3%는 최종 세금이 아니라 미리 낸 세금입니다. 3.3%는 수입 전체에 붙는 세율이고, 종합소득세는 경비와 공제를 뺀 과세표준에 6~45% 누진세율로 매깁니다. 부업 수입이 적고 경비율이 높으면 환급이 되고, 근로소득과 합쳐져 높은 구간에 걸리면 추가 납부가 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "부업 경비율은 얼마로 넣어야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "장부 없이 신고하는 인적용역은 업종별 단순경비율을 씁니다. 2025년 귀속 고시 기준으로 유튜버·1인미디어 창작자(940306)와 컴퓨터프로그래머(940909)는 수입 4,000만 원까지 64.1%, 초과분 49.7%이고, 소프트웨어 프리랜서(940926)는 64.4%·50.2%, 작가(940100)는 58.7%·42.2%입니다. 실무에서는 실제 경비를 증빙으로 넣는 편이 유리한 경우가 많습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "기타소득 300만 원은 수입 기준인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "수입이 아니라 필요경비를 뺀 기타소득금액 기준입니다. 강연료·원고료는 필요경비를 60% 인정하므로 지급액 750만 원이 기타소득금액 300만 원입니다. 기타소득금액 합계가 300만 원을 넘으면 다른 소득과 합산해 신고해야 하고, 300만 원 이하이면 원천징수 22%(지급액의 8.8%)로 분리과세를 선택할 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "이자·배당 2,000만 원을 넘으면 초과분만 합산되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 금융소득이 연 2,000만 원을 넘으면 금융소득 전액이 종합소득에 합산됩니다. 다만 2,000만 원까지는 14% 원천징수세율로 계산하고 초과분에만 기본세율을 적용한 뒤, 금융소득을 분리해 계산한 세액과 비교해 큰 금액을 산출세액으로 쓰는 비교과세 방식입니다(소득세법 제62조)." }
+        },
+        {
+          "@type": "Question",
+          "name": "표준세액공제는 7만 원인가요, 13만 원인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "근로소득이 있으면 연 13만 원, 근로소득 없이 사업·기타소득만 있으면 연 7만 원입니다. 사업용계좌를 신고한 성실사업자는 12만 원입니다. 특별소득공제(건강·고용보험료)나 특별세액공제를 신청하면 표준세액공제와 중복해서 받을 수 없습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- 🎄 xmas-season: 2026 연말·크리스마스 시즌 에디션 (2026-12-26까지 노출 / 2026-12-27 00:00 KST 자동 해제) -->
+<script>
+/* 🎄 xmas-season — 시즌 에디션 자동 원복: 2026-12-27 00:00 KST 이후에는 클래스를 붙이지 않습니다. */
+(function () {
+  if (Date.now() < Date.UTC(2026, 11, 26, 15, 0, 0)) {
+    document.documentElement.classList.add("xmas-season");
+  }
+})();
+</script>
+</head>
+<body class="page-income">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<noscript><p class="noscript-note">이 계산기는 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 허용하면 결과가 자동으로 계산됩니다.</p></noscript>
+
+<!-- 🎄 xmas-season: 연말·크리스마스 시즌 리본 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
+<div class="xmas-ribbon" role="note">
+  <p class="container xmas-ribbon__inner">
+    <span class="xmas-ribbon__tag"><svg class="xmas-ribbon__santa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13.4" r="6" fill="#f7c9a3"/><path d="M6.4 12.6c.7 4.7 2.8 7.2 5.6 7.2s4.9-2.5 5.6-7.2c-1.8 1-9.4 1-11.2 0z" fill="#ffffff"/><circle cx="12" cy="13" r="1.7" fill="#ef8f7a"/><circle cx="9.7" cy="11.4" r=".85" fill="#2f2320"/><circle cx="14.3" cy="11.4" r=".85" fill="#2f2320"/><path d="M12 2.4c3.9 0 6.3 2.8 6.7 6.2H5.3C5.7 5.2 8.1 2.4 12 2.4z" fill="#d92b2b"/><rect x="4.6" y="7.9" width="14.8" height="3.2" rx="1.6" fill="#ffffff"/><path d="M18.1 5.9c1.5-1.4 2.6-.5 2.2.8-.4 1.1-1.5 1.6-2.5 1.1" fill="#d92b2b"/><circle cx="21.1" cy="4.6" r="2.3" fill="#ffffff"/></svg>연말·크리스마스 시즌 에디션</span>
+    <span class="xmas-ribbon__sep" aria-hidden="true">·</span>
+    <span class="xmas-ribbon__year">2026년 귀속 · 2027년 5월 신고 기준</span>
+  </p>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">₩</span>
+      <span class="brand__text">머니랩<span class="brand__sub">계산기</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav__primary" href="salary.html">연봉 실수령액</a>
+      <a class="nav__primary" href="yearend.html">연말정산</a>
+      <a class="nav__primary" href="loan.html">대출 이자</a>
+      <a class="nav__primary" href="dsr.html">DSR 한도</a>
+      <details class="nav-more">
+        <summary class="nav-more__btn">계산기 전체<svg class="nav-more__caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="nav-more__panel">
+          <div class="nav-more__group">
+            <p class="nav-more__title">소득·세금</p>
+            <a href="salary.html">연봉 실수령액</a>
+            <a href="yearend.html">2026 연말정산 환급</a>
+            <a href="freelance.html">프리랜서 원천징수</a>
+            <a href="income.html" aria-current="page">종합소득세(N잡)</a>
+            <a href="gift.html">증여·상속세</a>
+            <a href="capital.html">양도소득세</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">대출·주거</p>
+            <a href="dsr.html">주담대 DSR 한도</a>
+            <a href="loan.html">대출 이자·상환 방식</a>
+            <a href="rent.html">전세 vs 월세</a>
+            <a href="realestate.html">취득세·중개보수</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">저축·투자</p>
+            <a href="savings.html">예·적금 이자</a>
+            <a href="dividend.html">배당금·ISA 절세</a>
+            <a href="pension.html">연금저축·IRP</a>
+            <a href="severance.html">퇴직금·실업급여</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">머니랩</p>
+            <a href="guide.html">실전 금융 가이드</a>
+            <a href="about.html">사이트 소개</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav__primary" href="guide.html">가이드</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="container layout">
+    <div class="main">
+      <div class="page-head">
+        <ol class="breadcrumb">
+          <li><a href="index.html">홈</a></li>
+          <li>종합소득세 계산기</li>
+        </ol>
+        <h1>종합소득세 계산기 — 직장인 N잡·부업 5월 정산</h1>
+        <p class="page-head__lede">연봉과 부업 수입을 넣으면 5월에 더 낼지 돌려받을지, 지방소득세까지 합친 금액이 바로 나옵니다.</p>
+      </div>
+
+      <section class="section" aria-labelledby="calc-h">
+        <div class="card calc-card">
+          <div class="calc-card__head">
+            <h2 id="calc-h">내 소득으로 정산액 계산</h2>
+            <div class="chips" role="group" aria-label="빠른 프리셋" style="margin:0">
+              <button type="button" class="chip" id="preset-njob" data-preset="njob">직장인 + N잡</button>
+              <button type="button" class="chip" id="preset-freelancer" data-preset="freelancer">전업 프리랜서</button>
+              <button type="button" class="chip" id="preset-youtuber" data-preset="youtuber">유튜버 + 강연료</button>
+            </div>
+          </div>
+
+          <p class="field__hint" style="margin:0 0 18px">프리셋은 예시 금액을 채워 넣기만 합니다. 아래에서 내 숫자로 바꿔 주세요.</p>
+
+          <div class="calc-grid">
+            <form id="inc-form" class="calc-form" autocomplete="off" novalidate>
+              <fieldset style="border:0;padding:0;margin:0 0 6px">
+                <legend style="font-size:.95rem;font-weight:750;margin-bottom:10px">① 근로소득 (직장)</legend>
+                <div class="field">
+                  <label class="field__label" for="sal-gross">연간 총급여 (세전)</label>
+                  <div class="inputwrap">
+                    <input id="sal-gross" name="sal-gross" type="text" inputmode="numeric" value="50,000,000">
+                    <span class="unit">원</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="sal-gross" data-value="0">직장 없음</button>
+                    <button type="button" class="chip" data-set="sal-gross" data-value="36000000">3,600만</button>
+                    <button type="button" class="chip" data-set="sal-gross" data-value="50000000">5,000만</button>
+                    <button type="button" class="chip" data-set="sal-gross" data-value="70000000">7,000만</button>
+                    <button type="button" class="chip" data-set="sal-gross" data-value="100000000">1억</button>
+                  </div>
+                  <p class="field__hint">회사에서 받은 1년 총급여(비과세 제외). 직장이 없으면 0으로 두세요.</p>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field__label" for="dependents">부양가족 수 (본인 포함)</label>
+                    <div class="inputwrap">
+                      <input id="dependents" name="dependents" type="text" inputmode="numeric" value="2">
+                      <span class="unit">명</span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="children">자녀 수 (자녀세액공제)</label>
+                    <div class="inputwrap">
+                      <input id="children" name="children" type="text" inputmode="numeric" value="1">
+                      <span class="unit">명</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="sal-paid">근로 원천징수·기납부 소득세</label>
+                  <div class="inputwrap">
+                    <input id="sal-paid" name="sal-paid" type="text" inputmode="numeric" value="0">
+                    <span class="unit">원</span>
+                  </div>
+                  <p class="field__hint">
+                    <label style="display:inline-flex;gap:6px;align-items:center">
+                      <input type="checkbox" id="sal-paid-auto" checked style="width:auto"> 자동 추정 (근로소득만 기준 연말정산 결정세액)
+                    </label>
+                    — 원천징수영수증의 결정세액을 알고 있으면 체크를 풀고 직접 넣으세요.
+                  </p>
+                </div>
+              </fieldset>
+
+              <fieldset style="border:0;padding:0;margin:18px 0 6px">
+                <legend style="font-size:.95rem;font-weight:750;margin-bottom:10px">② 사업소득 (3.3% 부업·프리랜서)</legend>
+                <div class="field">
+                  <label class="field__label" for="biz-revenue">연간 사업 총수입 (세전)</label>
+                  <div class="inputwrap">
+                    <input id="biz-revenue" name="biz-revenue" type="text" inputmode="numeric" value="15,000,000">
+                    <span class="unit">원</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="biz-revenue" data-value="0">없음</button>
+                    <button type="button" class="chip" data-set="biz-revenue" data-value="5000000">500만</button>
+                    <button type="button" class="chip" data-set="biz-revenue" data-value="12000000">1,200만</button>
+                    <button type="button" class="chip" data-set="biz-revenue" data-value="30000000">3,000만</button>
+                    <button type="button" class="chip" data-set="biz-revenue" data-value="50000000">5,000만</button>
+                  </div>
+                </div>
+                <div class="segmented" role="group" aria-label="경비 계산 방식" style="margin-bottom:14px">
+                  <label><input type="radio" id="biz-mode-simple" name="bizmode" value="simple" checked><span>단순경비율</span></label>
+                  <label><input type="radio" id="biz-mode-actual" name="bizmode" value="actual"><span>실제 경비율</span></label>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field__label" for="biz-type">업종 (단순경비율 자동 채움)</label>
+                    <div class="inputwrap">
+                      <select id="biz-type" name="biz-type">
+                        <option value="youtube">유튜버·1인미디어 창작자 (940306)</option>
+                        <option value="developer">컴퓨터프로그래머·개발 (940909)</option>
+                        <option value="software" selected>소프트웨어 프리랜서 (940926)</option>
+                        <option value="writer">작가·원고료·인세 (940100)</option>
+                        <option value="advisor">자문·감독·고문료 (940600)</option>
+                        <option value="instructor">재단사·학원강사 (940903)</option>
+                        <option value="lesson">학습지·방문강사 (940920)</option>
+                        <option value="driver">대리운전기사 (940913)</option>
+                        <option value="delivery">퀵서비스·배달원 (940918)</option>
+                        <option value="online">온라인정보제공업 (724000)</option>
+                        <option value="media">미디어콘텐츠 창작업 (921505)</option>
+                        <option value="design">시각디자인 (749910)</option>
+                        <option value="office">기타 사무지원·사업서비스 (749937)</option>
+                        <option value="direct">직접 입력</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="biz-rate" id="biz-rate-label">단순경비율 · 실제 경비율</label>
+                    <div class="inputwrap">
+                      <input id="biz-rate" name="biz-rate" type="text" inputmode="decimal" value="64.4">
+                      <span class="unit">%</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field__label" for="biz-over">4,000만 원 초과분 경비율</label>
+                    <div class="inputwrap">
+                      <input id="biz-over" name="biz-over" type="text" inputmode="decimal" value="50.2">
+                      <span class="unit">%</span>
+                    </div>
+                    <p class="field__hint">인적용역(940***)만 적용. 그 외 업종은 0으로 두면 정액으로 계산합니다.</p>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="biz-withhold">사업소득 원천징수</label>
+                    <div class="inputwrap">
+                      <select id="biz-withhold" name="biz-withhold">
+                        <option value="yes" selected>3.3% 뗐다 (인적용역)</option>
+                        <option value="no">안 뗐다 (세금계산서·부가세 거래)</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <p class="field__hint" id="biz-rate-note" style="margin-top:6px"></p>
+              </fieldset>
+
+              <fieldset style="border:0;padding:0;margin:18px 0 6px">
+                <legend style="font-size:.95rem;font-weight:750;margin-bottom:10px">③ 기타소득 (강연료·원고료 등)</legend>
+                <div class="field">
+                  <label class="field__label" for="other-revenue">연간 기타소득 지급액 합계</label>
+                  <div class="inputwrap">
+                    <input id="other-revenue" name="other-revenue" type="text" inputmode="numeric" value="0">
+                    <span class="unit">원</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="other-revenue" data-value="0">없음</button>
+                    <button type="button" class="chip" data-set="other-revenue" data-value="1000000">100만</button>
+                    <button type="button" class="chip" data-set="other-revenue" data-value="3000000">300만</button>
+                    <button type="button" class="chip" data-set="other-revenue" data-value="8000000">800만</button>
+                  </div>
+                  <p class="field__hint">필요경비 60%를 빼고 기타소득금액을 계산합니다. 지급액 750만 원이면 소득금액 300만 원입니다.</p>
+                </div>
+                <div class="field">
+                  <p class="field__hint" style="margin:0">
+                    <label style="display:inline-flex;gap:6px;align-items:center">
+                      <input type="checkbox" id="other-include" style="width:auto"> 300만 원 이하인데 종합과세를 선택한다
+                    </label>
+                    — 300만 원을 넘으면 자동으로 합산됩니다.
+                  </p>
+                </div>
+              </fieldset>
+
+              <fieldset style="border:0;padding:0;margin:18px 0 6px">
+                <legend style="font-size:.95rem;font-weight:750;margin-bottom:10px">④ 금융소득 (이자·배당)</legend>
+                <div class="field">
+                  <label class="field__label" for="finance-income">연간 이자·배당 합계</label>
+                  <div class="inputwrap">
+                    <input id="finance-income" name="finance-income" type="text" inputmode="numeric" value="0">
+                    <span class="unit">원</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="finance-income" data-value="0">없음</button>
+                    <button type="button" class="chip" data-set="finance-income" data-value="10000000">1,000만</button>
+                    <button type="button" class="chip" data-set="finance-income" data-value="20000000">2,000만</button>
+                    <button type="button" class="chip" data-set="finance-income" data-value="35000000">3,500만</button>
+                  </div>
+                  <p class="field__hint">2,000만 원을 넘으면 금액 전체가 종합과세 대상이 됩니다(초과분만이 아님).</p>
+                </div>
+              </fieldset>
+
+              <fieldset style="border:0;padding:0;margin:18px 0 6px">
+                <legend style="font-size:.95rem;font-weight:750;margin-bottom:10px">⑤ 그 밖의 공제</legend>
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field__label" for="extra-deduction">기타 소득공제</label>
+                    <div class="inputwrap">
+                      <input id="extra-deduction" name="extra-deduction" type="text" inputmode="numeric" value="0">
+                      <span class="unit">원</span>
+                    </div>
+                    <p class="field__hint">노란우산공제, 사업소득자의 지역가입 국민연금, 주택자금 등 자동 계산에 없는 공제.</p>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="extra-credit">기타 세액공제</label>
+                    <div class="inputwrap">
+                      <input id="extra-credit" name="extra-credit" type="text" inputmode="numeric" value="0">
+                      <span class="unit">원</span>
+                    </div>
+                    <p class="field__hint">연금계좌·보험료·의료비·교육비·기부금 세액공제를 이미 계산해 두었다면 그 금액.</p>
+                  </div>
+                </div>
+              </fieldset>
+            </form>
+
+            <div>
+              <div class="calc-result">
+                <p class="result-head"><span id="out-hero-label">5월 추가 납부 예상</span><span id="out-rate">—</span></p>
+                <p class="hero-number">
+                  <span class="hn-label">지방소득세 포함</span>
+                  <span class="hn-value" id="out-hero" aria-live="polite">0원</span>
+                  <span class="hn-sub" id="out-hero-sub"></span>
+                </p>
+                <div class="stat-grid">
+                  <div class="stat">
+                    <span class="stat__label">종합소득금액</span>
+                    <span class="stat__value" id="out-income">0원</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat__label">과세표준</span>
+                    <span class="stat__value" id="out-taxbase">0원</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat__label">결정세액 (지방 포함)</span>
+                    <span class="stat__value" id="out-burden">0원</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat__label">미리 낸 세금</span>
+                    <span class="stat__value" id="out-paid">0원</span>
+                  </div>
+                </div>
+                <p class="result-note" id="out-rate-note"></p>
+              </div>
+
+              <div class="card" style="margin-top:14px;padding:16px 18px">
+                <h3 style="font-size:.95rem;margin-bottom:8px">계산 내역</h3>
+                <div class="table-wrap">
+                  <table>
+                    <caption class="sr-only" style="position:absolute;left:-9999px">종합소득세 계산 내역</caption>
+                    <tbody id="inc-body"></tbody>
+                  </table>
+                </div>
+                <p class="result-note" id="inc-summary" style="margin-top:10px"></p>
+                <p class="result-note" id="inc-warning" hidden></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card result-tools" id="result-tools">
+          <div class="result-tools__head">
+            <h3 id="result-tools-title">결과 저장·공유</h3>
+            <p>지금 계산한 조건을 이미지나 링크로 남겨 두면, 나중에 같은 조건으로 다시 열어 볼 수 있습니다.</p>
+          </div>
+          <div class="result-actions" role="group" aria-label="결과 저장과 공유">
+            <button type="button" class="btn" id="result-save-png">결과 이미지로 저장 (PNG)</button>
+            <button type="button" class="btn btn--ghost" id="result-share-link">조건이 담긴 링크 복사</button>
+            <button type="button" class="btn btn--ghost" id="result-copy-text">결과 요약 복사</button>
+          </div>
+          <p class="save-status" id="result-status" role="status" aria-live="polite" hidden></p>
+          <p class="share-url" id="result-share-url" hidden></p>
+          <figure class="card-preview" id="result-card-preview" hidden>
+            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy">
+            <figcaption>계산 결과를 그대로 담은 요약 카드입니다. 버튼을 다시 누르면 같은 이미지를 새로 저장합니다.</figcaption>
+          </figure>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:6px">지금 조건에서 부업 수입이 늘면</h3>
+          <p class="field__hint" style="margin-bottom:12px">회사 급여와 공제는 그대로 두고, 사업 수입만 바꿨을 때 5월 정산액이 어떻게 달라지는지 봅니다.</p>
+          <div class="table-wrap">
+            <table>
+              <caption id="quick-caption">사업 수입별 5월 정산 예상</caption>
+              <thead>
+                <tr><th scope="col">사업 수입</th><th scope="col">사업소득금액</th><th scope="col">합산 과세표준</th><th scope="col">5월 정산액</th></tr>
+              </thead>
+              <tbody id="quick-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note">정산액이 (+)면 추가 납부, (−)면 환급입니다. 사업소득 3.3% 원천징수와 업종별 경비율은 위에서 고른 조건을 그대로 씁니다.</p>
+        </div>
+
+        <section class="section" aria-labelledby="reco-h">
+          <div class="card reco" id="reco-list">
+            <div class="reco__head">
+              <h2 id="reco-h">다음에 많이 보는 계산기</h2>
+              <p>지금 입력한 금액을 그대로 넘겨 이어서 계산할 수 있습니다. 카드를 누르면 조건이 채워진 채로 열립니다.</p>
+            </div>
+            <div class="reco-grid">
+              <a class="reco__card" href="salary.html" data-map="mode=~annual,amount=salary,dependents=deps,children=kids">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">연봉 실수령액 계산기</span>
+                <span class="reco__desc">같은 총급여에서 4대 보험과 소득세를 뺀 월 실수령액을 확인합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="freelance.html" data-map="mode=~forward,revenue=business,expense=bizRate">
+                <span class="reco__icon" aria-hidden="true">3.3</span>
+                <span class="reco__title">프리랜서 원천징수 계산기</span>
+                <span class="reco__desc">부업 계약 건별로 3.3%를 뗀 실수령액과 필요한 견적 금액을 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="yearend.html" data-map="gross=salary,deps=deps,children=kids">
+                <span class="reco__icon" aria-hidden="true">13</span>
+                <span class="reco__title">2026 연말정산 환급 계산기</span>
+                <span class="reco__desc">근로소득만 기준으로 회사 연말정산 환급·추가납부액을 따로 확인합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <div class="ad-slot ad-slot--banner" aria-label="광고 영역">
+        <!-- AdSense Slot: 계산기 아래 본문 상단 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+        <small>AdSense 승인 후 이 자리에 광고가 표시됩니다</small>
+      </div>
+
+      <section class="section" aria-labelledby="promo-h">
+        <div class="card promo">
+          <div class="promo__head">
+            <h2 id="promo-h">쿠팡 추천 상품</h2>
+            <p class="promo__sub">쿠팡에서 지금 많이 찾는 상품을 모아 두었습니다.</p>
+          </div>
+          <div class="coupang-banner">
+            <iframe class="coupang-banner__frame"
+                    src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=&amp;width=680&amp;height=140&amp;tsource="
+                    width="680" height="140" frameborder="0" scrolling="no"
+                    referrerpolicy="unsafe-url" loading="lazy"
+                    title="쿠팡 추천 상품 배너"></iframe>
+          </div>
+          <p class="promo__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>5월에 다시 계산되는 이유 — 연말정산은 근로소득만 한다</h2>
+            <p>
+              회사가 2월에 하는 연말정산은 <strong>근로소득만</strong> 대상으로 합니다. 부업으로 번 사업소득·기타소득은
+              회사가 알 수 없으니 떼지도, 공제하지도 않습니다. 다음 해 5월에 본인이 1년 소득을 전부 합쳐
+              종합소득세를 신고하면서 비로소 함께 계산됩니다.
+            </p>
+            <ol>
+              <li><strong>소득별 금액.</strong> 근로소득은 총급여에서 근로소득공제를 빼고, 사업소득은 수입에서 필요경비를 뺍니다.</li>
+              <li><strong>합산.</strong> 근로 + 사업 + (기타 300만 원 초과분) + (금융 2,000만 원 초과 시 전액) = 종합소득금액.</li>
+              <li><strong>소득공제.</strong> 인적공제 1인당 150만 원, 근로자 4대 보험료, 그 밖의 공제를 뺀 금액이 과세표준입니다.</li>
+              <li><strong>세율.</strong> 과세표준에 기본세율 6~45%를 적용해 산출세액을 구합니다.</li>
+              <li><strong>세액공제.</strong> 근로소득세액공제·자녀세액공제·표준세액공제를 뺀 금액이 결정세액입니다.</li>
+              <li><strong>정산.</strong> 결정세액 + 지방소득세 10%에서 이미 뗀 세금을 빼면 추가 납부 또는 환급이 됩니다.</li>
+            </ol>
+            <div class="callout callout--warn">
+              <span class="callout__title">부업이 클수록 세율이 올라갑니다</span>
+              연봉 5,000만 원 직장인의 과세표준은 15% 구간에 걸립니다. 여기에 부업 소득이 얹히면 그 소득은
+              <strong>가장 높은 구간의 세율</strong>로 과세됩니다. 3.3%만 떼였다면 15%와의 차이만큼 5월에 더 내게 됩니다.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>부업 경비율 — 업종 코드로 정해집니다</h2>
+            <p>
+              장부를 쓰지 않고 신고하는 인적용역 사업자는 업종별 <strong>단순경비율</strong>로 경비를 인정받습니다.
+              인적용역(업종코드 940***)은 수입 4,000만 원까지 <strong>기본율</strong>, 넘는 금액에는 더 낮은
+              <strong>초과율</strong>을 적용합니다(국세청 고시 제2026-14호, 2025년 귀속).
+            </p>
+            <div class="table-wrap">
+              <table>
+                <caption>인적용역 단순경비율 (2025년 귀속 · 2026년 5월 신고)</caption>
+                <thead><tr><th scope="col">업종코드</th><th scope="col">업종</th><th scope="col">4,000만 원까지</th><th scope="col">4,000만 원 초과분</th></tr></thead>
+                <tbody>
+                  <tr><td>940306</td><td>1인미디어콘텐츠창작자(유튜버)</td><td>64.1%</td><td>49.7%</td></tr>
+                  <tr><td>940909</td><td>컴퓨터프로그래머</td><td>64.1%</td><td>49.7%</td></tr>
+                  <tr><td>940926</td><td>소프트웨어프리랜서</td><td>64.4%</td><td>50.2%</td></tr>
+                  <tr><td>940100</td><td>작가</td><td>58.7%</td><td>42.2%</td></tr>
+                  <tr><td>940600</td><td>자문·감독·지도료·고문료</td><td>58.4%</td><td>41.8%</td></tr>
+                  <tr><td>940903</td><td>재단사·학원강사</td><td>61.7%</td><td>46.4%</td></tr>
+                  <tr><td>940920</td><td>학습지·방문강사</td><td>75.0%</td><td>65.0%</td></tr>
+                  <tr><td>940913</td><td>대리운전기사</td><td>73.7%</td><td>63.2%</td></tr>
+                  <tr><td>940918</td><td>퀵서비스·배달원</td><td>79.4%</td><td>71.2%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">수입이 7,500만 원 이상이면 단순경비율을 쓸 수 없고 기준경비율(주요경비 증빙 필요)로 계산합니다. 실제 지출이 더 많다면 장부·증빙으로 실제 경비를 인정받는 편이 유리합니다.</p>
+            <p>
+              예를 들어 컴퓨터프로그래머(940909)로 1년에 5,000만 원을 벌었다면, 경비는 4,000만 원 × 64.1% +
+              1,000만 원 × 49.7% = <strong>3,061만 원</strong>이고 사업소득금액은 <strong>1,939만 원</strong>입니다.
+              여기에 3.3%로 미리 낸 165만 원(지방세 포함)을 비교하면 정산 결과가 달라집니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>기타소득과 금융소득의 기준선</h2>
+            <p>
+              <strong>기타소득</strong>은 강연료·원고료처럼 일시적으로 받는 소득입니다. 필요경비를 60% 인정하므로
+              기타소득금액은 지급액의 40%이고, 원천징수는 그 금액의 20%(지방세 포함 22%)입니다. 지급액 기준으로는
+              8.8%입니다. 기타소득금액 합계가 연 300만 원을 넘으면 다른 소득과 합산해 신고해야 하고,
+              300만 원 이하이면 원천징수로 끝내는 분리과세를 고를 수 있습니다.
+            </p>
+            <p>
+              <strong>금융소득</strong>은 이자·배당을 합쳐 연 2,000만 원을 넘으면 금액 <em>전체</em>가 종합소득에
+              합산됩니다. 다만 2,000만 원까지는 14%로 계산하고 초과분만 기본세율을 적용한 뒤, 금융소득을 분리해
+              계산한 세액과 비교해 큰 쪽을 산출세액으로 씁니다(소득세법 제62조 비교과세). 원천징수된 15.4%는
+              기납부세액으로 빼 줍니다.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <caption>2026년 귀속 종합소득세 기본세율</caption>
+                <thead><tr><th scope="col">과세표준</th><th scope="col">세율</th><th scope="col">누진공제</th></tr></thead>
+                <tbody>
+                  <tr><td>1,400만 원 이하</td><td>6%</td><td>0원</td></tr>
+                  <tr><td>1,400만 ~ 5,000만 원</td><td>15%</td><td>126만 원</td></tr>
+                  <tr><td>5,000만 ~ 8,800만 원</td><td>24%</td><td>576만 원</td></tr>
+                  <tr><td>8,800만 ~ 1억 5,000만 원</td><td>35%</td><td>1,544만 원</td></tr>
+                  <tr><td>1억 5,000만 ~ 3억 원</td><td>38%</td><td>1,994만 원</td></tr>
+                  <tr><td>3억 ~ 5억 원</td><td>40%</td><td>2,594만 원</td></tr>
+                  <tr><td>5억 ~ 10억 원</td><td>42%</td><td>3,594만 원</td></tr>
+                  <tr><td>10억 원 초과</td><td>45%</td><td>6,594만 원</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>정산액을 줄이는 순서</h2>
+            <ul>
+              <li><strong>경비를 실제로 잡기.</strong> 단순경비율보다 실제 경비가 많다면 장부·증빙으로 인정받으세요. 사업용 카드·세금계산서가 근거가 됩니다.</li>
+              <li><strong>노란우산공제.</strong> 소기업·소상공인 공제부금은 연 최대 500만 원까지 소득공제됩니다(사업소득금액에 따라 한도 차등). '기타 소득공제'에 넣으세요.</li>
+              <li><strong>연금계좌.</strong> 연금저축·IRP 납입액은 최대 900만 원까지 16.5%·13.2% 세액공제됩니다. 받은 공제액을 '기타 세액공제'에 넣으면 정산액이 줄어듭니다.</li>
+              <li><strong>기타소득 분리과세.</strong> 300만 원 이하라면 합산 여부에 따라 유리한 쪽이 달라집니다. 체크를 켜고 꺼 보며 비교하세요.</li>
+              <li><strong>5월 31일까지 신고.</strong> 기한을 넘기면 무신고 가산세 20%와 납부지연 가산세가 붙습니다. 환급은 신고해야만 받을 수 있습니다.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>계산 기준과 가정</h2>
+            <ul>
+              <li><strong>귀속연도</strong> 2026년 귀속(2027년 5월 신고). 기본세율은 소득세법 제55조 8단계입니다.</li>
+              <li><strong>근로소득공제</strong> 총급여 구간별 70%·40%·15%·5%·2%, 한도 2,000만 원.</li>
+              <li><strong>4대 보험료</strong> 2026년 요율(국민연금 4.75%, 건강보험 3.595%, 장기요양 건강보험료의 13.14%, 고용보험 0.9%)로 근로자 부담분을 추정합니다.</li>
+              <li><strong>인적공제</strong> 1명당 150만 원, 8명 초과분은 1명당 200만 원, 최대 11명.</li>
+              <li><strong>근로소득세액공제</strong> 산출세액의 55%·30%, 총급여별 한도(74만·66만·50만·20만 원). 부업 소득이 합산되면 근로소득금액 비율로 안분해 다시 계산합니다.</li>
+              <li><strong>표준세액공제</strong> 근로소득이 있으면 13만 원, 없으면 7만 원. 특별소득공제·특별세액공제를 반영하지 않았을 때 적용합니다.</li>
+              <li><strong>4대 보험료와 표준세액공제를 함께</strong> 반영했습니다. 실제로는 특별소득공제(건강·고용보험료)와 표준세액공제 중 유리한 하나만 고를 수 있어, 건강보험료 공제가 더 큰 경우 실제 세액은 이 결과보다 13만 원(지방세 포함 14만 3,000원)만큼 클 수 있습니다.</li>
+              <li><strong>원천징수</strong> 사업소득 3.3%, 기타소득 8.8%(소득금액 22%), 금융소득 15.4%. 지방소득세는 결정세액의 10%입니다.</li>
+              <li><strong>반영하지 않은 것</strong> 결손금, 세액감면(중소기업 취업자·청년 등), 배당세액공제, 신고세액공제, 가산세, 배당가산(gross-up), 부동산임대·연금소득. 실제 세액은 달라질 수 있습니다.</li>
+            </ul>
+            <p class="table-note">이 계산기는 공개된 세법·고시를 바탕으로 한 참고용 추정치이며 세무 자문이 아닙니다. 신고 전 홈택스 모의계산이나 세무전문가 확인을 권합니다.</p>
+          </div>
+        </div>
+      </section>
+
+<section class="section">
+        <div class="card">
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details open>
+              <summary>직장인인데 부업 소득이 있으면 5월에 세금을 더 내나요?</summary>
+              <p class="faq-a">대부분 더 냅니다. 회사 연말정산은 근로소득만 반영하는데, 5월에는 부업 소득을 근로소득에 합쳐 과세표준을 다시 계산하기 때문입니다. 연봉 5,000만 원(부양가족 본인 포함 2명·자녀 1명)에 소프트웨어 프리랜서 수입 1,500만 원(3.3% 원천징수)이 있으면 5월 추가 납부액은 약 38만 6,100원입니다.</p>
+            </details>
+            <details>
+              <summary>3.3%를 이미 뗐는데 왜 또 내나요?</summary>
+              <p class="faq-a">3.3%는 최종 세금이 아니라 미리 낸 세금입니다. 3.3%는 수입 전체에 붙는 세율이고, 종합소득세는 경비와 공제를 뺀 과세표준에 6~45% 누진세율로 매깁니다. 부업 수입이 적고 경비율이 높으면 환급이 되고, 근로소득과 합쳐져 높은 구간에 걸리면 추가 납부가 됩니다.</p>
+            </details>
+            <details>
+              <summary>부업 경비율은 얼마로 넣어야 하나요?</summary>
+              <p class="faq-a">장부 없이 신고하는 인적용역은 업종별 단순경비율을 씁니다. 2025년 귀속 고시 기준으로 유튜버·1인미디어 창작자(940306)와 컴퓨터프로그래머(940909)는 수입 4,000만 원까지 64.1%, 초과분 49.7%이고, 소프트웨어 프리랜서(940926)는 64.4%·50.2%, 작가(940100)는 58.7%·42.2%입니다.</p>
+            </details>
+            <details>
+              <summary>기타소득 300만 원은 수입 기준인가요?</summary>
+              <p class="faq-a">수입이 아니라 필요경비를 뺀 기타소득금액 기준입니다. 강연료·원고료는 필요경비를 60% 인정하므로 지급액 750만 원이 기타소득금액 300만 원입니다. 300만 원을 넘으면 다른 소득과 합산해 신고하고, 이하이면 원천징수 22%(지급액의 8.8%)로 분리과세를 선택할 수 있습니다.</p>
+            </details>
+            <details>
+              <summary>이자·배당 2,000만 원을 넘으면 초과분만 합산되나요?</summary>
+              <p class="faq-a">아닙니다. 금융소득이 연 2,000만 원을 넘으면 금융소득 전액이 종합소득에 합산됩니다. 다만 2,000만 원까지는 14%로 계산하고 초과분에만 기본세율을 적용한 뒤, 금융소득을 분리해 계산한 세액과 비교해 큰 금액을 산출세액으로 쓰는 비교과세 방식입니다(소득세법 제62조).</p>
+            </details>
+            <details>
+              <summary>표준세액공제는 7만 원인가요, 13만 원인가요?</summary>
+              <p class="faq-a">근로소득이 있으면 연 13만 원, 근로소득 없이 사업·기타소득만 있으면 연 7만 원입니다. 사업용계좌를 신고한 성실사업자는 12만 원입니다. 특별소득공제(건강·고용보험료)나 특별세액공제를 신청하면 표준세액공제와 중복해서 받을 수 없습니다.</p>
+            </details>
+            <details>
+              <summary>직장을 그만두고 프리랜서가 되면 어떻게 계산하나요?</summary>
+              <p class="faq-a">근로 총급여에 그 해 받은 급여만 넣고, 사업소득에는 프리랜서 수입을 넣으세요. 두 소득이 모두 있으면 5월에 합산 신고 대상이고, 근로소득세액공제는 근로소득금액 비율만큼만 인정됩니다. 회사에서 받은 원천징수영수증과 사업소득 원천징수영수증을 함께 모아 두세요.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>이 계산기 소개</h2>
+          <div class="prose">
+            <p>
+              부업을 시작하면 가장 먼저 궁금한 것이 "5월에 세금 얼마 더 나올까"입니다. 여기서는
+              <strong>근로·사업·기타·금융소득을 모두 합산</strong>해 종합소득금액과 과세표준을 만들고,
+              6~45% 기본세율, 근로소득세액공제·자녀세액공제·표준세액공제, 지방소득세 10%까지 반영한 뒤
+              이미 뗀 세금과 비교해 환급액 또는 추가 납부액을 보여줍니다.
+            </p>
+            <p>
+              업종별 단순경비율은 국세청 고시(2025년 귀속)의 값을 업종 코드와 함께 넣었고, 인적용역의
+              4,000만 원 초과분 경비율도 그대로 적용합니다. 기타소득 300만 원과 금융소득 2,000만 원 기준선은
+              금액이 넘는 순간 세금이 급격히 달라지는 지점이라, 체크박스를 켜고 꺼 보며 비교할 수 있게 했습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="next-tools">
+          <a href="freelance.html">프리랜서 3.3% 원천징수 계산기 <span>건별 실수령액 →</span></a>
+          <a href="yearend.html">2026 연말정산 환급 계산기 <span>근로소득만 정산 →</span></a>
+          <a href="salary.html">연봉 실수령액 계산기 <span>4대 보험·세금 공제 →</span></a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sidebar">
+      <div class="ad-slot ad-slot--sidebar" aria-label="광고 영역">
+        <!-- AdSense Slot: 사이드바 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+        <small>AdSense 승인 후 표시됩니다</small>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3 style="font-size:.95rem;margin-bottom:8px">바로가기</h3>
+        <ul class="assumptions">
+          <li><a href="#calc-h">계산기로 돌아가기</a></li>
+          <li><a href="guide.html">실전 금융·절세 가이드</a></li>
+          <li><a href="about.html">계산 기준 안내</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer__brand">머니랩 계산기</p>
+      <p class="footer__desc">배당·절세·전월세·퇴직금처럼 숫자로 판단해야 하는 돈 문제를 위한 계산기 모음입니다.</p>
+    </div>
+    <nav class="footer__links" aria-label="바닥글 메뉴">
+      <a href="yearend.html">2026 연말정산 환급 계산기</a>
+      <a href="dividend.html">배당·ISA 절세 계산기</a>
+      <a href="salary.html">연봉 실수령액 계산기</a>
+      <a href="freelance.html">프리랜서 원천징수 계산기</a>
+      <a href="income.html">종합소득세 계산기</a>
+      <a href="rent.html">전세 vs 월세 계산기</a>
+      <a href="realestate.html">부동산 취득세·중개보수 계산기</a>
+      <a href="gift.html">증여세·상속세 계산기</a>
+      <a href="capital.html">양도소득세 계산기</a>
+      <a href="severance.html">퇴직금·실업급여 계산기</a>
+      <a href="loan.html">대출 이자 계산기</a>
+      <a href="dsr.html">주담대 DSR 한도 계산기</a>
+      <a href="savings.html">예·적금 이자 계산기</a>
+      <a href="pension.html">연금저축·IRP·연말정산 계산기</a>
+      <a href="guide.html">실전 금융·절세 가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="footer__note">
+      본 사이트의 계산 결과는 입력값과 공개된 세율·제도를 바탕으로 한 참고용 추정치이며, 투자·세무·법률 자문이 아닙니다.
+      실제 세액과 수익은 개인 상황과 제도 변경에 따라 달라질 수 있습니다.
+    </p>
+    <p class="footer__copy">© 2026 머니랩 계산기</p>
+  </div>
+</footer>
+
+<script src="assets/calc-core.js?v=13"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/card.js?v=4"></script>
+<script src="assets/share.js?v=1"></script>
+<script src="assets/income.js?v=1"></script>
+<script>
+(function () {
+  var box = document.querySelector('.coupang-banner');
+  if (!box) return;
+  var frame = box.querySelector('iframe');
+  if (!frame) return;
+  var W = 680, H = 140;
+  function fit() {
+    var avail = box.clientWidth;
+    if (!avail) return;
+    var s = Math.min(1, avail / W);
+    frame.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.ceil(H * s) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+})();
+</script>
+<script src="assets/nav.js"></script>
+</body>
+</html>
