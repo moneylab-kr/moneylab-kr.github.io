@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>증여세·상속세 계산기 — 2026년 세법 기준 | 머니랩</title>
+<meta name="description" content="2026년 12월 기준 상속세 및 증여세법으로 증여세와 상속세를 계산합니다. 증여재산공제(배우자 6억·성인 자녀 5천만·미성년 2천만), 혼인·출산 공제 1억 원, 10년 합산, 세대생략 할증 30%·40%, 일괄공제 5억·배우자 상속공제 5~30억·금융재산 상속공제, 누진세율 10~50%와 신고세액공제 3%까지 반영합니다.">
+<link rel="canonical" href="https://moneylab-kr.github.io/gift.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="머니랩 계산기">
+<meta property="og:title" content="증여세·상속세 계산기">
+<meta property="og:description" content="증여재산공제·혼인·출산 공제 1억, 10년 합산과 세대생략 할증, 일괄공제 5억·배우자 상속공제·금융재산 상속공제를 2026년 12월 기준 세법으로 계산합니다.">
+<meta property="og:url" content="https://moneylab-kr.github.io/gift.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="머니랩 계산기 — 돈 문제를 숫자로 결정하는 금융 계산기 12종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="증여세·상속세 계산기 | 머니랩">
+<meta name="twitter:description" content="증여재산공제·혼인·출산 공제, 세대생략 할증, 일괄공제·배우자 상속공제·금융재산 상속공제를 반영해 증여세와 상속세를 계산합니다.">
+<meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="assets/style.css?v=25">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "증여세·상속세 계산기",
+      "url": "https://moneylab-kr.github.io/gift.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "관계별 증여재산공제와 혼인·출산 증여재산공제, 10년 이내 기증여 합산, 세대생략 할증, 누진세율 10~50%, 신고세액공제 3%를 반영한 증여세와, 일괄공제·기초공제·인적공제·배우자 상속공제·금융재산 상속공제를 반영한 상속세를 2026년 12월 기준 상속세 및 증여세법으로 계산하는 계산기."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://moneylab-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "증여세·상속세 계산기",
+          "item": "https://moneylab-kr.github.io/gift.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "증여세와 상속세는 언제까지 신고하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "증여세는 증여받은 날이 속하는 달의 말일부터 3개월 이내, 상속세는 상속개시일(사망일)이 속하는 달의 말일부터 6개월 이내(피상속인·상속인이 외국 주소면 9개월)에 신고·납부합니다. 기한 안에 신고하면 산출세액의 3%를 신고세액공제로 빼줍니다. 기한을 넘기면 무신고가산세 20%와 납부지연가산세가 붙습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "증여재산공제는 얼마까지 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "배우자에게서 6억 원, 직계존속(부모·조부모)에게서 성인은 5천만 원·미성년자는 2천만 원, 직계비속에게서 5천만 원, 기타친족(4촌 이내 혈족·3촌 이내 인척)에게서 1천만 원입니다. 증여일 전 10년 이내에 받은 증여를 합산하고 공제도 10년 합산 한도이며, 부모는 부부 합쳐 같은 사람으로 봅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "혼인·출산 증여재산공제 1억 원은 어떻게 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "직계존속으로부터 혼인신고일 전후 2년 이내, 또는 자녀의 출생일·입양일부터 2년 이내에 증여받으면 기본 증여재산공제와 별도로 1억 원을 더 공제합니다. 2024년 1월 1일 이후 증여분이 대상이고, 혼인과 출산을 합쳐 평생 1억 원 한도입니다. 기준일은 혼인신고일과 출생일이며 예식일이 아닙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "손자녀에게 바로 증여하면 세금이 더 붙나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "자녀를 건너뛰고 조부모가 손자녀에게 직접 증여하면 세대생략 할증으로 산출세액의 30%를 더합니다. 수증자인 손자녀가 미성년자이고 합산 증여재산가액이 20억 원을 초과하면 40%입니다. 증여자의 자녀가 먼저 사망해 그 직계비속이 증여받는 경우에는 할증하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "상속세는 얼마까지 공제받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기초공제 2억 원과 그 밖의 인적공제(자녀 1명당 5천만 원, 미성년자 1천만 원 × 19세까지 남은 연수, 65세 이상 1명당 5천만 원)를 합친 금액과 일괄공제 5억 원 중 큰 금액을 고릅니다. 여기에 배우자 상속공제(최소 5억~최대 30억 원)와 금융재산 상속공제(순금융재산 2천만 원 이하 전액, 초과 시 20%·최대 2억 원)가 더해집니다. 배우자 단독 상속이면 일괄공제는 적용되지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "배우자 상속공제는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "배우자가 실제로 상속받은 금액을 기준으로 하되, 한도금액 = (상속재산가액 − 상속인이 아닌 수유자가 받은 재산 + 사전증여재산) × 배우자 법정상속분 − 배우자 사전증여 과세표준과 30억 원 중 작은 금액까지입니다. 실제 상속액이 없거나 5억 원 미만이면 5억 원을 공제합니다. 자녀가 2명이면 배우자 법정상속분은 3/7이고, 상속세 신고기한 다음 날부터 9개월 안에 배우자 상속재산을 분할·신고해야 인정됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- 🎄 xmas-season: 2026 연말·크리스마스 시즌 에디션 (2026-12-26까지 노출 / 2026-12-27 00:00 KST 자동 해제) -->
+<script>
+/* 🎄 xmas-season — 시즌 에디션 자동 원복: 2026-12-27 00:00 KST 이후에는 클래스를 붙이지 않습니다. */
+(function () {
+  if (Date.now() < Date.UTC(2026, 11, 26, 15, 0, 0)) {
+    document.documentElement.classList.add("xmas-season");
+  }
+})();
+</script>
+</head>
+<body class="page-gift">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<noscript><p class="noscript-note">이 계산기는 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 허용하면 결과가 자동으로 계산됩니다.</p></noscript>
+
+<!-- 🎄 xmas-season: 연말·크리스마스 시즌 리본 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
+<div class="xmas-ribbon" role="note">
+  <p class="container xmas-ribbon__inner">
+    <span class="xmas-ribbon__tag"><svg class="xmas-ribbon__santa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13.4" r="6" fill="#f7c9a3"/><path d="M6.4 12.6c.7 4.7 2.8 7.2 5.6 7.2s4.9-2.5 5.6-7.2c-1.8 1-9.4 1-11.2 0z" fill="#ffffff"/><circle cx="12" cy="13" r="1.7" fill="#ef8f7a"/><circle cx="9.7" cy="11.4" r=".85" fill="#2f2320"/><circle cx="14.3" cy="11.4" r=".85" fill="#2f2320"/><path d="M12 2.4c3.9 0 6.3 2.8 6.7 6.2H5.3C5.7 5.2 8.1 2.4 12 2.4z" fill="#d92b2b"/><rect x="4.6" y="7.9" width="14.8" height="3.2" rx="1.6" fill="#ffffff"/><path d="M18.1 5.9c1.5-1.4 2.6-.5 2.2.8-.4 1.1-1.5 1.6-2.5 1.1" fill="#d92b2b"/><circle cx="21.1" cy="4.6" r="2.3" fill="#ffffff"/></svg>연말·크리스마스 시즌 에디션</span>
+    <span class="xmas-ribbon__sep" aria-hidden="true">·</span>
+    <span class="xmas-ribbon__year">2026 연말정산 시즌 · 환급액 계산</span>
+  </p>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">₩</span>
+      <span class="brand__text">머니랩<span class="brand__sub">계산기</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav__primary" href="salary.html">연봉 실수령액</a>
+      <a class="nav__primary" href="yearend.html">연말정산</a>
+      <a class="nav__primary" href="loan.html">대출 이자</a>
+      <a class="nav__primary" href="dsr.html">DSR 한도</a>
+      <details class="nav-more">
+        <summary class="nav-more__btn">계산기 전체<svg class="nav-more__caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="nav-more__panel">
+          <div class="nav-more__group">
+            <p class="nav-more__title">소득·세금</p>
+            <a href="salary.html">연봉 실수령액</a>
+            <a href="yearend.html">2026 연말정산 환급</a>
+            <a href="freelance.html">프리랜서 원천징수</a>
+            <a href="gift.html" aria-current="page">증여·상속세</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">대출·주거</p>
+            <a href="dsr.html">주담대 DSR 한도</a>
+            <a href="loan.html">대출 이자·상환 방식</a>
+            <a href="rent.html">전세 vs 월세</a>
+            <a href="realestate.html">취득세·중개보수</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">저축·투자</p>
+            <a href="savings.html">예·적금 이자</a>
+            <a href="dividend.html">배당금·ISA 절세</a>
+            <a href="pension.html">연금저축·IRP</a>
+            <a href="severance.html">퇴직금·실업급여</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">머니랩</p>
+            <a href="guide.html">실전 금융 가이드</a>
+            <a href="about.html">사이트 소개</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav__primary" href="guide.html">가이드</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="container layout">
+    <div class="main">
+      <div class="page-head">
+        <ol class="breadcrumb">
+          <li><a href="index.html">홈</a></li>
+          <li>증여세·상속세 계산기</li>
+        </ol>
+        <h1>증여세·상속세 계산기</h1>
+        <p>
+          증여세와 상속세는 같은 누진세율표를 쓰지만, 세금을 줄이는 방법은 서로 다릅니다.
+          증여세는 <strong>관계별 공제 한도와 10년 합산</strong>이, 상속세는 <strong>일괄공제와 배우자 상속공제</strong>가 세금을 가릅니다.
+          이 계산기는 <strong>2026년 12월 기준 상속세 및 증여세법</strong>으로 두 세금을 계산하고,
+          공제 내역과 적용세율, 신고세액공제 3%까지 단계별로 보여줍니다.
+        </p>
+      </div>
+
+      <section class="section" aria-labelledby="calc-h">
+        <div class="card calc-card">
+          <div class="calc-card__head">
+            <h2 id="calc-h">증여세·상속세 계산</h2>
+            <span style="font-size:.8rem;color:var(--muted)">2026년 12월 기준</span>
+          </div>
+
+          <div class="calc-grid">
+            <form id="ge-form" class="calc-form" autocomplete="off" novalidate>
+              <div class="segmented" role="group" aria-label="세금 종류" style="margin-bottom:2px">
+                <label><input type="radio" name="ge-mode" id="mode-gift" value="gift" checked><span>증여세</span></label>
+                <label><input type="radio" name="ge-mode" id="mode-inherit" value="inherit"><span>상속세</span></label>
+              </div>
+              <p class="field__hint">증여세는 받는 사람과 관계별 공제 한도를, 상속세는 상속재산과 상속인 구성을 넣어 계산합니다.</p>
+
+              <div id="panel-gift">
+                <div class="field">
+                  <label class="field__label" for="gift-relation">증여자 → 받는 사람(수증자) 관계</label>
+                  <div class="inputwrap inputwrap--plain">
+                    <select id="gift-relation" name="gift-relation">
+                      <option value="ascAdult" selected>직계존속(부모·조부모) → 성인 자녀 · 공제 5,000만 원</option>
+                      <option value="ascMinor">직계존속 → 미성년 자녀 · 공제 2,000만 원</option>
+                      <option value="spouse">배우자 → 배우자 · 공제 6억 원</option>
+                      <option value="desc">직계비속(자녀) → 부모 · 공제 5,000만 원</option>
+                      <option value="other">기타친족(4촌 이내 혈족·3촌 이내 인척) · 공제 1,000만 원</option>
+                    </select>
+                  </div>
+                  <p class="field__hint">공제 한도는 증여일 전 10년 동안 받은 증여와 합쳐서 적용합니다. 부모는 부부 합쳐 같은 사람으로 봅니다.</p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="gift-amount">증여재산가액</label>
+                  <div class="inputwrap">
+                    <input id="gift-amount" name="gift-amount" type="text" inputmode="numeric" value="500,000,000">
+                    <span class="unit">원</span>
+                  </div>
+                  <p class="field__hint">증여일 현재 시가로 평가한 금액입니다. 현금은 이체한 날, 부동산은 시가 기준으로 봅니다.</p>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="gift-amount" data-value="100000000">1억</button>
+                    <button type="button" class="chip" data-set="gift-amount" data-value="500000000">5억</button>
+                    <button type="button" class="chip" data-set="gift-amount" data-value="1000000000">10억</button>
+                    <button type="button" class="chip" data-set="gift-amount" data-value="2000000000">20억</button>
+                    <button type="button" class="chip" data-set="gift-amount" data-value="3000000000">30억</button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="gift-prior">10년 이내 같은 사람에게서 받은 증여재산가액</label>
+                  <div class="inputwrap">
+                    <input id="gift-prior" name="gift-prior" type="text" inputmode="numeric" value="0">
+                    <span class="unit">원</span>
+                  </div>
+                  <p class="field__hint">같은 증여자(직계존속은 배우자 포함)에게서 10년 안에 이미 받은 재산입니다. 합산 과세가액 1,000만 원 이상이면 합산합니다.</p>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="gift-prior" data-value="0">없음</button>
+                    <button type="button" class="chip" data-set="gift-prior" data-value="50000000">5천만</button>
+                    <button type="button" class="chip" data-set="gift-prior" data-value="100000000">1억</button>
+                    <button type="button" class="chip" data-set="gift-prior" data-value="500000000">5억</button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="gift-prior-paid">기납부세액 (종전에 낸 증여세)</label>
+                  <div class="inputwrap">
+                    <input id="gift-prior-paid" name="gift-prior-paid" type="text" inputmode="numeric" value="0">
+                    <span class="unit">원</span>
+                  </div>
+                  <p class="field__hint">기증여재산에 대해 이미 신고한 증여세 산출세액(세대생략 할증 포함)입니다. 모르면 0원으로 두세요.</p>
+                </div>
+
+                <label class="switch" for="gift-mb">
+                  <span class="switch__text">혼인·출산 증여재산공제 1억 원 추가</span>
+                  <input type="checkbox" id="gift-mb" name="gift-mb">
+                </label>
+                <p class="field__hint">직계존속으로부터 혼인신고일 전후 2년, 또는 자녀 출생·입양일부터 2년 이내에 받은 증여가 대상입니다. 기본 공제와 별도이고 평생 합쳐 1억 원 한도입니다.</p>
+
+                <label class="switch" for="gift-skip">
+                  <span class="switch__text">세대생략 증여 (조부모 → 손자녀) 30% 할증</span>
+                  <input type="checkbox" id="gift-skip" name="gift-skip">
+                </label>
+                <p class="field__hint">증여자의 자녀가 아닌 직계비속이 받으면 산출세액의 30%를 더합니다. 수증자가 미성년자이고 합산 증여재산가액이 20억 원을 넘으면 40%입니다.</p>
+              </div>
+
+              <div id="panel-inherit" hidden>
+                <div class="field">
+                  <label class="field__label" for="inh-estate">상속재산가액</label>
+                  <div class="inputwrap">
+                    <input id="inh-estate" name="inh-estate" type="text" inputmode="numeric" value="2,000,000,000">
+                    <span class="unit">원</span>
+                  </div>
+                  <p class="field__hint">채무·장례비를 빼기 전 상속재산의 시가 총액입니다. 부동산·예금·주식·보험금 등을 포함합니다.</p>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="inh-estate" data-value="500000000">5억</button>
+                    <button type="button" class="chip" data-set="inh-estate" data-value="1000000000">10억</button>
+                    <button type="button" class="chip" data-set="inh-estate" data-value="2000000000">20억</button>
+                    <button type="button" class="chip" data-set="inh-estate" data-value="3000000000">30억</button>
+                    <button type="button" class="chip" data-set="inh-estate" data-value="5000000000">50억</button>
+                    <button type="button" class="chip" data-set="inh-estate" data-value="10000000000">100억</button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="inh-debt">채무·공과금</label>
+                  <div class="inputwrap">
+                    <input id="inh-debt" name="inh-debt" type="text" inputmode="numeric" value="0">
+                    <span class="unit">원</span>
+                  </div>
+                  <p class="field__hint">상속개시일 현재 피상속인의 채무(대출·보증금 반환 등)와 미납 세금·공공요금입니다. 증빙으로 확인되는 금액만 인정됩니다.</p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="inh-funeral">장례비용</label>
+                  <div class="inputwrap">
+                    <input id="inh-funeral" name="inh-funeral" type="text" inputmode="numeric" value="5,000,000">
+                    <span class="unit">원</span>
+                  </div>
+                  <p class="field__hint">직접 장례비는 500만 원 미만이어도 500만 원, 증빙 금액은 1,000만 원까지 공제합니다. 입력한 금액을 그 범위로 맞춰 반영합니다.</p>
+                </div>
+
+                <label class="switch" for="inh-bongan">
+                  <span class="switch__text">봉안시설·자연장지 사용 (최대 500만 원 추가)</span>
+                  <input type="checkbox" id="inh-bongan" name="inh-bongan">
+                </label>
+                <p class="field__hint">봉안당·수목장 등 봉안시설이나 자연장지 사용료는 직접 장례비와 별도로 500만 원까지 상속재산가액에서 뺍니다.</p>
+
+                <div class="field">
+                  <label class="field__label" for="inh-finance">순금융재산 (금융재산 − 금융채무)</label>
+                  <div class="inputwrap">
+                    <input id="inh-finance" name="inh-finance" type="text" inputmode="numeric" value="0">
+                    <span class="unit">원</span>
+                  </div>
+                  <p class="field__hint">예금·주식·보험금 등 금융재산에서 금융채무를 뺀 금액입니다. 2천만 원 이하면 전액, 넘으면 20%(2천만 원과 큰 금액)를 최대 2억 원까지 공제합니다.</p>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="inh-finance" data-value="0">없음</button>
+                    <button type="button" class="chip" data-set="inh-finance" data-value="20000000">2천만</button>
+                    <button type="button" class="chip" data-set="inh-finance" data-value="100000000">1억</button>
+                    <button type="button" class="chip" data-set="inh-finance" data-value="500000000">5억</button>
+                  </div>
+                </div>
+
+                <p class="field-group">배우자</p>
+                <div class="segmented" role="group" aria-label="배우자 유무" style="margin-bottom:2px">
+                  <label><input type="radio" name="inh-spouse" id="inh-spouse-yes" value="yes" checked><span>배우자 있음</span></label>
+                  <label><input type="radio" name="inh-spouse" id="inh-spouse-no" value="no"><span>배우자 없음</span></label>
+                </div>
+                <p class="field__hint">배우자가 있으면 실제 상속액과 법정상속분 한도 안에서 최소 5억 원, 최대 30억 원까지 공제합니다. 배우자 단독 상속이면 일괄공제는 적용되지 않습니다.</p>
+
+                <div class="field">
+                  <label class="field__label" for="inh-spouse-amount">배우자가 실제 상속받은 금액</label>
+                  <div class="inputwrap">
+                    <input id="inh-spouse-amount" name="inh-spouse-amount" type="text" inputmode="numeric" value="500,000,000">
+                    <span class="unit">원</span>
+                  </div>
+                  <p class="field__hint">유언·협의로 배우자가 실제로 받기로 한 금액입니다. 5억 원 미만이거나 0원이어도 5억 원은 공제됩니다.</p>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="inh-spouse-amount" data-value="0">0원</button>
+                    <button type="button" class="chip" data-set="inh-spouse-amount" data-value="500000000">5억</button>
+                    <button type="button" class="chip" data-set="inh-spouse-amount" data-value="1000000000">10억</button>
+                    <button type="button" class="chip" data-set="inh-spouse-amount" data-value="2000000000">20억</button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="inh-children">자녀 수</label>
+                  <div class="inputwrap inputwrap--plain">
+                    <select id="inh-children" name="inh-children">
+                      <option value="0">0명</option>
+                      <option value="1">1명</option>
+                      <option value="2" selected>2명</option>
+                      <option value="3">3명</option>
+                      <option value="4">4명</option>
+                      <option value="5">5명 이상</option>
+                    </select>
+                  </div>
+                  <p class="field__hint">자녀 1명당 5,000만 원을 공제하고, 배우자 법정상속분(자녀 2명이면 3/7)을 정하는 데에도 쓰입니다.</p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="inh-minor-years">미성년 자녀의 19세까지 남은 연수 합계</label>
+                  <div class="inputwrap">
+                    <input id="inh-minor-years" name="inh-minor-years" type="text" inputmode="numeric" value="0">
+                    <span class="unit">년</span>
+                  </div>
+                  <p class="field__hint">미성년자 1명당 1,000만 원 × 19세까지 남은 연수(1년 미만은 1년)입니다. 예: 10세·15세 자녀 → 9년 + 4년 = 13년.</p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="inh-elders">65세 이상 직계존속 수</label>
+                  <div class="inputwrap inputwrap--plain">
+                    <select id="inh-elders" name="inh-elders">
+                      <option value="0" selected>0명</option>
+                      <option value="1">1명</option>
+                      <option value="2">2명</option>
+                    </select>
+                  </div>
+                  <p class="field__hint">상속인·동거가족 중 65세 이상인 사람 1명당 5,000만 원을 공제합니다(배우자 제외).</p>
+                </div>
+              </div>
+
+              <div class="alert alert--info" style="margin-top:18px">
+                계산 결과는 입력값과 2026년 12월 기준 세법에 근거한 참고용 추정치입니다. 재산 평가, 공제 요건, 사전증여 내역에 따라 실제 세액은 달라질 수 있습니다.
+              </div>
+            </form>
+
+            <div class="calc-result">
+              <p class="result-head"><span>계산 결과</span><span id="out-cond">증여세 · 직계존속→성인</span></p>
+              <p class="hero-number">
+                <span class="hn-label" id="out-hero-label">최종 납부할 증여세</span>
+                <span class="hn-value" id="out-hero" aria-live="polite">—</span>
+                <span class="hn-sub" id="out-hero-sub"></span>
+              </p>
+
+              <div class="stat-grid">
+                <div class="stat stat--accent">
+                  <span class="stat__label" id="out-ded-label">공제 합계</span>
+                  <span class="stat__value" id="out-ded-total">—</span>
+                  <span class="stat__sub" id="out-ded-sub"></span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label" id="out-taxbase-label">과세표준</span>
+                  <span class="stat__value" id="out-taxbase">—</span>
+                  <span class="stat__sub" id="out-taxbase-sub"></span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label" id="out-rate-label">적용세율</span>
+                  <span class="stat__value" id="out-rate">—</span>
+                  <span class="stat__sub" id="out-rate-sub"></span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label" id="out-credit-label">신고세액공제 (3%)</span>
+                  <span class="stat__value" id="out-credit">—</span>
+                  <span class="stat__sub" id="out-credit-sub"></span>
+                </div>
+              </div>
+
+              <div id="ge-warning" class="alert" hidden></div>
+              <p class="result-note" id="out-rule" style="margin-top:14px"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card result-tools" id="result-tools" style="margin-top:16px">
+          <div class="result-tools__head">
+            <h3 id="result-tools-title">결과 저장·공유</h3>
+            <p>지금 계산한 조건을 이미지나 링크로 남겨 두면, 나중에 같은 조건으로 다시 열어 볼 수 있습니다.</p>
+          </div>
+          <div class="result-actions" role="group" aria-label="결과 저장과 공유">
+            <button type="button" class="btn" id="result-save-png">결과 이미지로 저장 (PNG)</button>
+            <button type="button" class="btn btn--ghost" id="result-share-link">조건이 담긴 링크 복사</button>
+            <button type="button" class="btn btn--ghost" id="result-copy-text">결과 요약 복사</button>
+          </div>
+          <p class="save-status" id="result-status" role="status" aria-live="polite" hidden></p>
+          <p class="share-url" id="result-share-url" hidden></p>
+          <figure class="card-preview" id="result-card-preview" hidden>
+            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy">
+            <figcaption>계산 결과를 그대로 담은 요약 카드입니다. 버튼을 다시 누르면 같은 이미지를 새로 저장합니다.</figcaption>
+          </figure>
+        </div>
+
+        <div class="card" id="detail-card" style="margin-top:16px">
+          <h3 style="margin-bottom:6px" id="detail-title">증여세 계산 상세 내역</h3>
+          <p class="table-note" style="margin-top:0;margin-bottom:10px">과세표준, 적용세율, 공제 내역, 신고세액공제를 단계별로 나눈 표입니다.</p>
+          <div class="table-wrap">
+            <table>
+              <caption id="detail-caption">증여세 계산 상세 (2026년 12월 기준 상속세 및 증여세법)</caption>
+              <thead>
+                <tr><th scope="col">구분</th><th scope="col">금액</th><th scope="col" class="note-col">계산 근거</th></tr>
+              </thead>
+              <tbody id="detail-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note" id="detail-note">증여세 신고·납부 기한은 증여받은 날이 속하는 달의 말일부터 3개월입니다. 기한 안에 신고해야 신고세액공제 3%를 받을 수 있습니다.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px" id="tip-card">
+          <h3 style="margin-bottom:6px" id="tip-title">10년 분산 증여 · 공제 한도 내 절세 팁</h3>
+          <ul class="assumptions" id="tip-list"></ul>
+          <div class="table-wrap" style="margin-top:12px">
+            <table>
+              <caption>증여재산공제 한도 (10년 합산)</caption>
+              <thead>
+                <tr><th scope="col">관계</th><th scope="col">공제 한도</th><th scope="col" class="note-col">비고</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>배우자</td><td>6억 원</td><td class="note-col">10년 합산</td></tr>
+                <tr><td>직계존속 → 성인 자녀</td><td>5,000만 원</td><td class="note-col">부모 합산, 10년마다 다시</td></tr>
+                <tr><td>직계존속 → 미성년 자녀</td><td>2,000만 원</td><td class="note-col">증여일 현재 미성년</td></tr>
+                <tr><td>직계비속 → 부모</td><td>5,000만 원</td><td class="note-col">10년 합산</td></tr>
+                <tr><td>기타친족</td><td>1,000만 원</td><td class="note-col">4촌 이내 혈족·3촌 이내 인척</td></tr>
+                <tr><td>혼인·출산 추가 공제</td><td>1억 원</td><td class="note-col">직계존속 · 기본 공제와 별도 · 평생 1억</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">증여재산공제는 증여일 기준으로 과거 10년 동안 받은 증여와 공제 사용액을 합산합니다. 10년이 지나면 그 증여는 합산에서 빠지고 같은 한도가 다시 생깁니다.</p>
+        </div>
+
+        <p class="result-note" id="ge-summary" style="margin-top:14px"></p>
+
+        <section class="section" aria-labelledby="reco-h">
+          <div class="card reco" id="reco-list">
+            <div class="reco__head">
+              <h2 id="reco-h">다음에 많이 보는 계산기</h2>
+              <p>증여·상속과 이어지는 계산기입니다. 카드를 누르면 해당 계산기로 이동합니다.</p>
+            </div>
+            <div class="reco-grid">
+              <a class="reco__card" href="realestate.html">
+                <span class="reco__icon" aria-hidden="true">⌂</span>
+                <span class="reco__title">부동산 취득세·중개보수 계산기</span>
+                <span class="reco__desc">부동산을 증여받거나 매수할 때 따로 나가는 취득세와 중개보수까지 함께 확인합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="dsr.html">
+                <span class="reco__icon" aria-hidden="true">↗</span>
+                <span class="reco__title">주담대 DSR 한도 계산기</span>
+                <span class="reco__desc">상속·증여받은 재산으로 주택을 담보로 빌릴 수 있는 주담대 한도를 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="dividend.html">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">배당금·ISA 절세 계산기</span>
+                <span class="reco__desc">증여받은 목돈을 월배당 ETF나 ISA에 넣으면 세후로 월 얼마가 들어오는지 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <div class="ad-slot ad-slot--banner" aria-label="광고 영역">
+        <!-- AdSense Slot: 계산기 아래 본문 상단 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+        <small>AdSense 승인 후 이 자리에 광고가 표시됩니다</small>
+      </div>
+
+      <section class="section" aria-labelledby="promo-h">
+        <div class="card promo">
+          <div class="promo__head">
+            <h2 id="promo-h">쿠팡 추천 상품</h2>
+            <p class="promo__sub">쿠팡에서 지금 많이 찾는 상품을 모아 두었습니다.</p>
+          </div>
+          <div class="coupang-banner">
+            <iframe class="coupang-banner__frame"
+                    src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=&amp;width=680&amp;height=140&amp;tsource="
+                    width="680" height="140" frameborder="0" scrolling="no"
+                    referrerpolicy="unsafe-url" loading="lazy"
+                    title="쿠팡 추천 상품 배너"></iframe>
+          </div>
+          <p class="promo__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>증여세는 공제 한도와 10년이 세금을 가릅니다</h2>
+            <p>
+              증여세는 받은 재산 전부에 곧바로 세금을 매기지 않습니다. 먼저 <strong>관계별 증여재산공제</strong>를 빼고,
+              남은 과세표준에 10%부터 50%까지 이어지는 누진세율을 적용합니다. 공제는 받는 사람 기준으로
+              <strong>10년 합산 한도</strong>라서, 같은 한도를 언제 쓰느냐에 따라 세금이 달라집니다.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <caption>2026년 증여세 과세표준과 세율 (상속세 및 증여세법 제56조)</caption>
+                <thead>
+                  <tr><th scope="col">과세표준</th><th scope="col">세율</th><th scope="col">누진공제</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1억 원 이하</td><td>10%</td><td>없음</td></tr>
+                  <tr><td>1억 원 초과 5억 원 이하</td><td>20%</td><td>1,000만 원</td></tr>
+                  <tr><td>5억 원 초과 10억 원 이하</td><td>30%</td><td>6,000만 원</td></tr>
+                  <tr><td>10억 원 초과 30억 원 이하</td><td>40%</td><td>1억 6,000만 원</td></tr>
+                  <tr><td>30억 원 초과</td><td>50%</td><td>4억 6,000만 원</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              예를 들어 성인 자녀가 부모에게 3억 원을 받으면 증여재산공제 5,000만 원을 뺀 과세표준 2억 5,000만 원에
+              20%를 적용해 4,000만 원(누진공제 1,000만 원 반영)이 산출됩니다.
+              여기서 기한 안에 신고하면 산출세액의 <strong>3% 신고세액공제</strong>를 받아 최종 납부세액은 3,880만 원이 됩니다.
+            </p>
+            <p>
+              혼인신고일 전후 2년, 또는 자녀 출생·입양일부터 2년 이내에 직계존속에게서 받은 증여는
+              기본 증여재산공제와 별도로 <strong>혼인·출산 증여재산공제 1억 원</strong>을 더 받습니다.
+              혼인과 출산을 합쳐 평생 1억 원 한도이고, 2024년 1월 1일 이후 증여분이 대상입니다.
+            </p>
+            <ul class="assumptions">
+              <li><strong>10년 합산</strong> — 증여일 전 10년 안에 같은 사람에게서 받은 증여를 합산하고, 그때 쓴 공제액도 합쳐서 한도를 계산합니다. 직계존속은 배우자(부모·조부모)를 포함해 한 사람으로 봅니다.</li>
+              <li><strong>세대생략 할증</strong> — 증여자의 자녀가 아닌 직계비속(손자녀 등)이 받으면 산출세액의 30%, 수증자가 미성년자이고 합산 증여재산가액이 20억 원을 넘으면 40%를 더합니다. 중간 세대가 먼저 사망해 그 직계비속이 받는 경우에는 할증하지 않습니다.</li>
+              <li><strong>신고 기한</strong> — 증여받은 날이 속하는 달의 말일부터 3개월입니다. 기한을 넘기면 3% 공제를 받지 못하고 무신고가산세 20%와 납부지연가산세가 붙습니다.</li>
+              <li><strong>기납부세액</strong> — 같은 사람에게서 10년 안에 이미 증여받아 낸 증여세는 합산 산출세액에서 뺍니다. 이 계산기는 입력한 기납부세액을 종전 세액으로 보고 신고세액공제를 (산출세액 − 기납부세액)의 3%로 계산합니다.</li>
+            </ul>
+            <div class="callout">
+              <span class="callout__title">분산 증여는 시기를 앞당기는 것보다 10년을 읽는 것이 중요합니다</span>
+              증여재산공제 한도는 10년마다 새로 적용됩니다. 다만 10년 안에 다시 증여하면 과거 재산이 합산되므로,
+              미리 10년 단위로 계획을 세울 때 체감 세율을 낮게 유지할 수 있습니다.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>상속세는 일괄공제·배우자 공제가 절반을 좌우합니다</h2>
+            <p>
+              상속세는 상속재산가액에서 공과금·채무·장례비용을 뺀 <strong>상속세 과세가액</strong>에서
+              각종 상속공제를 빼고, 다시 누진세율(증여세와 같은 10~50%)을 적용합니다.
+              공제 항목이 많지만 실제로 금액을 크게 바꾸는 것은 <strong>일괄공제·기초공제</strong>와
+              <strong>배우자 상속공제</strong> 두 가지입니다.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <caption>2026년 상속공제 주요 항목</caption>
+                <thead>
+                  <tr><th scope="col">항목</th><th scope="col">공제액</th><th scope="col">적용 조건</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>기초공제</td><td>2억 원</td><td>모든 상속에 기본 적용</td></tr>
+                  <tr><td>일괄공제</td><td>5억 원</td><td>기초공제 + 그 밖의 인적공제와 비교해 유리한 쪽(배우자 단독 상속은 불가)</td></tr>
+                  <tr><td>자녀공제</td><td>1명당 5,000만 원</td><td>자녀(태아 포함) 수만큼</td></tr>
+                  <tr><td>미성년자공제</td><td>1,000만 원 × 19세까지 남은 연수</td><td>상속인·동거가족 중 미성년자</td></tr>
+                  <tr><td>연로자공제</td><td>1명당 5,000만 원</td><td>상속인·동거가족 중 65세 이상(배우자 제외)</td></tr>
+                  <tr><td>배우자 상속공제</td><td>최소 5억~최대 30억 원</td><td>실제 상속액과 법정상속분 한도 중 작은 금액(5억 원 하한)</td></tr>
+                  <tr><td>금융재산 상속공제</td><td>2천만 원 이하 전액, 초과 시 20%(최대 2억 원)</td><td>순금융재산 기준(2천만 원과 20% 중 큰 금액)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              배우자 상속공제의 한도금액은 <strong>(A − B + C) × D − E</strong>로 계산합니다.
+              A는 상속재산가액에서 비과세·채무·공과금을 뺀 금액, B는 상속인이 아닌 수유자가 받은 재산,
+              C는 상속인에게 사전증여한 재산, D는 배우자의 법정상속분, E는 배우자가 사전증여받은 재산의 증여세 과세표준입니다.
+              이 계산기는 B·C·E를 0으로 두고, A에 배우자 법정상속분을 곱해 한도를 구합니다.
+              자녀가 2명이면 배우자 법정상속분은 3/7, 자녀가 1명이면 3/5입니다.
+            </p>
+            <p>
+              배우자 상속공제는 상속세 신고기한 다음 날부터 9개월 안에 배우자 상속재산을 분할하고
+              분할 사실을 관할 세무서에 신고해야 인정됩니다. 기한을 넘기면 법정상속분 한도를 쓰지 못하고 최소 5억 원만 공제됩니다.
+            </p>
+            <ul class="assumptions">
+              <li><strong>장례비용</strong> — 직접 장례비는 500만 원 미만이어도 500만 원, 증빙 금액은 1,000만 원까지 공제합니다. 봉안시설·자연장지 사용료는 별도로 500만 원까지 더합니다.</li>
+              <li><strong>과세최저한</strong> — 과세표준이 50만 원 미만이면 상속세·증여세를 부과하지 않습니다.</li>
+              <li><strong>신고세액공제</strong> — 기한 안에 신고하면 산출세액의 3%를 공제합니다. 기한 후 신고에는 적용되지 않습니다.</li>
+              <li><strong>상속 순위</strong> — 배우자와 직계비속이 상속인이면 직계비속 상속분의 1.5배가 배우자 몫입니다. 배우자 단독 상속이면 배우자 법정상속분은 100%입니다.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>계산에 담지 못한 것들</h2>
+            <ul class="assumptions">
+              <li><strong>재산 평가</strong> — 부동산·주식·비상장주식의 시가는 감정평가·매매사례·보충적 평가 방법에 따라 달라집니다. 이 계산기는 입력한 금액을 그대로 과세가액으로 봅니다.</li>
+              <li><strong>사전증여 합산(상속세)</strong> — 상속개시 전 10년 이내 상속인에게 증여한 재산은 상속세 과세가액에 합산됩니다. 이 계산기는 사전증여 합산과 증여세액공제를 반영하지 않습니다.</li>
+              <li><strong>배우자 상속공제 한도식의 B·C·E</strong> — 유언 등으로 상속인이 아닌 수유자가 받은 재산, 상속인에게 사전증여한 재산, 배우자의 사전증여 과세표준은 반영하지 않았습니다.</li>
+              <li><strong>기타 공제·감면</strong> — 가업상속공제, 영농상속공제, 동거주택 상속공제, 재해손실공제, 감정평가수수료, 단기재상속세액공제, 창업자금·가업승계 증여세 과세특례(10% 세율)는 다루지 않습니다.</li>
+              <li><strong>장애인공제</strong> — 장애인 1명당 1,000만 원 × 기대여명 연수의 인적공제는 반영하지 않았습니다.</li>
+              <li><strong>상속세 세대생략 할증</strong> — 상속인이 피상속인의 자녀가 아닌 직계비속(손자녀 등)인 경우의 상속세 할증(30%, 미성년 20억 초과 40%)은 반영하지 않았습니다.</li>
+              <li><strong>납부 편의</strong> — 분납·연부연납·물납, 가산세는 계산하지 않습니다.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details open>
+              <summary>증여세와 상속세는 언제까지 신고하나요?</summary>
+              <p class="faq-a">증여세는 증여받은 날이 속하는 달의 말일부터 3개월 이내, 상속세는 상속개시일(사망일)이 속하는 달의 말일부터 6개월 이내(피상속인·상속인이 외국 주소면 9개월)에 신고·납부합니다. 기한 안에 신고하면 산출세액의 3%를 신고세액공제로 빼줍니다. 기한을 넘기면 무신고가산세 20%와 납부지연가산세가 붙습니다.</p>
+            </details>
+            <details>
+              <summary>증여재산공제는 얼마까지 받을 수 있나요?</summary>
+              <p class="faq-a">배우자에게서 6억 원, 직계존속(부모·조부모)에게서 성인은 5천만 원·미성년자는 2천만 원, 직계비속에게서 5천만 원, 기타친족(4촌 이내 혈족·3촌 이내 인척)에게서 1천만 원입니다. 증여일 전 10년 이내에 받은 증여를 합산하고 공제도 10년 합산 한도이며, 부모는 부부 합쳐 같은 사람으로 봅니다.</p>
+            </details>
+            <details>
+              <summary>혼인·출산 증여재산공제 1억 원은 어떻게 받나요?</summary>
+              <p class="faq-a">직계존속으로부터 혼인신고일 전후 2년 이내, 또는 자녀의 출생일·입양일부터 2년 이내에 증여받으면 기본 증여재산공제와 별도로 1억 원을 더 공제합니다. 2024년 1월 1일 이후 증여분이 대상이고, 혼인과 출산을 합쳐 평생 1억 원 한도입니다. 기준일은 혼인신고일과 출생일이며 예식일이 아닙니다.</p>
+            </details>
+            <details>
+              <summary>손자녀에게 바로 증여하면 세금이 더 붙나요?</summary>
+              <p class="faq-a">자녀를 건너뛰고 조부모가 손자녀에게 직접 증여하면 세대생략 할증으로 산출세액의 30%를 더합니다. 수증자인 손자녀가 미성년자이고 합산 증여재산가액이 20억 원을 초과하면 40%입니다. 증여자의 자녀가 먼저 사망해 그 직계비속이 증여받는 경우에는 할증하지 않습니다.</p>
+            </details>
+            <details>
+              <summary>상속세는 얼마까지 공제받나요?</summary>
+              <p class="faq-a">기초공제 2억 원과 그 밖의 인적공제(자녀 1명당 5천만 원, 미성년자 1천만 원 × 19세까지 남은 연수, 65세 이상 1명당 5천만 원)를 합친 금액과 일괄공제 5억 원 중 큰 금액을 고릅니다. 여기에 배우자 상속공제(최소 5억~최대 30억 원)와 금융재산 상속공제(순금융재산 2천만 원 이하 전액, 초과 시 20%·최대 2억 원)가 더해집니다. 배우자 단독 상속이면 일괄공제는 적용되지 않습니다.</p>
+            </details>
+            <details>
+              <summary>배우자 상속공제는 어떻게 계산하나요?</summary>
+              <p class="faq-a">배우자가 실제로 상속받은 금액을 기준으로 하되, 한도금액 = (상속재산가액 − 상속인이 아닌 수유자가 받은 재산 + 사전증여재산) × 배우자 법정상속분 − 배우자 사전증여 과세표준과 30억 원 중 작은 금액까지입니다. 실제 상속액이 없거나 5억 원 미만이면 5억 원을 공제합니다. 자녀가 2명이면 배우자 법정상속분은 3/7이고, 상속세 신고기한 다음 날부터 9개월 안에 배우자 상속재산을 분할·신고해야 인정됩니다.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="next-tools">
+          <a href="realestate.html">부동산 취득세·중개보수 계산기 <span>취득세·복비 확인 →</span></a>
+          <a href="dsr.html">주담대 DSR·스트레스 DSR 한도 계산기 <span>빌릴 수 있는 금액 보기 →</span></a>
+          <a href="dividend.html">배당금·ISA 절세 계산기 <span>목돈 운용 세후 수익 →</span></a>
+          <a href="guide.html">실전 금융·절세 가이드 <span>기준과 해설 읽기 →</span></a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sidebar">
+      <div class="ad-slot ad-slot--sidebar" aria-label="광고 영역">
+        <!-- AdSense Slot: 사이드바 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+        <small>AdSense 승인 후 표시됩니다</small>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3 style="font-size:.95rem;margin-bottom:8px">바로가기</h3>
+        <ul class="assumptions">
+          <li><a href="#calc-h">계산기로 돌아가기</a></li>
+          <li><a href="realestate.html">부동산 취득세·중개보수</a></li>
+          <li><a href="about.html">계산 기준 안내</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer__brand">머니랩 계산기</p>
+      <p class="footer__desc">배당·절세·연봉·전월세·퇴직금·대출이자·예적금·증여세·상속세처럼 숫자로 판단해야 하는 돈 문제를 위한 계산기 모음입니다.</p>
+    </div>
+    <nav class="footer__links" aria-label="바닥글 메뉴">
+      <a href="yearend.html">2026 연말정산 환급 계산기</a>
+      <a href="dividend.html">배당·ISA 절세 계산기</a>
+      <a href="salary.html">연봉 실수령액 계산기</a>
+      <a href="freelance.html">프리랜서 원천징수 계산기</a>
+      <a href="rent.html">전세 vs 월세 계산기</a>
+      <a href="realestate.html">부동산 취득세·중개보수 계산기</a>
+      <a href="gift.html">증여세·상속세 계산기</a>
+      <a href="severance.html">퇴직금·실업급여 계산기</a>
+      <a href="loan.html">대출 이자 계산기</a>
+      <a href="dsr.html">주담대 DSR 한도 계산기</a>
+      <a href="savings.html">예·적금 이자 계산기</a>
+      <a href="pension.html">연금저축·IRP·연말정산 계산기</a>
+      <a href="guide.html">실전 금융·절세 가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="footer__note">
+      본 사이트의 계산 결과는 입력값과 공개된 세율·제도를 바탕으로 한 참고용 추정치이며, 투자·세무·법률 자문이 아닙니다.
+      실제 세액과 수익은 개인 상황과 제도 변경에 따라 달라질 수 있습니다.
+    </p>
+    <p class="footer__copy">© 2026 머니랩 계산기</p>
+  </div>
+</footer>
+
+<script src="assets/calc-core.js?v=11"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/card.js?v=4"></script>
+<script src="assets/share.js?v=1"></script>
+<script src="assets/gift.js?v=1"></script>
+<script>
+(function () {
+  var box = document.querySelector('.coupang-banner');
+  if (!box) return;
+  var frame = box.querySelector('iframe');
+  if (!frame) return;
+  var W = 680, H = 140;
+  function fit() {
+    var avail = box.clientWidth;
+    if (!avail) return;
+    var s = Math.min(1, avail / W);
+    frame.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.ceil(H * s) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+})();
+</script>
+<script src="assets/nav.js"></script>
+</body>
+</html>
