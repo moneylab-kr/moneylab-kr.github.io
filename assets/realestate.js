@@ -152,7 +152,9 @@
       rows.push(['생애최초 감면', '− ' + UI.won(acq.relief) + '원', '한도 ' + UI.won(acq.firstLimit) + '원']);
       rows.push(['납부 취득세', UI.won(acq.taxAfterRelief) + '원', '감면 반영']);
     }
-    rows.push(['지방교육세', UI.won(acq.educationTax) + '원', UI.pct(acq.eduRatePct, 5) + ' × 취득가액' + (acq.relief > 0 ? ' × (1 − 감면율)' : '')]);
+    rows.push(['지방교육세', UI.won(acq.educationTax) + '원',
+      (acq.surcharge ? '중과 0.4% 고정' : '취득세율의 10% (' + UI.pct(acq.eduRatePct, 3) + ')') +
+      (acq.relief > 0 ? ' · 감면율 반영' : '')]);
 
     if (acq.areaOver85) {
       rows.push(['농어촌특별세', UI.won(acq.ruralTax) + '원',
@@ -271,7 +273,7 @@
     }
     UI.text('out-rate-label', mode === 'sale' ? '적용 취득세율' : '적용 상한요율');
     UI.text('out-fee-label', '중개보수 (부가세 포함)');
-    UI.text('out-cash-label', mode === 'sale' ? '총 필요 현금' : '환산 거래금액');
+    UI.text('out-cash-label', mode === 'sale' ? '매매가 대비 추가 비용' : '환산 거래금액');
 
     if (mode === 'sale') {
       UI.text('out-acq-total', acq.valid ? UI.won(acq.total) + '원' : '—');
@@ -294,9 +296,9 @@
       : '거래금액을 입력하세요');
 
     if (r.cash) {
-      UI.text('out-cash', UI.won(r.cash.total) + '원');
-      UI.text('out-cash-sub', '매매가 ' + UI.won(r.cash.price) + '원 + 취득세 등·중개보수 ' +
-        UI.won(r.cash.extraTotal) + '원 (' + UI.pct(r.cash.extraRatePct, 2) + ')');
+      UI.text('out-cash', UI.won(r.cash.extraTotal) + '원');
+      UI.text('out-cash-sub', '취득세 등 ' + UI.won(r.cash.taxTotal) + ' · 중개보수 ' +
+        UI.won(r.cash.feeTotal) + ' · 매매가의 ' + UI.pct(r.cash.extraRatePct, 2));
     } else if (fee.dealAmount > 0) {
       UI.text('out-cash', UI.won(fee.dealAmount) + '원');
       UI.text('out-cash-sub', fee.rentFactor > 0
