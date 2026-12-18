@@ -278,7 +278,7 @@
     if (r.otherPaid > 0) rows.push(row('− 기타소득 8.8% 원천징수', '−' + wonText(r.otherPaid)));
     if (r.financePaid > 0) rows.push(row('− 금융소득 15.4% 원천징수', '−' + wonText(r.financePaid)));
     if (r.paidLocal > 0) rows.push(row('− 원천징수 지방소득세', '−' + wonText(r.paidLocal)));
-    rows.push(row('5월 ' + sign, (r.settle < 0 ? '+' : '') + wonText(amount), { accent: true }));
+    rows.push(row('5월 ' + sign, (r.settle < 0 ? '−' : '') + wonText(amount), { accent: true }));
     if (r.separateTax > 0) {
       rows.push(row('참고 · 분리과세로 종결된 세금', wonText(r.separateTax)));
     }
@@ -290,9 +290,9 @@
     if (r.totalIncome <= 0) {
       msg += '기타·금융소득이 모두 분리과세로 종결되어 5월 종합소득세 신고 대상 소득이 없습니다.';
     } else if (r.settle > 0) {
-      msg += '미리 낸 ' + UI.shortWon(r.paidTotal) + '보다 ' + UI.shortWon(r.settle) + '이 많아 5월에 더 내야 하는 방향입니다.';
+      msg += '미리 낸 ' + UI.shortWon(r.paidTotal) + ' 외에 ' + UI.shortWon(r.settle) + '을 5월에 더 내야 하는 방향입니다.';
     } else if (r.settle < 0) {
-      msg += '미리 낸 ' + UI.shortWon(r.paidTotal) + '보다 ' + UI.shortWon(-r.settle) + '이 적어 돌려받는 방향입니다.';
+      msg += '미리 낸 ' + UI.shortWon(r.paidTotal) + ' 가운데 ' + UI.shortWon(-r.settle) + '을 돌려받는 방향입니다.';
     } else {
       msg += '미리 낸 세금과 같아 추가 납부나 환급이 없습니다.';
     }
