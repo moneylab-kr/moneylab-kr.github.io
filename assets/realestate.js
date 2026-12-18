@@ -211,7 +211,7 @@
     body.innerHTML = prices.map(function (p) {
       var under = Calc.acquisitionTaxOf({ price: p, houseKey: 'one', areaOver85: false });
       var over = Calc.acquisitionTaxOf({ price: p, houseKey: 'one', areaOver85: true });
-      return '<tr><td>' + UI.shortWon(p) + '</td><td>' + UI.pct(under.ratePct, 4) + '</td>' +
+      return '<tr><td>' + UI.shortWon(p) + '</td><td class="note-col">' + UI.pct(under.ratePct, 4) + '</td>' +
         '<td>' + UI.won(under.total) + '원</td><td>' + UI.won(over.total) + '원</td></tr>';
     }).join('');
   }
