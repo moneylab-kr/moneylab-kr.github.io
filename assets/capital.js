@@ -122,6 +122,7 @@
     var m = Math.max(0, Math.round(totalMonths || 0));
     var y = Math.floor(m / 12);
     var rest = m % 12;
+    if (m === 0) return '0년';
     if (y > 0 && rest > 0) return y + '년 ' + rest + '개월';
     if (y > 0) return y + '년';
     return rest + '개월';
@@ -139,7 +140,7 @@
     var parts = [];
     parts.push(r.assetLabel + (r.assetType === 'house' ? ' · ' + houseCountText(r) : ''));
     parts.push(periodText(r.holdTotalMonths) + ' 보유');
-    if (r.assetType === 'house') parts.push(periodText(r.liveTotalMonths) + ' 거주');
+    if (r.assetType === 'house' && r.liveTotalMonths > 0) parts.push(periodText(r.liveTotalMonths) + ' 거주');
     if (r.fullExempt) parts.push('비과세');
     else if (r.exemptEligible && r.highPrice) parts.push('고가주택 안분 ' + UI.pct(r.taxableRatioPct, 2));
     if (r.surcharge) parts.push('다주택 중과 +' + r.surchargePct + '%p');
