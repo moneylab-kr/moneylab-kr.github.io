@@ -165,9 +165,9 @@
 
     body.innerHTML = rows.map(function (row, i) {
       var cls = i === rows.length - 1 ? '' : '';
-      return '<tr' + cls + '><td>' + UI.escape(row[0]) + '</td><td>' + row[1] + '</td><td class="muted-nowrap">' + UI.escape(row[2]) + '</td></tr>';
+      return '<tr' + cls + '><td>' + UI.escape(row[0]) + '</td><td>' + row[1] + '</td><td class="muted-nowrap note-col">' + UI.escape(row[2]) + '</td></tr>';
     }).join('') +
-      '<tr class="is-highlight"><td>취득세 등 합계</td><td>' + UI.won(acq.total) + '원</td><td class="muted-nowrap">취득가액의 ' + UI.pct(acq.totalRatePct, 2) + '</td></tr>';
+      '<tr class="is-highlight"><td>취득세 등 합계</td><td>' + UI.won(acq.total) + '원</td><td class="muted-nowrap note-col">취득가액의 ' + UI.pct(acq.totalRatePct, 2) + '</td></tr>';
   }
 
   function renderFeeTable(r) {
@@ -199,9 +199,9 @@
     rows.push(['부가가치세', UI.won(fee.vat) + '원', fee.vatLabel]);
 
     body.innerHTML = rows.map(function (row) {
-      return '<tr><td>' + UI.escape(row[0]) + '</td><td>' + row[1] + '</td><td class="muted-nowrap">' + UI.escape(row[2]) + '</td></tr>';
+      return '<tr><td>' + UI.escape(row[0]) + '</td><td>' + row[1] + '</td><td class="muted-nowrap note-col">' + UI.escape(row[2]) + '</td></tr>';
     }).join('') +
-      '<tr class="is-highlight"><td>중개보수 합계</td><td>' + UI.won(fee.total) + '원</td><td class="muted-nowrap">부가세 포함</td></tr>';
+      '<tr class="is-highlight"><td>중개보수 합계</td><td>' + UI.won(fee.total) + '원</td><td class="muted-nowrap note-col">부가세 포함</td></tr>';
   }
 
   function renderPriceTable() {
