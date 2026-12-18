@@ -1,14 +1,16 @@
 # 머니랩 계산기 (money-calc-site)
 
-연봉 실수령액·배당·절세·전월세·부동산 취득세·중개보수·양도소득세·증여세·상속세·종합소득세(N잡)·퇴직금·실업급여·대출·DSR·예적금·연금저축·IRP와 연말정산을 다루는 **정적 금융 계산기 14종** 사이트입니다. 빌드 도구 없이 HTML·CSS·바닐라 JS만으로 동작하므로 어떤 정적 호스팅에도 그대로 올릴 수 있습니다.
+연봉 실수령액·배당·절세·전월세·부동산 취득세·중개보수·양도소득세·증여세·상속세·종합소득세(N잡)·퇴직금·실업급여·대출·DSR·예적금·연금저축·IRP와 연말정산을 다루는 **정적 금융 계산기 16종** 사이트입니다. 빌드 도구 없이 HTML·CSS·바닐라 JS만으로 동작하므로 어떤 정적 호스팅에도 그대로 올릴 수 있습니다.
 
 | 파일 | 역할 |
 | --- | --- |
-| `index.html` | 허브(홈). 계산기 14종 소개 · 상황별 빠른 필터 |
+| `index.html` | 허브(홈). 계산기 16종 소개 · 상황별 빠른 필터 |
 | `dividend.html` | 배당금·월배당 ETF 복리 & ISA 절세 계산기 (목표 배당금 역산·결과 이미지 저장·배당률/수익률·배당락일·금융소득 기준선 포함) |
 | `salary.html` | 연봉 실수령액 (4대 보험·근로소득세·지방소득세, 부양가족·자녀 수 반영) |
 | `freelance.html` | 프리랜서 3.3% 원천징수 & 견적 역산 + 연간 종소세 정산 |
 | `income.html` | 종합소득세(N잡·부업 5월 정산) — 근로+사업(3.3%)+기타(필요경비 60%)+금융소득 합산, 업종별 단순경비율(2025년 귀속 고시)과 인적용역 4,000만 원 초과분 초과율, 기타소득금액 300만 원·금융소득 2,000만 원 기준과 제62조 비교과세, 인적공제 150만 원·4대 보험료, 근로소득세액공제 안분·자녀세액공제·표준세액공제(13만·7만), 기본세율 6~45%, 지방소득세 10%, 환급·추가납부 |
+| `car.html` | 자동차세 연납·취득세 — 배기량별 비영업용 승용차 세율(80·140·200원/cc), 지방교육세 30%, 차령 경감(3년차 5%~12년차 50%), 전기차 연 10만 원 정액, 2026년 시행 연납 공제(1월 334/365×5%≈4.58%·3월 3.77%·6월 2.5%·9월 1.25%), 차량 취득세(부가세 제외 7%·경차 4%·승합·화물 5%·영업용 4%, 지방교육세 없음), 경차 75만·전기차 140만(2026.12.31까지)·수소차 140만·다자녀 140만/70만 원 감면, 서울·경기 공채 매입·할인 참고 |
+| `insurance.html` | 건강보험료 피부양자·임의계속가입 — 합산소득 2,000만 원·사업소득 500만 원(사업자등록 시 0원)·주택임대 제외·재산세 과표 5.4억/9억 원·형제자매 1.8억 원 판정, 지역가입자(2026년 7.19%·장기요양 0.9448%·재산 60등급 점수×211.5원·재산 1억 공제·전월세 평가·월 20,160~4,591,740원·자동차 폐지), 임의계속가입(최근 12개월 평균 보수월액×7.19%×50%+보수 외 소득 초과분, 최대 36개월) 비교 |
 | `rent.html` | 전세 vs 월세 손익분기점 & 월세 세액공제 비교 |
 | `realestate.html` | 부동산 취득세·중개보수 (취득세·지방교육세·농어촌특별세, 표준 1~3%·중과 8%·12%, 생애최초 감면 200만·300만 원, 매매·전월세 상한요율과 한도액, 월세 환산보증금, 부가세 10%·4%, 총 필요 현금) |
 | `gift.html` | 증여세·상속세 (증여재산공제 배우자 6억·성인 자녀 5천만·미성년 2천만·직계비속 5천만·기타친족 1천만, 혼인·출산 공제 1억, 10년 합산·기납부세액, 세대생략 할증 30%·40%, 일괄공제 5억 vs 기초 2억+인적공제, 배우자 상속공제 5~30억, 금융재산 상속공제 최대 2억, 누진세율 10~50%, 신고세액공제 3%) |
@@ -26,11 +28,11 @@
 | `assets/style.css` | 전체 디자인(라이트/다크, 반응형) |
 | `assets/calc-core.js` | **계산 로직 전부** (DOM 비의존, 브라우저·Node 공용) |
 | `assets/ui.js` | 숫자 포맷·입력 바인딩·SVG 차트 |
-| `assets/dividend.js`, `salary.js`, `freelance.js`, `income.js`, `rent.js`, `realestate.js`, `gift.js`, `capital.js`, `severance.js`, `loan.js`, `dsr.js`, `savings.js`, `pension.js`, `yearend.js` | 각 페이지의 화면 연결 (pension.js는 연말정산 카드·월세 탭 포함) |
+| `assets/dividend.js`, `salary.js`, `freelance.js`, `income.js`, `car.js`, `insurance.js`, `rent.js`, `realestate.js`, `gift.js`, `capital.js`, `severance.js`, `loan.js`, `dsr.js`, `savings.js`, `pension.js`, `yearend.js` | 각 페이지의 화면 연결 (pension.js는 연말정산 카드·월세 탭 포함) |
 | `assets/nav.js` | 상단 '계산기 전체' 드롭다운(<details>) 바깥 클릭·Esc 닫기 |
 | `assets/card.js` | 계산 결과를 PNG 요약 카드로 그려 저장 (계산기 공통 레이아웃) |
 | `assets/share.js` | 조건이 담긴 공유 링크(쿼리스트링) 복원·복사, 결과 요약 텍스트 복사, 교차 추천 링크에 현재 조건 전달 |
-| `tests/calc.test.js` | 계산 로직 단위 테스트 962건 (DSR·스트레스 DSR, 취득세·중개보수, 증여세·상속세, 양도소득세, 종합소득세 포함) |
+| `tests/calc.test.js` | 계산 로직 단위 테스트 1,096건 (DSR·스트레스 DSR, 취득세·중개보수, 증여세·상속세, 양도소득세, 종합소득세, 자동차세·취득세, 건강보험료 피부양자·임의계속가입 포함) |
 | `tests/verify_site.py` | HTTP·HTML·링크·id 바인딩·실행·공유 URL 복원·PNG 카드 검증 |
 | `tests/share.test.js` | 공유 링크(직렬화·파싱·교차 추천 매핑)·요약 복사 단위 테스트 |
 | `tests/dom-stub.js` | 검증용 최소 DOM 스텁 |
@@ -68,7 +70,7 @@ python3 -m http.server 8000
 - [ ] **광고 슬롯** — `<!-- AdSense Slot: ... -->` 주석 자리의 `.ad-slot` 박스를 `<ins class="adsbygoogle" ...>`로 바꿉니다. 위치: 홈 배너 / 각 계산기 본문 상단 / 데스크톱 사이드바.
 - [x] **ads.txt** — `google.com, pub-2802554156227715, DIRECT, f08c47fec0942fa0` 저장.
 - [ ] `robots.txt`의 `Sitemap:` 주소 확인, 배포 후 Search Console·네이버 서치어드바이저에 `sitemap.xml` 제출.
-- [x] 모바일에서 계산기 14종을 한 번씩 직접 만져 보기 (입력 → 결과 → 차트).
+- [x] 모바일에서 계산기 16종을 한 번씩 직접 만져 보기 (입력 → 결과 → 차트).
 
 ### AdSense 관점에서 갖춘 것
 
@@ -97,7 +99,7 @@ python3 tests/verify_site.py
 pip install quickjs        # 선택(있으면 JS 실행 검증까지 수행)
 ```
 
-최근 실행 결과: **375개 검사 전부 통과**, 단위 테스트 962건·공유 단위 테스트 33건 통과.
+최근 실행 결과: **433개 검사 전부 통과**, 단위 테스트 1,096건·공유 단위 테스트 33건 통과.
 
 ### 세율·제도가 바뀌면 고칠 곳
 
@@ -120,6 +122,9 @@ pip install quickjs        # 선택(있으면 JS 실행 검증까지 수행)
 | 상속세 기초·일괄공제·인적공제·배우자 상속공제·금융재산 상속공제·장례비 | `calc-core.js` → `INHERITANCE_TAX`, `inheritanceTaxOf()` |
 | 양도소득세 비과세 12억·고가주택 안분·장특공제율·단기·중과 세율·기본세율·기본공제 | `calc-core.js` → `CAPITAL_GAIN`, `CAPITAL_ASSETS`, `capitalBracketTax()`, `capitalShortRatePct()`, `capitalLthdOf()`, `capitalGainTax()` |
 | 종합소득세 인적공제·표준세액공제·기타소득 300만·금융소득 2,000만·업종별 단순경비율 | `calc-core.js` → `COMPREHENSIVE`, `BIZ_TYPES`, `bizExpenseOf()`, `salaryOnlySettlement()`, `comprehensiveSettlement()` |
+| 자동차세 세율·차령 경감·전기차 정액·연납 공제(이자율 5%) | `calc-core.js` → `CAR_TAX`, `carTaxTierOf()`, `carTaxCalc()` |
+| 자동차 취득세율·감면 한도·기한·공채 비율 | `calc-core.js` → `CAR_ACQ`, `carTypeOf()`, `carAcqCalc()` |
+| 피부양자 요건·지역가입자 요율·재산 60등급 점수표·임의계속가입 | `calc-core.js` → `INSURANCE`, `PROPERTY_POINTS`, `propertyGradeOf()`, `dependentCheck()`, `regionalPremium()`, `voluntaryContinue()`, `insuranceCompare()` |
 | 화면에 적힌 설명 문구 | 각 HTML의 '계산 기준과 가정' 절 |
 
 정책이 바뀌면 **로직 + 안내 문구 + `about.html`의 기준 표**를 함께 고치고, `html`의 `lastmod`(사이트맵)도 갱신하세요.

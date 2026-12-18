@@ -4287,9 +4287,682 @@
     };
   }
 
+  /* =========================================================
+     15) 자동차세 연납 · 취득세 계산기 (car.html)
+     ---------------------------------------------------------
+     · 자동차세(지방세법 제127조)
+       - 비영업용 승용차: 1,000cc 이하 80원/cc, 1,600cc 이하 140원/cc,
+         1,600cc 초과 200원/cc (배기량 전체에 해당 구간 세율을 곱함)
+       - 차령 3년 이상: 각 기분세액 = A/2 − (A/2 × 5%)(n−2),
+         12년차 이후는 12년(50%)으로 고정
+       - 전기차(그 밖의 승용자동차): 비영업용 연 100,000원 정액(차령 경감 없음)
+       - 지방교육세: 자동차세액의 30%(지방세법 제151조 제1항 제7호)
+     · 연납 공제(지방세법 제128조 제3항, 시행령 제125조 제6항 이자율 5%)
+       - 2026년 1월 1일 시행 개정: 과세기간 경과분을 차감한 연세액 ×
+         (납부기한 다음 날부터 12월 31일까지 일수 ÷ 365) × 5%
+       - 1월 16~31일: 334/365 × 5% ≈ 4.58%
+       - 3월 16~31일: 275/365 × 5% ≈ 3.77%
+       - 6월 16~30일: 제2기분 세액 × 5% = 연세액의 2.5%
+       - 9월 16~30일: 제2기반 세액 × 92/184 × 5% = 연세액의 1.25%
+       - 공제한도 10%, 2026·2027년 모두 평년(365일)
+       - 지방교육세는 공제 후 자동차세액의 30%로 함께 줄어듦
+     · 자동차 취득세(지방세법 제12조 제1항 제2호, 시행령 제18조)
+       - 비영업용 승용 7%, 경차 4%, 비영업용 승합·화물 5%, 영업용 4%
+       - 과세표준: 신차는 부가가치세를 뺀 사실상취득가격(판매가 ÷ 1.1)
+       - 자동차 취득세에는 지방교육세·농어촌특별세가 붙지 않음
+       - 감면(지방세특례제한법 제66조·제67조·제22조의2)
+         · 경차: 산출 취득세 75만 원 이하 면제, 초과 시 75만 원 공제(2027.12.31까지)
+         · 전기차: 140만 원 이하 면제, 초과 시 140만 원 공제(2026.12.31 취득분까지)
+           - 2027년 취득분: 현행법상 감면 종료. 2026.8.26 정부 개편안(70만 원,
+             2029년까지 연장)은 국회 미처리 → 선택 시 비교용으로만 반영
+         · 수소전기차: 140만 원 한도(2027.12.31까지)
+         · 하이브리드: 2024.12.31 종료(감면 없음)
+         · 다자녀(18세 미만): 3명 이상 140만 원 한도 면제,
+           2명 140만 원 이하면 50%·초과 시 70만 원 공제(2027.12.31까지)
+         · 중복 시 감면이 가장 큰 하나만(지방세특례제한법 제180조)
+       - 공채(서울 도시철도공채·경기 지역개발채권, 2026년 기준 참고)
+     ========================================================= */
+  var CAR_TAX = {
+    year: 2026,
+    yearDays: 365,
+    prepayRatePct: 5,        // 시행령 제125조 제6항 이자율 5%
+    prepayCapPct: 10,        // 법 제128조 제3항 공제 상한 10%
+    eduRatePct: 30,          // 지방교육세 = 자동차세액의 30%
+    ageStart: 3,             // 차령 3년차부터 경감
+    ageStepPct: 5,
+    ageMaxPct: 50,
+    ageMaxYears: 12,
+    evAnnual: 100000,        // 전기차 비영업용 승용 연 10만 원
+    tiers: [
+      { maxCc: 1000, rate: 80, label: '1,000cc 이하' },
+      { maxCc: 1600, rate: 140, label: '1,600cc 이하' },
+      { maxCc: Infinity, rate: 200, label: '1,600cc 초과' }
+    ],
+    prepayPeriods: [
+      { key: 'jan', label: '1월 연납', period: '1월 16~31일', days: 334, basis: '연세액', dayRate: 334 / 365 },
+      { key: 'mar', label: '3월 연납', period: '3월 16~31일', days: 275, basis: '연세액', dayRate: 275 / 365 },
+      { key: 'jun', label: '6월 연납', period: '6월 16~30일', days: null, basis: '제2기분', dayRate: 0.5 },
+      { key: 'sep', label: '9월 연납', period: '9월 16~30일', days: 92, basis: '제2기분', dayRate: 0.5 * 92 / 184 }
+    ]
+  };
+
+  function carTaxTierOf(cc) {
+    for (var i = 0; i < CAR_TAX.tiers.length; i++) {
+      if (cc <= CAR_TAX.tiers[i].maxCc) return CAR_TAX.tiers[i];
+    }
+    return CAR_TAX.tiers[CAR_TAX.tiers.length - 1];
+  }
+
+  /**
+   * 자동차세 연세액 + 연납 시기별 공제 비교
+   * @param {Object} input
+   *   kind   'ice' 비영업용 승용(내연·하이브리드) | 'ev' 전기차
+   *   cc     배기량(cc)
+   *   age    차령(년차, 0~12)
+   *   prepay 'jan' | 'mar' | 'jun' | 'sep'
+   */
+  function carTaxCalc(input) {
+    input = input || {};
+    var kind = input.kind === 'ev' ? 'ev' : 'ice';
+    var cc = Math.round(nonNeg(input.cc));
+    var ageRaw = Math.round(nonNeg(input.age));
+    var age = Math.min(CAR_TAX.ageMaxYears, ageRaw);
+    var warnings = [];
+    var baseAnnual = 0;
+    var tier = null;
+
+    if (kind === 'ev') {
+      baseAnnual = CAR_TAX.evAnnual;
+    } else {
+      tier = carTaxTierOf(cc);
+      baseAnnual = cc > 0 ? floorTo(cc * tier.rate, 10) : 0;
+    }
+
+    var ageRatePct = 0;
+    if (kind === 'ice' && age >= CAR_TAX.ageStart) {
+      ageRatePct = Math.min(CAR_TAX.ageMaxPct, (age - 2) * CAR_TAX.ageStepPct);
+    }
+    var autoTax = baseAnnual > 0 ? floorTo(baseAnnual * (100 - ageRatePct) / 100, 10) : 0;
+    var eduTax = floorTo(autoTax * CAR_TAX.eduRatePct / 100, 10);
+    var totalAnnual = autoTax + eduTax;
+
+    var schedules = CAR_TAX.prepayPeriods.map(function (p) {
+      var raw = autoTax * p.dayRate * CAR_TAX.prepayRatePct / 100;
+      var cap = autoTax * CAR_TAX.prepayCapPct / 100;
+      var deduction = floorTo(Math.min(raw, cap), 10);
+      var afterAuto = Math.max(0, autoTax - deduction);
+      var afterEdu = floorTo(afterAuto * CAR_TAX.eduRatePct / 100, 10);
+      var afterTotal = afterAuto + afterEdu;
+      return {
+        key: p.key,
+        label: p.label,
+        period: p.period,
+        basis: p.basis,
+        days: p.days,
+        deduction: deduction,
+        afterAuto: afterAuto,
+        afterEdu: afterEdu,
+        afterTotal: afterTotal,
+        ratePct: autoTax > 0 ? deduction / autoTax * 100 : 0,
+        totalRatePct: totalAnnual > 0 ? (totalAnnual - afterTotal) / totalAnnual * 100 : 0
+      };
+    });
+    var chosen = schedules[0];
+    for (var i = 0; i < schedules.length; i++) {
+      if (schedules[i].key === input.prepay) chosen = schedules[i];
+    }
+
+    var valid = baseAnnual > 0;
+    if (!valid) {
+      warnings.push('배기량을 입력하면 자동차세가 계산됩니다.');
+    }
+    if (kind === 'ice' && ageRaw > CAR_TAX.ageMaxYears) {
+      warnings.push('차령이 12년을 넘으면 12년으로 계산해 경감률 50%에서 멈춥니다(지방세법 제127조 제1항 제2호).');
+    }
+    if (kind === 'ev') {
+      warnings.push('전기차 자동차세는 배기량·차령과 관계없이 연 100,000원 정액이며 차령 경감이 적용되지 않습니다.');
+      warnings.push('연세액이 10만 원 이하라 지자체에 따라 6월 제1기분에 전액 고지(제2기분 5% 공제)될 수 있습니다.');
+    }
+    if (valid && autoTax <= 100000 && kind === 'ice') {
+      warnings.push('연세액이 10만 원 이하인 차량은 지자체가 6월 제1기분에 전액을 부과할 수 있고, 이때 제2기분 세액의 5%를 공제합니다(지방세법 제128조 제4항).');
+    }
+    if (chosen.key === 'jun' || chosen.key === 'sep') {
+      warnings.push('6월·9월 연납은 제2기분(7~12월)만 대상입니다. 6월 16~30일에 나오는 제1기분은 따로 납부해야 합니다.');
+    }
+    if (valid) {
+      warnings.push('표준세율 기준입니다. 지자체 조례로 표준세율의 50%까지 더 높게 정할 수 있어 실제 고지액은 다를 수 있습니다(지방세법 제127조 제3항).');
+    }
+
+    return {
+      valid: valid,
+      kind: kind,
+      cc: cc,
+      ageYears: ageRaw,
+      ageCapped: age,
+      tier: tier,
+      baseAnnual: baseAnnual,
+      ageRatePct: ageRatePct,
+      autoTax: autoTax,
+      eduTax: eduTax,
+      totalAnnual: totalAnnual,
+      schedules: schedules,
+      chosen: chosen,
+      savings: totalAnnual - chosen.afterTotal,
+      savingsPct: totalAnnual > 0 ? (totalAnnual - chosen.afterTotal) / totalAnnual * 100 : 0,
+      warnings: warnings
+    };
+  }
+
+  var CAR_ACQ = {
+    year: 2026,
+    vatDivisor: 1.1,             // 신차 과세표준 = 판매가(부가세 포함) ÷ 1.1
+    types: {
+      ice:      { key: 'ice',      label: '비영업용 승용 (내연기관)', ratePct: 7, passenger: true },
+      ev:       { key: 'ev',       label: '전기차 (비영업용 승용)', ratePct: 7, passenger: true },
+      hydrogen: { key: 'hydrogen', label: '수소전기차 (비영업용 승용)', ratePct: 7, passenger: true },
+      compact:  { key: 'compact',  label: '경차 (1,000cc 미만·비영업용 승용)', ratePct: 4, passenger: true },
+      van:      { key: 'van',      label: '비영업용 승합·화물', ratePct: 5, passenger: false },
+      business: { key: 'business', label: '영업용 자동차', ratePct: 4, passenger: false }
+    },
+    compactLimit: 750000,
+    compactUntilYear: 2027,
+    evLimit: 1400000,
+    evUntilYear: 2026,
+    evReformLimit: 700000,       // 2027년 정부 개편안(국회 계류) — 70만 원
+    hydrogenLimit: 1400000,
+    hydrogenUntilYear: 2027,
+    multiChild3Limit: 1400000,
+    multiChild2Limit: 700000,
+    multiChildUntilYear: 2027,
+    bondDiscountDefaultPct: 6    // 시세에 따라 매일 달라지는 예시값
+  };
+
+  function carTypeOf(key) {
+    return CAR_ACQ.types[key] || CAR_ACQ.types.ice;
+  }
+
+  /**
+   * 자동차 취득세 + 감면 + 공채 참고
+   * @param {Object} input
+   *   priceMode 'new' 신차(부가세 포함 가격) | 'base' 과세표준 직접
+   *   price     가격 또는 과세표준(원)
+   *   carType   'ice' | 'ev' | 'hydrogen' | 'compact' | 'van' | 'business'
+   *   year      2026 | 2027 (취득 연도)
+   *   evReform  true면 2027년 전기차 개편안(70만 원) 가정
+   *   children  18세 미만 자녀 수(0·2·3 이상만 구분)
+   *   cc        배기량(cc) — 공채 참고용
+   *   bondRegion 'seoul' | 'gyeonggi' | 'other'
+   *   bondDiscountPct 즉시 매도 할인율(%)
+   */
+  function carAcqCalc(input) {
+    input = input || {};
+    var T = CAR_ACQ;
+    var typeKey = T.types[input.carType] ? input.carType : 'ice';
+    var type = T.types[typeKey];
+    var year = Math.round(toNum(input.year, 2026)) >= 2027 ? 2027 : 2026;
+    var priceMode = input.priceMode === 'base' ? 'base' : 'new';
+    var price = nonNeg(input.price);
+    var base = priceMode === 'new' ? won(price / T.vatDivisor) : won(price);
+    var kids = Math.round(nonNeg(input.children));
+    var cc = Math.round(nonNeg(input.cc));
+    var discountPct = Math.min(100, Math.max(0, toNum(input.bondDiscountPct, T.bondDiscountDefaultPct)));
+    var warnings = [];
+
+    var grossTax = base > 0 ? floorTo(base * type.ratePct / 100, 10) : 0;
+    var candidates = [];
+
+    if (typeKey === 'compact' && year <= T.compactUntilYear) {
+      candidates.push({ key: 'compact', label: '경차 감면(75만 원 한도)', amount: Math.min(grossTax, T.compactLimit),
+        note: '2027.12.31까지 취득분 · 1년 내 영업용 사용 시 추징' });
+    }
+    if (typeKey === 'ev') {
+      if (year <= T.evUntilYear) {
+        candidates.push({ key: 'ev', label: '전기차 감면(140만 원 한도)', amount: Math.min(grossTax, T.evLimit),
+          note: '2026.12.31까지 취득분(인도일·잔금일 중 빠른 날)' });
+      } else if (input.evReform) {
+        candidates.push({ key: 'evReform', label: '전기차 개편안(70만 원 한도)', amount: Math.min(grossTax, T.evReformLimit),
+          note: '2026.8.26 정부 개편안 기준 · 국회 계류 중(미확정)' });
+      }
+    }
+    if (typeKey === 'hydrogen' && year <= T.hydrogenUntilYear) {
+      candidates.push({ key: 'hydrogen', label: '수소전기차 감면(140만 원 한도)', amount: Math.min(grossTax, T.hydrogenLimit),
+        note: '2027.12.31까지 취득분' });
+    }
+    if (type.passenger && kids > 0 && year <= T.multiChildUntilYear) {
+      if (kids >= 3) {
+        candidates.push({ key: 'child3', label: '다자녀 3명 이상 감면(140만 원 한도)', amount: Math.min(grossTax, T.multiChild3Limit),
+          note: '18세 미만 자녀 3명 이상 · 6인승 이하 승용 140만 원 한도' });
+      } else if (kids === 2) {
+        var twoAmount = grossTax <= 1400000 ? floorTo(grossTax * 0.5, 10) : T.multiChild2Limit;
+        candidates.push({ key: 'child2', label: '다자녀 2명 감면(50%·최대 70만 원)', amount: Math.min(grossTax, twoAmount),
+          note: '18세 미만 자녀 2명 · 6인승 이하 승용 최대 70만 원' });
+      }
+    }
+
+    var best = null;
+    for (var c = 0; c < candidates.length; c++) {
+      if (!best || candidates[c].amount > best.amount) best = candidates[c];
+    }
+    var reduction = best ? best.amount : 0;
+    var reductionLabel = best ? best.label : '해당 없음';
+    var tax = Math.max(0, grossTax - reduction);
+
+    /* 공채 참고(비사업용 승용 신규등록) */
+    var region = ['seoul', 'gyeonggi', 'other'].indexOf(input.bondRegion) >= 0 ? input.bondRegion : 'seoul';
+    var bond = { region: region, computed: false, ratePct: 0, purchase: 0, discountPct: discountPct, discountCost: 0, note: '' };
+    if (!type.passenger) {
+      bond.note = '승합·화물·영업용의 공채는 지역·차종별 기준이 달라 이 계산에 포함하지 않았습니다.';
+    } else if (typeKey === 'ev' || typeKey === 'hydrogen') {
+      if (region === 'gyeonggi') {
+        bond.computed = true;
+        bond.note = '경기도는 전기·수소차 지역개발채권 매입을 면제합니다.';
+      } else if (region === 'seoul') {
+        bond.note = '서울은 전기·수소차를 차체 규격별(소형 9%·중형 12%·대형 20%)로 사고 250만 원까지 공제합니다. 규격을 확인해 따로 계산하세요.';
+      } else {
+        bond.note = '그 밖의 지역은 조례에 따라 공채 매입 기준이 다릅니다.';
+      }
+    } else if (region === 'seoul') {
+      bond.computed = true;
+      if (cc < 1000) { bond.ratePct = 0; bond.note = '경차(1,000cc 미만)는 공채 매입 대상이 아닙니다.'; }
+      else if (cc < 1600) { bond.ratePct = 0; bond.note = '서울은 1,000cc 이상 1,600cc 미만 승용의 신규등록 공채를 2028.12.31까지 면제합니다.'; }
+      else if (cc < 2000) { bond.ratePct = 12; bond.note = '서울 도시철도공채: 1,600cc 이상 2,000cc 미만 신규 12%'; }
+      else { bond.ratePct = 20; bond.note = '서울 도시철도공채: 2,000cc 이상 신규 20%'; }
+    } else if (region === 'gyeonggi') {
+      bond.computed = true;
+      if (cc <= 1600) { bond.ratePct = 0; bond.note = '경기도는 1,600cc 이하 승용의 지역개발채권 매입이 없습니다.'; }
+      else if (cc <= 2000) { bond.ratePct = 8; bond.note = '경기 지역개발채권: 1,600cc 초과 2,000cc 이하 신규 8%'; }
+      else { bond.ratePct = 12; bond.note = '경기 지역개발채권: 2,000cc 초과 신규 12%'; }
+    } else {
+      bond.note = '서울·경기 외 지역은 조례에 따라 0~20%로 다릅니다(부산·제주 등은 일시 면제, 대구·인천 5% 등).';
+    }
+    if (bond.computed) {
+      bond.purchase = floorTo(base * bond.ratePct / 100, 10);
+      bond.discountCost = floorTo(bond.purchase * discountPct / 100, 10);
+    }
+    var outlay = tax + bond.discountCost;
+
+    var valid = base > 0;
+    if (!valid) {
+      warnings.push('차량 가격(또는 과세표준)을 입력하면 취득세가 계산됩니다.');
+    }
+    if (typeKey === 'ev' && year === 2026) {
+      warnings.push('전기차 취득세 140만 원 감면은 2026년 12월 31일까지 취득분에만 적용됩니다. 2027년 1월 1일 이후 인도·잔금이면 감면이 빠집니다.');
+    }
+    if (typeKey === 'ev' && year === 2027 && !input.evReform) {
+      warnings.push('2027년 취득분은 현행 지방세특례제한법상 전기차 취득세 감면이 종료됩니다. 정부 개편안(70만 원·2029년까지 연장)은 2026년 12월 18일 기준 국회에 계류 중이라 확정되지 않았습니다.');
+    }
+    if (typeKey === 'ev' && year === 2027 && input.evReform) {
+      warnings.push('2027년 전기차 70만 원 감면은 2026.8.26 정부 개편안을 가정한 값이며, 아직 국회를 통과하지 않았습니다.');
+    }
+    if (typeKey === 'ice' && candidates.length === 0) {
+      warnings.push('하이브리드 취득세 감면(40만 원)은 2024.12.31에 종료되어 2026~2027년 취득분에는 감면이 없습니다.');
+    }
+    if (best && candidates.length > 1) {
+      warnings.push('감면은 여러 개가 겹쳐도 가장 큰 것 하나만 적용됩니다(지방세특례제한법 제180조).');
+    }
+    if (grossTax > 0) {
+      warnings.push('자동차 취득세에는 지방교육세·농어촌특별세가 붙지 않습니다. 지자체 조례로 표준세율을 ±50% 범위에서 달리 정할 수 있습니다.');
+    }
+    if (bond.computed && bond.purchase > 0) {
+      warnings.push('공채 할인율 ' + discountPct + '%는 등록 당일 시세에 따라 달라지는 예시값입니다. 매입액 전체가 아니라 즉시 매도 시 할인 부담만 비용입니다.');
+    }
+
+    return {
+      valid: valid,
+      year: year,
+      priceMode: priceMode,
+      price: price,
+      base: base,
+      carType: typeKey,
+      type: type,
+      ratePct: type.ratePct,
+      grossTax: grossTax,
+      candidates: candidates,
+      reduction: reduction,
+      reductionLabel: reductionLabel,
+      reductionNote: best ? best.note : '',
+      tax: tax,
+      bond: bond,
+      outlay: outlay,
+      warnings: warnings
+    };
+  }
+
+  /* =========================================================
+     16) 건강보험료 피부양자 · 임의계속가입 계산기 (insurance.html)
+     ---------------------------------------------------------
+     · 피부양자(2025.4.23. 개정 시행규칙 별표 1의2, 2026년 기준)
+       - 소득: 합산소득(이자·배당·사업·근로·연금·기타) 연 2,000만 원 이하
+       - 사업소득: 사업자등록 있으면 0원(없어야 함).
+         사업자등록이 없으면 연 500만 원 이하, 장애인·국가유공자 등은
+         사업자등록 여부와 관계없이 연 500만 원 이하까지 인정
+       - 주택임대소득이 있으면 사업자등록 여부와 관계없이 제외
+       - 재산: 재산세 과세표준 합계 5.4억 원 이하(초과~9억 이하이면 연소득
+         1,000만 원 이하), 형제자매는 1.8억 원 이하
+       - 부양요건: 형제자매는 미혼이며 30세 미만·65세 이상·장애인 등
+     · 지역가입자(2026년)
+       - 건강보험료율 7.19%, 장기요양보험료율 0.9448%(건강보험료의 13.14%)
+       - 소득월액 = (사업·기타 + 이자·배당(합계 1,000만 원 초과 시 전액)
+         + (근로·연금)×50%) ÷ 12 → × 7.19%
+       - 소득월액 28만 원(연 336만 원) 이하: 소득분 하한 20,160원
+       - 재산: 재산세 과세표준 + 무주택 전월세 평가액((보증금 + 월세×40)×30%)
+         − 1억 원 − 주택금융부채 공제(최대 5,000만 원) → 60등급 점수 × 211.5원
+       - 건강보험료 상한 4,591,740원, 하한 20,160원
+       - 자동차 보험료는 2024년 2월분부터 폐지
+     · 임의계속가입(국민건강보험법 제110조)
+       - 퇴직 전 18개월 중 직장가입 기간 통산 1년 이상, 첫 지역보험료
+         납부기한부터 2개월 내 신청, 퇴직 다음 날부터 최대 36개월
+       - 보험료 = 최근 12개월 평균 보수월액 × 7.19% × 50%
+         + 보수 외 소득 연 2,000만 원 초과분 × 7.19%(월 환산)
+     ========================================================= */
+  var INSURANCE = {
+    year: 2026,
+    ratePct: 7.19,
+    ltcRatePct: 0.9448,
+    pointWon: 211.5,
+    incomeThreshold: 20000000,
+    incomeThresholdHighProperty: 10000000,
+    propertyLimit: 540000000,
+    propertyLimitHigh: 900000000,
+    siblingPropertyLimit: 180000000,
+    businessLimit: 5000000,
+    interestDividendExclude: 10000000,
+    minPremium: 20160,
+    maxPremium: 4591740,
+    incomeMinThreshold: 3360000,
+    propertyDeduction: 100000000,
+    mortgageDeductionMax: 50000000,
+    rentMultiplier: 40,
+    rentalEvalRatePct: 30,
+    siblingAgeMin: 30,
+    siblingAgeMax: 65,
+    voluntaryMonths: 36,
+    voluntaryOtherIncomeThreshold: 20000000
+  };
+
+  /** 국민건강보험법 시행령 [별표 4] 재산보험료부과점수 (공제 후 금액, 만원) */
+  var PROPERTY_POINTS = [
+    [450, 22], [900, 44], [1350, 66], [1800, 97], [2250, 122], [2700, 146],
+    [3150, 171], [3600, 195], [4050, 219], [4500, 244], [5020, 268], [5590, 294],
+    [6220, 320], [6930, 344], [7710, 365], [8590, 386], [9570, 412], [10700, 439],
+    [11900, 465], [13300, 490], [14800, 516], [16400, 535], [18300, 559], [20400, 586],
+    [22700, 611], [25300, 637], [28100, 659], [31300, 681], [34900, 706], [38800, 731],
+    [43200, 757], [48100, 785], [53600, 812], [59700, 841], [66500, 881], [74000, 921],
+    [82400, 961], [91800, 1001], [103000, 1041], [114000, 1091], [127000, 1141], [142000, 1191],
+    [158000, 1241], [176000, 1291], [196000, 1341], [218000, 1391], [242000, 1451], [270000, 1511],
+    [300000, 1571], [330000, 1641], [363000, 1711], [399300, 1781], [439230, 1851], [483153, 1921],
+    [531468, 1991], [584615, 2061], [643077, 2131], [707385, 2201], [778124, 2271], [Infinity, 2341]
+  ];
+
+  function propertyGradeOf(amountWon) {
+    if (!(amountWon > 0)) return { grade: 0, points: 0 };
+    var man = amountWon / 10000;
+    for (var i = 0; i < PROPERTY_POINTS.length; i++) {
+      if (man <= PROPERTY_POINTS[i][0]) return { grade: i + 1, points: PROPERTY_POINTS[i][1] };
+    }
+    return { grade: 60, points: 2341 };
+  }
+
+  /**
+   * 피부양자 자격 판정 (2026년 기준)
+   */
+  function dependentCheck(input) {
+    input = input || {};
+    var I = INSURANCE;
+    var relation = ['spouse', 'ascendant', 'descendant', 'sibling'].indexOf(input.relation) >= 0 ? input.relation : 'spouse';
+    var isSibling = relation === 'sibling';
+    var interestDiv = nonNeg(input.interestDiv);
+    var business = nonNeg(input.business);
+    var wage = nonNeg(input.wage);
+    var pension = nonNeg(input.pension);
+    var other = nonNeg(input.other);
+    var property = nonNeg(input.propertyTaxBase);
+    var disabled = !!input.disabled;
+    var bizRegistered = !!input.bizRegistered;
+    var rental = !!input.rentalIncome;
+    var age = Math.round(nonNeg(input.age));
+    var unmarried = input.unmarried !== false;
+
+    var totalIncome = interestDiv + business + wage + pension + other;
+    var checks = [];
+    var reasons = [];
+
+    /* 1) 합산소득 2,000만 원 */
+    var incomePass = totalIncome <= I.incomeThreshold;
+    checks.push({
+      key: 'income', label: '합산소득 연 2,000만 원 이하',
+      standard: '2,000만 원 이하', actual: comma(totalIncome) + '원', pass: incomePass
+    });
+    if (!incomePass) {
+      reasons.push('합산소득이 ' + comma(totalIncome - I.incomeThreshold) + '원 초과했습니다(연 2,000만 원 이하).');
+    }
+
+    /* 2) 사업소득 */
+    var businessLimit;
+    var businessRule;
+    if (disabled) {
+      businessLimit = I.businessLimit;
+      businessRule = '장애인·국가유공자 등: 사업자등록 여부와 관계없이 연 500만 원 이하';
+      var bPassDisabled = business <= I.businessLimit;
+      checks.push({
+        key: 'business', label: '사업소득 기준',
+        standard: businessRule, actual: comma(business) + '원', pass: bPassDisabled
+      });
+      if (!bPassDisabled) reasons.push('사업소득이 장애인·국가유공자 기준(연 500만 원)을 ' + comma(business - I.businessLimit) + '원 초과했습니다.');
+      var businessPass = bPassDisabled;
+    } else if (bizRegistered) {
+      businessLimit = 0;
+      businessRule = '사업자등록 있음: 사업소득 0원';
+      var bPassReg = business <= 0;
+      checks.push({
+        key: 'business', label: '사업소득 기준',
+        standard: businessRule, actual: comma(business) + '원', pass: bPassReg
+      });
+      if (!bPassReg) reasons.push('사업자등록이 있으면 사업소득이 없어야 합니다(현재 ' + comma(business) + '원).');
+      businessPass = bPassReg;
+    } else {
+      businessLimit = I.businessLimit;
+      businessRule = '사업자등록 없음: 사업소득 연 500만 원 이하';
+      var bPassNo = business <= I.businessLimit;
+      checks.push({
+        key: 'business', label: '사업소득 기준',
+        standard: businessRule, actual: comma(business) + '원', pass: bPassNo
+      });
+      if (!bPassNo) reasons.push('사업소득이 연 500만 원 기준을 ' + comma(business - I.businessLimit) + '원 초과했습니다(사업자등록 없음).');
+      businessPass = bPassNo;
+    }
+
+    /* 3) 주택임대소득 */
+    var rentalPass = !rental;
+    checks.push({
+      key: 'rental', label: '주택임대소득 없음',
+      standard: '주택임대소득이 있으면 제외', actual: rental ? '있음' : '없음', pass: rentalPass
+    });
+    if (!rentalPass) {
+      reasons.push('주택임대소득이 있으면 사업자등록 여부와 관계없이 피부양자에서 제외됩니다.');
+    }
+
+    /* 4) 재산 요건 */
+    var propertyPass;
+    var propertyStandard;
+    if (isSibling) {
+      propertyStandard = '형제자매: 재산세 과세표준 1.8억 원 이하';
+      propertyPass = property <= I.siblingPropertyLimit;
+      if (!propertyPass) {
+        reasons.push('형제자매는 재산세 과세표준 합이 1.8억 원 이하여야 합니다(' + comma(property - I.siblingPropertyLimit) + '원 초과).');
+      }
+    } else if (property <= I.propertyLimit) {
+      propertyStandard = '5.4억 원 이하';
+      propertyPass = true;
+    } else if (property <= I.propertyLimitHigh) {
+      propertyStandard = '5.4억 초과~9억 이하: 연소득 1,000만 원 이하';
+      propertyPass = totalIncome <= I.incomeThresholdHighProperty;
+      if (!propertyPass) {
+        reasons.push('재산세 과세표준이 5.4억 원을 넘어 연소득 1,000만 원 이하여야 합니다(' + comma(totalIncome - I.incomeThresholdHighProperty) + '원 초과).');
+      }
+    } else {
+      propertyStandard = '9억 원 이하(5.4억 초과 시 연소득 1,000만 원 이하)';
+      propertyPass = false;
+      reasons.push('재산세 과세표준이 9억 원을 넘어 소득과 관계없이 피부양자 자격이 없습니다(' + comma(property - I.propertyLimitHigh) + '원 초과).');
+    }
+    checks.push({
+      key: 'property', label: '재산세 과세표준 요건',
+      standard: propertyStandard, actual: comma(property) + '원', pass: propertyPass
+    });
+
+    /* 5) 부양요건 — 형제자매 */
+    var supportPass = true;
+    if (isSibling) {
+      var ageOk = age < I.siblingAgeMin || age >= I.siblingAgeMax || disabled;
+      supportPass = unmarried && ageOk;
+      checks.push({
+        key: 'support', label: '형제자매 부양요건',
+        standard: '미혼이며 30세 미만·65세 이상·장애인 등',
+        actual: (unmarried ? '미혼' : '기혼') + ' · ' + age + '세' + (disabled ? ' · 장애인 등' : ''),
+        pass: supportPass
+      });
+      if (!supportPass) {
+        reasons.push('형제자매는 미혼이면서 30세 미만·65세 이상·장애인 등에 해당해야 피부양자가 될 수 있습니다.');
+      }
+    }
+
+    var eligible = incomePass && businessPass && rentalPass && propertyPass && supportPass;
+    return {
+      valid: true,
+      relation: relation,
+      isSibling: isSibling,
+      totalIncome: totalIncome,
+      interestDiv: interestDiv,
+      business: business,
+      wage: wage,
+      pension: pension,
+      other: other,
+      propertyTaxBase: property,
+      bizRegistered: bizRegistered,
+      rentalIncome: rental,
+      disabled: disabled,
+      age: age,
+      unmarried: unmarried,
+      businessLimit: businessLimit,
+      businessRule: businessRule,
+      incomePass: incomePass,
+      businessPass: businessPass,
+      rentalPass: rentalPass,
+      propertyPass: propertyPass,
+      supportPass: supportPass,
+      eligible: eligible,
+      checks: checks,
+      reasons: reasons
+    };
+  }
+
+  /**
+   * 2026년 지역가입자 월 보험료
+   */
+  function regionalPremium(input) {
+    input = input || {};
+    var I = INSURANCE;
+    var biz = nonNeg(input.bizIncome);
+    var fin = nonNeg(input.finIncome);
+    var wp = nonNeg(input.workPensionIncome);
+    var finIncluded = fin > I.interestDividendExclude ? fin : 0;
+    var evaluated = biz + finIncluded + wp * 0.5;
+    var monthly = evaluated / 12;
+    var floorApplied = evaluated <= I.incomeMinThreshold;
+    var incomePremium = floorApplied ? I.minPremium : floorTo(monthly * I.ratePct / 100, 10);
+
+    var jeonse = nonNeg(input.jeonseDeposit);
+    var rent = nonNeg(input.monthlyRent);
+    var rentalEval = won((jeonse + rent * I.rentMultiplier) * I.rentalEvalRatePct / 100);
+    var mortgage = Math.min(nonNeg(input.mortgageDeduction), I.mortgageDeductionMax);
+    var propertyBase = nonNeg(input.propertyTaxBase) + rentalEval - I.propertyDeduction - mortgage;
+    if (propertyBase < 0) propertyBase = 0;
+    var g = propertyGradeOf(propertyBase);
+    var propertyPremium = floorTo(g.points * I.pointWon, 10);
+
+    var health = incomePremium + propertyPremium;
+    var capped = false;
+    if (health > I.maxPremium) { health = I.maxPremium; capped = true; }
+    if (health < I.minPremium) health = I.minPremium;
+    var ltc = floorTo(health * I.ltcRatePct / I.ratePct, 10);
+    var total = health + ltc;
+
+    return {
+      valid: true,
+      evaluated: evaluated,
+      incomeMonthly: monthly,
+      finIncluded: finIncluded,
+      incomeFloorApplied: floorApplied,
+      incomePremium: incomePremium,
+      rentalEval: rentalEval,
+      propertyBase: won(propertyBase),
+      grade: g.grade,
+      points: g.points,
+      propertyPremium: propertyPremium,
+      health: health,
+      capped: capped,
+      ltc: ltc,
+      total: total
+    };
+  }
+
+  /**
+   * 2026년 임의계속가입 월 보험료
+   */
+  function voluntaryContinue(input) {
+    input = input || {};
+    var I = INSURANCE;
+    var eligible = input.eligible !== false;
+    var wage = nonNeg(input.avgMonthlyWage);
+    var baseHealth = floorTo(wage * I.ratePct / 100 * 0.5, 10);
+    var biz = nonNeg(input.bizIncome);
+    var fin = nonNeg(input.finIncome);
+    var wp = nonNeg(input.workPensionIncome);
+    var finIncluded = fin > I.interestDividendExclude ? fin : 0;
+    var otherIncome = biz + finIncluded + wp * 0.5;
+    var excess = Math.max(0, otherIncome - I.voluntaryOtherIncomeThreshold);
+    var extraHealth = floorTo(excess / 12 * I.ratePct / 100, 10);
+    var health = baseHealth + extraHealth;
+    var ltc = floorTo(health * I.ltcRatePct / I.ratePct, 10);
+    return {
+      valid: wage > 0,
+      eligible: eligible,
+      avgMonthlyWage: wage,
+      baseHealth: baseHealth,
+      otherIncome: otherIncome,
+      excess: excess,
+      extraHealth: extraHealth,
+      health: health,
+      ltc: ltc,
+      total: health + ltc
+    };
+  }
+
+  /**
+   * 지역가입자 vs 임의계속가입 비교
+   */
+  function insuranceCompare(input) {
+    var v = voluntaryContinue(input);
+    var r = regionalPremium(input);
+    var comparable = v.valid && v.eligible;
+    var diff = comparable ? v.total - r.total : 0;
+    var cheaper = 'regional';
+    if (comparable && v.total < r.total) cheaper = 'voluntary';
+    return {
+      valid: v.valid || nonNeg(input && input.propertyTaxBase) > 0 || nonNeg(input && input.bizIncome) > 0 || nonNeg(input && input.finIncome) > 0 || nonNeg(input && input.workPensionIncome) > 0,
+      comparable: comparable,
+      voluntary: v,
+      regional: r,
+      diff: diff,
+      cheaper: cheaper,
+      monthlyGap: Math.abs(diff),
+      total36: Math.abs(diff) * INSURANCE.voluntaryMonths
+    };
+  }
+
   /* ---------- 내보내기 ---------- */
   var Calc = { 
-    version: '1.3.0',
+    version: '1.4.0',
     // 배당
     ACCOUNTS: ACCOUNTS,
     simulateDividend: simulateDividend,
@@ -4418,6 +5091,21 @@
     bizExpenseOf: bizExpenseOf,
     salaryOnlySettlement: salaryOnlySettlement,
     comprehensiveSettlement: comprehensiveSettlement,
+    // 자동차세 연납 · 취득세
+    CAR_TAX: CAR_TAX,
+    CAR_ACQ: CAR_ACQ,
+    carTaxTierOf: carTaxTierOf,
+    carTaxCalc: carTaxCalc,
+    carTypeOf: carTypeOf,
+    carAcqCalc: carAcqCalc,
+    // 건강보험료 피부양자 · 임의계속가입
+    INSURANCE: INSURANCE,
+    PROPERTY_POINTS: PROPERTY_POINTS,
+    propertyGradeOf: propertyGradeOf,
+    dependentCheck: dependentCheck,
+    regionalPremium: regionalPremium,
+    voluntaryContinue: voluntaryContinue,
+    insuranceCompare: insuranceCompare,
     // 유틸
     floorTo: floorTo
   };
