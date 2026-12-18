@@ -242,7 +242,7 @@ hr {
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  min-height: 66px;
+  min-height: 56px;
 }
 
 .brand {
@@ -375,7 +375,7 @@ hr {
 
 /* ---------- 레이아웃 ---------- */
 .page {
-  padding: 34px 0 72px;
+  padding: 14px 0 64px;
 }
 
 .layout {
@@ -399,42 +399,87 @@ hr {
   .sidebar { position: static; }
 }
 
-/* ---------- 히어로 · 페이지 헤드 ---------- */
+/* ---------- 히어로 · 페이지 헤드 (상단 슬림화) ---------- */
 .hero {
-  padding: 18px 0 34px;
-  max-width: 800px;
+  padding: 2px 0 6px;
+  max-width: none;
 }
 
 .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  margin: 0 0 16px;
-  padding: .32rem .72rem;
+  margin: 0 0 8px;
+  padding: .18rem .62rem;
   border: 1px solid var(--accent-line);
   border-radius: var(--radius-pill);
   background: var(--accent-soft);
   color: var(--accent-dark);
-  font-size: .8rem;
+  font-size: .75rem;
   font-weight: 700;
+  line-height: 1.4;
   letter-spacing: 0;
 }
 
-.hero h1 { margin-bottom: .5em; }
+.hero h1 { margin-bottom: .24em; font-size: clamp(1.5rem, 2.7vw, 1.9rem); }
 
 .hero p.lede {
-  font-size: clamp(1rem, 1.5vw, 1.1rem);
-  line-height: 1.8;
+  font-size: .97rem;
+  line-height: 1.55;
   color: var(--ink-2);
   margin-bottom: 0;
 }
 
-.page-head { max-width: 800px; margin-bottom: 26px; }
-.page-head h1 { margin-bottom: .45em; }
-.page-head p { color: var(--ink-2); margin-bottom: 0; font-size: .99rem; line-height: 1.78; }
+/* 홈 최상단 인기 계산기 빠른 바로가기 */
+.quickbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 0;
+}
+
+.quickbar__item {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: .28rem .72rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: .84rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.quickbar__item:hover { background: var(--bg-soft); color: var(--ink); }
+
+.quickbar__item--all {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.quickbar__item--all:hover { background: var(--accent-soft); color: var(--accent-dark); }
+
+html.xmas-season .quickbar__item--all {
+  border-color: #f1cfae;
+  background: #fff7ed;
+  color: #9a3412;
+}
+
+.page-head { max-width: 860px; margin-bottom: 12px; }
+.page-head .breadcrumb { margin: 0 0 5px; }
+.page-head h1 { margin-bottom: .26em; font-size: clamp(1.42rem, 2.5vw, 1.9rem); }
+.page-head p { color: var(--ink-2); margin-bottom: 0; font-size: .95rem; line-height: 1.55; }
+.page-head p.table-note { margin-top: 4px; }
 
 .breadcrumb {
-  margin: 0 0 12px;
+  margin: 0 0 6px;
   padding: 0;
   list-style: none;
   display: flex;
@@ -463,22 +508,25 @@ hr {
   .card { padding: 32px 34px; }
 }
 
-.section { margin-top: 44px; }
+.section { margin-top: 30px; }
 .section:first-child { margin-top: 0; }
+.hero + .section,
+.quickbar + .section { margin-top: 10px; }
 
 .section-title {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 10px;
-  margin: 0 0 20px;
+  margin: 0 0 10px;
 }
 
 .section-title h2 { flex: none; }
 
 @media (max-width: 720px) {
   .section-title { display: block; }
-  .section-title h2 { margin-bottom: 8px; }
+  .section-title h2 { margin-bottom: 0; }
+  .section-title p { display: none; }
 }
 
 .section-title h2 {
@@ -507,7 +555,7 @@ hr {
 
 /* 계산기 카드 */
 .calc-card {
-  padding: 22px 18px;
+  padding: 18px 16px;
   container-type: inline-size;
 }
 
@@ -523,7 +571,7 @@ hr {
 }
 
 @media (min-width: 720px) {
-  .calc-card { padding: 30px 32px 34px; }
+  .calc-card { padding: 22px 28px 26px; }
 }
 
 .calc-card__head {
@@ -531,9 +579,9 @@ hr {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding-bottom: 20px;
-  margin-bottom: 24px;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -1623,8 +1671,8 @@ details.data-table summary::marker { color: var(--faint); }
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 26px 24px 24px;
+  gap: 6px;
+  padding: 18px 20px 16px;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--surface);
@@ -1656,7 +1704,7 @@ details.data-table summary::marker { color: var(--faint); }
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 0 0 16px;
+  margin: 0 0 8px;
 }
 
 .filter__chip {
@@ -1696,7 +1744,7 @@ details.data-table summary::marker { color: var(--faint); }
 }
 
 .filter__note {
-  margin: 0 0 18px;
+  margin: 0 0 10px;
   font-size: .84rem;
   color: var(--muted);
 }
@@ -1711,9 +1759,9 @@ details.data-table summary::marker { color: var(--faint); }
 .tool__icon {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   background: var(--t-soft);
   color: var(--t-dark);
   font-size: .92rem;
@@ -1725,9 +1773,9 @@ details.data-table summary::marker { color: var(--faint); }
 
 .tool p {
   margin: 0;
-  font-size: .87rem;
+  font-size: .86rem;
   color: var(--muted);
-  line-height: 1.7;
+  line-height: 1.58;
 }
 
 .tool__tags {
@@ -1735,7 +1783,7 @@ details.data-table summary::marker { color: var(--faint); }
   flex-wrap: wrap;
   gap: 5px;
   margin-top: auto;
-  padding-top: 12px;
+  padding-top: 8px;
 }
 
 .tag {
@@ -2033,8 +2081,10 @@ details.data-table summary::marker { color: var(--faint); }
 /* ---------- 모바일 미세 조정 ---------- */
 @media (max-width: 640px) {
   .container { padding: 0 16px; }
-  .page { padding: 22px 0 56px; }
-  .hero { padding: 8px 0 26px; }
+  .page { padding: 10px 0 56px; }
+  .hero { padding: 2px 0 8px; }
+  .hero h1 { font-size: 1.32rem; }
+  .eyebrow { margin-bottom: 6px; }
   .card { border-radius: 16px; }
   .calc-result { border-radius: 14px; }
   .header-inner { min-height: 54px; padding: 0; gap: 10px; }
@@ -2057,7 +2107,11 @@ details.data-table summary::marker { color: var(--faint); }
   th, td { padding: 9px 10px; }
   table { font-size: .84rem; }
   caption { padding: 10px 11px; font-size: .78rem; }
-  .section { margin-top: 28px; }
+  .section { margin-top: 24px; }
+  .quickbar { gap: 5px; }
+  .quickbar__item { min-height: 32px; padding: .24rem .64rem; font-size: .8rem; }
+  .tool { padding: 16px 16px 14px; }
+  .tool-grid { gap: 12px; }
   .prose { font-size: .96rem; }
   .callout { padding: 13px 14px; }
 }
@@ -2333,15 +2387,15 @@ html.xmas-season .eyebrow {
 html.xmas-season .xmas-quest {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 24px;
+  gap: 6px;
+  margin-top: 6px;
 }
 
 html.xmas-season .xmas-quest__item {
   position: relative;
   display: grid;
-  gap: 3px;
-  padding: 13px 15px 14px 17px;
+  gap: 2px;
+  padding: 8px 12px 8px 15px;
   border: 1px solid #f3d3b6;
   border-radius: 16px;
   background: linear-gradient(180deg, #fffdf9 0%, #fff6ec 100%);
@@ -2367,14 +2421,14 @@ html.xmas-season .xmas-quest__item:hover {
 }
 
 html.xmas-season .xmas-quest__k {
-  font-size: .95rem;
+  font-size: .9rem;
   font-weight: 800;
   letter-spacing: -.02em;
   color: #9a3412;
 }
 
 html.xmas-season .xmas-quest__d {
-  font-size: .8rem;
+  font-size: .76rem;
   color: var(--muted);
 }
 
@@ -2419,13 +2473,13 @@ html.xmas-season .tool__spark {
 .xmas-hero-art { display: none; }
 
 /* 전구 가랜드 — 전구는 CSS, 줄은 인라인 SVG (이미지·스크립트 없음) */
-.xmas-lights { position: relative; height: 52px; }
-.xmas-lights__wire { position: absolute; top: 0; left: 0; width: 100%; height: 24px; }
+.xmas-lights { position: relative; height: 30px; }
+.xmas-lights__wire { position: absolute; top: 0; left: 0; width: 100%; height: 13px; }
 .xmas-lights__bulb {
   position: absolute;
-  top: 18px;
-  width: 14px;
-  height: 19px;
+  top: 9px;
+  width: 12px;
+  height: 16px;
   border-radius: 50% 50% 46% 46% / 42% 42% 58% 58%;
   background: var(--xmas-bulb, #e0455c);
   box-shadow: 0 0 9px 1px var(--xmas-bulb-glow, rgba(224, 69, 92, .5));
@@ -2464,8 +2518,11 @@ html.xmas-season .tool__spark {
 .xmas-lights__bulb--9 { left: calc((8.5) / 10 * 100%); }
 .xmas-lights__bulb--10 { left: calc((9.5) / 10 * 100%); --xmas-bulb: #f6c453; --xmas-bulb-glow: rgba(246, 196, 83, .5); }
 @media (max-width: 560px) {
-  .xmas-lights { height: 44px; }
-  .xmas-lights__bulb { top: 16px; width: 11px; height: 15px; }
+  .xmas-lights { height: 24px; }
+  .xmas-lights__wire { height: 10px; }
+  .xmas-lights__bulb { top: 6px; width: 9px; height: 12px; }
+  .xmas-lights__bulb::before { top: -4px; height: 5px; width: 6px; margin-left: -3px; }
+  .xmas-lights__bulb::after { height: 5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .xmas-lights__bulb { box-shadow: none; }
@@ -2473,21 +2530,21 @@ html.xmas-season .tool__spark {
 
 html.xmas-season .page-home .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 240px;
+  grid-template-columns: minmax(0, 1fr) 176px;
   grid-template-areas:
     "lights lights"
     "main   art"
     "quest  art";
-  column-gap: 30px;
-  row-gap: 8px;
-  max-width: 930px;
+  column-gap: 24px;
+  row-gap: 4px;
+  max-width: none;
   align-items: center;
 }
 
 html.xmas-season .page-home .xmas-lights {
   grid-area: lights;
   display: block;
-  margin: -4px 0 4px;
+  margin: 0 0 2px;
 }
 
 html.xmas-season .page-home .hero__main { grid-area: main; min-width: 0; }
@@ -2504,15 +2561,15 @@ html.xmas-season .page-home .xmas-hero-art svg {
   height: auto;
 }
 
-html.xmas-season .page-home .xmas-quest { grid-area: quest; margin-top: 10px; }
+html.xmas-season .page-home .xmas-quest { grid-area: quest; margin-top: 2px; }
 
 /* 시즌 퀵링크 아이콘 */
 html.xmas-season .xmas-quest__ico {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 22px;
-  height: 22px;
+  top: 8px;
+  right: 8px;
+  width: 18px;
+  height: 18px;
   opacity: .95;
   pointer-events: none;
 }
@@ -2530,28 +2587,28 @@ html.xmas-season .xmas-ribbon__santa {
   html.xmas-season .page-home .hero {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "lights" "main" "art" "quest";
-    row-gap: 6px;
+    row-gap: 4px;
     max-width: none;
   }
-  html.xmas-season .page-home .xmas-lights { margin: -2px 0 2px; }
+  html.xmas-season .page-home .xmas-lights { margin: 0 0 2px; }
   html.xmas-season .page-home .xmas-hero-art {
-    width: 200px;
-    margin: 2px auto 0;
+    width: 56px;
+    margin: 0 auto;
   }
-  html.xmas-season .page-home .xmas-quest { margin-top: 6px; }
+  html.xmas-season .page-home .xmas-quest { margin-top: 4px; }
 }
 
 /* 화면 폭이 좁을 때 */
 @media (max-width: 720px) {
   html.xmas-season .xmas-quest {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 20px;
+    gap: 6px;
+    margin-top: 4px;
   }
   html.xmas-season .xmas-quest__item {
     justify-items: center;
     gap: 0;
-    padding: 11px 8px 12px;
+    padding: 5px 4px 6px;
     text-align: center;
   }
   html.xmas-season .xmas-quest__item::before {
@@ -2561,13 +2618,13 @@ html.xmas-season .xmas-ribbon__santa {
     background: linear-gradient(90deg, #b91c1c 0%, #ea580c 55%, #f59e0b 100%);
   }
   html.xmas-season .xmas-quest__d { display: none; }
-  html.xmas-season .xmas-quest__k { font-size: .82rem; }
+  html.xmas-season .xmas-quest__k { font-size: .78rem; }
   html.xmas-season .xmas-quest__ico {
     position: static;
     display: block;
-    width: 18px;
-    height: 18px;
-    margin: 0 auto 2px;
+    width: 15px;
+    height: 15px;
+    margin: 0 auto 1px;
   }
 }
 
