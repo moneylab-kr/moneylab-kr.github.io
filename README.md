@@ -1,10 +1,10 @@
 # 머니랩 계산기 (money-calc-site)
 
-연봉 실수령액·배당·절세·전월세·부동산 취득세·중개보수·양도소득세·증여세·상속세·종합소득세(N잡)·퇴직금·실업급여·대출·DSR·예적금·연금저축·IRP와 연말정산을 다루는 **정적 금융 계산기 16종** 사이트입니다. 빌드 도구 없이 HTML·CSS·바닐라 JS만으로 동작하므로 어떤 정적 호스팅에도 그대로 올릴 수 있습니다.
+연봉 실수령액·배당·절세·전월세·부동산 취득세·중개보수·양도소득세·증여세·상속세·종합소득세(N잡)·퇴직금·퇴직소득세·실업급여·국민연금 조기·연기·대출·DSR·예적금·연금저축·IRP와 연말정산을 다루는 **정적 금융 계산기 18종** 사이트입니다. 빌드 도구 없이 HTML·CSS·바닐라 JS만으로 동작하므로 어떤 정적 호스팅에도 그대로 올릴 수 있습니다.
 
 | 파일 | 역할 |
 | --- | --- |
-| `index.html` | 허브(홈). 계산기 16종 소개 · 상황별 빠른 필터 |
+| `index.html` | 허브(홈). 계산기 18종 소개 · 상황별 빠른 필터 |
 | `dividend.html` | 배당금·월배당 ETF 복리 & ISA 절세 계산기 (목표 배당금 역산·결과 이미지 저장·배당률/수익률·배당락일·금융소득 기준선 포함) |
 | `salary.html` | 연봉 실수령액 (4대 보험·근로소득세·지방소득세, 부양가족·자녀 수 반영) |
 | `freelance.html` | 프리랜서 3.3% 원천징수 & 견적 역산 + 연간 종소세 정산 |
@@ -16,6 +16,8 @@
 | `gift.html` | 증여세·상속세 (증여재산공제 배우자 6억·성인 자녀 5천만·미성년 2천만·직계비속 5천만·기타친족 1천만, 혼인·출산 공제 1억, 10년 합산·기납부세액, 세대생략 할증 30%·40%, 일괄공제 5억 vs 기초 2억+인적공제, 배우자 상속공제 5~30억, 금융재산 상속공제 최대 2억, 누진세율 10~50%, 신고세액공제 3%) |
 | `capital.html` | 양도소득세 (1세대 1주택 비과세 12억 원·2년 보유·조정대상지역 거주 2년, 고가주택 안분 (양도차액 × (양도가액−12억)÷양도가액), 장기보유특별공제 표2 최대 80%·표1 최대 30%, 다주택 중과 2026.5.10. 이후 +20%p·+30%p·장특공제 배제, 단기양도 주택·입주권 70%·60%·분양권 60%·토지건물 50%·40%, 기본세율 6~45% 8단계 누진공제, 기본공제 250만, 지방소득세 10%, 세후 양도차익) |
 | `severance.html` | 퇴직금 실수령액(퇴직소득세) & 실업급여(구직급여) 예상 수령액·수급기간 (2026년 기준) |
+| `retire.html` | 퇴직금·퇴직소득세 & 실업급여 — 3개월 임금 직접 / 연봉 간편(÷4) 입력, 근속연수공제·환산급여공제·기본세율 6~45%·지방소득세 10%, IRP 과세이연(연금수령 1~10년차 이연퇴직소득세 70%) 절세액 비교, 이직 사유별 수급 판정, 이직 전 3개월 임금÷3개월 일수 기초일액(상한 113,500원)×60%, 2026년 상한 68,100원·하한 66,048원(최저임금 10,320원×시간×80%), 소정급여일수 120~270일 표, 월 환산·총액 |
+| `national-pension.html` | 국민연금 예상 수령액 & 조기·연기수령 손익분기 — 2026년 A값 3,193,511원·비례상수 1.29(소득대체율 43%)·보험료율 9.5%(사업장 4.75%)·기준소득월액 41만~659만 원, 가입기간 지급률(10년 50%·20년 100%·20년 초과 1년 5% 가산), 조기수령 최대 5년(연 6% 감액·5년 30%) vs 정상(출생연도별 61~65세) vs 연기 최대 5년(연 7.2% 증액·5년 36%), 11가지 시기 월액·누적 수령액(75·80·85·90·95·100세)·손익분기 나이 비교표, SVG 누적 곡선 차트 |
 | `loan.html` | 대출 이자·상환 방식 비교 (원리금균등·원금균등·만기일시 3종 동시 비교, 연도별 잔액 추이·초기 12개월 스케줄) |
 | `dsr.html` | 주담대 DSR·스트레스 DSR 한도 (2026년 하반기 행정지도 기준, 수도권·지방·변동·혼합·주기형·은행 40%·2금융 50%, DSR 비율 게이지, 금리 0.5%p 변동 비교) |
 | `savings.html` | 예·적금 이자 (정기예금·정기적금, 단리·월복리 동시 비교, 일반과세 15.4%·세금우대 9.5%·비과세·농특세 1.4%, 세후 만기 수령액·실질 연이율·월별/연차별 추이) |
@@ -28,11 +30,11 @@
 | `assets/style.css` | 전체 디자인(라이트/다크, 반응형) |
 | `assets/calc-core.js` | **계산 로직 전부** (DOM 비의존, 브라우저·Node 공용) |
 | `assets/ui.js` | 숫자 포맷·입력 바인딩·SVG 차트 |
-| `assets/dividend.js`, `salary.js`, `freelance.js`, `income.js`, `car.js`, `insurance.js`, `rent.js`, `realestate.js`, `gift.js`, `capital.js`, `severance.js`, `loan.js`, `dsr.js`, `savings.js`, `pension.js`, `yearend.js` | 각 페이지의 화면 연결 (pension.js는 연말정산 카드·월세 탭 포함) |
+| `assets/dividend.js`, `salary.js`, `freelance.js`, `income.js`, `car.js`, `insurance.js`, `retire.js`, `national-pension.js`, `rent.js`, `realestate.js`, `gift.js`, `capital.js`, `severance.js`, `loan.js`, `dsr.js`, `savings.js`, `pension.js`, `yearend.js` | 각 페이지의 화면 연결 (pension.js는 연말정산 카드·월세 탭 포함) |
 | `assets/nav.js` | 상단 '계산기 전체' 드롭다운(<details>) 바깥 클릭·Esc 닫기 |
 | `assets/card.js` | 계산 결과를 PNG 요약 카드로 그려 저장 (계산기 공통 레이아웃) |
 | `assets/share.js` | 조건이 담긴 공유 링크(쿼리스트링) 복원·복사, 결과 요약 텍스트 복사, 교차 추천 링크에 현재 조건 전달 |
-| `tests/calc.test.js` | 계산 로직 단위 테스트 1,096건 (DSR·스트레스 DSR, 취득세·중개보수, 증여세·상속세, 양도소득세, 종합소득세, 자동차세·취득세, 건강보험료 피부양자·임의계속가입 포함) |
+| `tests/calc.test.js` | 계산 로직 단위 테스트 1,283건 (DSR·스트레스 DSR, 취득세·중개보수, 증여세·상속세, 양도소득세, 종합소득세, 자동차세·취득세, 건강보험료 피부양자·임의계속가입, 퇴직금·퇴직소득세·실업급여, 국민연금 조기·연기 포함) |
 | `tests/verify_site.py` | HTTP·HTML·링크·id 바인딩·실행·공유 URL 복원·PNG 카드 검증 |
 | `tests/share.test.js` | 공유 링크(직렬화·파싱·교차 추천 매핑)·요약 복사 단위 테스트 |
 | `tests/dom-stub.js` | 검증용 최소 DOM 스텁 |
@@ -70,7 +72,7 @@ python3 -m http.server 8000
 - [ ] **광고 슬롯** — `<!-- AdSense Slot: ... -->` 주석 자리의 `.ad-slot` 박스를 `<ins class="adsbygoogle" ...>`로 바꿉니다. 위치: 홈 배너 / 각 계산기 본문 상단 / 데스크톱 사이드바.
 - [x] **ads.txt** — `google.com, pub-2802554156227715, DIRECT, f08c47fec0942fa0` 저장.
 - [ ] `robots.txt`의 `Sitemap:` 주소 확인, 배포 후 Search Console·네이버 서치어드바이저에 `sitemap.xml` 제출.
-- [x] 모바일에서 계산기 16종을 한 번씩 직접 만져 보기 (입력 → 결과 → 차트).
+- [x] 모바일에서 계산기 18종을 한 번씩 직접 만져 보기 (입력 → 결과 → 차트).
 
 ### AdSense 관점에서 갖춘 것
 
@@ -99,7 +101,7 @@ python3 tests/verify_site.py
 pip install quickjs        # 선택(있으면 JS 실행 검증까지 수행)
 ```
 
-최근 실행 결과: **433개 검사 전부 통과**, 단위 테스트 1,096건·공유 단위 테스트 33건 통과.
+최근 실행 결과: **490개 검사 전부 통과**, 단위 테스트 1,283건·공유 단위 테스트 33건 통과.
 
 ### 세율·제도가 바뀌면 고칠 곳
 
@@ -113,6 +115,8 @@ pip install quickjs        # 선택(있으면 JS 실행 검증까지 수행)
 | 월세 세액공제율·한도 | `calc-core.js` → `RENT_CREDIT`, `RENT_CREDIT_LIMIT` |
 | 실업급여 최저임금·상한액·지급률 | `calc-core.js` → `UNEMPLOYMENT` |
 | 퇴직금 지급 대상 일수·퇴직소득세 공제표 | `calc-core.js` → `SEVERANCE_MIN_DAYS`, `serviceDeduction()`, `convertedSalaryDeduction()` |
+| 실업급여 2026 상한 68,100·하한 66,048·기초일액 113,500·이직 사유·IRP 과세이연 70% | `calc-core.js` → `RETIRE`, `UNEMPLOYMENT_BANDS`, `UNEMPLOYMENT_REASONS`, `retireSeveranceCalc()`, `retireUnemploymentCalc()` |
+| 국민연금 A값 3,193,511·비례상수 1.29·보험료율 9.5%·기준소득월액 41만~659만·조기 6%/연기 7.2%·지급개시연령 | `calc-core.js` → `NATIONAL_PENSION`, `normalPensionAgeOf()`, `pensionPayoutFactor()`, `nationalPensionCalc()` |
 | 연금저축·IRP 세액공제 한도·공제율, 연금소득세 | `calc-core.js` → `PENSION_LIMITS`, `PENSION_CREDIT`, `PENSION_PAYOUT_TAX` |
 | 카드 소득공제 공제율·기본 한도(자녀 수)·추가공제 한도 | `calc-core.js` → `CARD_DEDUCTION` |
 | 월세 세액공제 공제율·한도 | `calc-core.js` → `RENT_CREDIT`, `RENT_CREDIT_LIMIT` |

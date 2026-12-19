@@ -1113,6 +1113,365 @@
   }
 
   /* =========================================================
+     6-2) 퇴직금·퇴직소득세 & 실업급여 통합 (retire.html)
+     ---------------------------------------------------------
+     - 퇴직금·퇴직소득세: severanceCalc(제5절) 재사용
+       · 입력 2가지 — 3개월 임금 총액 직접 / 연봉 간편(연봉 ÷ 4)
+       · IRP(연금계좌) 이체 시 과세이연(소득세법 제146조 제2항·시행령 제202조의2)
+         → 퇴직금을 60일 이내 연금계좌로 옮기면 당장 원천징수 0원,
+           연금으로 받을 때 이연퇴직소득세의 70%(연금수령 1~10년차)
+           · 11~20년차 60%, 20년 초과 50% (2026.1.1. 이후 연금수령분부터)
+     - 실업급여(구직급여): 고용보험법 제45·46·50조, 별표 1 (2026.1.1. 이후 이직자)
+       · 기초일액 = 이직 전 3개월 임금 총액 ÷ 그 3개월 총일수(89~92일)
+         → 상한 113,500원, 구직급여일액 = 기초일액 × 60% → 상한 68,100원
+       · 하한 66,048원 = 2026년 최저임금 10,320원 × 8시간 × 80% (시간 비례)
+       · 소정급여일수: 고용보험 가입기간 × 만 50세 이상·장애인 → 120~270일
+       · 이직 사유: 비자발적만 원칙 수급 가능(자진퇴사·중대 귀책은 제외)
+       · 2025.12.31. 이전 이직자는 상한 66,000원(기초일액 110,000원)
+     ========================================================= */
+  var RETIRE = {
+    year: 2026,
+    minWageHourly: 10320,
+    benefitRate: 0.6,
+    lowerRate: 0.8,
+    maxHours: 8,
+    upperBaseDaily: 113500,
+    upperDaily: 68100,
+    prevUpperBaseDaily: 110000,
+    prevUpperDaily: 66000,
+    waitDays: 7,
+    claimMonths: 12,
+    minInsuredDays: 180,
+    insuredWindowMonths: 18,
+    partTimeWindowMonths: 24,
+    partTimeWeeklyHours: 15,
+    irpPensionRate: 0.7,
+    irpPensionRateMid: 0.6,
+    irpPensionRateLate: 0.5,
+    irpDeadlineDays: 60
+  };
+
+  var UNEMPLOYMENT_BANDS = [
+    { key: 'lt1', band: '1년 미만', minYears: 0, maxYears: 1, under50: 120, senior: 120 },
+    { key: '1to3', band: '1년 이상 ~ 3년 미만', minYears: 1, maxYears: 3, under50: 150, senior: 180 },
+    { key: '3to5', band: '3년 이상 ~ 5년 미만', minYears: 3, maxYears: 5, under50: 180, senior: 210 },
+    { key: '5to10', band: '5년 이상 ~ 10년 미만', minYears: 5, maxYears: 10, under50: 210, senior: 240 },
+    { key: 'ge10', band: '10년 이상', minYears: 10, maxYears: null, under50: 240, senior: 270 }
+  ];
+
+  var UNEMPLOYMENT_REASONS = {
+    involuntary: {
+      key: 'involuntary',
+      label: '권고사직·계약만료·정리해고 등 비자발적',
+      eligible: true,
+      note: '권고사직, 기간제 계약만료, 정리해고, 회사 폐업·도산 등은 원칙적으로 구직급여 수급 자격이 있습니다. 이직확인서의 이직 사유 코드도 확인하세요.'
+    },
+    voluntary: {
+      key: 'voluntary',
+      label: '자진퇴사 (자발적 이직)',
+      eligible: false,
+      note: '자진퇴사는 원칙적으로 수급 자격이 없습니다. 다만 임금체불·성희롱·질병·병역·배우자 전근 등 정당한 사유(고용보험법 시행규칙 별표 2)가 인정되면 수급할 수 있습니다.'
+    },
+    misconduct: {
+      key: 'misconduct',
+      label: '중대한 귀책사유로 해고',
+      eligible: false,
+      note: '중대한 귀책사유로 해고되면 수급 자격이 제한됩니다. 다만 그 사유만으로 해고한 것이 아니면 수급자격이 인정될 수 있어 고용센터 심사가 필요합니다.'
+    }
+  };
+
+  function unemploymentBandOf(insuredYears) {
+    var y = nonNeg(insuredYears);
+    for (var i = 0; i < UNEMPLOYMENT_BANDS.length; i++) {
+      var b = UNEMPLOYMENT_BANDS[i];
+      if (y >= b.minYears && (b.maxYears === null || y < b.maxYears)) return b;
+    }
+    return UNEMPLOYMENT_BANDS[UNEMPLOYMENT_BANDS.length - 1];
+  }
+
+  /** 퇴직금 입력 정리: 연봉 간편 입력이면 3개월 임금 총액 = 연봉 ÷ 4 */
+  function retireWage3m(input) {
+    input = input || {};
+    var mode = input.wageMode === 'salary' ? 'salary' : 'total';
+    var annual = nonNeg(input.annualSalary);
+    var total = nonNeg(input.wage3m);
+    if (mode === 'salary') total = annual / 4;
+    return { mode: mode, wage3m: total, annualSalary: annual };
+  }
+
+  /**
+   * 퇴직금·퇴직소득세 (retire.html)
+   * @param {Object} input { startDate, endDate, wageMode: 'total'|'salary', wage3m, annualSalary }
+   */
+  function retireSeveranceCalc(input) {
+    input = input || {};
+    var w = retireWage3m(input);
+    var r = severanceCalc({ startDate: input.startDate, endDate: input.endDate, wage3m: w.wage3m });
+    r.wageMode = w.mode;
+    r.annualSalary = won(w.annualSalary);
+    r.wage3mInput = won(w.wage3m);
+    // IRP 과세이연: 연금계좌 이체 시 당장 0원, 연금 수령 1~10년차에 이연퇴직소득세의 70%
+    var irpTax = won(r.incomeTax * RETIRE.irpPensionRate);
+    var irpLocal = won(r.localTax * RETIRE.irpPensionRate);
+    r.irpTaxLater = irpTax + irpLocal;
+    r.irpSaving = Math.max(0, r.totalTax - r.irpTaxLater);
+    if (w.mode === 'salary' && w.annualSalary <= 0 && r.valid) {
+      r.warnings = r.warnings.concat(['연봉을 입력하면 3개월 임금 총액을 자동으로 계산합니다.']);
+    }
+    return r;
+  }
+
+  /**
+   * 실업급여(구직급여) — 이직 사유·3개월 임금 기준 (retire.html)
+   * @param {Object} input { leaveReason, wage3m, endDate, dailyHours, age, disabled, insuredYears }
+   */
+  function retireUnemploymentCalc(input) {
+    input = input || {};
+    var reasonKey = UNEMPLOYMENT_REASONS[input.leaveReason] ? input.leaveReason : 'involuntary';
+    var reason = UNEMPLOYMENT_REASONS[reasonKey];
+    var wage3m = nonNeg(input.wage3m);
+    var endMs = parseISODate(input.endDate);
+    var days3m = 90;
+    var periodStart = null;
+    var periodEnd = null;
+    if (endMs !== null) {
+      var startMs = addMonthsUTC(endMs, -3) + DAY_MS;
+      days3m = Math.floor((endMs - startMs) / DAY_MS) + 1;
+      if (days3m < 1) days3m = 90;
+      periodStart = formatISODate(startMs);
+      periodEnd = formatISODate(endMs);
+    }
+    var hoursRaw = toNum(input.dailyHours, RETIRE.maxHours);
+    var hours = Math.min(RETIRE.maxHours, Math.max(1, Math.ceil(hoursRaw || 1)));
+    var age = Math.max(0, toNum(input.age, 35));
+    var disabled = !!input.disabled;
+    var senior = age >= 50 || disabled;
+    var insuredYears = nonNeg(input.insuredYears);
+
+    var avgDaily = wage3m / days3m;
+    var baseDaily = Math.min(avgDaily, RETIRE.upperBaseDaily);
+    var benefit = baseDaily * RETIRE.benefitRate;
+    var lowerDaily = Math.round(RETIRE.minWageHourly * hours * RETIRE.lowerRate);
+    var upperDaily = RETIRE.upperDaily;
+    var daily = 0;
+    var applied = 'none';
+    if (wage3m > 0) {
+      if (avgDaily > RETIRE.upperBaseDaily) { daily = upperDaily; applied = 'upper'; }
+      else if (benefit < lowerDaily) { daily = lowerDaily; applied = 'lower'; }
+      else { daily = Math.floor(benefit); applied = 'base'; }
+    }
+    var band = unemploymentBandOf(insuredYears);
+    var days = unemploymentDays(insuredYears, senior);
+    var total = daily * days;
+    var warnings = [];
+    if (wage3m <= 0) warnings.push('이직 전 3개월 임금 총액을 입력하세요.');
+    if (endMs === null) warnings.push('이직일을 입력하면 3개월 일수(89~92일)를 반영합니다. 지금은 90일로 계산했습니다.');
+    if (!reason.eligible) warnings.push('이직 사유가 ' + reason.label + '이면 원칙적으로 구직급여를 받을 수 없습니다. 예외 사유에 해당하는지 고용센터에 확인하세요.');
+    if (insuredYears < 0.5) warnings.push('수급 자격에는 이직일 전 18개월 중 피보험단위기간 180일 이상이 필요합니다. 초단시간 근로자(주 15시간 미만)는 24개월을 기준으로 봅니다.');
+    if (hours < 8) warnings.push('1일 소정근로시간이 ' + hours + '시간이면 하한액은 ' + comma(lowerDaily) + '원으로 낮아집니다.');
+
+    return {
+      valid: wage3m > 0,
+      warnings: warnings,
+      leaveReason: reasonKey,
+      reasonLabel: reason.label,
+      eligibleByReason: reason.eligible,
+      reasonNote: reason.note,
+      age: age,
+      senior: senior,
+      disabled: disabled,
+      hours: hours,
+      insuredYears: insuredYears,
+      band: band,
+      wage3m: won(wage3m),
+      days3m: days3m,
+      periodStart: periodStart,
+      periodEnd: periodEnd,
+      avgDaily: avgDaily,
+      baseDaily: baseDaily,
+      benefit: benefit,
+      lowerDaily: lowerDaily,
+      upperDaily: upperDaily,
+      daily: daily,
+      applied: applied,
+      days: days,
+      total: total,
+      monthly30: daily * 30,
+      monthsApprox: days / 30,
+      waitDays: RETIRE.waitDays,
+      claimMonths: RETIRE.claimMonths,
+      minWageHourly: RETIRE.minWageHourly,
+      upperBaseDaily: RETIRE.upperBaseDaily
+    };
+  }
+
+  /* =========================================================
+     6-3) 국민연금 예상 수령액 & 조기·연기 손익분기 (national-pension.html)
+     ---------------------------------------------------------
+     - 2026년 국민연금 (2025년 3월 연금개혁 반영)
+       · 보험료율 9.5% (2026년, 매년 0.5%p 인상 → 2033년 13%)
+         사업장가입자 본인 부담 4.75%, 지역가입자 9.5%
+       · 기준소득월액 하한 410,000원·상한 6,590,000원 (2026.7.1.~2027.6.30.)
+       · 2026년 A값 3,193,511원, 비례상수 1.29 (소득대체율 43%)
+         → 단순화를 위해 전체 가입기간에 1.29 적용
+           (2025년 1.245, 2008년 1.5 등 이전 가입기간은 실제 연금액이 더 큼)
+       · 기본연금액(연) = 1.29 × (A + B) × 가입기간 지급률 × (1 + 0.05 × 20년 초과 연수)
+         · 10년(120개월) 미만: 노령연금 없음(반환일시금)
+         · 10~20년: 50% + 1개월마다 5/12%p (1년 5%)
+         · 20년 이상: 100% + 1년마다 5%
+       · 지급개시연령: 1953~56년생 61세 … 1969년생 이후 65세
+       · 조기노령연금: 가입 10년 이상·소득 있는 업무 미종사, 최대 5년 앞당김
+         → 1개월 0.5%(연 6%) 감액, 5년 30% 감액
+       · 연기연금: 정상 지급연령~최대 5년 연기 → 1개월 0.6%(연 7.2%) 가산, 5년 36%
+       · 부양가족연금(2026년): 배우자 연 306,630원, 자녀·부모 연 204,360원
+         (조기 감액·연기 가산 대상에서 제외)
+     ========================================================= */
+  var NATIONAL_PENSION = {
+    year: 2026,
+    aValue: 3193511,
+    coefficient: 1.29,
+    coefficientPrev: 1.245,
+    contributionRate: 0.095,
+    employeeRate: 0.0475,
+    minBase: 410000,
+    maxBase: 6590000,
+    minInsuredMonths: 120,
+    earlyRatePerYear: 0.06,
+    deferRatePerYear: 0.072,
+    maxAdjustYears: 5,
+    spouseAnnual: 306630,
+    childParentAnnual: 204360,
+    ageBands: [
+      { from: 0, to: 1952, normal: 60, early: 55, label: '1952년생 이전' },
+      { from: 1953, to: 1956, normal: 61, early: 56, label: '1953~1956년생' },
+      { from: 1957, to: 1960, normal: 62, early: 57, label: '1957~1960년생' },
+      { from: 1961, to: 1964, normal: 63, early: 58, label: '1961~1964년생' },
+      { from: 1965, to: 1968, normal: 64, early: 59, label: '1965~1968년생' },
+      { from: 1969, to: 9999, normal: 65, early: 60, label: '1969년생 이후' }
+    ]
+  };
+
+  var PENSION_BREAK_AGES = [75, 80, 85, 90, 95, 100];
+
+  function pensionAgeBandOf(birthYear) {
+    var y = toNum(birthYear, 1990);
+    for (var i = 0; i < NATIONAL_PENSION.ageBands.length; i++) {
+      var b = NATIONAL_PENSION.ageBands[i];
+      if (y >= b.from && y <= b.to) return b;
+    }
+    return NATIONAL_PENSION.ageBands[NATIONAL_PENSION.ageBands.length - 1];
+  }
+
+  function normalPensionAgeOf(birthYear) {
+    return pensionAgeBandOf(birthYear).normal;
+  }
+
+  /** 가입기간 지급률: 10년 미만 0, 10~20년 50%+1년 5%, 20년 초과 100%+1년 5% */
+  function pensionPayoutFactor(insuredMonths) {
+    var m = Math.max(0, toNum(insuredMonths, 0));
+    if (m < 120) return 0;
+    if (m < 240) return 0.5 + (m - 120) * (0.05 / 12);
+    return 1 + (m - 240) * (0.05 / 12);
+  }
+
+  /**
+   * 국민연금 노령연금 예상액·조기/연기 비교
+   * @param {Object} input { monthlyIncome, insuredYears, insuredMonths, birthYear, startOffset }
+   */
+  function nationalPensionCalc(input) {
+    input = input || {};
+    var rawIncome = nonNeg(input.monthlyIncome);
+    var months = input.insuredMonths != null ? nonNeg(input.insuredMonths) : Math.round(nonNeg(input.insuredYears) * 12);
+    var birthYear = toNum(input.birthYear, 1990);
+    var band = pensionAgeBandOf(birthYear);
+    var normalAge = band.normal;
+
+    var baseIncome = 0;
+    var clampedLow = false;
+    var clampedHigh = false;
+    if (rawIncome > 0) {
+      baseIncome = Math.min(NATIONAL_PENSION.maxBase, Math.max(NATIONAL_PENSION.minBase, rawIncome));
+      clampedLow = rawIncome < NATIONAL_PENSION.minBase;
+      clampedHigh = rawIncome > NATIONAL_PENSION.maxBase;
+    }
+
+    var factor = pensionPayoutFactor(months);
+    var annual = (months >= NATIONAL_PENSION.minInsuredMonths && rawIncome > 0)
+      ? NATIONAL_PENSION.coefficient * (NATIONAL_PENSION.aValue + baseIncome) * factor
+      : 0;
+    var monthlyNormal = annual / 12;
+
+    var offsetRaw = Math.round(toNum(input.startOffset, 0));
+    var offset = Math.max(-NATIONAL_PENSION.maxAdjustYears, Math.min(NATIONAL_PENSION.maxAdjustYears, offsetRaw));
+
+    var options = [];
+    for (var off = -NATIONAL_PENSION.maxAdjustYears; off <= NATIONAL_PENSION.maxAdjustYears; off++) {
+      var adjRate = off < 0 ? 1 + off * NATIONAL_PENSION.earlyRatePerYear : 1 + off * NATIONAL_PENSION.deferRatePerYear;
+      var startAge = normalAge + off;
+      var monthly = won(monthlyNormal * adjRate);
+      var breakEvenAge = null;
+      if (off !== 0 && monthlyNormal > 0 && adjRate !== 1) {
+        var be = (normalAge - adjRate * startAge) / (1 - adjRate);
+        breakEvenAge = Math.round(be * 10) / 10;
+      }
+      var cums = {};
+      for (var i = 0; i < PENSION_BREAK_AGES.length; i++) {
+        var a = PENSION_BREAK_AGES[i];
+        cums[a] = a > startAge ? monthly * 12 * (a - startAge) : 0;
+      }
+      options.push({
+        offset: off,
+        startAge: startAge,
+        adjustRatePct: Math.round(adjRate * 1000) / 10,
+        monthly: monthly,
+        annual: monthly * 12,
+        breakEvenAge: breakEvenAge,
+        cum: cums,
+        isEarly: off < 0,
+        isDefer: off > 0
+      });
+    }
+    var chosen = options[offset + NATIONAL_PENSION.maxAdjustYears];
+
+    var warnings = [];
+    if (rawIncome <= 0) warnings.push('월평균 소득(세전)을 입력하면 예상 연금액이 계산됩니다.');
+    if (rawIncome > 0 && months < NATIONAL_PENSION.minInsuredMonths) warnings.push('가입기간이 10년(120개월) 미만이면 노령연금 대신 반환일시금을 받습니다.');
+    if (clampedLow) warnings.push('월평균 소득이 기준소득월액 하한(41만 원)보다 낮아 41만 원 기준으로 계산했습니다.');
+    if (clampedHigh) warnings.push('월평균 소득이 기준소득월액 상한(659만 원)을 넘어 659만 원 기준으로 계산했습니다.');
+
+    return {
+      valid: rawIncome > 0,
+      warnings: warnings,
+      year: NATIONAL_PENSION.year,
+      monthlyIncome: won(rawIncome),
+      baseIncome: baseIncome,
+      clampedLow: clampedLow,
+      clampedHigh: clampedHigh,
+      insuredYears: months / 12,
+      insuredMonths: months,
+      birthYear: birthYear,
+      ageBandLabel: band.label,
+      normalAge: normalAge,
+      earlyAge: band.early,
+      factor: factor,
+      payoutRatePct: factor * 100,
+      aValue: NATIONAL_PENSION.aValue,
+      coefficient: NATIONAL_PENSION.coefficient,
+      annualBasic: annual,
+      monthlyNormal: won(monthlyNormal),
+      selectedOffset: offset,
+      chosen: chosen,
+      options: options,
+      breakAges: PENSION_BREAK_AGES,
+      monthlyContribution: won(baseIncome * NATIONAL_PENSION.contributionRate),
+      employeeContribution: won(baseIncome * NATIONAL_PENSION.employeeRate),
+      contributionRate: NATIONAL_PENSION.contributionRate,
+      minBase: NATIONAL_PENSION.minBase,
+      maxBase: NATIONAL_PENSION.maxBase
+    };
+  }
+
+  /* =========================================================
      7) 연봉 실수령액 (4대 보험 + 근로소득세)
      ---------------------------------------------------------
      - 4대 보험 근로자 부담 (2026년 12월 기준)
@@ -5010,6 +5369,21 @@
     unemploymentDays: unemploymentDays,
     unemploymentCalc: unemploymentCalc,
     addMonthsUTC: addMonthsUTC,
+    // 퇴직금·퇴직소득세 & 실업급여 (retire.html)
+    RETIRE: RETIRE,
+    UNEMPLOYMENT_BANDS: UNEMPLOYMENT_BANDS,
+    UNEMPLOYMENT_REASONS: UNEMPLOYMENT_REASONS,
+    unemploymentBandOf: unemploymentBandOf,
+    retireWage3m: retireWage3m,
+    retireSeveranceCalc: retireSeveranceCalc,
+    retireUnemploymentCalc: retireUnemploymentCalc,
+    // 국민연금 예상 수령액 (national-pension.html)
+    NATIONAL_PENSION: NATIONAL_PENSION,
+    PENSION_BREAK_AGES: PENSION_BREAK_AGES,
+    pensionAgeBandOf: pensionAgeBandOf,
+    normalPensionAgeOf: normalPensionAgeOf,
+    pensionPayoutFactor: pensionPayoutFactor,
+    nationalPensionCalc: nationalPensionCalc,
     // 대출 이자·상환 방식
     LOAN_METHODS: LOAN_METHODS,
     LOAN_METHOD_KEYS: LOAN_METHOD_KEYS,
