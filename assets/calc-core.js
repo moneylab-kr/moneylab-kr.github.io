@@ -5319,9 +5319,459 @@
     };
   }
 
+
+  /* =========================================================
+     10) 부가가치세 — 일반과세자 vs 간이과세자 (vat.html)
+     ---------------------------------------------------------
+     2026년 기준(부가가치세법·같은 법 시행령, 2026.1.2.·2026.4.1. 시행)
+       · 일반과세자: 납부세액 = 매출세액(공급가액 × 10%)
+                     − 매입세액(세금계산서 수취 공급가액 × 10%)
+         - 매입세액이 매출세액보다 크면 환급세액
+         - 신용카드매출전표·현금영수증 발급분 세액공제: 발급금액 × 1.3%
+           (2026.12.31.까지, 연 1,000만 원 한도) — 주로 소비자 대상 사업자
+           및 영수증 발급 간이과세자(법 제46조)
+       · 간이과세자: 직전 연도 공급대가 1억 400만 원 미만(시행령 제109조)
+         - 납부세액 = 공급대가 × 업종별 부가가치율(15·20·25·30·40%) × 10%
+                       − 매입세금계산서 등 수취분 공급대가 × 0.5%
+           (시행령 제111조②, 법 제63조②③)
+         - 공제 합계가 납부세액을 넘는 부분은 없는 것으로 봄(환급 없음, 제63조⑥)
+         - 해당 과세기간 공급대가 4,800만 원 미만 → 납부의무 면제(제69조)
+       · 공급가액·부가세 분리: 합계 ÷ 1.1 → 공급가액(원 단위 반올림),
+         부가세 = 합계 − 공급가액
+       · 신고 일정: 일반 1기 확정 7.25 · 2기 확정 다음 해 1.25
+         (예정 4.25·10.25 고지), 간이 1년분 다음 해 1.25
+         (예정부과 7.25, 직전 납부세액의 50%)
+     ========================================================= */
+  var VAT = {
+    year: 2026,
+    rate: 0.10,
+    simplifiedThreshold: 104000000,   // 직전 연도 공급대가 1억 400만 원 미만
+    exemptionThreshold: 48000000,     // 해당 과세기간 공급대가 4,800만 원 미만 납부의무 면제
+    purchaseDeductionRate: 0.005,     // 간이과세 매입세금계산서 등 수취분 공급대가 × 0.5%
+    cardRate: 0.013,                  // 신용카드·현금영수증 매출 세액공제 1.3% (2026.12.31.까지)
+    cardLimit: 10000000,              // 연 1,000만 원 한도 (2026.12.31.까지)
+    cardRate2027: 0.01,               // 2027.1.1.부터 1%
+    cardLimit2027: 5000000,           // 2027.1.1.부터 연 500만 원
+    industries: [
+      { key: 'retail', label: '소매업·음식점업·재생용 재료수집 및 판매업', ratePct: 15 },
+      { key: 'manufacture', label: '제조업·농업·임업·어업·소화물 전문 운송업', ratePct: 20 },
+      { key: 'lodging', label: '숙박업', ratePct: 25 },
+      { key: 'construction', label: '건설업·운수·창고업·정보통신업·그 밖의 서비스업', ratePct: 30 },
+      { key: 'finance', label: '금융·보험·전문·과학·기술·사업시설관리·부동산 관련 서비스업·부동산임대업', ratePct: 40 }
+    ]
+  };
+
+  function vatIndustryOf(key) {
+    var k = String(key == null ? '' : key);
+    for (var i = 0; i < VAT.industries.length; i++) {
+      if (VAT.industries[i].key === k) return VAT.industries[i];
+    }
+    return VAT.industries[0];
+  }
+
+  /** 공급가액 ↔ 부가세 포함 금액 분리 (합계 ÷ 1.1) */
+  function vatSplit(amount, mode) {
+    var a = nonNeg(amount);
+    var supply, vat, total;
+    if (String(mode) === 'total') {
+      total = won(a);
+      supply = won(a / 1.1);
+      vat = total - supply;
+    } else {
+      supply = won(a);
+      vat = won(supply * VAT.rate);
+      total = supply + vat;
+    }
+    return { supply: supply, vat: vat, total: total };
+  }
+
+  /**
+   * 부가가치세 — 일반과세자 vs 간이과세자 계산
+   * @param {Object} input { bizType: 'general'|'simplified', amountMode: 'supply'|'total',
+   *   sales, industry, purchases, cardSales, cardEligible }
+   */
+  function vatCalc(input) {
+    input = input || {};
+    var selectedType = String(input.bizType) === 'simplified' ? 'simplified' : 'general';
+    var mode = String(input.amountMode) === 'total' ? 'total' : 'supply';
+    var salesInput = nonNeg(input.sales);
+    var split = vatSplit(salesInput, mode);
+    var supply = split.supply;
+    var salesVat = split.vat;
+    var total = split.total;
+
+    var purchaseSupply = nonNeg(input.purchases);
+    var purchaseVat = won(purchaseSupply * VAT.rate);
+    var purchaseTotal = purchaseSupply + purchaseVat;
+    var cardSales = nonNeg(input.cardSales);
+    var cardEligible = input.cardEligible !== false;
+
+    var ind = vatIndustryOf(input.industry);
+    var valueRate = ind.ratePct / 100;
+
+    /* 일반과세자 */
+    var generalOutput = won(supply * VAT.rate);
+    var generalDiff = generalOutput - purchaseVat;
+    var cardCreditCap = cardEligible ? Math.min(won(cardSales * VAT.cardRate), VAT.cardLimit) : 0;
+    var generalCardCredit = 0;
+    var generalRefund = 0;
+    var generalTax = 0;
+    if (generalDiff < 0) {
+      generalRefund = -generalDiff;
+    } else {
+      generalCardCredit = Math.min(cardCreditCap, generalDiff);
+      generalTax = generalDiff - generalCardCredit;
+    }
+    var generalNet = generalTax - generalRefund;
+
+    /* 간이과세자 */
+    var simplifiedOutput = won(total * valueRate * VAT.rate);
+    var simplifiedPurchaseDeduction = won(purchaseTotal * VAT.purchaseDeductionRate);
+    var simplifiedReceiptIssuer = total < VAT.exemptionThreshold;
+    var simplifiedBaseTax = Math.max(0, simplifiedOutput - simplifiedPurchaseDeduction);
+    var simplifiedCardCredit = (cardEligible && simplifiedReceiptIssuer)
+      ? Math.min(won(cardSales * VAT.cardRate), VAT.cardLimit, simplifiedBaseTax)
+      : 0;
+    var simplifiedBeforeExemption = simplifiedBaseTax - simplifiedCardCredit;
+    if (simplifiedBeforeExemption < 0) simplifiedBeforeExemption = 0;
+    var simplifiedExempt = total < VAT.exemptionThreshold;
+    var simplifiedTax = simplifiedExempt ? 0 : simplifiedBeforeExemption;
+    var simplifiedApplicable = total < VAT.simplifiedThreshold;
+
+    /* 비교 */
+    var diffSigned = simplifiedTax - generalNet; // < 0 이면 간이과세자가 유리
+    var winner = diffSigned < 0 ? 'simplified' : (diffSigned > 0 ? 'general' : 'tie');
+
+    var warnings = [];
+    if (salesInput <= 0) {
+      warnings.push('연간 매출액을 입력하면 부가가치세를 계산합니다.');
+    }
+    if (salesInput > 0 && total >= VAT.simplifiedThreshold) {
+      warnings.push('연 매출(공급대가)이 1억 400만 원 이상입니다. 간이과세 기준(직전 연도 공급대가 1억 400만 원 미만)을 넘으면 일반과세자로 전환되므로, 간이과세 금액은 참고용 비교값입니다.');
+    }
+    if (salesInput > 0 && simplifiedExempt) {
+      warnings.push('공급대가가 4,800만 원 미만이라 간이과세자는 납부의무가 면제됩니다(신고 의무는 남습니다).');
+    }
+    if (generalRefund > 0) {
+      warnings.push('매입세액이 매출세액보다 많아 일반과세자는 ' + comma(generalRefund) + '원 환급 대상입니다(환급세액).');
+    }
+    if (cardEligible && cardSales > 0 && won(cardSales * VAT.cardRate) > VAT.cardLimit) {
+      warnings.push('신용카드·현금영수증 매출 세액공제는 연 1,000만 원 한도(2026년까지)가 적용됩니다.');
+    }
+
+    return {
+      valid: salesInput > 0,
+      warnings: warnings,
+      year: VAT.year,
+      bizType: selectedType,
+      amountMode: mode,
+      salesInput: won(salesInput),
+      supply: supply,
+      salesVat: salesVat,
+      total: total,
+      purchaseSupply: purchaseSupply,
+      purchaseVat: purchaseVat,
+      purchaseTotal: purchaseTotal,
+      purchaseDeduction: simplifiedPurchaseDeduction,
+      cardSales: cardSales,
+      cardEligible: cardEligible,
+      cardCreditCap: cardCreditCap,
+      cardLimit: VAT.cardLimit,
+      cardRatePct: VAT.cardRate * 100,
+      industryKey: ind.key,
+      industryLabel: ind.label,
+      valueRatePct: ind.ratePct,
+      general: {
+        output: generalOutput,
+        inputVat: purchaseVat,
+        beforeCredit: Math.max(0, generalDiff),
+        cardCredit: generalCardCredit,
+        tax: generalTax,
+        refund: generalRefund,
+        net: generalNet,
+        effectivePct: total > 0 ? Math.round(generalNet / total * 10000) / 100 : 0
+      },
+      simplified: {
+        base: total,
+        output: simplifiedOutput,
+        purchaseDeduction: simplifiedPurchaseDeduction,
+        cardCredit: simplifiedCardCredit,
+        beforeExemption: simplifiedBeforeExemption,
+        exempt: simplifiedExempt,
+        applicable: simplifiedApplicable,
+        tax: simplifiedTax,
+        net: simplifiedTax,
+        effectivePct: total > 0 ? Math.round(simplifiedTax / total * 10000) / 100 : 0
+      },
+      winner: winner,
+      diff: Math.abs(diffSigned),
+      diffSigned: diffSigned,
+      simplifiedThreshold: VAT.simplifiedThreshold,
+      exemptionThreshold: VAT.exemptionThreshold
+    };
+  }
+
+  /* =========================================================
+     11) 근로장려금·자녀장려금 모의계산 (eitc.html)
+     ---------------------------------------------------------
+     2026년 신청(2025년 귀속) 기준 — 조세특례제한법 제100조의3~제100조의7,
+     제100조의28~제100조의31, 같은 법 시행령 제100조의3·별표 11·11의2
+       · 근로장려금: 단독 2,200만·홑벌이 3,200만·맞벌이 4,400만 원 미만
+           - 점증: 단독 400만·홑벌이 700만·맞벌이 800만 원까지
+             (최대액 × 총급여액 등 ÷ 점증 상한)
+           - 평탄: 단독 900만·홑벌이 1,400만·맞벌이 1,700만 원까지 최대액
+             (단독 165만·홑벌이 285만·맞벌이 330만 원)
+           - 점감: 기준금액까지 최대액 × (기준금액 − 총급여액 등) ÷ (기준금액 − 평탄 상한)
+       · 자녀장려금: 부양자녀(18세 미만), 총소득 7,000만 원 미만,
+         자녀 1인당 100만~50만 원(홑벌이 2,100만·맞벌이 2,500만 원부터 점감)
+       · 재산: 가구원 합계 2.4억 원 미만(1.7억~2.4억은 50% 감액, 부채 차감 없음)
+       · 기한 후 신청: 95% 지급(5% 감액)
+       · 최소 지급(제100조의7③): 감액 후 1.5만 원 미만 0원 ·
+         점증 1.5만~10만 원은 10만 원 · 점감 1.5만~3만 원은 3만 원
+       · 실제 결정액은 시행령 별표 11·11의2 산정표(구간별 1,000원 단위)로
+         정해져 산식 계산값과 수천 원 차이가 날 수 있음 (10원 미만 절사)
+     ========================================================= */
+  var EITC = {
+    year: 2026,
+    incomeYear: 2025,
+    households: [
+      { key: 'single', label: '단독가구', incomeLimit: 22000000, max: 1650000, rampEnd: 4000000, flatEnd: 9000000 },
+      { key: 'singleEarner', label: '홑벌이가구', incomeLimit: 32000000, max: 2850000, rampEnd: 7000000, flatEnd: 14000000 },
+      { key: 'dualEarner', label: '맞벌이가구', incomeLimit: 44000000, max: 3300000, rampEnd: 8000000, flatEnd: 17000000 }
+    ],
+    child: {
+      incomeLimit: 70000000,
+      maxPerChild: 1000000,
+      minPerChild: 500000,
+      taperUnit: 50,
+      flatEnd: { singleEarner: 21000000, dualEarner: 25000000 },
+      taperDenom: { singleEarner: 4900, dualEarner: 4500 }
+    },
+    property: { limit: 240000000, cut: 170000000, cutRate: 0.5 },
+    lateRate: 0.95,
+    minAmount: 15000,
+    minRamp: 100000,
+    minTaper: 30000,
+    preview2027: {
+      single: { incomeLimit: 26000000, max: 1800000 },
+      singleEarner: { incomeLimit: 37000000, max: 3100000 },
+      dualEarner: { incomeLimit: 52000000, max: 3600000 }
+    }
+  };
+
+  function eitcHouseholdOf(key) {
+    var k = String(key == null ? '' : key);
+    for (var i = 0; i < EITC.households.length; i++) {
+      if (EITC.households[i].key === k) return EITC.households[i];
+    }
+    return EITC.households[1];
+  }
+
+  function eitcFloor10(n) {
+    if (!isFinite(n)) return 0;
+    return Math.floor((n + 1e-7) / 10) * 10;
+  }
+
+  function eitcSegmentOf(h, income) {
+    if (income <= 0 || income >= h.incomeLimit) return 'none';
+    if (income < h.rampEnd) return 'ramp';
+    if (income < h.flatEnd) return 'flat';
+    return 'taper';
+  }
+
+  /** 근로장려금 산정식 (조특법 제100조의5①) — 감액 전 */
+  function eitcBaseCalc(h, income) {
+    var segment = eitcSegmentOf(h, income);
+    if (segment === 'none') return { amount: 0, segment: segment };
+    var amt;
+    if (segment === 'ramp') amt = h.max * income / h.rampEnd;
+    else if (segment === 'flat') amt = h.max;
+    else amt = h.max * (h.incomeLimit - income) / (h.incomeLimit - h.flatEnd);
+    return { amount: eitcFloor10(amt), segment: segment };
+  }
+
+  /** 자녀장려금 1명당 금액 (조특법 제100조의29①) — 감액 전 */
+  function eitcChildPerChild(householdKey, income) {
+    var k = String(householdKey == null ? '' : householdKey);
+    if (k !== 'singleEarner' && k !== 'dualEarner') return 0;
+    var C = EITC.child;
+    if (income <= 0 || income >= C.incomeLimit) return 0;
+    var flatEnd = C.flatEnd[k];
+    var denom = C.taperDenom[k];
+    if (income < flatEnd) return C.maxPerChild;
+    var per = C.maxPerChild - (income - flatEnd) * C.taperUnit / denom;
+    if (per < C.minPerChild) per = C.minPerChild;
+    return eitcFloor10(per);
+  }
+
+  /** 최소 지급 규칙 (조특법 제100조의7③) — 재산·기한 후 감액 반영 후 금액에 적용 */
+  function eitcDecide(amount, segment) {
+    if (amount < EITC.minAmount) return 0;
+    if (segment === 'ramp' && amount < EITC.minRamp) return EITC.minRamp;
+    if (segment === 'taper' && amount < EITC.minTaper) return EITC.minTaper;
+    return eitcFloor10(amount);
+  }
+
+  /**
+   * 근로장려금·자녀장려금 모의계산
+   * @param {Object} input { household: 'single'|'singleEarner'|'dualEarner',
+   *   income (총급여액 등), otherIncome (이자·배당·연금·기타), children, property, late }
+   */
+  function eitcCalc(input) {
+    input = input || {};
+    var h = eitcHouseholdOf(input.household);
+    var income = nonNeg(input.income);
+    var otherIncome = nonNeg(input.otherIncome);
+    var totalIncome = income + otherIncome;
+    var children = Math.max(0, Math.min(10, Math.round(toNum(input.children, 0))));
+    var property = nonNeg(input.property);
+    var late = !!input.late;
+    var lateFactor = late ? EITC.lateRate : 1;
+
+    var propertyOverLimit = property >= EITC.property.limit;
+    var propertyFactor = propertyOverLimit ? 0 : (property >= EITC.property.cut ? EITC.property.cutRate : 1);
+
+    /* 근로장려금 */
+    var eitcIncomeOk = totalIncome < h.incomeLimit;
+    var eitcEligible = income > 0 && eitcIncomeOk && !propertyOverLimit;
+    var ebase = eitcBaseCalc(h, income);
+    var eitcRaw = ebase.amount;
+    var eitcAfterProperty = eitcFloor10(eitcRaw * propertyFactor);
+    var eitcAfterLate = eitcFloor10(eitcAfterProperty * lateFactor);
+    var eitcFinal = eitcEligible ? eitcDecide(eitcAfterLate, ebase.segment) : 0;
+
+    /* 자녀장려금 */
+    var perChild = eitcChildPerChild(h.key, income);
+    var ctcIncomeOk = h.key !== 'single' && totalIncome < EITC.child.incomeLimit;
+    var ctcEligible = income > 0 && children > 0 && ctcIncomeOk && !propertyOverLimit && perChild > 0;
+    var ctcRaw = ctcEligible ? perChild * children : 0;
+    var ctcAfterProperty = eitcFloor10(ctcRaw * propertyFactor);
+    var ctcAfterLate = eitcFloor10(ctcAfterProperty * lateFactor);
+    var ctcFinal = ctcEligible ? ctcAfterLate : 0;
+
+    var total = eitcFinal + ctcFinal;
+
+    var segmentLabels = { ramp: '점증구간', flat: '평탄구간(최대)', taper: '점감구간', none: '해당 없음' };
+
+    var warnings = [];
+    if (income <= 0) {
+      warnings.push('총급여액 등(근로소득 총급여 + 사업소득×업종별 조정률 + 종교인소득)을 입력하면 예상 장려금을 계산합니다.');
+    }
+    if (propertyOverLimit) {
+      warnings.push('가구원 재산 합계액이 2억 4천만 원 이상이라 근로·자녀장려금 신청 자격이 없습니다(부채는 차감하지 않음).');
+    }
+    if (income > 0 && !eitcIncomeOk) {
+      warnings.push('총소득이 근로장려금 기준금액(' + comma(h.incomeLimit) + '원) 이상이라 근로장려금은 대상이 아닙니다.' +
+        (ctcFinal > 0 ? ' 자녀장려금(기준 7,000만 원)은 별도로 계산했습니다.' : ''));
+    }
+    if (h.key === 'dualEarner' && income > 0 && income < 6000000) {
+      warnings.push('맞벌이가구는 신청인과 배우자 각각의 총급여액 등이 300만 원 이상(부부 합산 600만 원 이상)이어야 합니다. 한쪽이 300만 원 미만이면 홑벌이가구로 선택하세요.');
+    }
+    if (h.key === 'single' && children > 0) {
+      warnings.push('단독가구는 부양자녀가 있으면 단독가구가 될 수 없습니다(홑벌이·맞벌이로 선택). 자녀장려금은 단독가구에 해당하지 않습니다.');
+    }
+    if (propertyFactor === 0.5) {
+      warnings.push('재산 합계액이 1억 7천만 원 이상 2억 4천만 원 미만이라 산정액의 50%만 지급합니다.');
+    }
+
+    /* 연간 산정액 곡선 (차트용) */
+    var curve = [];
+    var step = 1000000;
+    var points = Math.round(h.incomeLimit / step);
+    for (var i = 0; i <= points; i++) {
+      var w = i * step;
+      var b = eitcBaseCalc(h, w);
+      var after = eitcFloor10(eitcFloor10(b.amount * propertyFactor) * lateFactor);
+      var val = (w >= h.incomeLimit || propertyOverLimit) ? 0 : eitcDecide(after, b.segment);
+      curve.push({ income: w, amount: val, segment: b.segment });
+    }
+
+    /* 소득 구간별 비교표 (8개 대표 소득) */
+    function sampleAt(w) {
+      var b2 = eitcBaseCalc(h, w);
+      var eAmt = propertyOverLimit ? 0 : eitcDecide(eitcFloor10(eitcFloor10(b2.amount * propertyFactor) * lateFactor), b2.segment);
+      var per = eitcChildPerChild(h.key, w);
+      var cAmt = 0;
+      if (!propertyOverLimit && h.key !== 'single' && children > 0 && per > 0) {
+        cAmt = eitcFloor10(eitcFloor10(per * children * propertyFactor) * lateFactor);
+      }
+      return { income: w, segment: b2.segment, eitc: eAmt, ctc: cAmt, total: eAmt + cAmt };
+    }
+    var taperLen = h.incomeLimit - h.flatEnd;
+    var sampleIncomes = [
+      h.rampEnd / 2,
+      h.rampEnd,
+      (h.rampEnd + h.flatEnd) / 2,
+      h.flatEnd,
+      h.flatEnd + taperLen * 0.25,
+      h.flatEnd + taperLen * 0.5,
+      h.flatEnd + taperLen * 0.75,
+      h.incomeLimit - 100000
+    ];
+    var samples = [];
+    for (var s = 0; s < sampleIncomes.length; s++) {
+      samples.push(sampleAt(Math.round(sampleIncomes[s] / 10000) * 10000));
+    }
+
+    return {
+      valid: income > 0,
+      warnings: warnings,
+      year: EITC.year,
+      incomeYear: EITC.incomeYear,
+      household: h.key,
+      householdLabel: h.label,
+      incomeLimit: h.incomeLimit,
+      maxEitc: h.max,
+      rampEnd: h.rampEnd,
+      flatEnd: h.flatEnd,
+      income: income,
+      otherIncome: otherIncome,
+      totalIncome: totalIncome,
+      children: children,
+      property: property,
+      late: late,
+      lateFactor: lateFactor,
+      propertyFactor: propertyFactor,
+      propertyReduced: propertyFactor === 0.5,
+      propertyOverLimit: propertyOverLimit,
+      segment: ebase.segment,
+      segmentLabel: segmentLabels[ebase.segment],
+      eitc: {
+        eligible: eitcEligible,
+        incomeOk: eitcIncomeOk,
+        raw: eitcRaw,
+        afterProperty: eitcAfterProperty,
+        afterLate: eitcAfterLate,
+        final: eitcFinal
+      },
+      ctc: {
+        eligible: ctcEligible,
+        incomeOk: ctcIncomeOk,
+        perChild: perChild,
+        children: children,
+        raw: ctcRaw,
+        afterProperty: ctcAfterProperty,
+        afterLate: ctcAfterLate,
+        final: ctcFinal,
+        incomeLimit: EITC.child.incomeLimit,
+        flatEnd: h.key === 'single' ? 0 : EITC.child.flatEnd[h.key],
+        taperDenom: h.key === 'single' ? 0 : EITC.child.taperDenom[h.key],
+        maxPerChild: EITC.child.maxPerChild,
+        minPerChild: EITC.child.minPerChild
+      },
+      total: total,
+      curve: curve,
+      samples: samples,
+      propertyLimit: EITC.property.limit,
+      propertyCut: EITC.property.cut,
+      lateRate: EITC.lateRate,
+      preview2027: EITC.preview2027[h.key] || null
+    };
+  }
+
   /* ---------- 내보내기 ---------- */
   var Calc = { 
-    version: '1.4.0',
+    version: '1.5.0',
     // 배당
     ACCOUNTS: ACCOUNTS,
     simulateDividend: simulateDividend,
@@ -5480,6 +5930,20 @@
     regionalPremium: regionalPremium,
     voluntaryContinue: voluntaryContinue,
     insuranceCompare: insuranceCompare,
+    // 부가가치세 (vat.html)
+    VAT: VAT,
+    VAT_INDUSTRIES: VAT.industries,
+    vatIndustryOf: vatIndustryOf,
+    vatSplit: vatSplit,
+    vatCalc: vatCalc,
+    // 근로장려금·자녀장려금 (eitc.html)
+    EITC: EITC,
+    eitcHouseholdOf: eitcHouseholdOf,
+    eitcSegmentOf: eitcSegmentOf,
+    eitcBaseCalc: eitcBaseCalc,
+    eitcChildPerChild: eitcChildPerChild,
+    eitcDecide: eitcDecide,
+    eitcCalc: eitcCalc,
     // 유틸
     floorTo: floorTo
   };
