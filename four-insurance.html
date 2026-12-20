@@ -21,12 +21,12 @@
 <meta property="og:image:alt" content="머니랩 계산기 — 돈 문제를 숫자로 결정하는 금융 계산기 38종">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="4대보험료 비교 계산기 2026·2027 — 직장인 vs 지역가입자 vs 개인사업자 | 머니랩">
-<meta name="twitter:description" content="2026·2027년 4대보험 요율로 직장인 근로자·사업주 부담, 지역가입자, 개인사업자(직원 유무) 보험료를 월·연으로 비교합니다.">
+<meta name="twitter:description" content="2026·2027년 4대보험 요율(국민연금 9.5%→10%, 건강보험 7.19%, 장기요양 13.14%→13.90%, 고용보험 1.8%, 산재 업종별)로 직장인·지역가입자·개인사업자의 보험료를 한 화면에서 비교합니다.">
 <meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<link rel="stylesheet" href="assets/style.css?v=28">
+<link rel="stylesheet" href="assets/style.css?v=29">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -482,7 +482,7 @@
           <div class="card reco" id="reco-list">
             <div class="reco__head">
               <h2 id="reco-h">다음에 많이 보는 계산기</h2>
-              <p>4대보험료를 확인했다면 세후 월급과 건강보험 자격을 이어서 확인해 보세요.</p>
+              <p>4대보험료를 확인했다면 세후 월급과 건강보험 자격, 중소기업 취업자 소득세 감면까지 이어서 확인해 보세요.</p>
             </div>
             <div class="reco-grid">
               <a class="reco__card" href="salary.html" data-map="mode=~monthly,amount=amount,nontax=nontax">
@@ -501,6 +501,12 @@
                 <span class="reco__icon" aria-hidden="true">연</span>
                 <span class="reco__title">국민연금 조기·연기 수령 계산기</span>
                 <span class="reco__desc">보험료율 인상이 내 예상 연금액에 어떻게 반영되는지 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="sme-tax-reduction.html" data-map="salary=annual">
+                <span class="reco__icon" aria-hidden="true">↓</span>
+                <span class="reco__title">중소기업 취업자 소득세 감면 계산기</span>
+                <span class="reco__desc">월 보수액을 연간 총급여로 환산해 청년 90%·5년 감면 예상액과 경정청구 환급액을 계산합니다.</span>
                 <span class="reco__more">이어서 계산 →</span>
               </a>
             </div>
@@ -717,7 +723,7 @@
 <script src="assets/ui.js"></script>
 <script src="assets/card.js?v=4"></script>
 <script src="assets/share.js?v=2"></script>
-<script src="assets/four-insurance.js?v=1"></script>
+<script src="assets/four-insurance.js?v=2"></script>
 <script>
 (function () {
   var box = document.querySelector('.coupang-banner');

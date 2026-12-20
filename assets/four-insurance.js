@@ -108,6 +108,7 @@
     if (last && last.valid) {
       out.amount = lastInput.amount;
       out.basis = lastInput.basis;
+      if (lastInput.basis === 'monthly') out.annual = lastInput.amount * 12;
     }
     return out;
   }

@@ -121,10 +121,20 @@
   function recoValues() {
     var r = lastResult;
     if (!r) return {};
-    var out = { salary: r.gross };
+    var out = {
+      salary: r.gross,
+      children: val('ye-children'),
+      credit: val('ye-credit'),
+      debit: val('ye-debit'),
+      market: val('ye-market'),
+      transit: val('ye-transit'),
+      culture: val('ye-culture')
+    };
     if (r.creditDetail.pensionEligible > 0 || val('ye-savings') > 0) {
       out.savings = val('ye-savings');
     }
+    var irp = val('ye-irp');
+    if (irp > 0) out.irp = irp;
     return out;
   }
 

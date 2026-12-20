@@ -79,7 +79,9 @@
     return {
       amount: res.netMonthly,
       wage: res.monthlyGross * 3,
-      salary: bracket
+      salary: bracket,
+      gross: res.annualGross,
+      deps: selVal('sal-dependents', '1')
     };
   }
 

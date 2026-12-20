@@ -179,6 +179,7 @@
       out.years = lastInput.years;
       out.loan = last.selected.loan;
       out.method = lastInput.method;
+      out.price = lastInput.price;
     }
     return out;
   }

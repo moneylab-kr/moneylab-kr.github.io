@@ -2143,7 +2143,9 @@ details.data-table summary::marker { color: var(--faint); }
   caption { padding: 10px 11px; font-size: .78rem; }
   .section { margin-top: 24px; }
   .quickbar { gap: 5px; }
-  .quickbar__item { min-height: 32px; padding: .24rem .64rem; font-size: .8rem; }
+  .quickbar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+  .quickbar::-webkit-scrollbar { display: none; }
+  .quickbar__item { min-height: 32px; padding: .24rem .64rem; font-size: .8rem; flex: 0 0 auto; }
   .tool { padding: 16px 16px 14px; }
   .tool-grid { gap: 12px; }
   .prose { font-size: .96rem; }
