@@ -7310,9 +7310,488 @@
     };
   }
 
+
+  /* =========================================================
+     25) ISA 중개형 · 청년도약계좌 · 청년미래적금 · 청년내일저축계좌 만기 비교 (isa-youth.html)
+     ---------------------------------------------------------
+     - 매월 초에 같은 금액을 납입하고, 만기 이자는 단리로 계산합니다.
+         적금 이자 = 월 납입액 × (연 이율 ÷ 12) × n(n+1) ÷ 2
+       (정부기여금 이자도 같은 방식으로 계산합니다.)
+     - ISA 중개형: 비과세 한도(일반형 200만 / 서민·농어민형 400만)까지 비과세,
+       초과 수익은 9.9% 분리과세(지방소득세 포함). 의무가입 3년, 연 2,000만·총 1억 원 한도.
+       2027년 1월 신규 가입·연장분부터 만기 최장 5년 제한이 시행될 예정입니다.
+     - 청년도약계좌: 5년 만기, 월 최대 70만 원. 소득구간별 정부기여금(2025년 1월 납입분부터):
+         총급여 2,400만 원 이하 : 월 40만 원까지 6.0% + 40~70만 원 3.0% → 월 최대 33,000원
+         2,400~3,600만 원       : 월 50만 원까지 4.6% + 50~70만 원 3.0% → 월 최대 29,000원
+         3,600~4,800만 원       : 월 60만 원까지 3.7% + 60~70만 원 3.0% → 월 최대 25,200원
+         4,800~6,000만 원       : 월 70만 원까지 3.0%                  → 월 최대 21,000원
+         6,000~7,500만 원       : 기여금 없음(이자 소득 비과세만)
+       3년 이상 유지 후 중도해지하면 이자 비과세는 유지되고 기여금은 60%를 받습니다.
+       신규 가입은 2025년 12월 31일 종료되어 기존 가입자 만기 계산용입니다.
+     - 청년미래적금: 3년 만기, 월 최대 50만 원. 일반형 6% / 우대형 12% / 기여금 미대상 0%.
+       납입금과 기여금의 이자 소득은 비과세입니다.
+     - 청년내일저축계좌: 3년 만기, 본인 월 10~50만 원. 월 10만 원 이상 납입하면 근로소득장려금
+       월 30만 원이 정액으로 적립됩니다(이자는 본인 저축액에만 붙고 일반과세 15.4%).
+     - 일반 과세 예적금: 이자 전액에 15.4%(소득세 14% + 지방소득세 1.4%).
+     - 실질 연환산 수익률 = (최종 수령액 − 본인 납입 원금) ÷ 평균 잔액 ÷ (기간 연수) × 100,
+       평균 잔액 = 월 납입액 × (개월 + 1) ÷ 2.
+     ========================================================= */
+  var ISA_YOUTH = {
+    maxRatePct: 20,
+    maxMonthly: 10000000,
+    generalTaxPct: 15.4,
+    isaTaxPct: 9.9,
+    isaAnnualLimit: 20000000,
+    isaTotalLimit: 100000000,
+    leapMonthlyLimit: 700000,
+    leapEarlyGovPct: 60,
+    leapEarlyMonths: 36,
+    leapFullMonths: 60,
+    futureMonthlyLimit: 500000,
+    futureMonths: 36,
+    tomorrowMinMonthly: 100000,
+    tomorrowMaxMonthly: 500000,
+    tomorrowGovMonthly: 300000,
+    tomorrowMonths: 36,
+    products: [
+      { key: 'isa-general', label: 'ISA 중개형 · 일반형', shortLabel: 'ISA 일반형', type: 'isa', isaType: 'general', nonTaxable: 2000000 },
+      { key: 'isa-seomin', label: 'ISA 중개형 · 서민·농어민형', shortLabel: 'ISA 서민·농어민형', type: 'isa', isaType: 'seomin', nonTaxable: 4000000 },
+      { key: 'leap', label: '청년도약계좌 (5년)', shortLabel: '청년도약계좌', type: 'leap' },
+      { key: 'future-general', label: '청년미래적금 · 일반형 (기여금 6%)', shortLabel: '청년미래적금 일반형', type: 'future', futureType: 'general', contribPct: 6 },
+      { key: 'future-preferred', label: '청년미래적금 · 우대형 (기여금 12%)', shortLabel: '청년미래적금 우대형', type: 'future', futureType: 'preferred', contribPct: 12 },
+      { key: 'tomorrow', label: '청년내일저축계좌 (월 30만 원 지원)', shortLabel: '청년내일저축계좌', type: 'tomorrow' },
+      { key: 'general', label: '일반 과세 예적금 (15.4%)', shortLabel: '일반 과세 예적금', type: 'general' }
+    ],
+    leapTiers: [
+      { key: 'b1', label: '총급여 2,400만 원 이하 (월 40만 원까지 6.0% + 초과분 3.0%)', baseLimit: 400000, basePct: 6.0, extraPct: 3.0 },
+      { key: 'b2', label: '총급여 2,400~3,600만 원 (월 50만 원까지 4.6% + 초과분 3.0%)', baseLimit: 500000, basePct: 4.6, extraPct: 3.0 },
+      { key: 'b3', label: '총급여 3,600~4,800만 원 (월 60만 원까지 3.7% + 초과분 3.0%)', baseLimit: 600000, basePct: 3.7, extraPct: 3.0 },
+      { key: 'b4', label: '총급여 4,800~6,000만 원 (월 70만 원까지 3.0%)', baseLimit: 700000, basePct: 3.0, extraPct: 3.0 },
+      { key: 'b5', label: '총급여 6,000~7,500만 원 (기여금 없음 · 이자 비과세만)', baseLimit: 0, basePct: 0, extraPct: 0 }
+    ]
+  };
+
+  function isaYouthProductOf(key) {
+    for (var i = 0; i < ISA_YOUTH.products.length; i++) {
+      if (ISA_YOUTH.products[i].key === key) return ISA_YOUTH.products[i];
+    }
+    return ISA_YOUTH.products[0];
+  }
+
+  function isaYouthLeapTierOf(key) {
+    for (var i = 0; i < ISA_YOUTH.leapTiers.length; i++) {
+      if (ISA_YOUTH.leapTiers[i].key === key) return ISA_YOUTH.leapTiers[i];
+    }
+    return ISA_YOUTH.leapTiers[1];
+  }
+
+  /** 적립식 단리 이자: 매월 초 납입, n개월째 납입금은 1개월치 이자 */
+  function isaYouthSimpleInterest(monthly, months, ratePct) {
+    if (!(monthly > 0) || !(months > 0) || !(ratePct > 0)) return 0;
+    return monthly * (ratePct / 100 / 12) * months * (months + 1) / 2;
+  }
+
+  /** 청년도약계좌 월 정부기여금 (2025년 1월 납입분부터 월 70만 원까지 매칭) */
+  function isaYouthLeapMonthly(tier, monthly) {
+    var capped = Math.min(nonNeg(monthly), ISA_YOUTH.leapMonthlyLimit);
+    if (capped <= 0 || !tier) return 0;
+    var base = Math.min(capped, tier.baseLimit);
+    var extra = Math.max(0, capped - tier.baseLimit);
+    return base * tier.basePct / 100 + extra * tier.extraPct / 100;
+  }
+
+  function isaYouthCalc(input) {
+    input = input || {};
+    var years = Math.round(toNum(input.years, 3)) === 5 ? 5 : 3;
+    var months = years * 12;
+    var monthlyIn = nonNeg(input.monthly);
+    if (monthlyIn > ISA_YOUTH.maxMonthly) monthlyIn = ISA_YOUTH.maxMonthly;
+    monthlyIn = won(monthlyIn);
+    var ratePct = Math.max(0, Math.min(toNum(input.ratePct, 0), ISA_YOUTH.maxRatePct));
+    var generalRatePct = (input.generalRatePct === '' || input.generalRatePct == null)
+      ? ratePct
+      : Math.max(0, Math.min(toNum(input.generalRatePct, ratePct), ISA_YOUTH.maxRatePct));
+    var product = isaYouthProductOf(input.product);
+    var tier = isaYouthLeapTierOf(input.leapIncome);
+    var valid = monthlyIn > 0;
+
+    function avgOf(monthly, n) { return monthly * (n + 1) / 2; }
+    function annualOf(net, principal, avg, n) {
+      if (!(avg > 0) || !(n > 0)) return 0;
+      return (net - principal) / avg / (n / 12) * 100;
+    }
+
+    function buildRow(p, index) {
+      var n = months;
+      var y = years;
+      var monthly = monthlyIn;
+      var principal = 0;
+      var interest = 0;
+      var tax = 0;
+      var gov = 0;
+      var taxNote = '비과세';
+      var termNote = years + '년';
+      var contribMonthly = 0;
+      var capped = false;
+
+      if (p.type === 'isa') {
+        principal = monthly * n;
+        interest = isaYouthSimpleInterest(monthly, n, ratePct);
+        var taxable = Math.max(0, interest - p.nonTaxable);
+        tax = won(taxable * ISA_YOUTH.isaTaxPct / 100);
+        taxNote = interest <= p.nonTaxable ? '비과세 (한도 이내)' : '분리과세 9.9%';
+      } else if (p.type === 'leap') {
+        n = years === 3 ? ISA_YOUTH.leapEarlyMonths : ISA_YOUTH.leapFullMonths;
+        y = n / 12;
+        capped = monthlyIn > ISA_YOUTH.leapMonthlyLimit;
+        monthly = Math.min(monthlyIn, ISA_YOUTH.leapMonthlyLimit);
+        principal = monthly * n;
+        interest = isaYouthSimpleInterest(monthly, n, ratePct);
+        contribMonthly = isaYouthLeapMonthly(tier, monthly);
+        var govGross = contribMonthly * n + isaYouthSimpleInterest(contribMonthly, n, ratePct);
+        if (years === 3) {
+          gov = won(govGross * ISA_YOUTH.leapEarlyGovPct / 100);
+          termNote = '3년 시점 (기여금 60%)';
+        } else {
+          gov = won(govGross);
+          termNote = '5년 만기';
+        }
+        tax = 0;
+        taxNote = '비과세';
+      } else if (p.type === 'future') {
+        n = ISA_YOUTH.futureMonths;
+        y = 3;
+        capped = monthlyIn > ISA_YOUTH.futureMonthlyLimit;
+        monthly = Math.min(monthlyIn, ISA_YOUTH.futureMonthlyLimit);
+        principal = monthly * n;
+        interest = isaYouthSimpleInterest(monthly, n, ratePct);
+        contribMonthly = monthly * p.contribPct / 100;
+        gov = won(contribMonthly * n + isaYouthSimpleInterest(contribMonthly, n, ratePct));
+        tax = 0;
+        taxNote = '비과세';
+        termNote = '3년 만기';
+      } else if (p.type === 'tomorrow') {
+        n = ISA_YOUTH.tomorrowMonths;
+        y = 3;
+        capped = monthlyIn > ISA_YOUTH.tomorrowMaxMonthly;
+        monthly = Math.min(monthlyIn, ISA_YOUTH.tomorrowMaxMonthly);
+        principal = monthly * n;
+        interest = isaYouthSimpleInterest(monthly, n, ratePct);
+        tax = won(interest * ISA_YOUTH.generalTaxPct / 100);
+        taxNote = '일반과세 15.4%';
+        gov = monthly >= ISA_YOUTH.tomorrowMinMonthly ? ISA_YOUTH.tomorrowGovMonthly * n : 0;
+        termNote = '3년 만기';
+      } else {
+        n = months;
+        y = years;
+        principal = monthly * n;
+        interest = isaYouthSimpleInterest(monthly, n, generalRatePct);
+        tax = won(interest * ISA_YOUTH.generalTaxPct / 100);
+        taxNote = '일반과세 15.4%';
+      }
+
+      interest = won(interest);
+      var avg = avgOf(monthly, n);
+      var net = won(principal + interest - tax + gov);
+      return {
+        key: p.key,
+        label: p.label,
+        shortLabel: p.shortLabel,
+        type: p.type,
+        isaType: p.isaType || null,
+        futureType: p.futureType || null,
+        index: index,
+        ratePct: p.type === 'future' ? p.contribPct : (p.type === 'general' ? generalRatePct : ratePct),
+        months: n,
+        years: y,
+        termNote: termNote,
+        monthly: monthly,
+        capped: capped,
+        contribMonthly: contribMonthly,
+        principal: won(principal),
+        interest: interest,
+        tax: tax,
+        taxNote: taxNote,
+        gov: won(gov),
+        net: net,
+        avgPrincipal: won(avg),
+        annualizedPct: annualOf(net, principal, avg, n)
+      };
+    }
+
+    var rows = [];
+    for (var i = 0; i < ISA_YOUTH.products.length; i++) {
+      rows.push(buildRow(ISA_YOUTH.products[i], i));
+    }
+    var byKey = {};
+    for (var j = 0; j < rows.length; j++) byKey[rows[j].key] = rows[j];
+
+    var productRows = [];
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].key !== 'general') productRows.push(rows[k]);
+    }
+    var ranked = productRows.slice().sort(function (a, b) {
+      if (b.net !== a.net) return b.net - a.net;
+      return a.index - b.index;
+    });
+    var selected = byKey[product.key] || rows[0];
+    var best = ranked[0];
+    var rank = 1;
+    for (var r = 0; r < ranked.length; r++) {
+      if (ranked[r].key === selected.key) { rank = r + 1; break; }
+    }
+
+    /* 선택한 상품과 같은 기간·같은 월 납입액을 일반 과세 예적금에 넣었을 때와 비교 */
+    var compInterest = won(isaYouthSimpleInterest(selected.monthly, selected.months, generalRatePct));
+    var compTax = won(compInterest * ISA_YOUTH.generalTaxPct / 100);
+    var compNet = won(selected.principal + compInterest - compTax);
+    var diffVsGeneral = selected.net - compNet;
+    var generalRow = byKey.general;
+
+    var warnings = [];
+    if (!valid) warnings.push('월 납입액을 입력하면 상품별 만기 수령액과 실질 연환산 수익률을 비교합니다.');
+    if (valid && ratePct === 0 && generalRatePct === 0) warnings.push('연 수익률이 0%이면 이자·수익은 0원으로 계산됩니다.');
+    if (valid && ratePct > 12) warnings.push('연 ' + ratePct + '%는 예·적금·절세계좌에서 흔치 않은 수익률입니다. 입력값을 확인하세요.');
+    if (valid && monthlyIn * 12 > ISA_YOUTH.isaAnnualLimit) {
+      warnings.push('ISA 연 납입한도는 2,000만 원입니다. 월 ' + comma(Math.ceil(ISA_YOUTH.isaAnnualLimit / 12)) + '원을 넘는 납입분은 세제혜택 한도 밖입니다.');
+    }
+    if (valid && monthlyIn * months > ISA_YOUTH.isaTotalLimit) {
+      warnings.push('ISA 총 납입한도는 1억 원입니다. 선택한 기간 납입액이 1억 원을 넘으면 초과분은 세제혜택 대상이 아닙니다.');
+    }
+    if (valid && monthlyIn > ISA_YOUTH.leapMonthlyLimit) {
+      warnings.push('청년도약계좌는 월 70만 원까지만 납입·기여금 매칭됩니다(70만 원 기준으로 계산).');
+    }
+    if (valid && monthlyIn > ISA_YOUTH.futureMonthlyLimit) {
+      warnings.push('청년미래적금은 월 50만 원까지만 납입·기여금 매칭됩니다(50만 원 기준으로 계산).');
+    }
+    if (valid && monthlyIn > ISA_YOUTH.tomorrowMaxMonthly) {
+      warnings.push('청년내일저축계좌 본인 저축은 월 50만 원까지입니다(50만 원 기준으로 계산).');
+    }
+    if (valid && monthlyIn < ISA_YOUTH.tomorrowMinMonthly) {
+      warnings.push('청년내일저축계좌는 월 10만 원 이상 납입해야 근로소득장려금(월 30만 원)이 적립됩니다.');
+    }
+    if (valid && years === 3) {
+      warnings.push('청년도약계좌는 5년 만기 상품이라 3년 선택 시 3년 이상 유지 후 중도해지 기준(기여금 60%·이자 비과세)으로 계산했습니다.');
+    }
+    if (valid && years === 5) {
+      warnings.push('청년미래적금·청년내일저축계좌는 3년 만기 상품이라 5년 선택 시에도 3년 만기 기준으로 표시합니다(실질 연환산 수익률로 비교).');
+    }
+    if (valid && tier.key === 'b5' && (selected.type === 'leap' || product.key === 'leap')) {
+      warnings.push('총급여 6,000만 원 초과~7,500만 원 이하는 청년도약계좌 정부기여금이 없고 이자 소득 비과세만 적용됩니다.');
+    }
+    if (valid && product.key === 'future-preferred') {
+      warnings.push('청년미래적금 우대형(12%)은 중소기업 재직자·신규 취업자·소상공인 등 요건과 소득·가구소득 기준을 충족해야 합니다.');
+    }
+    if (valid && product.key === 'isa-seomin') {
+      warnings.push('ISA 서민·농어민형은 직전 연도 총급여 5,000만 원(종합소득 3,800만 원) 이하 등 요건을 충족해야 비과세 한도 400만 원이 적용됩니다.');
+    }
+    if (valid && product.key === 'tomorrow') {
+      warnings.push('청년내일저축계좌는 기준 중위소득 50% 이하 가구의 만 15~39세 청년이 대상이며, 만기 지급은 근로활동 유지·교육 이수·자금사용계획서 제출 등의 요건을 충족해야 합니다.');
+    }
+
+    return {
+      valid: valid,
+      years: years,
+      months: months,
+      monthly: monthlyIn,
+      ratePct: ratePct,
+      generalRatePct: generalRatePct,
+      product: product.key,
+      productLabel: product.label,
+      leapTier: tier.key,
+      leapTierLabel: tier.label,
+      leapMonthlyContribution: won(isaYouthLeapMonthly(tier, Math.min(monthlyIn, ISA_YOUTH.leapMonthlyLimit))),
+      rows: rows,
+      byKey: byKey,
+      selected: selected,
+      best: best,
+      bestKey: best.key,
+      rank: rank,
+      ranked: ranked,
+      generalRow: generalRow,
+      comparisonNet: compNet,
+      diffVsGeneral: diffVsGeneral,
+      warnings: warnings
+    };
+  }
+
+  /* =========================================================
+     26) 대환대출 갈아타기 손익분기 계산기 (refinance.html)
+     ---------------------------------------------------------
+     - 기존 대출과 새 대출 모두 같은 잔액·같은 남은 기간·같은 상환방식으로
+       회차별 스케줄(loanPlan)을 다시 만들어 남은 이자를 비교합니다.
+     - 이자 절감액 = 기존 총 잔여이자 − 새 대출 총이자
+     - 초기 갈아타기 비용 = 중도상환수수료 + 인지세(차주 50%) + 설정·말소 등 부대비용
+     - 중도상환수수료(기본): 잔액 × 수수료율 × (부과기간 − 경과일수) ÷ 부과기간
+         · 부과기간 = 대출기간과 3년(1,095일) 중 짧은 쪽 (금소법상 3년 제한)
+         · 경과일수 = 경과 개월 × 365 ÷ 12 (윤년·실제 날짜는 따지지 않음)
+         · '잔여기간 비례'를 끄면 잔액 × 수수료율 전액, '면제'를 켜면 0원
+     - 인지세(인지세법 §3·§6): 5천만 원 이하 0원, ~1억 7만, ~10억 15만, 10억 초과 35만 원,
+       은행 가계대출 표준약정서에 따라 차주와 은행이 각 50% 부담
+     - 손익분기 회수 개월 = 회차별 (기존 이자 − 새 이자)를 누적해 초기 비용을 처음 넘는 달
+     - 판정: 순이익(총 이자 절감 − 초기 비용) > 0이면 갈아타기 유리, 그 외 불리
+     ========================================================= */
+  var REFINANCE = {
+    maxMonths: 600,
+    maxRatePct: 30,
+    maxPrepayRatePct: 10,
+    feeCapMonths: 36,
+    feeCapDays: 1095,
+    stampBorrowerSharePct: 50,
+    stampBrackets: [
+      { max: 50000000, total: 0, label: '5천만 원 이하 비과세' },
+      { max: 100000000, total: 70000, label: '5천만 원 초과~1억 원 이하 7만 원' },
+      { max: 1000000000, total: 150000, label: '1억 원 초과~10억 원 이하 15만 원' },
+      { max: Infinity, total: 350000, label: '10억 원 초과 35만 원' }
+    ]
+  };
+
+  function refinanceStampTaxOf(amount) {
+    var a = nonNeg(amount);
+    var bracket = REFINANCE.stampBrackets[REFINANCE.stampBrackets.length - 1];
+    for (var i = 0; i < REFINANCE.stampBrackets.length; i++) {
+      if (a <= REFINANCE.stampBrackets[i].max) { bracket = REFINANCE.stampBrackets[i]; break; }
+    }
+    var share = won(bracket.total * REFINANCE.stampBorrowerSharePct / 100);
+    return { amount: a, total: bracket.total, share: share, borrowerSharePct: REFINANCE.stampBorrowerSharePct, label: bracket.label };
+  }
+
+  function refinanceCalc(input) {
+    input = input || {};
+    var balanceRaw = nonNeg(input.balance);
+    if (balanceRaw > 1000000000000) balanceRaw = 1000000000000;
+    var balance = won(balanceRaw);
+    var oldRatePct = Math.max(0, Math.min(toNum(input.oldRatePct, 0), REFINANCE.maxRatePct));
+    var newRatePct = Math.max(0, Math.min(toNum(input.newRatePct, 0), REFINANCE.maxRatePct));
+    var months = Math.round(nonNeg(input.months));
+    if (months > REFINANCE.maxMonths) months = REFINANCE.maxMonths;
+    var method = loanMethodOf(input.method);
+    var prepayRatePct = Math.max(0, Math.min(toNum(input.prepayRatePct, 0), REFINANCE.maxPrepayRatePct));
+    var prepayWaived = !!input.prepayWaived;
+    var prepayProrate = input.prepayProrate !== false && input.prepayProrate !== '0' && input.prepayProrate !== 0;
+    var elapsedMonths = Math.round(nonNeg(input.elapsedMonths));
+    if (elapsedMonths > REFINANCE.maxMonths) elapsedMonths = REFINANCE.maxMonths;
+    var extraCost = won(nonNeg(input.extraCost));
+
+    var valid = balance > 0 && months >= 1;
+
+    var oldPlan = loanPlan({ principal: balance, ratePct: oldRatePct, months: months || 1, method: method.key });
+    var newPlan = loanPlan({ principal: balance, ratePct: newRatePct, months: months || 1, method: method.key });
+
+    var totalInterestSaved = oldPlan.totalInterest - newPlan.totalInterest;
+    var totalPaymentSaved = oldPlan.totalPayment - newPlan.totalPayment;
+    var monthlyDiffFirst = oldPlan.firstPayment - newPlan.firstPayment;
+    var monthlyDiffAvg = oldPlan.avgPayment - newPlan.avgPayment;
+    var monthlyDiffLast = oldPlan.lastPayment - newPlan.lastPayment;
+
+    /* 중도상환수수료 */
+    var feeInfo = { amount: 0, waived: prepayWaived, prorated: prepayProrate, ratePct: prepayRatePct, elapsedDays: 0, feePeriodDays: 0, remainingDays: 0, ratioPct: 0 };
+    if (balance > 0 && prepayRatePct > 0) {
+      feeInfo.elapsedDays = Math.round(elapsedMonths * 365 / 12);
+      var termMonths = elapsedMonths + Math.max(months, 0);
+      feeInfo.feePeriodDays = Math.min(REFINANCE.feeCapDays, Math.round(termMonths * 365 / 12));
+      if (prepayWaived) {
+        feeInfo.amount = 0;
+      } else if (feeInfo.feePeriodDays <= 0) {
+        feeInfo.amount = 0;
+      } else if (!prepayProrate) {
+        feeInfo.amount = won(balance * prepayRatePct / 100);
+        feeInfo.remainingDays = feeInfo.feePeriodDays;
+        feeInfo.ratioPct = 100;
+      } else {
+        feeInfo.remainingDays = Math.max(0, feeInfo.feePeriodDays - feeInfo.elapsedDays);
+        feeInfo.ratioPct = feeInfo.remainingDays / feeInfo.feePeriodDays * 100;
+        feeInfo.amount = feeInfo.remainingDays > 0
+          ? won(balance * prepayRatePct / 100 * feeInfo.remainingDays / feeInfo.feePeriodDays)
+          : 0;
+      }
+    }
+
+    var stamp = refinanceStampTaxOf(balance);
+    var upfrontCost = feeInfo.amount + stamp.share + extraCost;
+    var netSavings = totalInterestSaved - upfrontCost;
+
+    /* 손익분기 회수 개월: 매달 줄어드는 이자를 누적해 초기 비용을 처음 넘는 회차 */
+    var breakEvenMonths = null;
+    var cumulative = 0;
+    var cumulativeRows = [];
+    if (valid) {
+      for (var m = 1; m <= oldPlan.rows.length; m++) {
+        var savedThisMonth = oldPlan.rows[m - 1].interest - newPlan.rows[m - 1].interest;
+        cumulative += savedThisMonth;
+        cumulativeRows.push({ month: m, saved: savedThisMonth, cumulative: cumulative });
+      }
+      if (totalInterestSaved > 0 && netSavings >= 0) {
+        if (upfrontCost <= 0) {
+          breakEvenMonths = 0;
+        } else {
+          for (var c = 0; c < cumulativeRows.length; c++) {
+            if (cumulativeRows[c].cumulative >= upfrontCost) { breakEvenMonths = cumulativeRows[c].month; break; }
+          }
+        }
+      }
+    }
+
+    var verdict = 'none';
+    var verdictLabel = '—';
+    if (valid) {
+      if (totalInterestSaved <= 0) { verdict = 'bad'; verdictLabel = '갈아타기 불리'; }
+      else if (netSavings > 0) { verdict = 'good'; verdictLabel = '갈아타기 유리'; }
+      else if (netSavings === 0) { verdict = 'same'; verdictLabel = '본전 (차이 없음)'; }
+      else { verdict = 'bad'; verdictLabel = '갈아타기 불리'; }
+    }
+
+    var warnings = [];
+    if (balance <= 0) warnings.push('기존 대출 잔액을 입력하면 월 상환액 차이와 손익분기를 계산합니다.');
+    if (valid && months < 1) warnings.push('남은 기간을 1개월 이상 입력하세요.');
+    if (valid && newRatePct >= oldRatePct) warnings.push('새 금리(' + newRatePct + '%)가 기존 금리(' + oldRatePct + '%)보다 낮지 않아 이자 절감이 없습니다.');
+    if (valid && newRatePct < oldRatePct && netSavings <= 0) warnings.push('금리는 낮아지지만 초기 갈아타기 비용(' + comma(upfrontCost) + '원)이 남은 기간 이자 절감액(' + comma(totalInterestSaved) + '원)보다 커서 손익분기 전에 대출이 끝납니다.');
+    if (valid && prepayRatePct > 2) warnings.push('중도상환수수료율이 2%를 넘습니다. 2025년 이후 신규 대출은 실비용 기준으로 주담대 약 0.55~0.75%, 신용대출 약 0.11~0.18% 수준입니다. 약정서의 요율을 확인하세요.');
+    if (valid && !prepayWaived && elapsedMonths >= REFINANCE.feeCapMonths) warnings.push('대출 경과 36개월이 지나 중도상환수수료가 0원으로 계산되었습니다(금소법상 3년 제한, 상품별 예외 있음).');
+    if (valid && elapsedMonths === 0 && prepayProrate && !prepayWaived && prepayRatePct > 0) warnings.push('대출 실행 직후(경과 0개월)라 중도상환수수료가 최대치(잔액 × 수수료율)로 계산되었습니다.');
+    if (valid && extraCost === 0) warnings.push('설정·말소 부대비용을 0원으로 두었습니다. 국민주택채권 할인·근저당 말소·법무사 보수 등 실제 고지액을 넣으면 손익분기가 더 정확해집니다.');
+    if (valid && method.key === 'interestOnly') warnings.push('만기일시상환은 만기까지 원금이 그대로라 매월 이자 차이만큼 절감되고, 만기에 원금을 한 번에 갚습니다.');
+    if (valid && method.key === 'equalPrincipal') warnings.push('원금균등상환은 첫 달 상환액 차이가 가장 크고 매달 줄어듭니다. 월 평균 차이도 함께 표시했습니다.');
+
+    return {
+      valid: valid,
+      balance: balance,
+      oldRatePct: oldRatePct,
+      newRatePct: newRatePct,
+      rateDiffPct: oldRatePct - newRatePct,
+      months: months,
+      years: months / 12,
+      elapsedMonths: elapsedMonths,
+      method: method.key,
+      methodLabel: method.label,
+      oldPlan: oldPlan,
+      newPlan: newPlan,
+      totalInterestSaved: totalInterestSaved,
+      totalPaymentSaved: totalPaymentSaved,
+      monthlyDiffFirst: monthlyDiffFirst,
+      monthlyDiffAvg: monthlyDiffAvg,
+      monthlyDiffLast: monthlyDiffLast,
+      prepayRatePct: prepayRatePct,
+      prepayWaived: prepayWaived,
+      prepayProrate: prepayProrate,
+      feeInfo: feeInfo,
+      prepayFee: feeInfo.amount,
+      stamp: stamp,
+      stampShare: stamp.share,
+      extraCost: extraCost,
+      upfrontCost: upfrontCost,
+      netSavings: netSavings,
+      breakEvenMonths: breakEvenMonths,
+      verdict: verdict,
+      verdictLabel: verdictLabel,
+      cumulativeRows: cumulativeRows,
+      warnings: warnings
+    };
+  }
+
   /* ---------- 내보내기 ---------- */
   var Calc = { 
-    version: '1.6.0',
+    version: '1.7.0',
     // 배당
     ACCOUNTS: ACCOUNTS,
     simulateDividend: simulateDividend,
@@ -7507,6 +7986,15 @@
     // 전세사기 위험도·전세보증보험료 (jeonse-safety.html)
     JEONSE: JEONSE,
     jeonseSafetyCalc: jeonseSafetyCalc,
+    // ISA·청년도약·청년미래·청년내일저축 만기 비교 (isa-youth.html)
+    ISA_YOUTH: ISA_YOUTH,
+    isaYouthSimpleInterest: isaYouthSimpleInterest,
+    isaYouthLeapMonthly: isaYouthLeapMonthly,
+    isaYouthCalc: isaYouthCalc,
+    // 대환대출 갈아타기 손익분기 (refinance.html)
+    REFINANCE: REFINANCE,
+    refinanceStampTaxOf: refinanceStampTaxOf,
+    refinanceCalc: refinanceCalc,
     // 유틸
     floorTo: floorTo
   };

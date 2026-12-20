@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>대환대출 갈아타기 손익분기 계산기 2026 — 중도상환수수료·인지세·회수 개월 | 머니랩</title>
+<meta name="description" content="기존 대출 잔액·금리·남은 기간·상환 방식(원리금균등·원금균등·만기일시)과 중도상환수수료율(잔여기간 비례·면제), 갈아탈 새 금리, 인지세 차주 50%, 설정·말소 부대비용을 넣으면 월 상환액 차이, 총 잔여 이자 절감액, 초기 갈아타기 비용, 손익분기 회수 개월, 갈아타기 유리·불리 판정을 바로 계산합니다.">
+<link rel="canonical" href="https://moneylab-kr.github.io/refinance.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="머니랩 계산기">
+<meta property="og:title" content="대환대출 갈아타기 손익분기 계산기 2026 — 중도상환수수료·인지세·회수 개월 | 머니랩">
+<meta property="og:description" content="기존 대출과 새 금리를 비교해 월 상환액 차이, 총 잔여 이자 절감액, 중도상환수수료·인지세·부대비용, 손익분기 회수 개월, 갈아타기 유리·불리 판정을 계산합니다.">
+<meta property="og:url" content="https://moneylab-kr.github.io/refinance.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="머니랩 계산기 — 돈 문제를 숫자로 결정하는 금융 계산기 26종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="대환대출 갈아타기 손익분기 계산기 2026 — 중도상환수수료·인지세·회수 개월 | 머니랩">
+<meta name="twitter:description" content="기존 대출과 새 금리를 비교해 월 상환액 차이, 이자 절감액, 초기 비용, 손익분기 회수 개월을 계산합니다.">
+<meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="assets/style.css?v=27">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "대환대출 갈아타기 손익분기 계산기",
+      "url": "https://moneylab-kr.github.io/refinance.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "기존 대출 잔액·금리·남은 기간·상환 방식과 중도상환수수료율·새 금리·인지세·부대비용을 넣으면 월 상환액 차이, 총 잔여 이자 절감액, 손익분기 회수 개월, 갈아타기 유리·불리 판정을 계산하는 계산기."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://moneylab-kr.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "대환대출 갈아타기 손익분기 계산기", "item": "https://moneylab-kr.github.io/refinance.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "중도상환수수료는 어떻게 계산하나요?", "acceptedAnswer": { "@type": "Answer", "text": "중도상환수수료 = 중도상환 원금 × 수수료율 × (부과기간 − 경과일수) ÷ 부과기간입니다. 부과기간은 대출기간과 3년(1,095일) 중 짧은 쪽이고, 금융소비자보호법상 대출계약 성립일부터 3년이 지나면 중도상환수수료를 받을 수 없습니다. 2025년 1월 13일 이후 신규 대출은 실비용 기준으로 낮아져 주담대 약 0.55~0.75%, 신용대출 약 0.11~0.18% 수준입니다." } },
+        { "@type": "Question", "name": "대출 갈아타기 인지세는 얼마이고 누가 내나요?", "acceptedAnswer": { "@type": "Answer", "text": "인지세는 대출 약정서 기재금액 기준으로 5천만 원 이하는 비과세, 5천만 원 초과~1억 원 이하 7만 원, 1억 원 초과~10억 원 이하 15만 원, 10억 원 초과 35만 원입니다. 은행 가계대출 표준약정서에 따라 차주와 은행이 각 50%씩 부담하므로 3억 원 대출이면 차주 부담은 7만 5,000원입니다." } },
+        { "@type": "Question", "name": "손익분기 회수 개월은 어떻게 구하나요?", "acceptedAnswer": { "@type": "Answer", "text": "기존 대출과 새 대출의 상환 스케줄을 같은 잔액·남은 기간·상환 방식으로 다시 계산한 뒤, 매달 줄어드는 이자(기존 이자 − 새 이자)를 누적해 초기 갈아타기 비용(중도상환수수료 + 인지세 차주 부담 + 설정·말소 부대비용)을 처음 넘는 달을 찾습니다. 그 달이 손익분기 회수 개월이며, 남은 기간 안에 회수하지 못하면 갈아타기가 불리합니다." } },
+        { "@type": "Question", "name": "금리 차이가 얼마나 나야 갈아타는 게 유리한가요?", "acceptedAnswer": { "@type": "Answer", "text": "금리 차이만으로 정해지지 않습니다. 남은 대출 기간이 길수록, 잔액이 클수록 이자 절감액이 커지고, 중도상환수수료율과 대출 경과 기간, 인지세·말소 비용이 작을수록 회수 개월이 짧아집니다. 이 계산기에 실제 조건을 넣으면 신용대출·주담대 구분 없이 같은 방식으로 유리·불리를 판정할 수 있습니다." } },
+        { "@type": "Question", "name": "국민주택채권 할인·근저당 말소 비용도 내가 부담하나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 공정거래위원회 표준약관에서 새 근저당의 설정 등기 비용(등록면허세·지방교육세·법무사 보수)과 감정평가비는 은행이 부담하고, 국민주택채권 매입 할인비용과 기존 근저당의 말소·감액 비용은 차주가 부담합니다. 근저당 말소는 건당 약 5~8만 원, 국민주택채권 할인은 3억 원·채권최고액 130%·할인율 11.7% 가정 시 약 45만 6,000원입니다." } },
+        { "@type": "Question", "name": "원리금균등·원금균등·만기일시 모두 계산되나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 상환 방식을 고르면 기존 대출과 새 대출을 같은 방식으로 계산합니다. 원리금균등은 매달 상환액이 같고, 원금균등은 첫 달 상환액 차이가 가장 크고 매달 줄어들며, 만기일시는 만기까지 이자만 내고 원금은 마지막에 한 번에 갚습니다. 월 상환액 차이와 함께 월 평균 차이와 회차별 누적 이자 절감액도 보여줍니다." } }
+      ]
+    }
+  ]
+}
+</script>
+<!-- 🎄 xmas-season: 2026 연말·크리스마스 시즌 에디션 (2026-12-26까지 노출 / 2026-12-27 00:00 KST 자동 해제) -->
+<script>
+/* 🎄 xmas-season — 시즌 에디션 자동 원복: 2026-12-27 00:00 KST 이후에는 클래스를 붙이지 않습니다. */
+(function () {
+  if (Date.now() < Date.UTC(2026, 11, 26, 15, 0, 0)) {
+    document.documentElement.classList.add("xmas-season");
+  }
+})();
+</script>
+</head>
+<body class="page-refinance">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<noscript><p class="noscript-note">이 계산기는 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 허용하면 결과가 자동으로 계산됩니다.</p></noscript>
+
+<!-- 🎄 xmas-season: 연말·크리스마스 시즌 리본 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
+<div class="xmas-ribbon" role="note">
+  <p class="container xmas-ribbon__inner">
+    <span class="xmas-ribbon__tag"><svg class="xmas-ribbon__santa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13.4" r="6" fill="#f7c9a3"/><path d="M6.4 12.6c.7 4.7 2.8 7.2 5.6 7.2s4.9-2.5 5.6-7.2c-1.8 1-9.4 1-11.2 0z" fill="#ffffff"/><circle cx="12" cy="13" r="1.7" fill="#ef8f7a"/><circle cx="9.7" cy="11.4" r=".85" fill="#2f2320"/><circle cx="14.3" cy="11.4" r=".85" fill="#2f2320"/><path d="M12 2.4c3.9 0 6.3 2.8 6.7 6.2H5.3C5.7 5.2 8.1 2.4 12 2.4z" fill="#d92b2b"/><rect x="4.6" y="7.9" width="14.8" height="3.2" rx="1.6" fill="#ffffff"/><path d="M18.1 5.9c1.5-1.4 2.6-.5 2.2.8-.4 1.1-1.5 1.6-2.5 1.1" fill="#d92b2b"/><circle cx="21.1" cy="4.6" r="2.3" fill="#ffffff"/></svg>연말·크리스마스 시즌 에디션</span>
+    <span class="xmas-ribbon__sep" aria-hidden="true">·</span>
+    <span class="xmas-ribbon__year">대환대출 갈아타기 · 손익분기 회수 개월</span>
+  </p>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">₩</span>
+      <span class="brand__text">머니랩<span class="brand__sub">계산기</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav__primary" href="salary.html">연봉 실수령액</a>
+      <a class="nav__primary" href="yearend.html">연말정산</a>
+      <a class="nav__primary" href="loan.html">대출 이자</a>
+      <a class="nav__primary" href="dsr.html">DSR 한도</a>
+      <details class="nav-more">
+        <summary class="nav-more__btn">계산기 전체<svg class="nav-more__caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="nav-more__panel">
+          <div class="nav-more__group">
+            <p class="nav-more__title">소득·세금</p>
+            <a href="salary.html">연봉 실수령액</a>
+            <a href="yearend.html">2026 연말정산 환급</a>
+            <a href="freelance.html">프리랜서 원천징수</a>
+            <a href="income.html">종합소득세(N잡)</a>
+            <a href="gift.html">증여·상속세</a>
+            <a href="capital.html">양도소득세</a>
+            <a href="eitc.html">근로·자녀장려금</a>
+            <a href="vat.html">부가가치세(간이·일반)</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">대출·주거</p>
+            <a href="dsr.html">주담대 DSR 한도</a>
+            <a href="loan.html">대출 이자·상환 방식</a>
+            <a href="rent.html">전세 vs 월세</a>
+            <a href="realestate.html">취득세·중개보수</a>
+            <a href="housing-loan.html">정책대출(디딤돌·버팀목)</a>
+            <a href="real-estate-fee.html">중개료·취득세·등기비용</a>
+            <a href="jeonse-safety.html">전세 안전 체크(HUG 126%)</a>
+            <a href="refinance.html">대환대출 손익분기</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">저축·투자</p>
+            <a href="savings.html">예·적금 이자</a>
+            <a href="dividend.html">배당금·ISA 절세</a>
+            <a href="isa-youth.html">ISA·청년저축 만기 비교</a>
+            <a href="pension.html">연금저축·IRP</a>
+            <a href="national-pension.html">국민연금 조기·연기</a>
+            <a href="severance.html">퇴직금·실업급여</a>
+            <a href="retire.html">퇴직금·퇴직소득세</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">생활·보험</p>
+            <a href="car.html">자동차세·취득세</a>
+            <a href="insurance.html">건강보험료 피부양자</a>
+            <a href="four-insurance.html">4대보험료 비교(직장인·개인사업자)</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">머니랩</p>
+            <a href="guide.html">실전 금융 가이드</a>
+            <a href="about.html">사이트 소개</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav__primary" href="guide.html">가이드</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="container layout">
+    <div class="main">
+      <div class="page-head">
+        <ol class="breadcrumb">
+          <li><a href="index.html">홈</a></li>
+          <li>대환대출 갈아타기 손익분기 계산기</li>
+        </ol>
+        <h1>대환대출 갈아타기 손익분기 계산기</h1>
+        <p class="page-head__lede">기존 대출 잔액·금리·남은 기간과 상환 방식, 중도상환수수료율, 갈아탈 새 금리, 인지세·설정·말소 부대비용을 넣으면 월 상환액 차이, 총 잔여 이자 절감액, 손익분기 회수 개월, 갈아타기 유리·불리 판정을 바로 보여줍니다.</p>
+      </div>
+
+      <section class="section" aria-labelledby="calc-h">
+        <div class="card calc-card">
+          <div class="calc-card__head">
+            <h2 id="calc-h">대환대출 갈아타기 손익분기</h2>
+          </div>
+
+          <div class="calc-grid">
+            <form id="ref-form" class="calc-form" autocomplete="off" novalidate>
+              <div class="field-row">
+                <div class="field">
+                  <label class="field__label" for="ref-balance">기존 대출 잔액</label>
+                  <div class="inputwrap">
+                    <input id="ref-balance" name="ref-balance" type="text" inputmode="numeric" value="300,000,000">
+                    <span class="unit">원</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="ref-balance" data-value="100000000">1억</button>
+                    <button type="button" class="chip" data-set="ref-balance" data-value="300000000">3억</button>
+                    <button type="button" class="chip" data-set="ref-balance" data-value="500000000">5억</button>
+                  </div>
+                  <p class="field__hint">지금 갚아야 하는 원금입니다. 새 대출도 같은 금액으로 갈아탄다고 가정합니다.</p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="ref-months">남은 기간 (개월)</label>
+                  <div class="inputwrap">
+                    <input id="ref-months" name="ref-months" type="text" inputmode="numeric" value="240">
+                    <span class="unit">개월</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="ref-months" data-value="60">5년</button>
+                    <button type="button" class="chip" data-set="ref-months" data-value="120">10년</button>
+                    <button type="button" class="chip" data-set="ref-months" data-value="240">20년</button>
+                    <button type="button" class="chip" data-set="ref-months" data-value="360">30년</button>
+                  </div>
+                  <p class="field__hint">기존 대출의 남은 개월 수입니다. 새 대출도 같은 기간으로 빌린다고 보고 비교합니다.</p>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label class="field__label" for="ref-old-rate">기존 금리 (연)</label>
+                  <div class="inputwrap">
+                    <input id="ref-old-rate" name="ref-old-rate" type="text" inputmode="decimal" value="5.0">
+                    <span class="unit">%</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="ref-old-rate" data-value="4.5">4.5%</button>
+                    <button type="button" class="chip" data-set="ref-old-rate" data-value="5.0">5.0%</button>
+                    <button type="button" class="chip" data-set="ref-old-rate" data-value="5.6">5.6%</button>
+                    <button type="button" class="chip" data-set="ref-old-rate" data-value="6.5">6.5%</button>
+                  </div>
+                  <p class="field__hint">지금 내고 있는 대출의 연 금리입니다.</p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="ref-new-rate">갈아탈 새 금리 (연)</label>
+                  <div class="inputwrap">
+                    <input id="ref-new-rate" name="ref-new-rate" type="text" inputmode="decimal" value="4.0">
+                    <span class="unit">%</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="ref-new-rate" data-value="3.5">3.5%</button>
+                    <button type="button" class="chip" data-set="ref-new-rate" data-value="4.0">4.0%</button>
+                    <button type="button" class="chip" data-set="ref-new-rate" data-value="4.5">4.5%</button>
+                    <button type="button" class="chip" data-set="ref-new-rate" data-value="5.0">5.0%</button>
+                  </div>
+                  <p class="field__hint">갈아탈 상품의 금리입니다. 우대금리는 조건을 충족했을 때의 금리로 넣으세요.</p>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label class="field__label">상환 방식</label>
+                  <div class="segmented" role="group" aria-label="상환 방식">
+                    <label><input type="radio" id="ref-m-equal-payment" name="refmethod" value="equalPayment" checked><span>원리금균등</span></label>
+                    <label><input type="radio" id="ref-m-equal-principal" name="refmethod" value="equalPrincipal"><span>원금균등</span></label>
+                    <label><input type="radio" id="ref-m-interest-only" name="refmethod" value="interestOnly"><span>만기일시</span></label>
+                  </div>
+                  <p class="field__hint">기존 대출과 새 대출에 같은 방식을 적용합니다.</p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="ref-elapsed">기존 대출 경과 기간 (개월)</label>
+                  <div class="inputwrap">
+                    <input id="ref-elapsed" name="ref-elapsed" type="text" inputmode="numeric" value="12">
+                    <span class="unit">개월</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="ref-elapsed" data-value="0">0개월</button>
+                    <button type="button" class="chip" data-set="ref-elapsed" data-value="12">1년</button>
+                    <button type="button" class="chip" data-set="ref-elapsed" data-value="24">2년</button>
+                    <button type="button" class="chip" data-set="ref-elapsed" data-value="36">3년</button>
+                  </div>
+                  <p class="field__hint">대출을 받은 뒤 지난 기간입니다. 중도상환수수료는 3년(36개월)이 지나면 0원이 됩니다.</p>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label class="field__label" for="ref-prepay-rate">중도상환수수료율</label>
+                  <div class="inputwrap">
+                    <input id="ref-prepay-rate" name="ref-prepay-rate" type="text" inputmode="decimal" value="0.56">
+                    <span class="unit">%</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="ref-prepay-rate" data-value="0.11">신용 0.11%</button>
+                    <button type="button" class="chip" data-set="ref-prepay-rate" data-value="0.55">주담대 변동 0.55%</button>
+                    <button type="button" class="chip" data-set="ref-prepay-rate" data-value="0.56">주담대 고정 0.56%</button>
+                    <button type="button" class="chip" data-set="ref-prepay-rate" data-value="1.4">2025년 이전 1.4%</button>
+                  </div>
+                  <p class="field__hint">대출 약정서·상품설명서에 적힌 요율입니다. 2025년 1월 13일 이후 신규 대출은 실비용 기준으로 낮아졌습니다.</p>
+                </div>
+                <div class="field">
+                  <label class="field__label">중도상환수수료 옵션</label>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">
+                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="ref-prorate" checked style="width:auto"> 잔여기간 비례 적용</label>
+                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="ref-waived" style="width:auto"> 중도상환수수료 면제</label>
+                  </div>
+                  <p class="field__hint">'잔여기간 비례'를 켜면 잔액 × 수수료율 × (1,095일 − 경과일수) ÷ 1,095일로 계산합니다. 끄면 잔액 × 수수료율 전액, '면제'를 켜면 0원입니다.</p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="ref-extra">설정·말소 등 부대비용</label>
+                <div class="inputwrap">
+                  <input id="ref-extra" name="ref-extra" type="text" inputmode="numeric" value="500,000">
+                  <span class="unit">원</span>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip" data-set="ref-extra" data-value="0">0원</button>
+                  <button type="button" class="chip" data-set="ref-extra" data-value="300000">30만</button>
+                  <button type="button" class="chip" data-set="ref-extra" data-value="500000">50만</button>
+                  <button type="button" class="chip" data-set="ref-extra" data-value="800000">80만</button>
+                  <button type="button" class="chip" data-set="ref-extra" data-value="1000000">100만</button>
+                </div>
+                <p class="field__hint">국민주택채권 매입 할인(3억·채권최고액 130%·할인율 11.7% 가정 시 약 45만 6,000원), 기존 근저당 말소(건당 약 5~8만 원), 주소변경등기·법무사 보수 등 차주 부담 비용입니다. 인지세는 아래에서 자동 계산합니다.</p>
+              </div>
+            </form>
+
+            <div class="calc-result" id="result-ref">
+              <p class="result-head"><span>갈아타기 판정</span><span id="out-ref-verdict" class="badge">—</span></p>
+              <p class="hero-number">
+                <span class="hn-label" id="out-ref-label">손익분기 회수 개월</span>
+                <span class="hn-value" id="out-ref-be" aria-live="polite">0개월</span>
+                <span class="hn-sub" id="out-ref-be-sub"></span>
+              </p>
+
+              <div class="stat-grid">
+                <div class="stat">
+                  <span class="stat__label">기존 월 상환액 (첫 달)</span>
+                  <span class="stat__value" id="out-ref-old-monthly">0원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">새 월 상환액 (첫 달)</span>
+                  <span class="stat__value" id="out-ref-new-monthly">0원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">월 상환액 차이</span>
+                  <span class="stat__value" id="out-ref-monthly-diff">0원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">총 잔여 이자 절감액</span>
+                  <span class="stat__value" id="out-ref-interest-saved">0원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">초기 갈아타기 비용</span>
+                  <span class="stat__value" id="out-ref-upfront">0원</span>
+                </div>
+                <div class="stat stat--accent">
+                  <span class="stat__label">순이익 (절감 − 비용)</span>
+                  <span class="stat__value" id="out-ref-net">0원</span>
+                </div>
+              </div>
+
+              <div id="ref-warning" class="alert" hidden></div>
+              <p class="result-note" id="ref-note"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card result-tools" id="result-tools">
+          <div class="result-tools__head">
+            <h3 id="result-tools-title">결과 저장·공유</h3>
+            <p>지금 계산한 조건을 이미지나 링크로 남겨 두면, 나중에 같은 조건으로 다시 열어 볼 수 있습니다.</p>
+          </div>
+          <div class="result-actions" role="group" aria-label="결과 저장과 공유">
+            <button type="button" class="btn" id="result-save-png">결과 이미지로 저장 (PNG)</button>
+            <button type="button" class="btn btn--ghost" id="result-share-link">조건이 담긴 링크 복사</button>
+            <button type="button" class="btn btn--ghost" id="result-copy-text">결과 요약 복사</button>
+          </div>
+          <p class="save-status" id="result-status" role="status" aria-live="polite" hidden></p>
+          <p class="share-url" id="result-share-url" hidden></p>
+          <figure class="card-preview" id="result-card-preview" hidden>
+            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy">
+            <figcaption>계산 결과를 그대로 담은 요약 카드입니다. 버튼을 다시 누르면 같은 이미지를 새로 저장합니다.</figcaption>
+          </figure>
+        </div>
+
+        <div class="card" id="ref-compare-card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">기존 대출 vs 갈아탈 대출 비교</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>같은 잔액·남은 기간·상환 방식에서 기존 대출과 새 대출의 상환액·이자 비교</caption>
+              <thead>
+                <tr><th scope="col">항목</th><th scope="col">기존 대출</th><th scope="col">갈아탈 대출</th><th scope="col">차이 (절감 +)</th></tr>
+              </thead>
+              <tbody id="ref-compare-body"></tbody>
+            </table>
+          </div>
+          <p class="result-note" style="margin-top:10px">두 대출 모두 같은 잔액을 같은 남은 기간·같은 상환 방식으로 다시 빌렸을 때의 회차별 스케줄을 계산해 비교했습니다. 월 상환액 차이는 첫 달 기준이고, 원금균등은 첫 달 차이가 가장 큽니다.</p>
+        </div>
+
+        <div class="card" id="ref-cost-card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">초기 갈아타기 비용 내역</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>중도상환수수료·인지세 차주 부담·설정·말소 등 부대비용</caption>
+              <thead>
+                <tr><th scope="col">항목</th><th scope="col">금액</th><th scope="col">계산 내역</th></tr>
+              </thead>
+              <tbody id="ref-cost-body"></tbody>
+            </table>
+          </div>
+          <p class="result-note" style="margin-top:10px">인지세는 대출 약정서 기재금액 구간별 정액(5천만 원 이하 0원·1억 이하 7만 원·10억 이하 15만 원·10억 초과 35만 원)의 차주 50%입니다. 새 근저당 설정비(등록면허세·지방교육세·법무사 보수)와 감정평가비는 은행 부담이 일반적이라 비용에 넣지 않았습니다.</p>
+        </div>
+
+        <div class="card" id="ref-be-card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">회차별 누적 이자 절감과 비용 회수</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>매달 줄어드는 이자를 누적해 초기 갈아타기 비용을 회수하는 시점</caption>
+              <thead>
+                <tr><th scope="col">회차</th><th scope="col">그 달 이자 절감</th><th scope="col">누적 이자 절감</th><th scope="col">초기 비용 회수</th></tr>
+              </thead>
+              <tbody id="ref-be-body"></tbody>
+            </table>
+          </div>
+          <p class="result-note" style="margin-top:10px">손익분기 회수 개월은 누적 이자 절감액이 초기 갈아타기 비용을 처음 넘는 회차입니다. 강조된 행이 손익분기 시점입니다.</p>
+        </div>
+
+        <section class="section" aria-labelledby="reco-h">
+          <div class="card reco" id="reco-list">
+            <div class="reco__head">
+              <h2 id="reco-h">다음에 많이 보는 계산기</h2>
+              <p>갈아탈 조건을 정했다면 상환 방식별 이자, DSR 한도, 예적금 금리까지 이어서 확인해 보세요.</p>
+            </div>
+            <div class="reco-grid">
+              <a class="reco__card" href="loan.html" data-map="amount=balance,rate=newRate,term=months,unit=~month,method=method">
+                <span class="reco__icon" aria-hidden="true">%</span>
+                <span class="reco__title">대출 이자·상환 방식 계산기</span>
+                <span class="reco__desc">원리금균등·원금균등·만기일시의 월 상환액과 총이자를 비교합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="dsr.html" data-map="existing=balance,rate=newRate,method=method">
+                <span class="reco__icon" aria-hidden="true">↗</span>
+                <span class="reco__title">주담대 DSR·스트레스 DSR 한도 계산기</span>
+                <span class="reco__desc">기존 대출과 새 금리로 빌릴 수 있는 최대 한도를 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="housing-loan.html">
+                <span class="reco__icon" aria-hidden="true">⌂</span>
+                <span class="reco__title">정책대출 비교 계산기</span>
+                <span class="reco__desc">디딤돌·보금자리론·버팀목의 금리와 한도를 비교합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <div class="ad-slot ad-slot--banner" aria-label="광고 영역">
+        <!-- AdSense Slot: 계산기 아래 본문 상단 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+        <small>AdSense 승인 후 이 자리에 광고가 표시됩니다</small>
+      </div>
+
+      <section class="section" aria-labelledby="promo-h">
+        <div class="card promo">
+          <div class="promo__head">
+            <h2 id="promo-h">쿠팡 추천 상품</h2>
+            <p class="promo__sub">쿠팡에서 지금 많이 찾는 상품을 모아 두었습니다.</p>
+          </div>
+          <div class="coupang-banner">
+            <iframe class="coupang-banner__frame"
+                    src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=&amp;width=680&amp;height=140&amp;tsource="
+                    width="680" height="140" frameborder="0" scrolling="no"
+                    referrerpolicy="unsafe-url" loading="lazy"
+                    title="쿠팡 추천 상품 배너"></iframe>
+          </div>
+          <p class="promo__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>대환대출 갈아타기 비용 — 2026년 12월 기준</h2>
+            <div class="table-wrap">
+              <table>
+                <caption>항목별 부담 주체와 금액 기준</caption>
+                <thead>
+                  <tr><th scope="col">항목</th><th scope="col">부담 주체</th><th scope="col">금액·기준</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>중도상환수수료</td><td>차주</td><td>잔액 × 약정 수수료율 × (부과기간 − 경과일수) ÷ 부과기간. 부과기간은 대출기간과 3년(1,095일) 중 짧은 쪽. 2025.1.13 이후 신규 대출은 실비용 기준(주담대 약 0.55~0.75%·신용 약 0.11~0.18%)</td></tr>
+                  <tr><td>인지세</td><td>차주·은행 각 50%</td><td>5천만 원 이하 비과세 · 5천만 초과~1억 원 이하 7만 원(차주 3.5만) · 1억 초과~10억 원 이하 15만 원(차주 7.5만) · 10억 원 초과 35만 원(차주 17.5만)</td></tr>
+                  <tr><td>근저당 설정비</td><td>은행 (일반적)</td><td>등록면허세(채권금액의 0.2%)·지방교육세(20%)·등기신청수수료·법무사 보수·감정평가비</td></tr>
+                  <tr><td>국민주택채권 할인</td><td>차주</td><td>채권최고액(대출금의 110~130%) × 1% × 즉시매도 할인율. 3억 원·130%·11.7% 가정 시 약 45만 6,000원</td></tr>
+                  <tr><td>근저당 말소·감액</td><td>차주</td><td>말소 건당 약 5~8만 원 · 감액 약 12만 원 · 주소변경 약 3~4만 원 (법무사 보수 별도 가능)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">출처: 인지세법 §3·§6(2026.1.2 시행분), 공정거래위원회 은행 가계대출 표준약정서 제10008호·제10041호, 금융소비자보호법 §20, 금융위원회 중도상환수수료 개편 보도자료(2025.1), 은행 상품설명서(2026.10), 주택도시기금법 시행령 별표. 실제 부담액은 금융회사와 상품 약정에 따라 다릅니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>손익분기 계산식</h2>
+            <ul>
+              <li><strong>상환 스케줄</strong> 기존 대출과 새 대출을 같은 잔액·같은 남은 기간·같은 상환 방식으로 다시 계산합니다. 원리금균등은 P × r ÷ (1 − (1+r)<sup>−n</sup>), 원금균등은 원금 ÷ n + 잔액 × r, 만기일시는 이자만 매달 내고 원금은 만기에 갚습니다(r = 연 금리 ÷ 12, n = 남은 개월).</li>
+              <li><strong>월 상환액 차이</strong> 기존 대출 첫 달 상환액 − 새 대출 첫 달 상환액. 원금균등은 매달 줄어들므로 월 평균 차이도 함께 보여줍니다.</li>
+              <li><strong>총 잔여 이자 절감액</strong> 기존 대출 총 잔여이자 − 새 대출 총이자.</li>
+              <li><strong>중도상환수수료</strong> 잔액 × 수수료율 × (부과기간 − 경과일수) ÷ 부과기간. 경과일수 = 경과 개월 × 365 ÷ 12, 부과기간 = min(대출기간, 1,095일). '잔여기간 비례'를 끄면 잔액 × 수수료율 전액, '면제'를 켜면 0원입니다.</li>
+              <li><strong>인지세 차주 부담</strong> 구간별 정액 × 50%. 대출금액 5천만 원 이하 0원, 1억 원 이하 3만 5,000원, 10억 원 이하 7만 5,000원, 10억 원 초과 17만 5,000원입니다.</li>
+              <li><strong>초기 갈아타기 비용</strong> 중도상환수수료 + 인지세 차주 부담 + 설정·말소 등 부대비용.</li>
+              <li><strong>순이익·판정</strong> 순이익 = 총 잔여 이자 절감액 − 초기 갈아타기 비용. 순이익이 0보다 크면 갈아타기 유리, 0이면 본전, 그보다 작거나 금리가 낮아지지 않으면 갈아타기 불리입니다.</li>
+              <li><strong>손익분기 회수 개월</strong> 회차별(기존 이자 − 새 이자)를 누적해 초기 갈아타기 비용을 처음 넘는 달. 남은 기간 안에 넘지 못하면 '회수 불가'로 표시합니다.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>계산 기준과 가정</h2>
+            <ul>
+              <li><strong>새 대출 조건</strong> 기존 잔액과 같은 금액을, 같은 남은 기간·같은 상환 방식으로 새 금리로 다시 빌린다고 가정합니다. 기간을 늘리면 월 상환액은 줄지만 총이자는 늘 수 있으므로, 기간을 바꿀 때는 <a href="loan.html">대출 이자·상환 방식 계산기</a>로 따로 비교하세요.</li>
+              <li><strong>회차 계산</strong> 원 단위 반올림으로 매달 이자·원금을 계산합니다(대출 이자 계산기와 같은 방식).</li>
+              <li><strong>중도상환수수료</strong> 경과일수는 경과 개월 × 365 ÷ 12로 어림하고, 윤년·실제 날짜·연간 무수수료 상환 한도(일부 상품 연 10~30%)·상품별 면제 조건은 반영하지 않았습니다. 정책대출 등 별도 기준이 있는 상품은 약정서를 확인하세요.</li>
+              <li><strong>인지세</strong> 대출 약정서 기재금액(대출금액) 기준이며, 마이너스통장은 사용액이 아니라 한도가 기준입니다.</li>
+              <li><strong>부대비용</strong> 국민주택채권 할인(매일 변동)·근저당 말소·주소변경·법무사 보수 등 차주 부담분을 직접 입력합니다. 새 근저당 설정비·감정평가비는 은행 부담이 일반적이라 넣지 않았습니다. 전세대출·신용대출은 근저당이 없어 부대비용이 다릅니다.</li>
+              <li><strong>반영하지 않은 것</strong> 금리 변동, 우대금리 조건 미충족, 대출 실행일의 채권 할인율, 중도상환수수료율 변경, DSR·LTV 심사 결과, 취급수수료·한도약정수수료.</li>
+              <li>이 계산기는 참고용 추정치이며 금융·법률 자문이 아닙니다. 실제 수수료와 부대비용은 금융회사 고지액과 약정서로 확인하세요.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details open>
+              <summary>중도상환수수료는 어떻게 계산하나요?</summary>
+              <p class="faq-a">중도상환수수료 = 중도상환 원금 × 수수료율 × (부과기간 − 경과일수) ÷ 부과기간입니다. 부과기간은 대출기간과 3년(1,095일) 중 짧은 쪽이고, 금융소비자보호법상 대출계약 성립일부터 3년이 지나면 중도상환수수료를 받을 수 없습니다. 2025년 1월 13일 이후 신규 대출은 실비용 기준으로 낮아져 주담대 약 0.55~0.75%, 신용대출 약 0.11~0.18% 수준입니다.</p>
+            </details>
+            <details>
+              <summary>대출 갈아타기 인지세는 얼마이고 누가 내나요?</summary>
+              <p class="faq-a">인지세는 대출 약정서 기재금액 기준으로 5천만 원 이하는 비과세, 5천만 원 초과~1억 원 이하 7만 원, 1억 원 초과~10억 원 이하 15만 원, 10억 원 초과 35만 원입니다. 은행 가계대출 표준약정서에 따라 차주와 은행이 각 50%씩 부담하므로 3억 원 대출이면 차주 부담은 7만 5,000원입니다.</p>
+            </details>
+            <details>
+              <summary>손익분기 회수 개월은 어떻게 구하나요?</summary>
+              <p class="faq-a">기존 대출과 새 대출의 상환 스케줄을 같은 잔액·남은 기간·상환 방식으로 다시 계산한 뒤, 매달 줄어드는 이자(기존 이자 − 새 이자)를 누적해 초기 갈아타기 비용(중도상환수수료 + 인지세 차주 부담 + 설정·말소 부대비용)을 처음 넘는 달을 찾습니다. 그 달이 손익분기 회수 개월이며, 남은 기간 안에 회수하지 못하면 갈아타기가 불리합니다.</p>
+            </details>
+            <details>
+              <summary>금리 차이가 얼마나 나야 갈아타는 게 유리한가요?</summary>
+              <p class="faq-a">금리 차이만으로 정해지지 않습니다. 남은 대출 기간이 길수록, 잔액이 클수록 이자 절감액이 커지고, 중도상환수수료율과 대출 경과 기간, 인지세·말소 비용이 작을수록 회수 개월이 짧아집니다. 이 계산기에 실제 조건을 넣으면 신용대출·주담대 구분 없이 같은 방식으로 유리·불리를 판정할 수 있습니다.</p>
+            </details>
+            <details>
+              <summary>국민주택채권 할인·근저당 말소 비용도 내가 부담하나요?</summary>
+              <p class="faq-a">네. 공정거래위원회 표준약관에서 새 근저당의 설정 등기 비용(등록면허세·지방교육세·법무사 보수)과 감정평가비는 은행이 부담하고, 국민주택채권 매입 할인비용과 기존 근저당의 말소·감액 비용은 차주가 부담합니다. 근저당 말소는 건당 약 5~8만 원, 국민주택채권 할인은 3억 원·채권최고액 130%·할인율 11.7% 가정 시 약 45만 6,000원입니다.</p>
+            </details>
+            <details>
+              <summary>원리금균등·원금균등·만기일시 모두 계산되나요?</summary>
+              <p class="faq-a">네. 상환 방식을 고르면 기존 대출과 새 대출을 같은 방식으로 계산합니다. 원리금균등은 매달 상환액이 같고, 원금균등은 첫 달 상환액 차이가 가장 크고 매달 줄어들며, 만기일시는 만기까지 이자만 내고 원금은 마지막에 한 번에 갚습니다. 월 상환액 차이와 함께 월 평균 차이와 회차별 누적 이자 절감액도 보여줍니다.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>이 계산기 소개</h2>
+          <div class="prose">
+            <p>
+              대출을 갈아탈 때 흔히 금리 차이만 보고 결정하지만, 실제로 손에 남는 이득은 '줄어드는 이자'에서 '갈아타는 데 드는 비용'을 뺀 값입니다.
+              중도상환수수료는 대출 경과 기간이 3년에 가까울수록 날짜 단위로 줄어들고, 인지세는 구간별 정액의 절반만 차주가 냅니다.
+              반대로 국민주택채권 할인과 기존 근저당 말소 비용은 차주 부담이라 금리 차이가 작으면 몇 달 치 이자로는 회수하지 못할 수 있습니다.
+            </p>
+            <p>
+              이 계산기는 기존 대출과 새 대출의 회차별 스케줄을 직접 다시 짜서 매달 줄어드는 이자를 누적하고, 그 누적액이 초기 비용을 처음 넘는 달을 손익분기 회수 개월로 알려줍니다.
+              조건은 링크나 이미지로 저장해 두고, 은행 고지액이 바뀌면 부대비용만 다시 넣어 비교할 수 있습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="next-tools">
+          <a href="loan.html">대출 이자·상환 방식 계산기 <span>3가지 방식 비교 →</span></a>
+          <a href="dsr.html">주담대 DSR·스트레스 DSR 한도 계산기 <span>최대 한도 →</span></a>
+          <a href="housing-loan.html">정책대출 비교 계산기 <span>디딤돌·버팀목 금리 →</span></a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sidebar">
+      <div class="ad-slot ad-slot--sidebar" aria-label="광고 영역">
+        <!-- AdSense Slot: 사이드바 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+        <small>AdSense 승인 후 표시됩니다</small>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3 style="font-size:.95rem;margin-bottom:8px">바로가기</h3>
+        <ul class="assumptions">
+          <li><a href="#calc-h">계산기로 돌아가기</a></li>
+          <li><a href="loan.html">대출 이자·상환 방식 계산기</a></li>
+          <li><a href="dsr.html">주담대 DSR 한도 계산기</a></li>
+          <li><a href="housing-loan.html">정책대출 비교 계산기</a></li>
+          <li><a href="guide.html">실전 금융·절세 가이드</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer__brand">머니랩 계산기</p>
+      <p class="footer__desc">배당·절세·전월세·퇴직금·국민연금처럼 숫자로 판단해야 하는 돈 문제를 위한 계산기 모음입니다.</p>
+    </div>
+    <nav class="footer__links" aria-label="바닥글 메뉴">
+      <a href="yearend.html">2026 연말정산 환급 계산기</a>
+      <a href="dividend.html">배당·ISA 절세 계산기</a>
+      <a href="isa-youth.html">ISA·청년도약·청년미래·내일저축 비교 계산기</a>
+      <a href="salary.html">연봉 실수령액 계산기</a>
+      <a href="freelance.html">프리랜서 원천징수 계산기</a>
+      <a href="income.html">종합소득세 계산기</a>
+      <a href="rent.html">전세 vs 월세 계산기</a>
+      <a href="realestate.html">부동산 취득세·중개보수 계산기</a>
+      <a href="housing-loan.html">정책대출 비교 계산기(디딤돌·버팀목)</a>
+      <a href="real-estate-fee.html">부동산 복비·취득세·등기비용 계산기</a>
+      <a href="jeonse-safety.html">전세사기 위험도·보증보험료 체크기</a>
+      <a href="refinance.html">대환대출 갈아타기 손익분기 계산기</a>
+      <a href="four-insurance.html">4대보험료 비교 계산기(직장인·개인사업자)</a>
+      <a href="gift.html">증여세·상속세 계산기</a>
+      <a href="capital.html">양도소득세 계산기</a>
+      <a href="severance.html">퇴직금·실업급여 계산기</a>
+      <a href="retire.html">퇴직금·퇴직소득세 계산기</a>
+      <a href="loan.html">대출 이자 계산기</a>
+      <a href="dsr.html">주담대 DSR 한도 계산기</a>
+      <a href="savings.html">예·적금 이자 계산기</a>
+      <a href="pension.html">연금저축·IRP·연말정산 계산기</a>
+      <a href="national-pension.html">국민연금 예상 수령액 계산기</a>
+      <a href="car.html">자동차세·취득세 계산기</a>
+      <a href="insurance.html">건강보험료·피부양자 계산기</a>
+      <a href="eitc.html">근로·자녀장려금 계산기</a>
+      <a href="vat.html">부가가치세 계산기(간이·일반)</a>
+      <a href="guide.html">실전 금융·절세 가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="footer__note">
+      본 사이트의 계산 결과는 입력값과 공개된 세율·제도를 바탕으로 한 참고용 추정치이며, 투자·세무·법률 자문이 아닙니다.
+      실제 세액과 수익은 개인 상황과 제도 변경에 따라 달라질 수 있습니다.
+    </p>
+    <p class="footer__copy">© 2026 머니랩 계산기</p>
+  </div>
+</footer>
+
+<script src="assets/calc-core.js?v=19"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/card.js?v=4"></script>
+<script src="assets/share.js?v=1"></script>
+<script src="assets/refinance.js?v=1"></script>
+<script>
+(function () {
+  var box = document.querySelector('.coupang-banner');
+  if (!box) return;
+  var frame = box.querySelector('iframe');
+  if (!frame) return;
+  var W = 680, H = 140;
+  function fit() {
+    var avail = box.clientWidth;
+    if (!avail) return;
+    var s = Math.min(1, avail / W);
+    frame.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.ceil(H * s) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+})();
+</script>
+<script src="assets/nav.js"></script>
+</body>
+</html>
