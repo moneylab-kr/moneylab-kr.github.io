@@ -8070,9 +8070,433 @@
     };
   }
 
+  /* =========================================================
+     신용카드 vs 체크카드 소득공제 최적화 (card-deduction.html)
+     ---------------------------------------------------------
+     - cardDeductionCalc(기존 함수)로 지금까지 사용액의 소득공제를 먼저 구하고
+     - 남은 기간 추가 소비 예정액을 신용카드·체크카드(현금영수증)에 어떻게 나눠 쓸 때
+       소득공제가 가장 커지는지(황금비율)를 비교합니다.
+     - 최저사용금액(총급여 25%)은 공제율이 낮은 신용카드 사용분부터 차감됩니다.
+       그래서 신용카드 사용액을 문턱(총급여 25%) 이내로 두는 한 남은 금액을
+       신용카드로 쓰든 체크카드로 쓰든 소득공제는 같고, 문턱을 넘는 신용카드
+       사용분부터는 15%만 적용되어 체크카드·현금영수증(30%)보다 불리합니다.
+     ========================================================= */
+  var CARD_OPT = {
+    year: 2026,
+    rateOptions: [6, 15, 24, 35, 38, 42, 45],
+    incomeDeductionBasic: 1500000,
+    localTaxRatePct: 10,
+    strategyLabels: {
+      golden: '문턱까지 신용 + 나머지 체크 (추천)',
+      allCredit: '전부 신용카드',
+      allDebit: '전부 체크카드·현금영수증',
+      keepMix: '지금 비율 유지'
+    }
+  };
+
+  /** 총급여로 추정한 한계세율(%) — 근로소득공제와 본인 기본공제 150만 원만 반영 */
+  function estimatedMarginalRatePct(salary) {
+    var g = nonNeg(salary);
+    if (g <= 0) return 6;
+    var base = Math.max(0, g - earnedIncomeDeduction(g) - CARD_OPT.incomeDeductionBasic);
+    return incomeTaxBracketOf(base).rate * 100;
+  }
+
+  /** 소득공제액 → 예상 절세액 (소득세 + 지방소득세 10%) */
+  function deductionTaxSaveOf(deductible, ratePct) {
+    var d = Math.max(0, toNum(deductible, 0));
+    var r = Math.max(0, toNum(ratePct, 0));
+    var income = Math.round(d * r / 100);
+    var local = Math.round(income * CARD_OPT.localTaxRatePct / 100);
+    return {
+      ratePct: r,
+      effectivePct: r * (1 + CARD_OPT.localTaxRatePct / 100),
+      income: income,
+      local: local,
+      total: income + local
+    };
+  }
+
+  /**
+   * 카드 소득공제 최적화 계산
+   * @param {Object} input { salary, children, credit, debit, market, transit, culture,
+   *                         remaining, marginalRatePct }
+   *   remaining         남은 기간 추가 소비 예정액(원)
+   *   marginalRatePct   한계세율(%) 직접 선택값. 0·미입력이면 총급여로 자동 추정
+   */
+  function cardDeductionOptimizeCalc(input) {
+    input = input || {};
+    var salary = won(nonNeg(input.salary));
+    var children = Math.round(Math.max(0, Math.min(toNum(input.children, 0), 2)));
+    var credit = won(nonNeg(input.credit));
+    var debit = won(nonNeg(input.debit));
+    var market = won(nonNeg(input.market));
+    var transit = won(nonNeg(input.transit));
+    var culture = won(nonNeg(input.culture));
+    var remaining = won(nonNeg(input.remaining));
+
+    var before = cardDeductionCalc({
+      salary: salary, children: children, credit: credit, debit: debit,
+      market: market, transit: transit, culture: culture
+    });
+
+    var manualRate = toNum(input.marginalRatePct, 0);
+    var autoRate = estimatedMarginalRatePct(salary);
+    var ratePct = manualRate > 0 ? manualRate : autoRate;
+    var rateSource = manualRate > 0 ? 'manual' : 'auto';
+    var beforeSave = deductionTaxSaveOf(before.deductible, ratePct);
+
+    var threshold = before.threshold;
+    var spent = before.totalSpent;
+
+    /* 황금비율: 신용카드 사용액은 총급여 25% 문턱 이내까지만, 나머지는 체크카드·현금영수증 */
+    var creditRoom = Math.max(0, threshold - credit);
+    var goldenCredit = Math.min(remaining, creditRoom);
+    var goldenDebit = remaining - goldenCredit;
+
+    var mixTotal = credit + debit;
+    var keepCredit = mixTotal > 0 ? Math.round(remaining * credit / mixTotal) : Math.round(remaining / 2);
+    if (keepCredit > remaining) keepCredit = remaining;
+    if (keepCredit < 0) keepCredit = 0;
+
+    var defs = [
+      { key: 'golden', label: CARD_OPT.strategyLabels.golden, creditAdd: goldenCredit, debitAdd: goldenDebit },
+      { key: 'allCredit', label: CARD_OPT.strategyLabels.allCredit, creditAdd: remaining, debitAdd: 0 },
+      { key: 'allDebit', label: CARD_OPT.strategyLabels.allDebit, creditAdd: 0, debitAdd: remaining },
+      { key: 'keepMix', label: CARD_OPT.strategyLabels.keepMix, creditAdd: keepCredit, debitAdd: remaining - keepCredit }
+    ];
+
+    var rows = [];
+    var bestDeductible = before.deductible;
+    var goldenCalc = null;
+    var goldenSave = beforeSave;
+    for (var i = 0; i < defs.length; i++) {
+      var d = defs[i];
+      var c = cardDeductionCalc({
+        salary: salary, children: children, credit: credit + d.creditAdd, debit: debit + d.debitAdd,
+        market: market, transit: transit, culture: culture
+      });
+      var save = deductionTaxSaveOf(c.deductible, ratePct);
+      if (c.deductible > bestDeductible) bestDeductible = c.deductible;
+      if (d.key === 'golden') { goldenCalc = c; goldenSave = save; }
+      rows.push({
+        key: d.key,
+        label: d.label,
+        creditAdd: d.creditAdd,
+        debitAdd: d.debitAdd,
+        deductible: c.deductible,
+        extraDeductible: c.deductible - before.deductible,
+        taxSaveTotal: save.total,
+        extraTaxSave: save.total - beforeSave.total,
+        afterTotalSpent: c.totalSpent,
+        isBest: false
+      });
+    }
+    for (var j = 0; j < rows.length; j++) rows[j].isBest = rows[j].deductible >= bestDeductible;
+
+    var maxTotalDeductible = before.baseLimit + Math.min(before.extraCap, before.extraPool);
+    var capReached = before.deductible >= maxTotalDeductible;
+    var exceededAfter = threshold > 0 && goldenCalc.totalSpent >= threshold;
+    var afterShortfall = Math.max(0, threshold - goldenCalc.totalSpent);
+    var thresholdReachable = threshold <= 0 || spent + remaining >= threshold;
+
+    var warnings = before.warnings.slice();
+    if (remaining > 0 && afterShortfall > 0) {
+      warnings.push('남은 금액을 모두 써도 최저사용금액에 ' + comma(afterShortfall) + '원 모자라 소득공제는 0원입니다.');
+    }
+    if (threshold > 0 && credit > threshold) {
+      warnings.push('이미 신용카드 사용액이 최저사용금액을 넘어 추가 신용카드 사용분은 15%만 적용됩니다. 남은 금액은 체크카드·현금영수증(30%)이 유리합니다.');
+    }
+    if (remaining > 0 && capReached) {
+      warnings.push('이미 소득공제 한도(기본 한도 + 추가 한도)를 채워 남은 금액은 소득공제가 더 늘지 않습니다.');
+    }
+
+    return {
+      year: CARD_OPT.year,
+      valid: salary > 0,
+      salary: salary,
+      children: children,
+      credit: credit,
+      debit: debit,
+      market: market,
+      transit: transit,
+      culture: culture,
+      remaining: remaining,
+      threshold: threshold,
+      spentTotal: spent,
+      remainingToThreshold: before.remainingToThreshold,
+      exceeded: threshold > 0 && spent >= threshold,
+      spentAfter: goldenCalc.totalSpent,
+      exceededAfter: exceededAfter,
+      afterShortfall: afterShortfall,
+      thresholdReachable: thresholdReachable,
+      creditRoom: creditRoom,
+      goldenCreditAdd: goldenCredit,
+      goldenDebitAdd: goldenDebit,
+      goldenCreditSharePct: remaining > 0 ? goldenCredit / remaining * 100 : 0,
+      baseLimit: before.baseLimit,
+      extraCap: before.extraCap,
+      extraPool: before.extraPool,
+      maxTotalDeductible: maxTotalDeductible,
+      capReached: capReached,
+      underCultureLimit: before.underCultureLimit,
+      parts: before.parts,
+      cut: before.cut,
+      raw: before.raw,
+      baseDeduction: before.baseDeduction,
+      extra: before.extra,
+      deductibleBefore: before.deductible,
+      deductibleAfter: goldenCalc.deductible,
+      extraDeductible: goldenCalc.deductible - before.deductible,
+      taxSaveBefore: beforeSave,
+      taxSaveAfter: goldenSave,
+      extraTaxSave: goldenSave.total - beforeSave.total,
+      marginalRatePct: ratePct,
+      marginalRateSource: rateSource,
+      autoRatePct: autoRate,
+      rows: rows,
+      warnings: warnings
+    };
+  }
+
+  /* =========================================================
+     주택청약 가점(84점) · 특별공급 자격 체크 · 청약저축 소득공제 (subscription-score.html)
+     ---------------------------------------------------------
+     근거:
+       - 주택공급에 관한 규칙 별표 1 가점제 적용기준(2024.12.18 개정)
+       - 같은 규칙 제35조의3(신생아)·제41조(신혼부부)·제43조(생애최초)
+         (2026.6.15 개정, 2026.11.24 시행)
+       - 조세특례제한법 제87조 주택청약종합저축 소득공제
+         (총급여 7,000만 원 이하 무주택 세대주·배우자, 연 300만 원 한도 40%)
+     ========================================================= */
+  var SUBSCRIPTION = {
+    year: 2026,
+    maxScore: 84,
+    noHouseMax: 32,
+    dependentsMax: 35,
+    accountMax: 17,
+    spouseAccountMax: 3,
+    savings: {
+      ratePct: 40,
+      monthlyLimit: 250000,
+      annualLimit: 3000000,
+      salaryLimit: 70000000,
+      combinedLimit: 4000000
+    },
+    /* 2026년 청약홈 당첨자 발표 기준(해당지역 1순위·가점제 주택형) 참고 커트라인 */
+    guide: {
+      year: 2026,
+      nationalMedian: 54,
+      seoul: { label: '서울', median: 64, low: 62, high: 67 },
+      gyeonggi: { label: '경기', median: 47, low: 38, high: 54 },
+      incheon: { label: '인천', median: 43, low: 35, high: 54 },
+      localNote: '지방은 광역시·도별 중간값 29~52점(부산 45·대전 51·경남 52·울산 40·충남 36·강원 32·광주 29)으로 편차가 큽니다.'
+    }
+  };
+
+  /** 무주택기간 점수 — minor(30세 미만 미혼) 0점, lt1 2점, n년 이상~n+1년 미만 2+2n점, 15년 이상 32점 */
+  function subscriptionNoHouseOf(key) {
+    var k = String(key == null ? '' : key);
+    if (k === 'minor' || k === '0') {
+      return { key: 'minor', score: 0, label: '만 30세 미만 미혼 (기간 시작 전)' };
+    }
+    if (k === 'lt1') {
+      return { key: 'lt1', score: 2, label: '1년 미만 (무주택자)' };
+    }
+    var n = Math.floor(toNum(k, NaN));
+    if (isNaN(n) || n < 1) n = 1;
+    if (n >= 15) return { key: '15', score: 32, label: '15년 이상' };
+    return { key: String(n), score: 2 + 2 * n, label: n + '년 이상~' + (n + 1) + '년 미만' };
+  }
+
+  /** 부양가족 수 점수 — 0명 5점에서 1명마다 5점, 6명 이상 35점 */
+  function subscriptionDependentsOf(count) {
+    var n = Math.floor(toNum(count, 0));
+    if (n < 0) n = 0;
+    if (n > 6) n = 6;
+    return { count: n, score: 5 + 5 * n, label: n >= 6 ? '6명 이상' : n + '명' };
+  }
+
+  /** 청약통장 가입기간 점수 — 6개월 미만 1점, 6개월~1년 2점, 1년 이상은 년수+2점, 15년 이상 17점 */
+  function subscriptionAccountOf(key) {
+    var k = String(key == null ? '' : key);
+    if (k === 'lt6m') return { key: 'lt6m', score: 1, label: '6개월 미만' };
+    if (k === '6m') return { key: '6m', score: 2, label: '6개월 이상~1년 미만' };
+    var n = Math.floor(toNum(k, NaN));
+    if (isNaN(n) || n < 1) n = 1;
+    if (n >= 15) return { key: '15', score: 17, label: '15년 이상' };
+    return { key: String(n), score: n + 2, label: n + '년 이상~' + (n + 1) + '년 미만' };
+  }
+
+  /** 배우자 통장 합산 — 배우자 가입기간의 1/2을 같은 표로 매겨 최대 3점 */
+  function subscriptionSpouseAccountOf(key) {
+    var k = String(key == null ? '' : key);
+    if (k === 'lt1') return { key: 'lt1', score: 1, label: '배우자 1년 미만 (+1점)' };
+    if (k === '1to2') return { key: '1to2', score: 2, label: '배우자 1년 이상~2년 미만 (+2점)' };
+    if (k === '2plus') return { key: '2plus', score: 3, label: '배우자 2년 이상 (+3점·상한)' };
+    return { key: 'none', score: 0, label: '합산 없음' };
+  }
+
+  /**
+   * 주택청약 가점·특별공급·청약저축 소득공제 계산
+   * @param {Object} input { noHouse, dependents, account, spouseAccount, salary, monthlySaving,
+   *                         householder, firstHome, newlywed, newborn, marginalRatePct }
+   */
+  function subscriptionScoreCalc(input) {
+    input = input || {};
+    var noHouse = subscriptionNoHouseOf(input.noHouse);
+    var dependents = subscriptionDependentsOf(input.dependents);
+    var account = subscriptionAccountOf(input.account);
+    var spouse = subscriptionSpouseAccountOf(input.spouseAccount);
+    var accountScore = Math.min(SUBSCRIPTION.accountMax, account.score + spouse.score);
+    var spouseBonus = accountScore - account.score;
+    var total = noHouse.score + dependents.score + accountScore;
+    var g = SUBSCRIPTION.guide;
+
+    var verdictKey, verdictLabel;
+    if (total >= g.seoul.high) { verdictKey = 'seoul-top'; verdictLabel = '서울 주력 단지 당첨권'; }
+    else if (total >= g.seoul.median) { verdictKey = 'seoul'; verdictLabel = '서울 일부 단지 도전'; }
+    else if (total >= g.gyeonggi.high) { verdictKey = 'metro-top'; verdictLabel = '수도권 상위·서울 외곽 일부 도전'; }
+    else if (total >= g.gyeonggi.median) { verdictKey = 'metro'; verdictLabel = '수도권 일반 단지 도전'; }
+    else if (total >= 35) { verdictKey = 'local'; verdictLabel = '지방 중소 단지·추첨제 검토'; }
+    else { verdictKey = 'low'; verdictLabel = '추첨제·특별공급 중심으로 검토'; }
+
+    function regionRow(region) {
+      var status, statusText;
+      if (total >= region.high) { status = 'high'; statusText = '여유'; }
+      else if (total >= region.median) { status = 'mid'; statusText = '도전 가능'; }
+      else if (total >= region.low) { status = 'low'; statusText = '하위권'; }
+      else { status = 'below'; statusText = '어려움'; }
+      return {
+        key: region.label,
+        label: region.label,
+        median: region.median,
+        low: region.low,
+        high: region.high,
+        status: status,
+        statusText: statusText
+      };
+    }
+    var guides = [regionRow(g.seoul), regionRow(g.gyeonggi), regionRow(g.incheon)];
+
+    var houseOk = !!input.householder;
+    var special = [];
+
+    function pushSpecial(key, label, checked, items, note, eligibleLabel) {
+      if (!checked) {
+        special.push({ key: key, label: label, checked: false, status: 'na', statusLabel: '해당 없음', items: [], note: '' });
+        return;
+      }
+      var ok = houseOk;
+      var rows = [{ ok: houseOk ? true : false, text: '무주택세대구성원 (세대원 전원 무주택·분양권 포함)' }].concat(items);
+      special.push({
+        key: key,
+        label: label,
+        checked: true,
+        status: ok ? 'eligible' : 'check',
+        statusLabel: ok ? (eligibleLabel || '가능성 있음') : '요건 확인 필요',
+        items: rows,
+        note: note
+      });
+    }
+
+    pushSpecial('firstHome', '생애최초 특별공급', !!input.firstHome, [
+      { ok: null, text: '생애 최초 주택 구입 — 세대원 전원 과거 주택 소유 이력 없음' },
+      { ok: null, text: '1순위 통장 — 수도권 12개월·12회 이상(수도권 외 6개월·6회), 저축액 600만 원 이상' },
+      { ok: null, text: '근로자·자영업자로 통산 5년 이상 소득세 납부' },
+      { ok: null, text: '혼인 중이거나 자녀 있음 (미혼·무자녀면 소득 기준 충족 시 신청 가능)' },
+      { ok: null, text: '소득 — 전년도 도시근로자 월평균소득 160% 이하(민영 85㎡ 이하)·130% 이하(국민)' },
+      { ok: null, text: '단독세대주·세대원은 전용 60㎡ 이하 주택만 신청 가능' }
+    ], '민영 85㎡ 이하 공급량의 17%(공공택지 외 7%), 국민주택 20%를 추첨으로 공급합니다. 우선공급 50%는 소득 130%(민영)·100%(국민) 이하입니다.');
+
+    pushSpecial('newlywed', '신혼부부 특별공급', !!input.newlywed, [
+      { ok: null, text: '혼인기간 7년 이내 (혼인신고일 기준·재혼 포함, 예비신혼부부는 공고일부터 1년 내 혼인 증빙)' },
+      { ok: null, text: '소득 — 월평균소득 140% 이하(배우자 소득 있으면 160% 이하), 초과 시 부동산가액 기준' },
+      { ok: null, text: '1순위 — 혼인기간 중 자녀 출산(임신·입양 포함) / 2순위 — 그 외' },
+      { ok: null, text: '입주자저축 가입 6개월·납입 6회 이상' }
+    ], '민영 85㎡ 이하 15%, 국민주택 20%를 공급합니다. 우선공급 50%는 소득 100%(배우자 소득 있으면 120%) 이하입니다.');
+
+    pushSpecial('newborn', '신생아 특별공급', !!input.newborn, [
+      { ok: null, text: '입주자모집공고일 현재 2세 미만 자녀(2세가 되는 날 포함, 태아·입양 포함)' },
+      { ok: null, text: '소득 — 월평균소득 160% 이하(민영)·130% 이하(국민), 공공분양은 140%(맞벌이 200%) 이하' },
+      { ok: null, text: '1순위 통장 — 가입 6개월·납입 6회 이상' }
+    ], '민영 85㎡ 이하 10%, 국민주택 15%를 추첨으로 공급합니다. 우선공급 50%는 소득 130%(민영)·100%(국민) 이하입니다.');
+
+    var salary = won(nonNeg(input.salary));
+    var monthly = won(nonNeg(input.monthlySaving));
+    var S = SUBSCRIPTION.savings;
+    var annualPaid = monthly * 12;
+    var eligibleAnnual = Math.min(annualPaid, S.annualLimit);
+    var salaryEmpty = salary <= 0;
+    var salaryOver = salary > S.salaryLimit;
+    var savingsEligible = !salaryEmpty && !salaryOver && houseOk;
+    var deductible = savingsEligible ? Math.floor(eligibleAnnual * S.ratePct / 100) : 0;
+
+    var manualRate = toNum(input.marginalRatePct, 0);
+    var autoRate = estimatedMarginalRatePct(salary);
+    var ratePct = manualRate > 0 ? manualRate : autoRate;
+    var rateSource = manualRate > 0 ? 'manual' : 'auto';
+    var taxSave = deductionTaxSaveOf(deductible, ratePct);
+
+    var warnings = [];
+    if (salaryEmpty) warnings.push('총급여를 입력하면 청약저축 소득공제액과 절세액이 계산됩니다.');
+    if (salaryOver) warnings.push('총급여가 7,000만 원을 넘어 청약저축 소득공제 대상이 아닙니다.');
+    if (!houseOk) warnings.push('무주택 세대주(또는 세대주의 배우자)가 아니면 청약저축 소득공제를 받을 수 없습니다.');
+    if (!salaryEmpty && monthly <= 0) warnings.push('월 납입액을 입력하면 청약저축 소득공제액이 계산됩니다.');
+    if (monthly > S.monthlyLimit) {
+      warnings.push('월 25만 원(연 300만 원)을 넘는 납입액은 소득공제 대상이 아닙니다. 소득공제에 반영되지 않는 금액은 ' + comma(annualPaid - S.annualLimit) + '원입니다.');
+    }
+
+    return {
+      year: SUBSCRIPTION.year,
+      maxScore: SUBSCRIPTION.maxScore,
+      noHouse: noHouse,
+      dependents: dependents,
+      account: account,
+      spouseAccount: spouse,
+      accountScore: accountScore,
+      spouseBonus: spouseBonus,
+      total: total,
+      pctOfMax: total / SUBSCRIPTION.maxScore * 100,
+      verdictKey: verdictKey,
+      verdictLabel: verdictLabel,
+      guides: guides,
+      guideYear: g.year,
+      guideNationalMedian: g.nationalMedian,
+      guideLocalNote: g.localNote,
+      scoreRows: [
+        { key: 'noHouse', label: '무주택기간', score: noHouse.score, max: SUBSCRIPTION.noHouseMax, detail: noHouse.label },
+        { key: 'dependents', label: '부양가족 수', score: dependents.score, max: SUBSCRIPTION.dependentsMax, detail: dependents.label },
+        { key: 'account', label: '청약통장 가입기간', score: accountScore, max: SUBSCRIPTION.accountMax, detail: account.label + (spouseBonus > 0 ? ' · 배우자 +' + spouseBonus + '점' : '') }
+      ],
+      houseOk: houseOk,
+      firstHome: !!input.firstHome,
+      newlywed: !!input.newlywed,
+      newborn: !!input.newborn,
+      special: special,
+      salary: salary,
+      monthlySaving: monthly,
+      annualPaid: annualPaid,
+      monthlyLimit: S.monthlyLimit,
+      annualLimit: S.annualLimit,
+      combinedLimit: S.combinedLimit,
+      eligibleAnnual: eligibleAnnual,
+      savingsEligible: savingsEligible,
+      salaryEmpty: salaryEmpty,
+      salaryOver: salaryOver,
+      savingsRatePct: S.ratePct,
+      deductible: deductible,
+      marginalRatePct: ratePct,
+      marginalRateSource: rateSource,
+      autoRatePct: autoRate,
+      taxSave: taxSave,
+      warnings: warnings
+    };
+  }
+
   /* ---------- 내보내기 ---------- */
   var Calc = { 
-    version: '1.8.0',
+    version: '1.9.0',
     // 배당
     ACCOUNTS: ACCOUNTS,
     simulateDividend: simulateDividend,
@@ -8282,6 +8706,18 @@
     // 연봉 인상률·성과급 실수령액 (salary-raise.html)
     SALARY_RAISE: SALARY_RAISE,
     salaryRaiseCalc: salaryRaiseCalc,
+    // 신용카드 vs 체크카드 소득공제 최적화 (card-deduction.html)
+    CARD_OPT: CARD_OPT,
+    estimatedMarginalRatePct: estimatedMarginalRatePct,
+    deductionTaxSaveOf: deductionTaxSaveOf,
+    cardDeductionOptimizeCalc: cardDeductionOptimizeCalc,
+    // 주택청약 가점·특별공급·청약저축 소득공제 (subscription-score.html)
+    SUBSCRIPTION: SUBSCRIPTION,
+    subscriptionNoHouseOf: subscriptionNoHouseOf,
+    subscriptionDependentsOf: subscriptionDependentsOf,
+    subscriptionAccountOf: subscriptionAccountOf,
+    subscriptionSpouseAccountOf: subscriptionSpouseAccountOf,
+    subscriptionScoreCalc: subscriptionScoreCalc,
     // 유틸
     floorTo: floorTo
   };
