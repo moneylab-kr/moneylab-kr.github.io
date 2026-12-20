@@ -39,14 +39,28 @@
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "inLanguage": "ko-KR",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
       "description": "전세 보증금·전세대출 금리·월세·관리비 차이·월세 세액공제를 반영해 두 조건의 연간 주거비와 전세대출 금리 손익분기점을 계산하는 계산기."
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://moneylab-kr.github.io/" },
-        { "@type": "ListItem", "position": 2, "name": "전세 vs 월세 계산기", "item": "https://moneylab-kr.github.io/rent.html" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://moneylab-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "전세 vs 월세 계산기",
+          "item": "https://moneylab-kr.github.io/rent.html"
+        }
       ]
     },
     {
@@ -55,32 +69,50 @@
         {
           "@type": "Question",
           "name": "전세가 월세보다 유리한 기준은 무엇인가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "전세는 대출 이자와 내 돈의 기회비용이, 월세는 월세와 관리비·기회비용에서 세액공제를 뺀 금액이 비용입니다. 두 비용이 같아지는 전세대출 금리가 손익분기점이고, 실제 금리가 그보다 낮으면 전세, 높으면 월세가 유리합니다." }
-        },
-        {
-          "@type": "Question",
-          "name": "월세 세액공제는 얼마까지 되나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "연 월세 1,000만 원까지 공제 대상이며, 총급여 5,500만 원 이하(종합소득금액 4,500만 원 이하)는 17%, 총급여 8,000만 원 이하(종합소득금액 7,000만 원 이하)는 15%입니다. 최대 170만 원입니다. 2026년 귀속 기준입니다." }
-        },
-        {
-          "@type": "Question",
-          "name": "관리비도 월세 세액공제 대상인가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 공제 대상은 임대차계약서상 월세액입니다. 관리비는 공제되지 않으므로 이 계산기에서는 비용으로만 넣습니다." }
-        },
-        {
-          "@type": "Question",
-          "name": "전세대출 이자도 세금에서 빼주나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "주택임차차입금 원리금 상환액의 40%를 연 400만 원 한도로 소득공제받을 수 있습니다(무주택 세대주, 국민주택규모 등 요건). 소득공제라서 실제 절세액은 한계세율에 따라 달라지며, 이 계산기에는 반영하지 않았습니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전세는 대출 이자와 내 돈의 기회비용이, 월세는 월세·관리비·기회비용에서 세액공제를 뺀 금액이 비용입니다. 두 비용이 같아지는 전세대출 금리가 손익분기점이고, 실제 금리가 그보다 낮으면 전세, 높으면 월세가 유리합니다."
+          }
         },
         {
           "@type": "Question",
           "name": "보증금이 다른데 그냥 비교해도 되나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "됩니다. 각 조건에서 묶이는 자기자금에 똑같이 기회비용을 매기기 때문에, 전세는 보증금 전체(대출 제외)에, 월세는 월세 보증금에만 비용이 붙습니다. 남는 돈을 예금에 두면 그만큼 상쇄됩니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "됩니다. 각 조건에서 묶이는 자기자금에 같은 기회비용을 매기기 때문에, 전세는 보증금에서 대출을 뺀 금액에, 월세는 월세 보증금에만 비용이 붙습니다. 월세로 남는 돈을 예금에 두면 그만큼 상쇄됩니다."
+          }
         },
         {
           "@type": "Question",
-          "name": "2027년부터 월세 세액공제가 달라지나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 2일 국회를 통과한 조세특례제한법 개정안은 2027년 1월 1일 이후 내는 월세부터 공제 대상 한도를 연 1,400만 원으로 올리고 청년은 17%를 적용합니다. 2026년에 낸 월세는 1,000만 원 한도와 현행 공제율이 적용됩니다." }
+          "name": "월세 세액공제는 얼마까지 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "연 월세 1,000만 원까지 공제 대상이고, 총급여 5,500만 원 이하는 17%, 8,000만 원 이하는 15%입니다. 최대 170만 원입니다. 2026년 귀속 기준이며 2027년 지급분부터 한도가 1,400만 원으로 확대될 예정입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "관리비도 공제 대상인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 공제 대상은 임대차계약서상 월세액입니다. 관리비는 공제되지 않으므로 비용으로만 계산합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "전세대출 이자도 세금에서 빼주나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주택임차차입금 원리금 상환액의 40%를 연 400만 원 한도로 소득공제받을 수 있습니다. 소득공제라 실제 절세액은 한계세율에 따라 다르고, 이 계산기에는 반영하지 않았습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "전세대출 없이 내 돈만으로 전세를 간다면요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "대출이 0원이면 손익분기 금리는 계산되지 않습니다. 이때 전세 비용은 보증금 전체의 기회비용이고, 월세와 비교해 목돈을 얼마나 묶을지의 문제로 바뀝니다."
+          }
         }
       ]
     }

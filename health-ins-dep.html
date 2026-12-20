@@ -39,14 +39,28 @@
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "inLanguage": "ko-KR",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
       "description": "연간 합산소득(이자·배당·사업·근로·공적연금)과 재산세 과세표준으로 피부양자 유지 가능 여부를 판정하고, 지역가입자로 전환됐을 때의 예상 월 건강보험료·장기요양보험료와 연간 부담액을 2026년 기준으로 계산하는 계산기."
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://moneylab-kr.github.io/" },
-        { "@type": "ListItem", "position": 2, "name": "건보료 피부양자 탈락 계산기", "item": "https://moneylab-kr.github.io/health-ins-dep.html" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://moneylab-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "건보료 피부양자 탈락 계산기",
+          "item": "https://moneylab-kr.github.io/health-ins-dep.html"
+        }
       ]
     },
     {
@@ -55,27 +69,42 @@
         {
           "@type": "Question",
           "name": "피부양자 탈락 기준 소득은 얼마인가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "합산소득(이자·배당·사업·근로·공적연금·기타)이 연 2,000만 원을 넘으면 피부양자에서 탈락합니다. 사업소득은 사업자등록이 있으면 0원이어야 하고, 없으면 연 500만 원 이하까지 인정합니다. 주택임대소득이 있으면 사업자등록 여부와 관계없이 제외됩니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "합산소득(이자·배당·사업·근로·공적연금·기타)이 연 2,000만 원을 넘으면 피부양자에서 탈락합니다. 사업소득은 사업자등록이 있으면 0원이어야 하고, 없으면 연 500만 원 이하까지 인정합니다. 주택임대소득이 있으면 사업자등록 여부와 관계없이 제외됩니다."
+          }
         },
         {
           "@type": "Question",
           "name": "재산 기준 5.4억 원과 9억 원은 어떻게 다른가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "재산세 과세표준 합계가 5.4억 원 이하면 통과입니다. 5.4억 원 초과~9억 원 이하면 연소득 1,000만 원 이하여야 유지되고, 9억 원을 넘으면 소득과 관계없이 탈락합니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "재산세 과세표준 합계가 5.4억 원 이하면 통과입니다. 5.4억 원 초과~9억 원 이하면 연소득 1,000만 원 이하여야 유지되고, 9억 원을 넘으면 소득과 관계없이 탈락합니다."
+          }
         },
         {
           "@type": "Question",
           "name": "지역가입자로 전환되면 보험료는 얼마인가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "2026년 기준 소득분(사업소득 100%, 이자·배당 1,000만 원 초과 시 전액, 근로·공적연금 50% × 7.19%)과 재산분(재산세 과세표준 − 기본공제 1억 원 − 주택금융부채 공제 최대 5,000만 원을 60등급 재산점수로 환산 × 211.5원)을 합산하고, 장기요양보험료(건강보험료의 13.14%)를 더합니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 기준 소득분(사업소득 100%, 이자·배당 1,000만 원 초과 시 전액, 근로·공적연금 50% × 7.19%)과 재산분(재산세 과세표준 − 기본공제 1억 원 − 주택금융부채 공제 최대 5,000만 원을 60등급 재산점수로 환산 × 211.5원)을 합산하고, 장기요양보험료(건강보험료의 13.14%)를 더합니다."
+          }
         },
         {
           "@type": "Question",
           "name": "재산 기본공제는 5,000만 원인가요, 1억 원인가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "2024년 2월 시행령 개정으로 세대당 1억 원입니다. 5,000만 원은 개정 전 기준이라 그대로 쓰면 보험료가 실제보다 높게 나옵니다. 주택금융부채 공제는 별도로 최대 5,000만 원까지 공제합니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2024년 2월 시행령 개정으로 세대당 1억 원입니다. 5,000만 원은 개정 전 기준이라 그대로 쓰면 보험료가 실제보다 높게 나옵니다. 주택금융부채 공제는 별도로 최대 5,000만 원까지 공제합니다."
+          }
         },
         {
           "@type": "Question",
           "name": "ISA·연금저축으로 피부양자 탈락을 피할 수 있나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "ISA는 비과세·9.9% 분리과세 구조라 피부양자 합산소득 기준선에서 빠지고, 연금저축·IRP는 연금으로 받기 전까지 합산소득에 잡히지 않습니다. 배우자 명의 계좌로 나눠 각자 2,000만 원 이하로 관리하는 것도 방법입니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ISA는 비과세·9.9% 분리과세 구조라 피부양자 합산소득 기준선에서 빠지고, 연금저축·IRP는 연금으로 받기 전까지 합산소득에 잡히지 않습니다. 배우자 명의 계좌로 나눠 각자 2,000만 원 이하로 관리하는 것도 방법입니다."
+          }
         }
       ]
     }
