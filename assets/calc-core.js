@@ -9362,9 +9362,526 @@
     };
   }
 
+  /* =========================================================
+     15-2) 연금저축·IRP 세액공제 & 수령세율 계산기 (pension-tax.html)
+     ---------------------------------------------------------
+     · 세액공제: 연금저축 연 600만 원, 연금저축+IRP 합산 900만 원
+       총급여 5,500만 원 이하 16.5%(소득세 15%+지방세 1.5%),
+       초과 13.2%(소득세 12%+지방세 1.2%) — pensionCredit 재사용
+     · 55세 이후 연금수령: 나이별 연금소득세 5.5/4.4/3.3%
+       연 1,500만 원 초과 시 16.5% 분리과세(또는 종합과세)
+     · 중도해지·연금 외 수령: 세액공제 받은 납입원금 + 운용수익 × 16.5%
+     · 납입 기간(년)을 곱해 누적 세액공제 환급액과 수령 방식별 세금 비교
+     ========================================================= */
+  var PENSION_TAX = {
+    yearsMin: 1,
+    yearsMax: 40,
+    terminationRatePct: 16.5,
+    overLimitRatePct: 16.5,
+    incomeThreshold: PENSION_LIMITS.pensionIncomeThreshold
+  };
+
+  function pensionTaxCalc(input) {
+    input = input || {};
+    var warnings = [];
+    var yearsRaw = Math.round(toNum(input.years, 5));
+    var years = Math.max(PENSION_TAX.yearsMin, Math.min(PENSION_TAX.yearsMax, yearsRaw));
+    if (yearsRaw !== years) {
+      warnings.push('납입 기간은 ' + PENSION_TAX.yearsMin + '~' + PENSION_TAX.yearsMax + '년 범위로 계산합니다. ' + years + '년을 적용했습니다.');
+    }
+
+    var credit = pensionCredit(input.savings, input.irp, input.salary);
+    var ageKey = String(input.ageKey || '55to69');
+    var ageTax = null;
+    for (var i = 0; i < PENSION_PAYOUT_TAX.length; i++) {
+      if (PENSION_PAYOUT_TAX[i].key === ageKey) { ageTax = PENSION_PAYOUT_TAX[i]; break; }
+    }
+    if (!ageTax || ageTax.key === 'under55') ageTax = PENSION_PAYOUT_TAX[2];
+
+    var annualPension = won(nonNeg(input.annualPension));
+    var gain = won(nonNeg(input.gain));
+    var overLimit = annualPension > PENSION_TAX.incomeThreshold;
+    var pensionRatePct = overLimit ? PENSION_TAX.overLimitRatePct : ageTax.ratePct;
+
+    var valid = credit.contribution > 0;
+    var eligibleTotal = credit.eligible * years;
+    var contributionTotal = credit.contribution * years;
+    var excessTotal = credit.excess * years;
+    var taxableBalance = eligibleTotal + gain;
+    var totalBalance = contributionTotal + gain;
+    var creditTotal = credit.total * years;
+    var terminationTax = won(taxableBalance * PENSION_TAX.terminationRatePct / 100);
+    var pensionTotalTax = won(taxableBalance * pensionRatePct / 100);
+    var pensionAnnualTax = won(annualPension * pensionRatePct / 100);
+    var pensionAnnualNet = annualPension - pensionAnnualTax;
+    var netPension = creditTotal - pensionTotalTax;
+    var netTerm = creditTotal - terminationTax;
+    var savingVsTerm = terminationTax - pensionTotalTax;
+    var payoutYears = (annualPension > 0 && totalBalance > 0) ? Math.ceil(totalBalance / annualPension) : 0;
+
+    var otherBracket = credit.bracket.key === 'low' ? PENSION_CREDIT.high : PENSION_CREDIT.low;
+    var otherIncome = Math.floor(credit.eligible * otherBracket.incomePct / 100);
+    var otherLocal = Math.floor(otherIncome * 0.1);
+    var otherTotal = otherIncome + otherLocal;
+
+    var ageOptions = [];
+    for (var a = 2; a >= 0; a--) {
+      var opt = PENSION_PAYOUT_TAX[a];
+      var oAnnual = won(annualPension * opt.ratePct / 100);
+      ageOptions.push({
+        key: opt.key,
+        label: opt.label,
+        ratePct: opt.ratePct,
+        annualTax: oAnnual,
+        annualNet: annualPension - oAnnual,
+        totalTax: won(taxableBalance * opt.ratePct / 100),
+        highlighted: !overLimit && opt.key === ageTax.key
+      });
+    }
+    ageOptions.push({
+      key: 'overLimit',
+      label: '연 1,500만 원 초과 · 16.5% 분리과세(또는 종합과세)',
+      ratePct: PENSION_TAX.overLimitRatePct,
+      annualTax: won(annualPension * PENSION_TAX.overLimitRatePct / 100),
+      annualNet: annualPension - won(annualPension * PENSION_TAX.overLimitRatePct / 100),
+      totalTax: won(taxableBalance * PENSION_TAX.overLimitRatePct / 100),
+      highlighted: overLimit
+    });
+
+    var verdict, verdictKey;
+    if (!valid) {
+      verdict = '입력 대기';
+      verdictKey = 'none';
+    } else if (overLimit) {
+      verdict = '연 1,500만 원 초과 · 16.5%';
+      verdictKey = 'over';
+    } else {
+      verdict = ageTax.ratePct + '% 연금수령 유리';
+      verdictKey = 'safe';
+    }
+
+    if (credit.contribution <= 0) {
+      warnings.push('연금저축·IRP 납입액을 입력하면 세액공제액과 수령 방식별 세금을 계산합니다.');
+    }
+    if (credit.savingsUnused > 0) {
+      warnings.push('연금저축은 단독으로 연 600만 원까지만 세액공제됩니다. 600만 원을 넘긴 ' + comma(credit.savingsUnused) + '원은 올해 세액공제 대상이 아닙니다(과세이연 효과는 유지).');
+    }
+    if (credit.irpUnused > 0) {
+      warnings.push('연금저축과 IRP를 합친 공제 한도(900만 원)를 넘은 ' + comma(credit.irpUnused) + '원은 올해 세액공제 대상이 아닙니다.');
+    }
+    if (nonNeg(input.salary) <= 0) {
+      warnings.push('총급여를 입력하면 16.5%·13.2% 구간이 자동으로 정해집니다. 지금은 5,500만 원 이하(16.5%)로 계산했습니다.');
+    }
+    if (overLimit) {
+      warnings.push('연간 연금 수령액 ' + comma(annualPension) + '원이 1,500만 원을 넘어, 3.3~5.5% 저율 분리과세 대신 16.5% 분리과세 또는 종합과세를 선택해야 합니다.');
+    }
+    if (annualPension <= 0) {
+      warnings.push('연간 연금 수령액을 입력하면 나이대별 연금소득세와 1,500만 원 한도 적용 여부를 계산합니다.');
+    }
+    if (gain > 0 && credit.eligible <= 0) {
+      warnings.push('세액공제 받은 납입금이 없으면 중도해지 시 운용수익에만 기타소득세가 붙습니다.');
+    }
+
+    return {
+      valid: valid,
+      years: years,
+      salary: won(nonNeg(input.salary)),
+      annualPension: annualPension,
+      gain: gain,
+      ageKey: ageTax.key,
+      ageLabel: ageTax.label,
+      ageRatePct: ageTax.ratePct,
+      overLimit: overLimit,
+      incomeThreshold: PENSION_TAX.incomeThreshold,
+      pensionRatePct: pensionRatePct,
+      credit: credit,
+      bracket: credit.bracket,
+      otherBracketLabel: otherBracket.label,
+      otherBracketRatePct: otherBracket.ratePct,
+      otherBracketTotal: otherTotal,
+      bracketDiff: credit.total - otherTotal,
+      eligible: credit.eligible,
+      contribution: credit.contribution,
+      excess: credit.excess,
+      savings: credit.savings,
+      irp: credit.irp,
+      savingsEligible: credit.savingsEligible,
+      irpEligible: credit.irpEligible,
+      savingsUnused: credit.savingsUnused,
+      irpUnused: credit.irpUnused,
+      creditRatePct: credit.bracket.ratePct,
+      creditLabel: credit.bracket.label,
+      creditIncomeTax: credit.incomeTax,
+      creditLocalTax: credit.localTax,
+      creditTotal: credit.total,
+      creditEffectivePct: credit.effectivePct,
+      remainingLimit: Math.max(0, PENSION_LIMITS.combinedLimit - credit.eligible),
+      eligibleTotal: eligibleTotal,
+      contributionTotal: contributionTotal,
+      excessTotal: excessTotal,
+      taxableBalance: taxableBalance,
+      totalBalance: totalBalance,
+      creditTotalCumulative: creditTotal,
+      terminationTax: terminationTax,
+      pensionTotalTax: pensionTotalTax,
+      pensionAnnualTax: pensionAnnualTax,
+      pensionAnnualNet: pensionAnnualNet,
+      netPension: netPension,
+      netTerm: netTerm,
+      savingVsTerm: savingVsTerm,
+      payoutYears: payoutYears,
+      ageOptions: ageOptions,
+      verdict: verdict,
+      verdictKey: verdictKey,
+      limits: PENSION_LIMITS,
+      warnings: warnings
+    };
+  }
+
+  /* =========================================================
+     15-3) 1세대 1주택 양도세 비과세 & 생애최초 취득세 감면 (housing-tax-benefit.html)
+     ---------------------------------------------------------
+     [양도세 비과세]
+       · 1세대 1주택: 보유 2년 이상, 취득 당시 조정대상지역이면 거주 2년 이상
+       · 일시적 2주택: 종전 주택 취득 후 1년 이상 지난 뒤 신규 취득,
+         신규 취득일부터 3년 이내(종전·신규 모두 조정대상지역이면 2년) 종전 주택 양도
+         (소득세법 시행령 제155조)
+       · 양도가액 12억 원 초과 고가주택: 양도차익 × (양도가액 − 12억) ÷ 양도가액 안분
+     [생애최초 취득세 감면]
+       · 지방세특례제한법 제36조의3 (2028.12.31까지 취득분)
+       · 취득당시가액 12억 원 이하, 본인·배우자 무주택, 성인·대한민국 국민,
+         유상취득(부담부증여 제외), 본인 거주 목적
+       · 2026.1.1. 개정으로 3개월 내 전입·3년 상시거주 요건 삭제,
+         취득일부터 3년 이내 매각·증여·임대 시 감면 추징
+       · 한도: 일반 주택 200만 원 / 소형·인구감소지역 주택 300만 원
+     ========================================================= */
+  var HOUSING_BENEFIT = {
+    exemptLimit: 1200000000,
+    minHoldMonths: 24,
+    minLiveMonths: 24,
+    tempLimitYears: 3,
+    tempBothAdjLimitYears: 2,
+    tempGapYears: 1,
+    firstMaxPrice: 1200000000,
+    firstReliefNormal: 2000000,
+    firstReliefSmall: 3000000,
+    firstDeadline: '2028-12-31'
+  };
+
+  function housingTaxBenefitTransfer(input) {
+    input = input || {};
+    var H = HOUSING_BENEFIT;
+    var warnings = [];
+    var sale = won(nonNeg(input.salePrice));
+    var acq = won(nonNeg(input.acquirePrice));
+    var hY = Math.max(0, Math.floor(toNum(input.holdYears, 0)));
+    var hM = Math.max(0, Math.min(11, Math.floor(toNum(input.holdMonths, 0))));
+    var holdMonths = hY * 12 + hM;
+    if (holdMonths > 1200) holdMonths = 1200;
+    var lY = Math.max(0, Math.floor(toNum(input.liveYears, 0)));
+    var lM = Math.max(0, Math.min(11, Math.floor(toNum(input.liveMonths, 0))));
+    var liveMonths = lY * 12 + lM;
+    if (liveMonths > holdMonths) {
+      if (liveMonths > 0 && holdMonths > 0) warnings.push('거주기간이 보유기간보다 길어 보유기간에 맞춰 계산했습니다.');
+      liveMonths = holdMonths;
+    }
+    var caseKey = String(input.caseKey || 'one');
+    if (caseKey !== 'one' && caseKey !== 'temp' && caseKey !== 'multi') caseKey = 'one';
+    var sameHousehold = (input.sameHousehold === undefined) ? true : !!input.sameHousehold;
+    var acquiredAdjusted = !!input.acquiredAdjusted;
+    var tempYears = Math.max(0, toNum(input.tempYears, 0));
+    var tempBothAdjusted = !!input.tempBothAdjusted;
+    var tempGapOk = (input.tempGapOk === undefined) ? true : !!input.tempGapOk;
+    var tempLimit = tempBothAdjusted ? H.tempBothAdjLimitYears : H.tempLimitYears;
+    var tempOk = caseKey === 'temp' ? (tempGapOk && tempYears <= tempLimit) : (caseKey === 'one');
+    var householdOk = sameHousehold && caseKey !== 'multi';
+    var holdOk = holdMonths >= H.minHoldMonths;
+    var liveOk = !acquiredAdjusted || liveMonths >= H.minLiveMonths;
+    var valid = sale > 0 && acq > 0;
+    var eligible = valid && householdOk && tempOk && holdOk && liveOk;
+    var gain = Math.max(0, sale - acq);
+    var highPrice = sale > H.exemptLimit;
+    var overAmount = Math.max(0, sale - H.exemptLimit);
+    var taxableRatio, exemptGain, taxableGain, fullExempt;
+    if (eligible) {
+      if (highPrice) {
+        taxableRatio = overAmount / sale;
+        taxableGain = won(gain * taxableRatio);
+        exemptGain = gain - taxableGain;
+        fullExempt = false;
+      } else {
+        taxableRatio = 0;
+        taxableGain = 0;
+        exemptGain = gain;
+        fullExempt = true;
+      }
+    } else {
+      taxableRatio = 1;
+      taxableGain = gain;
+      exemptGain = 0;
+      fullExempt = false;
+    }
+
+    var checks = [];
+    checks.push({
+      label: '1세대 구성',
+      pass: sameHousehold,
+      detail: sameHousehold ? '양도일 현재 1세대' : '양도일 현재 1세대가 아님'
+    });
+    if (caseKey === 'temp') {
+      checks.push({
+        label: '일시적 2주택 처분기한',
+        pass: tempOk,
+        detail: '처분까지 ' + (Math.round(tempYears * 100) / 100) + '년 · 기준 ' + tempLimit + '년' + (tempBothAdjusted ? ' (둘 다 조정대상지역)' : '')
+      });
+      checks.push({
+        label: '신규 주택 취득 요건',
+        pass: tempGapOk,
+        detail: '종전 주택 취득 후 1년 이상 지난 뒤 신규 주택 취득'
+      });
+    } else if (caseKey === 'multi') {
+      checks.push({ label: '주택 수', pass: false, detail: '다주택은 1세대 1주택 비과세 대상이 아님' });
+    } else {
+      checks.push({ label: '1세대 1주택', pass: sameHousehold, detail: '국내 주택 1채 보유' });
+    }
+    checks.push({
+      label: '보유 2년 이상',
+      pass: holdOk,
+      detail: '보유 ' + Math.floor(holdMonths / 12) + '년 ' + (holdMonths % 12) + '개월'
+    });
+    checks.push({
+      label: '거주 2년 이상 (취득 당시 조정대상지역)',
+      pass: liveOk,
+      detail: acquiredAdjusted
+        ? '거주 ' + Math.floor(liveMonths / 12) + '년 ' + (liveMonths % 12) + '개월'
+        : '취득 당시 조정대상지역 아님 — 거주 요건 없음'
+    });
+    checks.push({
+      label: '양도가액 12억 원 이하 (초과 시 초과분만 과세)',
+      pass: !highPrice,
+      detail: highPrice ? '12억 원 초과 ' + comma(overAmount) + '원 — 초과분 비율만큼 과세' : '12억 원 이하 — 전액 비과세'
+    });
+
+    var verdict, verdictKey;
+    if (!valid) {
+      verdict = '입력 대기';
+      verdictKey = 'none';
+    } else if (gain <= 0) {
+      verdict = '양도차익 없음';
+      verdictKey = 'safe';
+    } else if (fullExempt) {
+      verdict = '전액 비과세';
+      verdictKey = 'safe';
+    } else if (eligible && highPrice) {
+      verdict = '고가주택 부분 과세';
+      verdictKey = 'warn';
+    } else {
+      verdict = '비과세 대상 아님';
+      verdictKey = 'over';
+    }
+
+    if (!valid) {
+      warnings.push('양도가액과 취득가액을 입력하면 비과세 판정과 고가주택 안분 과세를 계산합니다.');
+    } else if (!eligible) {
+      var miss = [];
+      if (!sameHousehold) miss.push('1세대 구성');
+      if (caseKey === 'multi') miss.push('다주택');
+      if (caseKey === 'temp' && !tempOk) miss.push('일시적 2주택 처분기한(또는 신규 취득 요건)');
+      if (!holdOk) miss.push('보유 2년 미만');
+      if (!liveOk) miss.push('취득 당시 조정대상지역인데 거주 2년 미만');
+      warnings.push('1세대 1주택 비과세 요건(' + miss.join(', ') + ')을 충족하지 못해 양도차익 전액이 과세됩니다.');
+    } else if (highPrice) {
+      warnings.push('양도가액이 12억 원을 넘는 고가주택입니다. 양도차익 ' + comma(gain) + '원 × (양도가액 − 12억 원) ÷ 양도가액 = 과세대상 양도차익 ' + comma(taxableGain) + '원만 과세합니다.');
+    }
+    if (caseKey === 'temp' && tempBothAdjusted) {
+      warnings.push('종전·신규 주택이 모두 조정대상지역이면 종전 주택 처분기한은 3년이 아니라 2년입니다.');
+    }
+    if (caseKey === 'multi') {
+      warnings.push('다주택은 1세대 1주택 비과세 대상이 아닙니다. 양도일 현재 조정대상지역 주택이면 다주택 중과(+20%p·+30%p) 여부를 양도소득세 계산기에서 확인하세요.');
+    }
+
+    return {
+      valid: valid,
+      sale: sale,
+      acquire: acq,
+      gain: gain,
+      holdYears: hY,
+      holdMonthsPart: hM,
+      holdTotalMonths: holdMonths,
+      liveYears: Math.floor(liveMonths / 12),
+      liveMonthsPart: liveMonths % 12,
+      liveTotalMonths: liveMonths,
+      caseKey: caseKey,
+      sameHousehold: sameHousehold,
+      acquiredAdjusted: acquiredAdjusted,
+      tempYears: tempYears,
+      tempBothAdjusted: tempBothAdjusted,
+      tempGapOk: tempGapOk,
+      tempLimit: tempLimit,
+      tempOk: tempOk,
+      householdOk: householdOk,
+      holdOk: holdOk,
+      liveOk: liveOk,
+      highPrice: highPrice,
+      overAmount: overAmount,
+      exemptEligible: eligible,
+      fullExempt: fullExempt,
+      taxableRatio: taxableRatio,
+      taxableRatioPct: taxableRatio * 100,
+      exemptGain: exemptGain,
+      taxableGain: taxableGain,
+      checks: checks,
+      verdict: verdict,
+      verdictKey: verdictKey,
+      threshold: H.exemptLimit,
+      warnings: warnings
+    };
+  }
+
+  function housingTaxBenefitFirst(input) {
+    input = input || {};
+    var H = HOUSING_BENEFIT;
+    var warnings = [];
+    var price = won(nonNeg(input.price));
+    var priceOk = price > 0 && price <= H.firstMaxPrice;
+    var noHouse = (input.noHouse === undefined) ? true : !!input.noHouse;
+    var adult = (input.adult === undefined) ? true : !!input.adult;
+    var paid = (input.paid === undefined) ? true : !!input.paid;
+    var reside3 = (input.reside3 === undefined) ? true : !!input.reside3;
+    var areaOver85 = !!input.areaOver85;
+    var small = !!input.small;
+    var limit = small ? H.firstReliefSmall : H.firstReliefNormal;
+    var valid = price > 0;
+    var eligible = valid && priceOk && noHouse && adult && paid && reside3;
+
+    var acq = acquisitionTaxOf({
+      price: price,
+      houseKey: 'one',
+      areaOver85: areaOver85,
+      firstTime: eligible,
+      firstLimit: limit
+    });
+
+    var checks = [];
+    checks.push({
+      label: '취득당시가액 12억 원 이하',
+      pass: priceOk,
+      detail: price > 0 ? comma(price) + '원' : '취득가액 입력 필요'
+    });
+    checks.push({
+      label: '본인·배우자 무주택 (생애최초)',
+      pass: noHouse,
+      detail: noHouse ? '취득일 현재 본인·배우자 모두 주택 소유 없음' : '본인 또는 배우자가 주택을 소유한 적 있음'
+    });
+    checks.push({
+      label: '성인·대한민국 국민',
+      pass: adult,
+      detail: adult ? '미성년자 아님' : '미성년자는 감면 대상이 아님'
+    });
+    checks.push({
+      label: '유상취득',
+      pass: paid,
+      detail: paid ? '매매·분양 등 유상거래 (부담부증여 제외)' : '상속·증여·부담부증여는 감면 대상이 아님'
+    });
+    checks.push({
+      label: '본인 거주 목적 · 3년 내 처분·임대 없음',
+      pass: reside3,
+      detail: reside3 ? '취득일부터 3년 이내 매각·증여·임대하지 않음' : '3년 이내 매각·증여·임대 시 감면액 추징'
+    });
+    checks.push({
+      label: '2028년 12월 31일까지 취득',
+      pass: true,
+      detail: '2026년 현재 기준 충족'
+    });
+    checks.push({
+      label: '감면 한도',
+      pass: eligible,
+      detail: small ? '300만 원 (소형·인구감소지역 주택)' : '200만 원 (일반 주택)'
+    });
+
+    var verdict, verdictKey;
+    if (!valid) {
+      verdict = '입력 대기';
+      verdictKey = 'none';
+    } else if (eligible) {
+      verdict = '생애최초 감면 대상';
+      verdictKey = 'safe';
+    } else {
+      verdict = '감면 대상 아님';
+      verdictKey = 'over';
+    }
+
+    if (!valid) {
+      warnings.push('취득가액을 입력하면 생애최초 취득세 감면 요건과 감면액을 계산합니다.');
+    } else if (!eligible) {
+      var miss = [];
+      if (!priceOk) miss.push('취득당시가액 12억 원 초과');
+      if (!noHouse) miss.push('본인·배우자 무주택 아님');
+      if (!adult) miss.push('성인·대한민국 국민 아님');
+      if (!paid) miss.push('유상취득 아님');
+      if (!reside3) miss.push('3년 내 처분·임대 계획');
+      warnings.push('생애최초 취득세 감면 요건(' + miss.join(', ') + ')을 충족하지 못해 감면 없이 표준세율로 계산했습니다.');
+    } else if (acq.relief > 0 && acq.relief === limit && acq.acquisitionTax > limit) {
+      warnings.push('산출 취득세가 감면 한도(' + comma(limit) + '원)를 넘어 한도만큼만 감면했습니다.');
+    } else if (acq.relief > 0 && acq.acquisitionTax <= limit) {
+      warnings.push('산출 취득세가 감면 한도보다 작아 취득세 전액(' + comma(acq.relief) + '원)을 감면했습니다.');
+    }
+    if (eligible && areaOver85) {
+      warnings.push('전용 85㎡를 넘는 주택은 감면받은 세액의 20%(' + comma(acq.ruralTax - acq.ruralTaxBase) + '원)가 농어촌특별세로 다시 부과됩니다.');
+    }
+
+    return {
+      valid: valid,
+      price: price,
+      priceOk: priceOk,
+      noHouse: noHouse,
+      adult: adult,
+      paid: paid,
+      reside3: reside3,
+      areaOver85: areaOver85,
+      small: small,
+      limit: limit,
+      eligible: eligible,
+      acq: acq,
+      ratePct: acq.ratePct,
+      acquisitionTax: acq.acquisitionTax,
+      relief: acq.relief,
+      taxAfterRelief: acq.taxAfterRelief,
+      educationTax: acq.educationTax,
+      ruralTax: acq.ruralTax,
+      total: acq.total,
+      checks: checks,
+      verdict: verdict,
+      verdictKey: verdictKey,
+      warnings: warnings
+    };
+  }
+
+  /**
+   * 1세대 1주택 양도세 비과세 & 생애최초 취득세 감면 판정
+   * @param {Object} input
+   *   tab 'transfer' | 'first'
+   *   양도세: salePrice, acquirePrice, holdYears, holdMonths, liveYears, liveMonths,
+   *           caseKey('one'|'temp'|'multi'), sameHousehold, acquiredAdjusted,
+   *           tempYears, tempBothAdjusted, tempGapOk
+   *   취득세: price, areaOver85, small, noHouse, adult, paid, reside3
+   */
+  function housingTaxBenefitCalc(input) {
+    input = input || {};
+    var tab = String(input.tab) === 'first' ? 'first' : 'transfer';
+    var transfer = housingTaxBenefitTransfer(input);
+    var first = housingTaxBenefitFirst(input);
+    return {
+      tab: tab,
+      transfer: transfer,
+      first: first,
+      valid: tab === 'first' ? first.valid : transfer.valid
+    };
+  }
+
   /* ---------- 내보내기 ---------- */
   var Calc = { 
-    version: '1.11.0',
+    version: '1.12.0',
     // 배당
     ACCOUNTS: ACCOUNTS,
     simulateDividend: simulateDividend,
@@ -9601,6 +10118,14 @@
     INSTALLMENT: INSTALLMENT,
     installmentSchedule: installmentSchedule,
     installmentCalc: installmentCalc,
+    // 연금저축·IRP 세액공제·수령세율 (pension-tax.html)
+    PENSION_TAX: PENSION_TAX,
+    pensionTaxCalc: pensionTaxCalc,
+    // 1세대 1주택 양도세 비과세·생애최초 취득세 감면 (housing-tax-benefit.html)
+    HOUSING_BENEFIT: HOUSING_BENEFIT,
+    housingTaxBenefitTransfer: housingTaxBenefitTransfer,
+    housingTaxBenefitFirst: housingTaxBenefitFirst,
+    housingTaxBenefitCalc: housingTaxBenefitCalc,
     // 유틸
     floorTo: floorTo
   };
