@@ -9879,9 +9879,597 @@
     };
   }
 
+  /* =========================================================
+     15-4) 차량 할부 vs 리스 vs 장기렌트 총비용 비교 (car-finance.html)
+     ---------------------------------------------------------
+     [할부 구입]
+       · 월 할부금 = 원리금균등: (차량가 − 선수금) × i ÷ (1 − (1+i)^−n)
+         (i = 연 금리 ÷ 12 ÷ 100, n = 이용 개월)
+       · 총 지출 = 선수금 + 월 할부금 × n + 취득세·등록비 + 보험료·자동차세 × n/12
+       · 만기 자산가치 = 잔존가치(내 차)
+       · 순비용 = 총 지출 − 만기 자산가치
+     [리스]
+       · 보증금은 만기에 반환 → 순비용 = 월 리스료 × n + 보험료·자동차세 × n/12
+       · 총 지출(환급 전) = 보증금 + 월 리스료 × n + 보험료·자동차세 × n/12
+       · 만기 차량 반환(자산가치 0) → 순비용 = 총 지출 − 보증금 반환
+     [장기렌트]
+       · 보증금 반환 → 순비용 = 월 렌트료 × n + 보험료·자동차세 × n/12
+       · 만기 차량 반환(자산가치 0)
+     · 월 실질 부담액 = 순비용 ÷ n
+     · 사업자 모드: 업무용 승용차 감가상각비(상당액) 연 800만 원 한도
+       - 할부: 차량가 ÷ 5년 정액
+       - 리스: 월 리스료 × 12 (보험료·자동차세 제외)
+       - 장기렌트: 월 렌트료 × 12 × 70%
+       (운행기록 없으면 관련비용 연 1,500만 원 한도, 승용차 부가세 매입세액 불공제)
+     ========================================================= */
+  var CAR_FINANCE = {
+    terms: [36, 48, 60],
+    minTerm: 12,
+    maxTerm: 84,
+    maxRatePct: 30,
+    businessDepYears: 5,
+    businessDepLimit: 8000000,
+    businessRelatedLimit: 15000000,
+    rentDepRatioPct: 70
+  };
+
+  function carFinanceCalc(input) {
+    input = input || {};
+    var warnings = [];
+    var price = won(nonNeg(input.price));
+    var downPayment = won(nonNeg(input.downPayment));
+    if (downPayment > price && price > 0) {
+      warnings.push('선수금이 차량가보다 커 차량가에 맞춰 계산했습니다.');
+      downPayment = price;
+    }
+    var deposit = won(nonNeg(input.deposit));
+    var termRaw = Math.round(toNum(input.termMonths, 48));
+    var termMonths = Math.max(CAR_FINANCE.minTerm, Math.min(CAR_FINANCE.maxTerm, termRaw));
+    if (termRaw !== termMonths) {
+      warnings.push('이용기간은 ' + CAR_FINANCE.minTerm + '~' + CAR_FINANCE.maxTerm + '개월 범위로 계산합니다. ' + termMonths + '개월을 적용했습니다.');
+    }
+    var rateRaw = nonNeg(input.ratePct);
+    var ratePct = Math.min(rateRaw, CAR_FINANCE.maxRatePct);
+    if (rateRaw > CAR_FINANCE.maxRatePct) {
+      warnings.push('할부금리는 연 ' + CAR_FINANCE.maxRatePct + '%까지만 반영합니다.');
+    }
+    var leaseMonthly = won(nonNeg(input.leaseMonthly));
+    var rentMonthly = won(nonNeg(input.rentMonthly));
+    var insuranceAnnual = won(nonNeg(input.insuranceAnnual));
+    var resaleValue = won(nonNeg(input.resaleValue));
+    var acqTax = won(nonNeg(input.acqTax));
+    var userType = String(input.userType) === 'business' ? 'business' : 'personal';
+    var businessMode = userType === 'business';
+    var insuranceTotal = won(insuranceAnnual * termMonths / 12);
+
+    /* --- 할부 구입 --- */
+    var loanPrincipal = Math.max(0, price - downPayment);
+    var monthlyRate = ratePct / 100 / 12;
+    var installmentMonthly = 0;
+    if (loanPrincipal > 0 && termMonths > 0) {
+      if (monthlyRate > 0) {
+        installmentMonthly = won(loanPrincipal * monthlyRate / (1 - Math.pow(1 + monthlyRate, -termMonths)));
+      } else {
+        installmentMonthly = won(loanPrincipal / termMonths);
+      }
+    }
+    var installmentTermPay = installmentMonthly * termMonths;
+    var installmentInterest = Math.max(0, installmentTermPay - loanPrincipal);
+    var installmentOutflow = downPayment + installmentTermPay + acqTax + insuranceTotal;
+    var installmentAsset = resaleValue;
+    var installmentNet = installmentOutflow - installmentAsset;
+    var installmentBurden = termMonths > 0 ? won(installmentNet / termMonths) : 0;
+
+    /* --- 리스 --- */
+    var leaseTermPay = leaseMonthly * termMonths;
+    var leaseOutflow = deposit + leaseTermPay + insuranceTotal;
+    var leaseNet = leaseOutflow - deposit;
+    var leaseBurden = termMonths > 0 ? won(leaseNet / termMonths) : 0;
+
+    /* --- 장기렌트 --- */
+    var rentTermPay = rentMonthly * termMonths;
+    var rentOutflow = deposit + rentTermPay + insuranceTotal;
+    var rentNet = rentOutflow - deposit;
+    var rentBurden = termMonths > 0 ? won(rentNet / termMonths) : 0;
+
+    var methods = [
+      {
+        key: 'installment',
+        label: '할부 구입',
+        shortLabel: '할부',
+        monthlyPayment: installmentMonthly,
+        upfront: downPayment,
+        upfrontLabel: '선수금',
+        termPayment: installmentTermPay,
+        acqTax: acqTax,
+        paymentTotal: downPayment + installmentTermPay + acqTax,
+        insuranceTotal: insuranceTotal,
+        totalOutflow: installmentOutflow,
+        refundAsset: installmentAsset,
+        assetValue: installmentAsset,
+        depositRefund: 0,
+        netCost: installmentNet,
+        monthlyBurden: installmentBurden,
+        interest: installmentInterest,
+        loanPrincipal: loanPrincipal
+      },
+      {
+        key: 'lease',
+        label: '리스',
+        shortLabel: '리스',
+        monthlyPayment: leaseMonthly,
+        upfront: deposit,
+        upfrontLabel: '보증금',
+        termPayment: leaseTermPay,
+        acqTax: 0,
+        paymentTotal: deposit + leaseTermPay,
+        insuranceTotal: insuranceTotal,
+        totalOutflow: leaseOutflow,
+        refundAsset: deposit,
+        assetValue: 0,
+        depositRefund: deposit,
+        netCost: leaseNet,
+        monthlyBurden: leaseBurden,
+        interest: 0,
+        loanPrincipal: 0
+      },
+      {
+        key: 'rent',
+        label: '장기렌트',
+        shortLabel: '렌트',
+        monthlyPayment: rentMonthly,
+        upfront: deposit,
+        upfrontLabel: '보증금',
+        termPayment: rentTermPay,
+        acqTax: 0,
+        paymentTotal: deposit + rentTermPay,
+        insuranceTotal: insuranceTotal,
+        totalOutflow: rentOutflow,
+        refundAsset: deposit,
+        assetValue: 0,
+        depositRefund: deposit,
+        netCost: rentNet,
+        monthlyBurden: rentBurden,
+        interest: 0,
+        loanPrincipal: 0
+      }
+    ];
+
+    /* 순위: 순비용이 작을수록 유리 (같으면 할부→리스→렌트 순) */
+    var best = methods[0];
+    var worst = methods[0];
+    for (var i = 1; i < methods.length; i++) {
+      if (methods[i].netCost < best.netCost) best = methods[i];
+      if (methods[i].netCost > worst.netCost) worst = methods[i];
+    }
+    var order = methods.slice().sort(function (a, b) { return a.netCost - b.netCost; });
+    for (var r = 0; r < order.length; r++) {
+      order[r].rank = r + 1;
+      order[r].diffFromBest = order[r].netCost - best.netCost;
+      order[r].isBest = (order[r].key === best.key);
+    }
+
+    /* --- 사업자 경비 인정 참고 (업무사용 100%·운행기록 작성 가정) --- */
+    var business = null;
+    if (businessMode) {
+      var years = termMonths / 12;
+      var depBase = {
+        installment: won(price / CAR_FINANCE.businessDepYears),
+        lease: won(leaseMonthly * 12),
+        rent: won(rentMonthly * 12 * CAR_FINANCE.rentDepRatioPct / 100)
+      };
+      var depBasisLabel = {
+        installment: '차량가 ÷ 5년',
+        lease: '월 리스료 × 12',
+        rent: '월 렌트료 × 12 × 70%'
+      };
+      var bRows = [];
+      for (var j = 0; j < methods.length; j++) {
+        var m = methods[j];
+        var base = depBase[m.key];
+        var recognized = Math.min(base, CAR_FINANCE.businessDepLimit);
+        var carry = Math.max(0, base - CAR_FINANCE.businessDepLimit);
+        bRows.push({
+          key: m.key,
+          label: m.label,
+          depBase: base,
+          depBasisLabel: depBasisLabel[m.key],
+          depRecognized: recognized,
+          depCarry: carry,
+          depCapped: carry > 0,
+          related: insuranceAnnual,
+          annualRecognized: recognized + insuranceAnnual,
+          periodRecognized: won((recognized + insuranceAnnual) * years)
+        });
+      }
+      business = {
+        userType: 'business',
+        depLimit: CAR_FINANCE.businessDepLimit,
+        relatedLimit: CAR_FINANCE.businessRelatedLimit,
+        rows: bRows
+      };
+      warnings.push('사업자 모드: 업무용 승용차 감가상각비(리스·렌트는 감가상각비 상당액)는 연 800만 원 한도로 업무사용분만 경비로 인정되고, 초과분은 다음 해로 이월됩니다.');
+      warnings.push('운행기록부를 작성하지 않으면 업무용 승용차 관련비용은 연 1,500만 원까지만 업무사용으로 인정됩니다. 업무전용자동차보험 가입 여부도 확인하세요.');
+      warnings.push('일반 승용차(개별소비세 과세 차량)는 구입·임차·유지에 대한 부가가치세 매입세액을 공제받지 못합니다.');
+    }
+
+    var valid = price > 0;
+    if (!valid) {
+      warnings.push('차량가를 입력하면 할부·리스·장기렌트 세 방식의 총 지출과 만기 자산가치를 뺀 순비용을 비교합니다.');
+    }
+    if (valid && leaseMonthly <= 0) {
+      warnings.push('리스 월 납입금이 0원이라 리스가 가장 저렴한 것처럼 계산됩니다. 실제 견적의 월 납입금을 입력하세요.');
+    }
+    if (valid && rentMonthly <= 0) {
+      warnings.push('장기렌트 월 납입금이 0원이라 장기렌트가 가장 저렴한 것처럼 계산됩니다. 실제 견적의 월 납입금을 입력하세요.');
+    }
+    if (valid && resaleValue > price) {
+      warnings.push('잔존가치가 차량가보다 큽니다. 만기 시 시세를 다시 확인하세요.');
+    }
+    var verdict, verdictKey;
+    if (!valid) {
+      verdict = '입력 대기';
+      verdictKey = 'none';
+    } else {
+      verdict = best.shortLabel + '가 가장 유리';
+      verdictKey = 'safe';
+    }
+
+    return {
+      valid: valid,
+      termMonths: termMonths,
+      userType: businessMode ? 'business' : 'personal',
+      businessMode: businessMode,
+      price: price,
+      downPayment: downPayment,
+      deposit: deposit,
+      ratePct: ratePct,
+      leaseMonthly: leaseMonthly,
+      rentMonthly: rentMonthly,
+      insuranceAnnual: insuranceAnnual,
+      insuranceTotal: insuranceTotal,
+      resaleValue: resaleValue,
+      acqTax: acqTax,
+      loanPrincipal: loanPrincipal,
+      installmentMonthly: installmentMonthly,
+      installmentInterest: installmentInterest,
+      methods: methods,
+      ranked: order,
+      bestKey: best.key,
+      bestLabel: best.label,
+      bestNetCost: best.netCost,
+      bestMonthlyBurden: best.monthlyBurden,
+      worstKey: worst.key,
+      worstLabel: worst.label,
+      worstNetCost: worst.netCost,
+      gap: worst.netCost - best.netCost,
+      gapPct: best.netCost > 0 ? (worst.netCost - best.netCost) / best.netCost * 100 : 0,
+      business: business,
+      verdict: verdict,
+      verdictKey: verdictKey,
+      warnings: warnings
+    };
+  }
+
+  /* =========================================================
+     15-5) 중소기업 취업자 소득세 감면 (sme-tax-reduction.html)
+     ---------------------------------------------------------
+     조세특례제한법 제30조 · 같은 법 시행령 제27조 (2026년 귀속)
+       · 청년(근로계약 체결일 현재 만 15~34세): 5년간 산출세액의 90%
+         — 병역 복무기간은 최대 6년(72개월)까지 나이에서 차감
+           (현역병·사회복무요원·현역 장교·준사관·부사관만.
+            전문연구요원·산업기능요원은 차감하지 않음)
+       · 60세 이상·장애인 등·경력단절 근로자: 3년간 산출세액의 70%
+       · 과세기간별 한도 200만 원
+       · 감면기간은 최초 감면 취업일부터 5년(3년)이 되는 날이 속하는 달까지
+       · 산출세액은 총급여 − 근로소득공제 − 인적공제(1인 150만) −
+         4대보험료(국민연금·건강보험·장기요양·고용보험 근로자 부담)
+         → 기본세율 6~45%로 추정
+       · 감면 시 근로소득세액공제 = 감면 전 공제액 × (1 − 감면세액 ÷ 산출세액)
+         (시행령 제27조 제9항) → 실제 결정세액 감소는 감면세액보다 작을 수 있음
+       · 지방소득세는 감면 후 소득세의 10% → 실제 감소분의 10%도 함께 줄어듦
+       · 경정청구: 법정신고기한이 지난 후 5년 이내 (국세기본법 제45조의2)
+     ========================================================= */
+  var SME_TAX = {
+    annualLimit: 2000000,
+    militaryCapMonths: 72,
+    youthMinAge: 15,
+    youthMaxAge: 34,
+    seniorMinAge: 60,
+    missedMaxYears: 5,
+    types: {
+      youth: { key: 'youth', label: '청년', longLabel: '청년 (만 15~34세)', ratePct: 90, years: 5 },
+      senior: { key: 'senior', label: '60세 이상', longLabel: '60세 이상', ratePct: 70, years: 3 },
+      disabled: { key: 'disabled', label: '장애인 등', longLabel: '장애인 등', ratePct: 70, years: 3 },
+      career: { key: 'career', label: '경력단절 근로자', longLabel: '경력단절 근로자', ratePct: 70, years: 3 }
+    }
+  };
+
+  function smeTypeOf(key) {
+    return SME_TAX.types[key] || SME_TAX.types.youth;
+  }
+
+  /** 한 가지 감면율·기간에 대해 연간/기간 감면세액과 실제 절감액(근로소득세액공제 재계산 반영)을 계산 */
+  function smeReductionFor(calculatedTax, gross, ratePct, years) {
+    var rawAnnual = calculatedTax * ratePct / 100;
+    var rawAnnualWon = Math.floor(rawAnnual);
+    var annualReduction = calculatedTax > 0 ? Math.min(rawAnnualWon, SME_TAX.annualLimit, calculatedTax) : 0;
+    var capped = calculatedTax > 0 && rawAnnual > SME_TAX.annualLimit;
+    var wageCreditBefore = calculatedTax > 0 ? wageTaxCredit(calculatedTax, gross) : 0;
+    var remainingRatio = calculatedTax > 0 ? (calculatedTax - annualReduction) / calculatedTax : 0;
+    var wageCreditAfter = calculatedTax > 0 ? Math.floor(wageCreditBefore * remainingRatio + 1e-9) : 0;
+    var creditLoss = wageCreditBefore - wageCreditAfter;
+    var netIncomeReduction = Math.max(0, annualReduction - creditLoss);
+    var localReduction = Math.floor(netIncomeReduction * 0.1);
+    var annualNetSaving = netIncomeReduction + localReduction;
+    return {
+      ratePct: ratePct,
+      years: years,
+      rawAnnual: rawAnnualWon,
+      annualReduction: annualReduction,
+      capped: capped,
+      totalReduction: annualReduction * years,
+      wageCreditBefore: wageCreditBefore,
+      wageCreditAfter: wageCreditAfter,
+      wageCreditLost: creditLoss,
+      netIncomeReduction: netIncomeReduction,
+      localReduction: localReduction,
+      annualNetSaving: annualNetSaving,
+      totalNetSaving: annualNetSaving * years
+    };
+  }
+
+  function smeTaxReductionCalc(input) {
+    input = input || {};
+    var warnings = [];
+    var gross = won(nonNeg(input.salary));
+    var depsRaw = Math.round(toNum(input.dependents, 1));
+    var dependents = Math.max(1, Math.min(PAYROLL.maxDependents, depsRaw));
+    if (depsRaw !== dependents) {
+      warnings.push('부양가족 수(본인 포함)는 1~' + PAYROLL.maxDependents + '명 범위로 계산합니다. ' + dependents + '명을 적용했습니다.');
+    }
+
+    var typeKey = String(input.typeKey || 'youth');
+    if (!SME_TAX.types[typeKey]) typeKey = 'youth';
+    var type = smeTypeOf(typeKey);
+
+    var ageRaw = nonNeg(input.age);
+    var milRaw = Math.max(0, Math.round(toNum(input.militaryMonths, 0)));
+    var milCountable = (input.militaryCountable === undefined) ? true : !!input.militaryCountable;
+    var milCapped = milCountable && milRaw > SME_TAX.militaryCapMonths;
+    var milDeduct = milCountable ? Math.min(milRaw, SME_TAX.militaryCapMonths) : 0;
+    var ageMonths = Math.round(ageRaw * 12);
+    var adjustedMonths = Math.max(0, ageMonths - milDeduct);
+    var adjustedYears = Math.floor(adjustedMonths / 12);
+    var adjustedRemMonths = adjustedMonths % 12;
+
+    var youthEligible = adjustedMonths >= SME_TAX.youthMinAge * 12 && adjustedMonths < (SME_TAX.youthMaxAge + 1) * 12;
+    var seniorEligible = ageRaw >= SME_TAX.seniorMinAge;
+    var typeEligible;
+    if (typeKey === 'youth') typeEligible = youthEligible;
+    else if (typeKey === 'senior') typeEligible = seniorEligible;
+    else typeEligible = true; /* 장애인·경력단절은 유형 선택 시 요건 충족으로 보고, 확인 안내를 출력 */
+
+    /* --- 산출세액 추정: 총급여 → 근로소득공제 → 인적공제·4대보험료 공제 → 과세표준 → 기본세율 --- */
+    var earnedDeduction = gross > 0 ? earnedIncomeDeduction(gross) : 0;
+    var earnedIncome = Math.max(0, gross - earnedDeduction);
+    var basicDeduction = gross > 0 ? Math.min(earnedIncome, dependents * PAYROLL.basicDeductionPerPerson) : 0;
+
+    var pensionAnnual = 0, healthAnnual = 0, ltcAnnual = 0, employmentAnnual = 0, insuranceDeduction = 0;
+    if (gross > 0) {
+      var monthlyGross = gross / 12;
+      var pBase = pensionBase(monthlyGross);
+      var pensionMonthly = floorTo(pBase * PAYROLL.pension.employeeRate, 10);
+      var healthMonthly = floorTo(monthlyGross * PAYROLL.health.employeeRate, 10);
+      if (healthMonthly > PAYROLL.health.maxPremium) healthMonthly = PAYROLL.health.maxPremium;
+      if (healthMonthly < PAYROLL.health.minPremium) healthMonthly = PAYROLL.health.minPremium;
+      var ltcMonthly = floorTo(healthMonthly * PAYROLL.ltc.ratioOfHealth, 10);
+      var empMonthly = floorTo(monthlyGross * PAYROLL.employment.employeeRate, 10);
+      pensionAnnual = pensionMonthly * 12;
+      healthAnnual = healthMonthly * 12;
+      ltcAnnual = ltcMonthly * 12;
+      employmentAnnual = empMonthly * 12;
+      insuranceDeduction = pensionAnnual + healthAnnual + ltcAnnual + employmentAnnual;
+      if (basicDeduction + insuranceDeduction > earnedIncome) {
+        insuranceDeduction = Math.max(0, earnedIncome - basicDeduction);
+      }
+    }
+    var taxBase = Math.max(0, earnedIncome - basicDeduction - insuranceDeduction);
+    var bracket = incomeTaxOf(taxBase);
+    var calculatedTax = gross > 0 ? bracket.tax : 0;
+
+    var eligible = gross > 0 && typeEligible;
+    var main = smeReductionFor(calculatedTax, gross, type.ratePct, type.years);
+    var annualReduction = eligible ? main.annualReduction : 0;
+    var totalReduction = eligible ? main.totalReduction : 0;
+    var netIncomeReduction = eligible ? main.netIncomeReduction : 0;
+    var localReduction = eligible ? main.localReduction : 0;
+    var annualNetSaving = eligible ? main.annualNetSaving : 0;
+    var totalNetSaving = eligible ? main.totalNetSaving : 0;
+    var wageCreditBefore = main.wageCreditBefore;
+    var wageCreditAfter = eligible ? main.wageCreditAfter : wageCreditBefore;
+    var wageCreditLost = wageCreditBefore - wageCreditAfter;
+    var determinedBefore = Math.max(0, calculatedTax - wageCreditBefore);
+    var determinedAfter = Math.max(0, calculatedTax - annualReduction - wageCreditAfter);
+
+    /* --- 올해 감면 유형별 비교 --- */
+    var youthMain = smeReductionFor(calculatedTax, gross, SME_TAX.types.youth.ratePct, SME_TAX.types.youth.years);
+    var otherMain = smeReductionFor(calculatedTax, gross, SME_TAX.types.senior.ratePct, SME_TAX.types.senior.years);
+    var typeOptions = [
+      {
+        key: 'youth',
+        label: '청년 (만 15~34세)',
+        ratePct: SME_TAX.types.youth.ratePct,
+        years: SME_TAX.types.youth.years,
+        annualReduction: youthMain.annualReduction,
+        totalReduction: youthMain.totalReduction,
+        annualNetSaving: youthMain.annualNetSaving,
+        totalNetSaving: youthMain.totalNetSaving,
+        capped: youthMain.capped,
+        highlighted: typeKey === 'youth'
+      },
+      {
+        key: 'other',
+        label: '60세 이상·장애인 등·경력단절',
+        ratePct: SME_TAX.types.senior.ratePct,
+        years: SME_TAX.types.senior.years,
+        annualReduction: otherMain.annualReduction,
+        totalReduction: otherMain.totalReduction,
+        annualNetSaving: otherMain.annualNetSaving,
+        totalNetSaving: otherMain.totalNetSaving,
+        capped: otherMain.capped,
+        highlighted: typeKey !== 'youth'
+      }
+    ];
+
+    /* --- 감면 놓친 과거 연도(경정청구 대상) --- */
+    var missedRaw = Math.round(nonNeg(input.missedYears));
+    var missedMax = Math.min(type.years, SME_TAX.missedMaxYears);
+    var missedYears = Math.max(0, Math.min(missedMax, missedRaw));
+    if (missedRaw !== missedYears) {
+      warnings.push('놓친 연도는 감면기간과 경정청구 기한(5년) 안에서 ' + missedMax + '년까지 계산합니다. ' + missedYears + '년을 적용했습니다.');
+    }
+    var refundIncome = eligible ? netIncomeReduction * missedYears : 0;
+    var refundLocal = eligible ? localReduction * missedYears : 0;
+    var refundTotal = eligible ? annualNetSaving * missedYears : 0;
+
+    /* --- 연차별 표 (같은 총급여가 매년 반복된다고 가정) --- */
+    var yearly = [];
+    if (gross > 0 && eligible) {
+      for (var y = 1; y <= type.years; y++) {
+        yearly.push({
+          year: y,
+          calculatedTax: calculatedTax,
+          annualReduction: annualReduction,
+          capped: main.capped,
+          wageCreditBefore: wageCreditBefore,
+          wageCreditAfter: wageCreditAfter,
+          wageCreditLost: wageCreditLost,
+          netIncomeReduction: netIncomeReduction,
+          localReduction: localReduction,
+          annualNetSaving: annualNetSaving,
+          cumulativeNetSaving: annualNetSaving * y,
+          cumulativeReduction: annualReduction * y
+        });
+      }
+    }
+
+    /* --- 배지 --- */
+    var verdict, verdictKey;
+    if (gross <= 0) {
+      verdict = '입력 대기';
+      verdictKey = 'none';
+    } else if (!typeEligible) {
+      verdict = typeKey === 'youth' ? '청년 요건 미달' : '60세 미만 · 요건 미달';
+      verdictKey = 'warn';
+    } else if (calculatedTax <= 0) {
+      verdict = '산출세액 없음';
+      verdictKey = 'warn';
+    } else if (main.capped) {
+      verdict = type.label + ' ' + type.ratePct + '% · 200만 원 한도';
+      verdictKey = 'over';
+    } else {
+      verdict = type.label + ' ' + type.ratePct + '% · ' + type.years + '년 대상';
+      verdictKey = 'safe';
+    }
+
+    /* --- 안내 문구 --- */
+    if (gross <= 0) {
+      warnings.push('총급여를 입력하면 산출세액을 추정해 연간·기간 감면 예상액을 계산합니다.');
+    }
+    if (gross > 0 && typeKey === 'youth' && !youthEligible) {
+      if (!milCountable && milRaw > 0) {
+        warnings.push('전문연구요원·산업기능요원 등 병역대체 복무기간은 청년 나이에서 차감하지 않습니다. 계약일 만 ' + ageRaw + '세로 청년 요건(만 15~34세)에 해당하지 않습니다.');
+      } else if (adjustedMonths < SME_TAX.youthMinAge * 12) {
+        warnings.push('병역 반영 나이 ' + adjustedYears + '세로 청년 최소 연령(만 15세)에 해당하지 않습니다.');
+      } else {
+        warnings.push('병역 반영 나이 ' + adjustedYears + '세' + (adjustedRemMonths > 0 ? ' ' + adjustedRemMonths + '개월' : '') + '로 청년 요건(만 15~34세)에 해당하지 않습니다.' + (milCapped ? ' 병역 복무기간은 최대 6년(72개월)까지만 차감합니다.' : ''));
+      }
+    }
+    if (gross > 0 && typeKey === 'senior' && !seniorEligible) {
+      warnings.push('근로계약 체결일 현재 만 60세 이상이어야 60세 이상 감면 대상입니다. 입력 나이 만 ' + ageRaw + '세.');
+    }
+    if (gross > 0 && eligible && calculatedTax <= 0) {
+      warnings.push('산출세액이 0원이면 감면할 세금이 없어 감면액도 0원입니다.');
+    }
+    if (gross > 0 && eligible && main.capped) {
+      warnings.push('연간 감면 한도 200만 원에 걸렸습니다. 산출세액의 ' + type.ratePct + '%는 ' + comma(main.rawAnnual) + '원이지만 200만 원까지만 감면됩니다.');
+    }
+    if (gross > 0 && eligible && main.wageCreditLost > 0) {
+      warnings.push('감면을 적용하면 근로소득세액공제가 공제액 × (1 − 감면세액 ÷ 산출세액)로 다시 계산되어 ' + comma(main.wageCreditLost) + '원 줄어듭니다. 그래서 실제 결정세액 감소는 감면세액보다 작습니다.');
+    }
+    if (gross > 0 && eligible && milCapped && typeKey === 'youth') {
+      warnings.push('병역 복무기간은 최대 6년(72개월)까지만 나이에서 차감했습니다.');
+    }
+    if (gross > 0 && typeKey === 'disabled') {
+      warnings.push('장애인은 장애인복지법상 장애인, 국가유공 상이자, 5·18민주화운동부상자, 고엽제후유의증 장애등급 판정자 등이 해당합니다.');
+    }
+    if (gross > 0 && typeKey === 'career') {
+      warnings.push('경력단절 근로자는 같은 기업에서 1년 이상 근무 후 결혼·임신·출산·육아·자녀교육·가족돌봄으로 퇴직하고, 퇴직일부터 2년 이상 15년 미만 지난 뒤 동종업종 중소기업에 취업한 사람입니다(2025.3.14. 이후 남성도 포함).');
+    }
+    return {
+      valid: gross > 0,
+      salary: gross,
+      dependents: dependents,
+      typeKey: type.key,
+      typeLabel: type.label,
+      typeLongLabel: type.longLabel,
+      ratePct: type.ratePct,
+      years: type.years,
+      annualLimit: SME_TAX.annualLimit,
+      ageInput: ageRaw,
+      militaryMonths: milRaw,
+      militaryCountable: milCountable,
+      militaryDeductMonths: milDeduct,
+      militaryCapped: milCapped,
+      adjustedMonths: adjustedMonths,
+      adjustedYears: adjustedYears,
+      adjustedRemMonths: adjustedRemMonths,
+      adjustedAgeText: adjustedYears + '세' + (adjustedRemMonths > 0 ? ' ' + adjustedRemMonths + '개월' : ''),
+      youthEligible: youthEligible,
+      seniorEligible: seniorEligible,
+      typeEligible: typeEligible,
+      eligible: eligible,
+      earnedDeduction: earnedDeduction,
+      earnedIncome: earnedIncome,
+      basicDeduction: basicDeduction,
+      pensionDeduction: pensionAnnual,
+      healthDeduction: healthAnnual,
+      ltcDeduction: ltcAnnual,
+      employmentDeduction: employmentAnnual,
+      insuranceDeduction: insuranceDeduction,
+      taxBase: taxBase,
+      taxRatePct: bracket.ratePct,
+      taxDeduction: bracket.deduction,
+      calculatedTax: calculatedTax,
+      rawAnnualReduction: eligible ? main.rawAnnual : 0,
+      annualReduction: annualReduction,
+      capped: eligible && main.capped,
+      totalReduction: totalReduction,
+      wageCreditBefore: wageCreditBefore,
+      wageCreditAfter: wageCreditAfter,
+      wageCreditLost: wageCreditLost,
+      determinedBefore: determinedBefore,
+      determinedAfter: determinedAfter,
+      netIncomeReduction: netIncomeReduction,
+      localReduction: localReduction,
+      annualNetSaving: annualNetSaving,
+      totalNetSaving: totalNetSaving,
+      missedYears: missedYears,
+      refundIncome: refundIncome,
+      refundLocal: refundLocal,
+      refundTotal: refundTotal,
+      yearly: yearly,
+      typeOptions: typeOptions,
+      verdict: verdict,
+      verdictKey: verdictKey,
+      warnings: warnings
+    };
+  }
+
   /* ---------- 내보내기 ---------- */
   var Calc = { 
-    version: '1.12.0',
+    version: '1.13.0',
     // 배당
     ACCOUNTS: ACCOUNTS,
     simulateDividend: simulateDividend,
@@ -10126,6 +10714,14 @@
     housingTaxBenefitTransfer: housingTaxBenefitTransfer,
     housingTaxBenefitFirst: housingTaxBenefitFirst,
     housingTaxBenefitCalc: housingTaxBenefitCalc,
+    // 차량 할부 vs 리스 vs 장기렌트 총비용 비교 (car-finance.html)
+    CAR_FINANCE: CAR_FINANCE,
+    carFinanceCalc: carFinanceCalc,
+    // 중소기업 취업자 소득세 감면 (sme-tax-reduction.html)
+    SME_TAX: SME_TAX,
+    smeTypeOf: smeTypeOf,
+    smeReductionFor: smeReductionFor,
+    smeTaxReductionCalc: smeTaxReductionCalc,
     // 유틸
     floorTo: floorTo
   };
