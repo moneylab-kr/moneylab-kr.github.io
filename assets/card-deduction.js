@@ -242,7 +242,7 @@
         wonText(r.deductibleBefore) + '입니다. 남은 금액을 더 써도 소득공제는 늘지 않습니다.';
     }
     var head = '남은 ' + wonText(r.remaining) + '은 신용카드 ' + wonText(r.goldenCreditAdd) + ' + 체크카드·현금영수증 ' + wonText(r.goldenDebitAdd) +
-      '로 나눠 쓰는 것이 가장 유리합니다. ';
+      '으로 나눠 쓰는 것이 가장 유리합니다. ';
     if (r.extraDeductible > 0) {
       head += '예상 소득공제는 ' + wonText(r.deductibleBefore) + ' → ' + wonText(r.deductibleAfter) + ' (' + signedWon(r.extraDeductible) +
         '), 예상 절세액은 ' + signedWon(r.extraTaxSave) + ' 늘어납니다.';
@@ -333,7 +333,7 @@
     UI.text('out-cd-threshold', wonText(r.threshold));
     UI.text('out-cd-remaining', r.remainingToThreshold > 0 ? wonText(r.remainingToThreshold) + ' 부족' : '초과');
     UI.text('out-cd-spent', wonText(r.spentTotal));
-    UI.text('out-cd-limit', wonText(r.baseLimit) + ' + ' + wonText(Math.min(r.extraCap, r.extraPool)));
+    UI.text('out-cd-limit', wonText(r.baseLimit) + ' + 추가 ' + wonText(r.extraCap));
     UI.text('out-cd-before', wonText(r.deductibleBefore));
     UI.text('out-cd-after', wonText(r.deductibleAfter));
     UI.text('out-cd-save', wonText(r.taxSaveAfter.total));
