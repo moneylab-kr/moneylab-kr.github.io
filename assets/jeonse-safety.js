@@ -271,9 +271,10 @@
 
     var compareRows = r.guarantee.map(function (g) {
       var cls = g.key === r.guarantor ? ' class="is-highlight"' : '';
+      var note = g.eligible ? g.note : (g.reasons.length ? '미달 사유: ' + g.reasons[0] : g.note);
       return '<tr' + cls + '><td>' + UI.escape(g.label) + '</td><td>' + pctText(g.ratePct, 3) +
         '</td><td>' + UI.escape(wonText(g.premium)) + '</td><td>' +
-        (g.eligible ? '가능' : '요건 미달') + '</td><td>' + UI.escape(g.note) + '</td></tr>';
+        (g.eligible ? '가능' : '요건 미달') + '</td><td>' + UI.escape(note) + '</td></tr>';
     }).join('');
     UI.html('js-compare-body', compareRows);
 
