@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>건보료 피부양자 탈락·지역가입자 전환 건강보험료 계산기 2026 | 머니랩</title>
+<meta name="description" content="연간 합산소득(이자·배당·사업·근로·공적연금)과 재산세 과세표준을 넣으면 피부양자 유지 가능 여부(합산소득 2,000만 원, 사업소득 500만 원, 재산 5.4억·9억 원)를 판정하고, 탈락 시 지역가입자로 전환됐을 때의 예상 월 건강보험료·장기요양보험료와 연간 부담액을 2026년 요율(7.19%·13.14%·점수당 211.5원)로 계산합니다.">
+<link rel="canonical" href="https://moneylab-kr.github.io/health-ins-dep.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="머니랩 계산기">
+<meta property="og:title" content="건보료 피부양자 탈락·지역가입자 전환 건강보험료 계산기 2026 | 머니랩">
+<meta property="og:description" content="피부양자 유지 가능 여부를 판정하고, 지역가입자 전환 시 예상 월 건강보험료·장기요양보험료와 연간 부담액을 계산합니다.">
+<meta property="og:url" content="https://moneylab-kr.github.io/health-ins-dep.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="머니랩 계산기 — 돈 문제를 숫자로 결정하는 금융 계산기 32종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="건보료 피부양자 탈락·지역가입자 전환 건강보험료 계산기 2026 | 머니랩">
+<meta name="twitter:description" content="소득·재산을 넣으면 피부양자 탈락 여부와 지역가입자 전환 시 예상 월 보험료를 계산합니다.">
+<meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="assets/style.css?v=27">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "건보료 피부양자 탈락·지역가입자 전환 건강보험료 계산기",
+      "url": "https://moneylab-kr.github.io/health-ins-dep.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "연간 합산소득(이자·배당·사업·근로·공적연금)과 재산세 과세표준으로 피부양자 유지 가능 여부를 판정하고, 지역가입자로 전환됐을 때의 예상 월 건강보험료·장기요양보험료와 연간 부담액을 2026년 기준으로 계산하는 계산기."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://moneylab-kr.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "건보료 피부양자 탈락 계산기", "item": "https://moneylab-kr.github.io/health-ins-dep.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "피부양자 탈락 기준 소득은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "합산소득(이자·배당·사업·근로·공적연금·기타)이 연 2,000만 원을 넘으면 피부양자에서 탈락합니다. 사업소득은 사업자등록이 있으면 0원이어야 하고, 없으면 연 500만 원 이하까지 인정합니다. 주택임대소득이 있으면 사업자등록 여부와 관계없이 제외됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "재산 기준 5.4억 원과 9억 원은 어떻게 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "재산세 과세표준 합계가 5.4억 원 이하면 통과입니다. 5.4억 원 초과~9억 원 이하면 연소득 1,000만 원 이하여야 유지되고, 9억 원을 넘으면 소득과 관계없이 탈락합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "지역가입자로 전환되면 보험료는 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 기준 소득분(사업소득 100%, 이자·배당 1,000만 원 초과 시 전액, 근로·공적연금 50% × 7.19%)과 재산분(재산세 과세표준 − 기본공제 1억 원 − 주택금융부채 공제 최대 5,000만 원을 60등급 재산점수로 환산 × 211.5원)을 합산하고, 장기요양보험료(건강보험료의 13.14%)를 더합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "재산 기본공제는 5,000만 원인가요, 1억 원인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2024년 2월 시행령 개정으로 세대당 1억 원입니다. 5,000만 원은 개정 전 기준이라 그대로 쓰면 보험료가 실제보다 높게 나옵니다. 주택금융부채 공제는 별도로 최대 5,000만 원까지 공제합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "ISA·연금저축으로 피부양자 탈락을 피할 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "ISA는 비과세·9.9% 분리과세 구조라 피부양자 합산소득 기준선에서 빠지고, 연금저축·IRP는 연금으로 받기 전까지 합산소득에 잡히지 않습니다. 배우자 명의 계좌로 나눠 각자 2,000만 원 이하로 관리하는 것도 방법입니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 🎄 xmas-season: 2026 연말·크리스마스 시즌 에디션 (2026-12-26까지 노출 / 2026-12-27 00:00 KST 자동 해제) -->
+<script>
+/* 🎄 xmas-season — 시즌 에디션 자동 원복: 2026-12-27 00:00 KST 이후에는 클래스를 붙이지 않습니다. */
+(function () {
+  if (Date.now() < Date.UTC(2026, 11, 26, 15, 0, 0)) {
+    document.documentElement.classList.add("xmas-season");
+  }
+})();
+</script>
+</head>
+<!-- 🎄 xmas-season: 연말·크리스마스 시즌 리본 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
+<div class="xmas-ribbon" role="note">
+  <p class="container xmas-ribbon__inner">
+    <span class="xmas-ribbon__tag"><svg class="xmas-ribbon__santa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13.4" r="6" fill="#f7c9a3"/><path d="M6.4 12.6c.7 4.7 2.8 7.2 5.6 7.2s4.9-2.5 5.6-7.2c-1.8 1-9.4 1-11.2 0z" fill="#ffffff"/><circle cx="12" cy="13" r="1.7" fill="#ef8f7a"/><circle cx="9.7" cy="11.4" r=".85" fill="#2f2320"/><circle cx="14.3" cy="11.4" r=".85" fill="#2f2320"/><path d="M12 2.4c3.9 0 6.3 2.8 6.7 6.2H5.3C5.7 5.2 8.1 2.4 12 2.4z" fill="#d92b2b"/><rect x="4.6" y="7.9" width="14.8" height="3.2" rx="1.6" fill="#ffffff"/><path d="M18.1 5.9c1.5-1.4 2.6-.5 2.2.8-.4 1.1-1.5 1.6-2.5 1.1" fill="#d92b2b"/><circle cx="21.1" cy="4.6" r="2.3" fill="#ffffff"/></svg>연말·크리스마스 시즌 에디션</span>
+    <span class="xmas-ribbon__sep" aria-hidden="true">·</span>
+    <span class="xmas-ribbon__year">피부양자 탈락 체크 · 지역가입자 보험료</span>
+  </p>
+</div>
+
+<header class="site-header">
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">₩</span>
+      <span class="brand__text">머니랩<span class="brand__sub">계산기</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav__primary" href="salary.html">연봉 실수령액</a>
+      <a class="nav__primary" href="yearend.html">연말정산</a>
+      <a class="nav__primary" href="loan.html">대출 이자</a>
+      <a class="nav__primary" href="dsr.html">DSR 한도</a>
+      <details class="nav-more">
+        <summary class="nav-more__btn">계산기 전체<svg class="nav-more__caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="nav-more__panel">
+          <div class="nav-more__group">
+            <p class="nav-more__title">소득·세금</p>
+            <a href="salary.html">연봉 실수령액</a>
+            <a href="salary-raise.html">연봉 인상·성과급</a>
+            <a href="yearend.html">2026 연말정산 환급</a>
+            <a href="card-deduction.html" aria-current="page">카드 소득공제 최적화</a>
+            <a href="freelance.html">프리랜서 원천징수</a>
+            <a href="income.html">종합소득세(N잡)</a>
+            <a href="fin-income-tax.html">금융소득종합과세</a>
+            <a href="gift.html">증여·상속세</a>
+            <a href="capital.html">양도소득세</a>
+            <a href="eitc.html">근로·자녀장려금</a>
+            <a href="vat.html">부가가치세(간이·일반)</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">대출·주거</p>
+            <a href="dsr.html">주담대 DSR 한도</a>
+            <a href="loan.html">대출 이자·상환 방식</a>
+            <a href="rent.html">전세 vs 월세</a>
+            <a href="rent-vs-jeonse.html">전세·반전세 손익 비교</a>
+            <a href="realestate.html">취득세·중개보수</a>
+            <a href="housing-loan.html">정책대출(디딤돌·버팀목)</a>
+            <a href="subscription-score.html">청약 가점·특공 체크</a>
+            <a href="real-estate-fee.html">중개료·취득세·등기비용</a>
+            <a href="jeonse-safety.html">전세 안전 체크(HUG 126%)</a>
+            <a href="refinance.html">대환대출 손익분기</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">저축·투자</p>
+            <a href="savings.html">예·적금 이자</a>
+            <a href="dividend.html">배당금·ISA 절세</a>
+            <a href="isa-youth.html">ISA·청년저축 만기 비교</a>
+            <a href="pension.html">연금저축·IRP</a>
+            <a href="national-pension.html">국민연금 조기·연기</a>
+            <a href="severance.html">퇴직금·실업급여</a>
+            <a href="retire.html">퇴직금·퇴직소득세</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">생활·보험</p>
+            <a href="car.html">자동차세·취득세</a>
+            <a href="insurance.html">건강보험료 피부양자</a>
+            <a href="health-ins-dep.html" aria-current="page">피부양자 탈락·건보료</a>
+            <a href="four-insurance.html">4대보험료 비교(직장인·개인사업자)</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">머니랩</p>
+            <a href="guide.html">실전 금융 가이드</a>
+            <a href="about.html">사이트 소개</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav__primary" href="guide.html">가이드</a>
+    </nav>
+  </div>
+</header>
+</header>
+
+<main id="main" class="page">
+  <div class="container layout">
+    <div class="main">
+      <div class="page-head">
+        <ol class="breadcrumb">
+          <li><a href="index.html">홈</a></li>
+          <li>건보료 피부양자 탈락 계산기</li>
+        </ol>
+        <h1>건보료 피부양자 탈락·지역가입자 전환 건강보험료 계산기</h1>
+        <p class="page-head__lede">소득과 재산을 넣으면 피부양자를 유지할 수 있는지 판정하고, 탈락할 경우 지역가입자로 전환됐을 때의 예상 월 보험료와 연간 부담액을 계산합니다.</p>
+      </div>
+
+      <section class="section" aria-labelledby="calc-h">
+        <div class="card calc-card">
+          <div class="calc-card__head">
+            <h2 id="calc-h">피부양자 탈락 &amp; 지역가입자 보험료</h2>
+            <span style="font-size:.8rem;color:var(--muted)">2026년 · 합산소득 2,000만 원 · 재산 과표 5.4억/9억 · 건보 7.19%</span>
+          </div>
+
+          <div class="calc-grid">
+            <form id="hd-form" class="calc-form" autocomplete="off" novalidate>
+              <p class="field-group">연간 소득 (세전)</p>
+
+              <div class="field">
+                <label class="field__label" for="hd-intdiv">이자·배당소득 (연)</label>
+                <div class="inputwrap">
+                  <input id="hd-intdiv" name="hd-intdiv" type="text" inputmode="numeric" value="15,000,000">
+                  <span class="unit">원 / 년</span>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip" data-set="hd-intdiv" data-value="5000000">500만</button>
+                  <button type="button" class="chip" data-set="hd-intdiv" data-value="10000000">1,000만</button>
+                  <button type="button" class="chip" data-set="hd-intdiv" data-value="15000000">1,500만</button>
+                  <button type="button" class="chip" data-set="hd-intdiv" data-value="20000000">2,000만</button>
+                  <button type="button" class="chip" data-set="hd-intdiv" data-value="30000000">3,000만</button>
+                </div>
+                <p class="field__hint">이자·배당 합계가 연 2,000만 원을 넘으면 피부양자 합산소득 기준을 넘고, 금융소득종합과세 대상도 됩니다.</p>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label class="field__label" for="hd-business">사업소득 (연)</label>
+                  <div class="inputwrap">
+                    <input id="hd-business" name="hd-business" type="text" inputmode="numeric" value="0">
+                    <span class="unit">원 / 년</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="hd-business" data-value="0">0</button>
+                    <button type="button" class="chip" data-set="hd-business" data-value="3000000">300만</button>
+                    <button type="button" class="chip" data-set="hd-business" data-value="5000000">500만</button>
+                    <button type="button" class="chip" data-set="hd-business" data-value="10000000">1,000만</button>
+                  </div>
+                  <p class="field__hint">사업자등록이 없으면 연 500만 원 이하까지 인정합니다.</p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="hd-property">재산세 과세표준 합계 (주택·토지·건축물)</label>
+                  <div class="inputwrap">
+                    <input id="hd-property" name="hd-property" type="text" inputmode="numeric" value="200,000,000">
+                    <span class="unit">원</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="hd-property" data-value="100000000">1억</button>
+                    <button type="button" class="chip" data-set="hd-property" data-value="200000000">2억</button>
+                    <button type="button" class="chip" data-set="hd-property" data-value="300000000">3억</button>
+                    <button type="button" class="chip" data-set="hd-property" data-value="540000000">5.4억</button>
+                    <button type="button" class="chip" data-set="hd-property" data-value="900000000">9억</button>
+                  </div>
+                  <p class="field__hint">재산세 고지서의 과세표준(시세 아님) 합계입니다. 5.4억 원 초과~9억 원 이하는 연소득 1,000만 원 이하여야 유지됩니다.</p>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label class="field__label" for="hd-wage">근로소득 (연)</label>
+                  <div class="inputwrap">
+                    <input id="hd-wage" name="hd-wage" type="text" inputmode="numeric" value="0">
+                    <span class="unit">원 / 년</span>
+                  </div>
+                  <p class="field__hint">지역가입자 소득분 보험료에는 50%만 반영됩니다.</p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="hd-pension">공적연금소득 (연)</label>
+                  <div class="inputwrap">
+                    <input id="hd-pension" name="hd-pension" type="text" inputmode="numeric" value="0">
+                    <span class="unit">원 / 년</span>
+                  </div>
+                  <p class="field__hint">국민연금·공무원연금 등 공적연금도 합산소득에 들어가고, 보험료에는 50%가 반영됩니다.</p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="hd-mortgage">주택금융부채 공제액 (선택)</label>
+                <div class="inputwrap">
+                  <input id="hd-mortgage" name="hd-mortgage" type="text" inputmode="numeric" value="0">
+                  <span class="unit">원</span>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip" data-set="hd-mortgage" data-value="0">0</button>
+                  <button type="button" class="chip" data-set="hd-mortgage" data-value="10000000">1,000만</button>
+                  <button type="button" class="chip" data-set="hd-mortgage" data-value="25000000">2,500만</button>
+                  <button type="button" class="chip" data-set="hd-mortgage" data-value="50000000">5,000만</button>
+                </div>
+                <p class="field__hint">공단에 신청해 인정받은 공제액이며 최대 5,000만 원까지 반영합니다. 재산 기본공제 1억 원(2024.2 개정)은 자동 반영됩니다.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label">해당 항목 체크</label>
+                <div class="check-row">
+                  <label class="checkline"><input type="checkbox" id="hd-bizreg" name="hd-bizreg"> 사업자등록 있음 <span class="field__hint">(있으면 사업소득 0원이어야 유지)</span></label>
+                  <label class="checkline"><input type="checkbox" id="hd-rental" name="hd-rental"> 주택임대소득 있음 <span class="field__hint">(있으면 피부양자 제외)</span></label>
+                </div>
+              </div>
+            </form>
+
+            <div class="calc-result" id="result-hd">
+              <p class="result-head"><span>계산 결과</span><span id="out-hd-badge" class="badge">—</span></p>
+              <p class="hero-number">
+                <span class="hn-label" id="out-hd-hero-label">지역가입자 전환 시 예상 월 보험료</span>
+                <span class="hn-value" id="out-hd-hero" aria-live="polite">—</span>
+                <span class="hn-sub" id="out-hd-hero-sub"></span>
+              </p>
+
+              <p class="result-note" id="out-hd-reason" style="font-weight:700"></p>
+
+              <div class="stat-grid">
+                <div class="stat">
+                  <span class="stat__label">월 건강보험료</span>
+                  <span class="stat__value" id="out-hd-health">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">월 장기요양보험료</span>
+                  <span class="stat__value" id="out-hd-ltc">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">연간 부담액 (×12)</span>
+                  <span class="stat__value" id="out-hd-annual">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">합산소득 (한도 2,000만 원)</span>
+                  <span class="stat__value" id="out-hd-income">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">재산세 과세표준</span>
+                  <span class="stat__value" id="out-hd-property">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">2,000만 원 기준</span>
+                  <span class="stat__value" id="out-hd-over">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">재산 등급·점수</span>
+                  <span class="stat__value" id="out-hd-grade">—</span>
+                </div>
+              </div>
+
+              <div id="hd-warning" class="alert" hidden></div>
+              <p class="result-note" id="hd-summary"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card result-tools" id="result-tools">
+          <div class="result-tools__head">
+            <h3 id="result-tools-title">결과 저장·공유</h3>
+            <p>지금 계산한 조건을 이미지나 링크로 남겨 두면, 나중에 같은 조건으로 다시 열어 볼 수 있습니다.</p>
+          </div>
+          <div class="result-actions" role="group" aria-label="결과 저장과 공유">
+            <button type="button" class="btn" id="result-save-png">결과 이미지로 저장 (PNG)</button>
+            <button type="button" class="btn btn--ghost" id="result-share-link">조건이 담긴 링크 복사</button>
+            <button type="button" class="btn btn--ghost" id="result-copy-text">결과 요약 복사</button>
+          </div>
+          <p class="save-status" id="result-status" role="status" aria-live="polite" hidden></p>
+          <p class="share-url" id="result-share-url" hidden></p>
+          <figure class="card-preview" id="result-card-preview" hidden>
+            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy">
+            <figcaption>계산 결과를 그대로 담은 요약 카드입니다. 버튼을 다시 누르면 같은 이미지를 새로 저장합니다.</figcaption>
+          </figure>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">피부양자 자격 요건 판정</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>2026년 피부양자 소득·재산 요건 (국민건강보험법 시행규칙 별표 1의2)</caption>
+              <thead>
+                <tr><th scope="col">요건</th><th scope="col">내 입력값</th><th scope="col">판정</th></tr>
+              </thead>
+              <tbody id="hd-check-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note">기혼 피부양자는 부부 모두 소득·재산 요건을 충족해야 합니다. 형제자매는 별도 부양요건(미혼·30세 미만·65세 이상·장애인 등)과 재산 1.8억 원 기준이 적용됩니다.</p>
+        </div>
+
+        <div class="card" id="hd-premium-card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">지역가입자 전환 시 보험료 산출 내역</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>2026년 지역가입자 건강보험료·장기요양보험료 (건강 7.19% · 점수당 211.5원)</caption>
+              <thead>
+                <tr><th scope="col">구분</th><th scope="col">금액</th><th scope="col">산식</th></tr>
+              </thead>
+              <tbody id="hd-premium-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note">재산 기본공제는 2024년 2월 개정으로 세대당 1억 원(이전 5,000만 원)이며, 주택금융부채 공제는 공단에 신청해 최대 5,000만 원까지 받을 수 있습니다. 자동차 보험료는 2024년 2월부터 폐지되어 반영하지 않았습니다.</p>
+        </div>
+
+        <div class="card" id="hd-tips-card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">절세·분산 팁</h3>
+          <ul class="assumptions" id="hd-tips"></ul>
+        </div>
+
+        <section class="section" aria-labelledby="reco-h">
+          <div class="card reco" id="reco-list">
+            <div class="reco__head">
+              <h2 id="reco-h">다음에 많이 보는 계산기</h2>
+              <p>피부양자 탈락이 걱정된다면 4대보험료와 금융소득 세금까지 이어서 확인해 보세요.</p>
+            </div>
+            <div class="reco-grid">
+              <a class="reco__card" href="four-insurance.html" data-map="year=~2026">
+                <span class="reco__icon" aria-hidden="true">4</span>
+                <span class="reco__title">4대보험료 비교 계산기</span>
+                <span class="reco__desc">직장인·지역가입자·개인사업자의 국민연금·건강·장기요양·고용·산재보험료를 월·연으로 비교합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="fin-income-tax.html" data-map="interest=intdiv,salary=wage">
+                <span class="reco__icon" aria-hidden="true">%</span>
+                <span class="reco__title">금융소득종합과세 계산기</span>
+                <span class="reco__desc">이자·배당 합계가 2,000만 원을 넘을 때 15.4% 원천징수와 비교한 추가 납부(환급) 세액을 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="isa-youth.html" data-map="product=~isa-general">
+                <span class="reco__icon" aria-hidden="true">ISA</span>
+                <span class="reco__title">ISA·청년저축 만기 비교 계산기</span>
+                <span class="reco__desc">ISA 비과세·9.9% 분리과세로 이자·배당의 합산소득 기준을 피할 수 있는지 만기 수령액으로 비교합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <div class="ad-slot ad-slot--banner" aria-label="광고 영역">
+        <!-- AdSense Slot: 계산기 아래 본문 상단 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+        <small>AdSense 승인 후 이 자리에 광고가 표시됩니다</small>
+      </div>
+
+<section class="section" aria-labelledby="promo-h">
+        <div class="card promo">
+          <div class="promo__head">
+            <h2 id="promo-h">쿠팡 추천 상품</h2>
+            <p class="promo__sub">쿠팡에서 지금 많이 찾는 상품을 모아 두었습니다.</p>
+          </div>
+          <div class="coupang-banner">
+            <iframe class="coupang-banner__frame"
+                    src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=&amp;width=680&amp;height=140&amp;tsource="
+                    width="680" height="140" frameborder="0" scrolling="no"
+                    referrerpolicy="unsafe-url" loading="lazy"
+                    title="쿠팡 추천 상품 배너"></iframe>
+          </div>
+          <p class="promo__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>피부양자에서 지역가입자로 바뀌는 순간</h2>
+            <p>
+              직장가입자의 피부양자로 등재되어 있으면 건강보험료는 0원입니다. 하지만 본인 소득과 재산이 기준선을 넘으면
+              피부양자 자격이 상실되고 <strong>지역가입자</strong>로 전환되어 소득분·재산분 건강보험료와 장기요양보험료가 부과됩니다.
+              기준은 합산소득 <strong>연 2,000만 원</strong>, 사업소득 <strong>500만 원</strong>(사업자등록 있으면 0원),
+              재산세 과세표준 <strong>5.4억 원 / 9억 원</strong>입니다.
+            </p>
+            <p>
+              위 기본값(이자·배당 1,500만 원, 재산세 과표 2억 원)처럼 합산소득이 2,000만 원 이하고 재산이 5.4억 원 이하라면
+              피부양자를 유지할 수 있습니다. 그래도 지역가입자로 전환된다면 예상 월 보험료는
+              <strong>건강보험료 182,710원 + 장기요양보험료 24,000원 = 206,710원</strong>(연 2,480,520원)입니다.
+              이자·배당이 2,500만 원으로 늘면 합산소득 기준을 넘어 탈락 위험이 생기고, 월 274,510원(연 3,294,120원)으로 부담이 커집니다.
+            </p>
+            <ul class="assumptions">
+              <li><strong>합산소득</strong> = 이자·배당 + 사업 + 근로 + 공적연금 + 기타소득. 연 2,000만 원 이하이면 소득 기준은 통과입니다.</li>
+              <li><strong>사업소득</strong> 사업자등록이 있으면 0원이어야 하고, 없으면 연 500만 원 이하까지 인정합니다. 장애인·국가유공자 등은 등록 여부와 관계없이 500만 원 이하입니다.</li>
+              <li><strong>주택임대소득</strong>이 있으면 사업자등록 여부와 관계없이 피부양자에서 제외됩니다.</li>
+              <li><strong>재산</strong> 재산세 과세표준 합계 5.4억 원 이하 통과, 5.4억 초과~9억 이하 연소득 1,000만 원 이하, 9억 초과 소득과 관계없이 탈락입니다.</li>
+              <li><strong>지역가입자 소득분</strong> = (사업소득 + 이자·배당 1,000만 원 초과 시 전액 + (근로+공적연금)×50%) ÷ 12 × 7.19%, 연 336만 원 이하는 월 20,160원 하한입니다.</li>
+              <li><strong>지역가입자 재산분</strong> = (재산세 과표 − 기본공제 1억 원 − 주택금융부채 공제 최대 5,000만 원)을 60등급 점수로 바꾼 뒤 × 211.5원.</li>
+              <li><strong>장기요양보험료</strong> = 건강보험료 × 0.9448% ÷ 7.19% (건강보험료의 13.14%). 건강보험료 상한은 4,591,740원입니다.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>피부양자를 지키는 4가지 방법</h2>
+            <p>
+              합산소득 2,000만 원 기준은 <strong>개인별</strong>입니다. 배우자의 금융소득은 합산하지 않으므로 부부 공동자금이라도
+              배우자 명의 계좌로 나누면 각자 2,000만 원 이하로 관리할 수 있습니다. 이자·배당은 ISA(개인종합자산관리계좌)로 옮기면
+              비과세(일반형 200만·서민형 400만 원)와 초과분 9.9% 분리과세 구조가 되어 합산소득 기준에서 빠집니다.
+            </p>
+            <p>
+              연금저축·IRP 납입분은 세액공제와 과세이연을 받고 연금 수령 전까지 합산소득에 잡히지 않습니다.
+              재산 기준이 걸린다면 공단에 주택금융부채 공제를 신청해 공제 후 금액을 줄일 수 있는지 확인하세요.
+            </p>
+            <div class="callout">
+              <span class="callout__title">금융소득 2,000만 원을 넘으면 세금도 한 번 더 확인하세요</span>
+              <p>합산소득 2,000만 원을 넘는 이자·배당은 피부양자 탈락뿐 아니라 금융소득종합과세 대상도 됩니다. 15.4% 원천징수로 끝났을 때보다 5월에 세금을 얼마나 더 내야 하는지 <a href="fin-income-tax.html">금융소득종합과세 계산기</a>에서 바로 확인할 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>계산 기준과 가정</h2>
+            <ul>
+              <li><strong>기준 시점</strong>: 2026년 국민건강보험법 시행령·시행규칙 및 보건복지부 고시 기준(건강보험료율 7.19%, 장기요양보험료율 0.9448%, 재산보험료부과점수당 금액 211.5원).</li>
+              <li><strong>재산 기본공제</strong>: 2024년 2월 13일 시행령 개정으로 세대당 1억 원입니다(개정 전 5,000만 원). 주택금융부채 공제는 별도로 공단에 신청해 인정받은 금액을 최대 5,000만 원까지 반영합니다.</li>
+              <li><strong>재산점수표</strong>: 국민건강보험법 시행령 별표 4의 60개 등급(450만 원 이하 22점 ~ 77억 8,124만 원 초과 2,341점)을 사용했습니다.</li>
+              <li><strong>반영하지 않은 것</strong>: 농어촌 22% 경감, 노인·장애인·한부모 경감, 지자체 지원, 한시적 감액, 무주택 전월세 평가액, 세대원 합산, 소득 반영 시기(1~10월·11~12월) 차이.</li>
+              <li><strong>가족·부양요건</strong>: 배우자·직계존비속을 가정해 소득·재산 요건만 판정합니다. 형제자매는 미혼·30세 미만·65세 이상·장애인 등 부양요건과 재산 1.8억 원 기준을 따로 확인해야 합니다.</li>
+              <li>이 계산기는 참고용 추정치입니다. 최종 자격 상실 여부와 고지액은 국민건강보험공단 지사에서 확인하세요.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details open>
+              <summary>피부양자 탈락 기준 소득은 얼마인가요?</summary>
+              <p class="faq-a">합산소득(이자·배당·사업·근로·공적연금·기타)이 연 2,000만 원을 넘으면 피부양자에서 탈락합니다. 사업소득은 사업자등록이 있으면 0원이어야 하고, 없으면 연 500만 원 이하까지 인정합니다. 주택임대소득이 있으면 사업자등록 여부와 관계없이 제외됩니다.</p>
+            </details>
+            <details>
+              <summary>재산 기준 5.4억 원과 9억 원은 어떻게 다른가요?</summary>
+              <p class="faq-a">재산세 과세표준 합계가 5.4억 원 이하면 통과입니다. 5.4억 원 초과~9억 원 이하면 연소득 1,000만 원 이하여야 유지되고, 9억 원을 넘으면 소득과 관계없이 탈락합니다.</p>
+            </details>
+            <details>
+              <summary>지역가입자로 전환되면 보험료는 얼마인가요?</summary>
+              <p class="faq-a">2026년 기준 소득분(사업소득 100%, 이자·배당 1,000만 원 초과 시 전액, 근로·공적연금 50% × 7.19%)과 재산분(재산세 과세표준 − 기본공제 1억 원 − 주택금융부채 공제 최대 5,000만 원을 60등급 재산점수로 환산 × 211.5원)을 합산하고, 장기요양보험료(건강보험료의 13.14%)를 더합니다.</p>
+            </details>
+            <details>
+              <summary>재산 기본공제는 5,000만 원인가요, 1억 원인가요?</summary>
+              <p class="faq-a">2024년 2월 시행령 개정으로 세대당 1억 원입니다. 5,000만 원은 개정 전 기준이라 그대로 쓰면 보험료가 실제보다 높게 나옵니다. 주택금융부채 공제는 별도로 최대 5,000만 원까지 공제합니다.</p>
+            </details>
+            <details>
+              <summary>ISA·연금저축으로 피부양자 탈락을 피할 수 있나요?</summary>
+              <p class="faq-a">ISA는 비과세·9.9% 분리과세 구조라 피부양자 합산소득 기준선에서 빠지고, 연금저축·IRP는 연금으로 받기 전까지 합산소득에 잡히지 않습니다. 배우자 명의 계좌로 나눠 각자 2,000만 원 이하로 관리하는 것도 방법입니다.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>이 계산기 소개</h2>
+          <div class="prose">
+            <p>
+              "내가 직장가입자 피부양자인데, 올해 이자·배당이 늘면 탈락하나?"를 확인하는 계산기입니다.
+              소득은 종류별로 나눠 넣고, 재산은 재산세 고지서의 과세표준을 넣으면 피부양자 요건을 항목별로 판정합니다.
+              탈락 시 지역가입자로 전환됐을 때의 월 보험료와 연간 부담액, 절세·분산 팁까지 한 화면에서 보여줍니다.
+            </p>
+            <p>
+              조건을 바꾸면 판정·보험료·팁이 바로 갱신되고, 결과는 이미지나 링크로 저장할 수 있습니다.
+              금융소득 종합과세는 <a href="fin-income-tax.html">금융소득종합과세 계산기</a>, 직장인·지역가입자 보험료 전체 비교는 <a href="four-insurance.html">4대보험료 비교 계산기</a>에서 이어서 확인하세요.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="next-tools">
+          <a href="four-insurance.html">4대보험료 비교 계산기 <span>직장인·지역·개인사업자 →</span></a>
+          <a href="fin-income-tax.html">금융소득종합과세 계산기 <span>2,000만 원 초과 추가 세금 →</span></a>
+          <a href="isa-youth.html">ISA·청년저축 만기 비교 계산기 <span>ISA 비과세·9.9% →</span></a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sidebar">
+<div class="ad-slot ad-slot--sidebar" aria-label="광고 영역">
+        <!-- AdSense Slot: 사이드바 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+        <small>AdSense 승인 후 표시됩니다</small>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3 style="font-size:.95rem;margin-bottom:8px">바로가기</h3>
+        <ul class="assumptions">
+          <li><a href="#calc-h">계산기로 돌아가기</a></li>
+          <li><a href="four-insurance.html">4대보험료 비교 계산기</a></li>
+          <li><a href="fin-income-tax.html">금융소득종합과세 계산기</a></li>
+          <li><a href="insurance.html">건강보험료 피부양자·임의계속가입</a></li>
+          <li><a href="isa-youth.html">ISA·청년저축 만기 비교</a></li>
+          <li><a href="guide.html">실전 금융·절세 가이드</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer__brand">머니랩 계산기</p>
+      <p class="footer__desc">배당·절세·전월세·퇴직금·국민연금처럼 숫자로 판단해야 하는 돈 문제를 위한 계산기 모음입니다.</p>
+    </div>
+    <nav class="footer__links" aria-label="바닥글 메뉴">
+      <a href="yearend.html">2026 연말정산 환급 계산기</a>
+      <a href="card-deduction.html">카드 소득공제 최적화 계산기</a>
+      <a href="dividend.html">배당·ISA 절세 계산기</a>
+      <a href="isa-youth.html">ISA·청년도약·청년미래·내일저축 비교 계산기</a>
+      <a href="salary.html">연봉 실수령액 계산기</a>
+      <a href="salary-raise.html">연봉 인상·성과급 실수령 계산기</a>
+      <a href="freelance.html">프리랜서 원천징수 계산기</a>
+      <a href="income.html">종합소득세 계산기</a>
+      <a href="fin-income-tax.html">금융소득종합과세 계산기</a>
+      <a href="rent.html">전세 vs 월세 계산기</a>
+      <a href="rent-vs-jeonse.html">전세 vs 월세·반전세 손익 비교 계산기</a>
+      <a href="realestate.html">부동산 취득세·중개보수 계산기</a>
+      <a href="housing-loan.html">정책대출 비교 계산기(디딤돌·버팀목)</a>
+      <a href="subscription-score.html">주택청약 가점·특별공급·청약저축 공제 계산기</a>
+      <a href="real-estate-fee.html">부동산 복비·취득세·등기비용 계산기</a>
+      <a href="jeonse-safety.html">전세사기 위험도·보증보험료 체크기</a>
+      <a href="refinance.html">대환대출 갈아타기 손익분기 계산기</a>
+      <a href="four-insurance.html">4대보험료 비교 계산기(직장인·개인사업자)</a>
+      <a href="gift.html">증여세·상속세 계산기</a>
+      <a href="capital.html">양도소득세 계산기</a>
+      <a href="severance.html">퇴직금·실업급여 계산기</a>
+      <a href="retire.html">퇴직금·퇴직소득세 계산기</a>
+      <a href="loan.html">대출 이자 계산기</a>
+      <a href="dsr.html">주담대 DSR 한도 계산기</a>
+      <a href="savings.html">예·적금 이자 계산기</a>
+      <a href="pension.html">연금저축·IRP·연말정산 계산기</a>
+      <a href="national-pension.html">국민연금 예상 수령액 계산기</a>
+      <a href="car.html">자동차세·취득세 계산기</a>
+      <a href="insurance.html">건강보험료·피부양자 계산기</a>
+      <a href="health-ins-dep.html">건보료 피부양자 탈락·지역가입자 계산기</a>
+      <a href="eitc.html">근로·자녀장려금 계산기</a>
+      <a href="vat.html">부가가치세 계산기(간이·일반)</a>
+      <a href="guide.html">실전 금융·절세 가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="footer__note">
+      본 사이트의 계산 결과는 입력값과 공개된 세율·제도를 바탕으로 한 참고용 추정치이며, 투자·세무·법률 자문이 아닙니다.
+      실제 세액과 수익은 개인 상황과 제도 변경에 따라 달라질 수 있습니다.
+    </p>
+    <p class="footer__copy">© 2026 머니랩 계산기</p>
+  </div>
+</footer>
+
+<script src="assets/calc-core.js?v=22"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/card.js?v=4"></script>
+<script src="assets/share.js?v=1"></script>
+<script src="assets/health-ins-dep.js?v=1"></script>
+<script>
+(function () {
+  var box = document.querySelector('.coupang-banner');
+  if (!box) return;
+  var frame = box.querySelector('iframe');
+  if (!frame) return;
+  var W = 680, H = 140;
+  function fit() {
+    var avail = box.clientWidth;
+    if (!avail) return;
+    var s = Math.min(1, avail / W);
+    frame.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.ceil(H * s) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+})();
+</script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

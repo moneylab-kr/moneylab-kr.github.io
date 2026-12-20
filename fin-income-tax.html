@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>금융소득종합과세 계산기 2026 — 연 2,000만 원 초과 추가 세금·건보료 | 머니랩</title>
+<meta name="description" content="연간 이자·배당소득(세전)과 다른 종합소득(연봉 또는 과세표준)을 넣으면 금융소득 2,000만 원 초과 여부와 금융소득종합과세 대상 여부, 15.4% 원천징수로 종결했을 때와 비교한 추가 납부(환급) 예상 세액, 배당가산(Gross-up 10%)과 배당세액공제, 적용 누진세율 구간 변화, 실효세율, 건보료 피부양자 탈락 경고를 계산합니다.">
+<link rel="canonical" href="https://moneylab-kr.github.io/fin-income-tax.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="머니랩 계산기">
+<meta property="og:title" content="금융소득종합과세 계산기 2026 — 연 2,000만 원 초과 추가 세금·건보료 | 머니랩">
+<meta property="og:description" content="이자·배당 2,000만 원 초과 시 15.4% 원천징수와 비교한 추가 납부(환급) 세액과 실효세율, 누진세율 구간 변화를 계산합니다.">
+<meta property="og:url" content="https://moneylab-kr.github.io/fin-income-tax.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="머니랩 계산기 — 돈 문제를 숫자로 결정하는 금융 계산기 32종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="금융소득종합과세 계산기 2026 — 연 2,000만 원 초과 추가 세금·건보료 | 머니랩">
+<meta name="twitter:description" content="이자·배당이 2,000만 원을 넘을 때 5월에 더 낼 세금과 건보료 경고를 계산합니다.">
+<meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="assets/style.css?v=27">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "금융소득종합과세(연 2,000만 원 초과) 추가 세금 계산기",
+      "url": "https://moneylab-kr.github.io/fin-income-tax.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "연간 이자·배당소득(세전)과 다른 종합소득(연봉 또는 과세표준)을 넣어 2,000만 원 초과 여부, 금융소득종합과세 대상 판정, 15.4% 원천징수와 비교한 추가 납부(환급) 예상 세액, 배당가산(Gross-up)과 실효세율을 계산하는 계산기."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://moneylab-kr.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "금융소득종합과세 계산기", "item": "https://moneylab-kr.github.io/fin-income-tax.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "금융소득종합과세 기준은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이자·배당소득 합계가 연 2,000만 원을 넘으면 금융소득 전체가 종합과세 대상이 됩니다. 다만 소득세법 제62조에 따라 2,000만 원까지는 14% 원천징수세율을 적용하고, 초과분을 다른 종합소득과 합산해 기본세율(6~45%)로 계산합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "2,000만 원을 넘으면 세금을 얼마나 더 내나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "다른 소득과 합산한 과세표준 구간에 따라 달라집니다. 15.4% 원천징수로 끝났을 때와 비교해 추가 납부 또는 환급액이 계산되며, 종합과세 방식과 분리과세 방식 중 큰 금액이 산출세액이 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "배당가산(Gross-up)은 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "국내 법인 배당 중 2,000만 원을 넘는 부분에 10%(2027년 귀속부터 11%)를 배당소득에 더해 과세하고, 같은 금액을 한도로 배당세액공제를 적용하는 이중과세 조정입니다. 해외 배당과 ETF 분배금은 대상이 아닙니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "금융소득 2,000만 원을 넘으면 건보료도 오르나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 직장가입자의 피부양자는 금융소득 합산 2,000만 원을 넘으면 자격이 상실되고 지역가입자로 전환됩니다. 지역가입자 보험료는 소득·재산을 합산해 별도로 부과됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "실효세율은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "금융소득을 합산해 늘어난 총 세액(소득세+지방소득세)을 금융소득으로 나눈 비율입니다. 15.4%보다 높으면 추가 납부, 낮으면 환급입니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 🎄 xmas-season: 2026 연말·크리스마스 시즌 에디션 (2026-12-26까지 노출 / 2026-12-27 00:00 KST 자동 해제) -->
+<script>
+/* 🎄 xmas-season — 시즌 에디션 자동 원복: 2026-12-27 00:00 KST 이후에는 클래스를 붙이지 않습니다. */
+(function () {
+  if (Date.now() < Date.UTC(2026, 11, 26, 15, 0, 0)) {
+    document.documentElement.classList.add("xmas-season");
+  }
+})();
+</script>
+</head>
+<!-- 🎄 xmas-season: 연말·크리스마스 시즌 리본 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
+<div class="xmas-ribbon" role="note">
+  <p class="container xmas-ribbon__inner">
+    <span class="xmas-ribbon__tag"><svg class="xmas-ribbon__santa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13.4" r="6" fill="#f7c9a3"/><path d="M6.4 12.6c.7 4.7 2.8 7.2 5.6 7.2s4.9-2.5 5.6-7.2c-1.8 1-9.4 1-11.2 0z" fill="#ffffff"/><circle cx="12" cy="13" r="1.7" fill="#ef8f7a"/><circle cx="9.7" cy="11.4" r=".85" fill="#2f2320"/><circle cx="14.3" cy="11.4" r=".85" fill="#2f2320"/><path d="M12 2.4c3.9 0 6.3 2.8 6.7 6.2H5.3C5.7 5.2 8.1 2.4 12 2.4z" fill="#d92b2b"/><rect x="4.6" y="7.9" width="14.8" height="3.2" rx="1.6" fill="#ffffff"/><path d="M18.1 5.9c1.5-1.4 2.6-.5 2.2.8-.4 1.1-1.5 1.6-2.5 1.1" fill="#d92b2b"/><circle cx="21.1" cy="4.6" r="2.3" fill="#ffffff"/></svg>연말·크리스마스 시즌 에디션</span>
+    <span class="xmas-ribbon__sep" aria-hidden="true">·</span>
+    <span class="xmas-ribbon__year">금융소득종합과세 · 연 2,000만 원 초과 세금</span>
+  </p>
+</div>
+
+<header class="site-header">
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">₩</span>
+      <span class="brand__text">머니랩<span class="brand__sub">계산기</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav__primary" href="salary.html">연봉 실수령액</a>
+      <a class="nav__primary" href="yearend.html">연말정산</a>
+      <a class="nav__primary" href="loan.html">대출 이자</a>
+      <a class="nav__primary" href="dsr.html">DSR 한도</a>
+      <details class="nav-more">
+        <summary class="nav-more__btn">계산기 전체<svg class="nav-more__caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="nav-more__panel">
+          <div class="nav-more__group">
+            <p class="nav-more__title">소득·세금</p>
+            <a href="salary.html">연봉 실수령액</a>
+            <a href="salary-raise.html">연봉 인상·성과급</a>
+            <a href="yearend.html">2026 연말정산 환급</a>
+            <a href="card-deduction.html" aria-current="page">카드 소득공제 최적화</a>
+            <a href="freelance.html">프리랜서 원천징수</a>
+            <a href="income.html">종합소득세(N잡)</a>
+            <a href="fin-income-tax.html" aria-current="page">금융소득종합과세</a>
+            <a href="gift.html">증여·상속세</a>
+            <a href="capital.html">양도소득세</a>
+            <a href="eitc.html">근로·자녀장려금</a>
+            <a href="vat.html">부가가치세(간이·일반)</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">대출·주거</p>
+            <a href="dsr.html">주담대 DSR 한도</a>
+            <a href="loan.html">대출 이자·상환 방식</a>
+            <a href="rent.html">전세 vs 월세</a>
+            <a href="rent-vs-jeonse.html">전세·반전세 손익 비교</a>
+            <a href="realestate.html">취득세·중개보수</a>
+            <a href="housing-loan.html">정책대출(디딤돌·버팀목)</a>
+            <a href="subscription-score.html">청약 가점·특공 체크</a>
+            <a href="real-estate-fee.html">중개료·취득세·등기비용</a>
+            <a href="jeonse-safety.html">전세 안전 체크(HUG 126%)</a>
+            <a href="refinance.html">대환대출 손익분기</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">저축·투자</p>
+            <a href="savings.html">예·적금 이자</a>
+            <a href="dividend.html">배당금·ISA 절세</a>
+            <a href="isa-youth.html">ISA·청년저축 만기 비교</a>
+            <a href="pension.html">연금저축·IRP</a>
+            <a href="national-pension.html">국민연금 조기·연기</a>
+            <a href="severance.html">퇴직금·실업급여</a>
+            <a href="retire.html">퇴직금·퇴직소득세</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">생활·보험</p>
+            <a href="car.html">자동차세·취득세</a>
+            <a href="insurance.html">건강보험료 피부양자</a>
+            <a href="health-ins-dep.html">피부양자 탈락·건보료</a>
+            <a href="four-insurance.html">4대보험료 비교(직장인·개인사업자)</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">머니랩</p>
+            <a href="guide.html">실전 금융 가이드</a>
+            <a href="about.html">사이트 소개</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav__primary" href="guide.html">가이드</a>
+    </nav>
+  </div>
+</header>
+</header>
+
+<main id="main" class="page">
+  <div class="container layout">
+    <div class="main">
+      <div class="page-head">
+        <ol class="breadcrumb">
+          <li><a href="index.html">홈</a></li>
+          <li>금융소득종합과세 계산기</li>
+        </ol>
+        <h1>금융소득종합과세 계산기 (연 2,000만 원 초과 추가 세금)</h1>
+        <p class="page-head__lede">이자·배당 합계가 2,000만 원을 넘을 때 15.4% 원천징수로 끝났을 때와 비교해 5월에 얼마를 더 내거나 돌려받는지, 세율 구간과 건보료 경고까지 계산합니다.</p>
+      </div>
+
+      <section class="section" aria-labelledby="calc-h">
+        <div class="card calc-card">
+          <div class="calc-card__head">
+            <h2 id="calc-h">금융소득종합과세 추가 세금</h2>
+            <span style="font-size:.8rem;color:var(--muted)">2026년 귀속 · 기준 2,000만 원 · 원천징수 15.4% · Gross-up 10%</span>
+          </div>
+
+          <div class="calc-grid">
+            <form id="ft-form" class="calc-form" autocomplete="off" novalidate>
+              <p class="field-group">금융소득 (세전, 연간)</p>
+
+              <div class="field-row">
+                <div class="field">
+                  <label class="field__label" for="ft-interest">이자소득 (세전)</label>
+                  <div class="inputwrap">
+                    <input id="ft-interest" name="ft-interest" type="text" inputmode="numeric" value="15,000,000">
+                    <span class="unit">원 / 년</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="ft-interest" data-value="5000000">500만</button>
+                    <button type="button" class="chip" data-set="ft-interest" data-value="10000000">1,000만</button>
+                    <button type="button" class="chip" data-set="ft-interest" data-value="15000000">1,500만</button>
+                    <button type="button" class="chip" data-set="ft-interest" data-value="20000000">2,000만</button>
+                    <button type="button" class="chip" data-set="ft-interest" data-value="30000000">3,000만</button>
+                  </div>
+                  <p class="field__hint">예금·적금 이자, 채권 이자, 비영업대금 이익 등 원천징수 전 금액입니다.</p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="ft-div-domestic">국내 배당소득 (세전)</label>
+                  <div class="inputwrap">
+                    <input id="ft-div-domestic" name="ft-div-domestic" type="text" inputmode="numeric" value="8,000,000">
+                    <span class="unit">원 / 년</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="ft-div-domestic" data-value="0">0</button>
+                    <button type="button" class="chip" data-set="ft-div-domestic" data-value="5000000">500만</button>
+                    <button type="button" class="chip" data-set="ft-div-domestic" data-value="10000000">1,000만</button>
+                    <button type="button" class="chip" data-set="ft-div-domestic" data-value="20000000">2,000만</button>
+                    <button type="button" class="chip" data-set="ft-div-domestic" data-value="30000000">3,000만</button>
+                  </div>
+                  <p class="field__hint">국내 상장법인 등 법인세를 낸 내국법인 배당. 2,000만 원 초과분은 배당가산(Gross-up) 10% 대상입니다.</p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="ft-div-foreign">해외 배당소득 (세전)</label>
+                <div class="inputwrap">
+                  <input id="ft-div-foreign" name="ft-div-foreign" type="text" inputmode="numeric" value="2,000,000">
+                  <span class="unit">원 / 년</span>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip" data-set="ft-div-foreign" data-value="0">0</button>
+                  <button type="button" class="chip" data-set="ft-div-foreign" data-value="2000000">200만</button>
+                  <button type="button" class="chip" data-set="ft-div-foreign" data-value="5000000">500만</button>
+                  <button type="button" class="chip" data-set="ft-div-foreign" data-value="10000000">1,000만</button>
+                </div>
+                <p class="field__hint">미국 배당주 등 해외 배당, 국내 ETF·펀드 분배금처럼 배당가산 대상이 아닌 배당입니다.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label">배당가산(Gross-up)</label>
+                <label class="checkline"><input type="checkbox" id="ft-grossup" name="ft-grossup" checked> 국내 법인 배당 배당가산 10% 적용 <span class="field__hint">(2027년 귀속부터 11%, 국내 법인 배당만)</span></label>
+              </div>
+
+              <p class="field-group field-group--muted">기존 다른 종합소득</p>
+
+              <div class="field">
+                <label class="field__label">다른 종합소득 입력 방식</label>
+                <div class="segmented" role="group" aria-label="다른 종합소득 입력 방식">
+                  <label><input type="radio" id="ft-mode-salary" name="ftmode" value="salary" checked><span>연봉 입력</span></label>
+                  <label><input type="radio" id="ft-mode-direct" name="ftmode" value="direct"><span>과세표준 직접 입력</span></label>
+                  <label><input type="radio" id="ft-mode-none" name="ftmode" value="none"><span>다른 소득 없음</span></label>
+                </div>
+              </div>
+
+              <div id="ft-panel-salary">
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field__label" for="ft-salary">연봉 (총급여, 비과세 제외)</label>
+                    <div class="inputwrap">
+                      <input id="ft-salary" name="ft-salary" type="text" inputmode="numeric" value="60,000,000">
+                      <span class="unit">원 / 년</span>
+                    </div>
+                    <div class="chips">
+                      <button type="button" class="chip" data-set="ft-salary" data-value="40000000">4,000만</button>
+                      <button type="button" class="chip" data-set="ft-salary" data-value="50000000">5,000만</button>
+                      <button type="button" class="chip" data-set="ft-salary" data-value="60000000">6,000만</button>
+                      <button type="button" class="chip" data-set="ft-salary" data-value="80000000">8,000만</button>
+                      <button type="button" class="chip" data-set="ft-salary" data-value="100000000">1억</button>
+                    </div>
+                    <p class="field__hint">근로소득공제·기본공제·4대보험료를 자동으로 빼서 다른 종합소득 과세표준을 추정합니다.</p>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="ft-deps">부양가족 수 (본인 포함)</label>
+                    <div class="inputwrap inputwrap--plain">
+                      <select id="ft-deps" name="ft-deps">
+                        <option value="1" selected>1명 (본인만)</option>
+                        <option value="2">2명</option>
+                        <option value="3">3명</option>
+                        <option value="4">4명</option>
+                        <option value="5">5명</option>
+                        <option value="6">6명 이상</option>
+                      </select>
+                    </div>
+                    <p class="field__hint">1인당 기본공제 150만 원을 반영합니다. 자녀세액공제·연금저축 등 다른 공제는 직접 입력 모드를 쓰세요.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div id="ft-panel-direct" hidden>
+                <div class="field">
+                  <label class="field__label" for="ft-otherbase">다른 종합소득 과세표준 (사업·연금 등)</label>
+                  <div class="inputwrap">
+                    <input id="ft-otherbase" name="ft-otherbase" type="text" inputmode="numeric" value="30,000,000">
+                    <span class="unit">원</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="ft-otherbase" data-value="0">0</button>
+                    <button type="button" class="chip" data-set="ft-otherbase" data-value="10000000">1,000만</button>
+                    <button type="button" class="chip" data-set="ft-otherbase" data-value="30000000">3,000만</button>
+                    <button type="button" class="chip" data-set="ft-otherbase" data-value="50000000">5,000만</button>
+                    <button type="button" class="chip" data-set="ft-otherbase" data-value="100000000">1억</button>
+                  </div>
+                  <p class="field__hint">종합소득금액에서 종합소득공제를 뺀 과세표준입니다. 근로소득은 연봉 입력 모드를 쓰세요.</p>
+                </div>
+              </div>
+            </form>
+
+            <div class="calc-result" id="result-ft">
+              <p class="result-head"><span>계산 결과</span><span id="out-ft-verdict" class="badge">—</span></p>
+              <p class="hero-number">
+                <span class="hn-label" id="out-ft-hero-label">종합과세 시 추가 납부 예상 세액</span>
+                <span class="hn-value" id="out-ft-hero" aria-live="polite">—</span>
+                <span class="hn-sub" id="out-ft-hero-sub"></span>
+              </p>
+
+              <div id="ft-alert" class="alert" hidden></div>
+
+              <div class="stat-grid">
+                <div class="stat">
+                  <span class="stat__label">금융소득 합계 (이자+배당)</span>
+                  <span class="stat__value" id="out-ft-finincome">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">2,000만 원 기준</span>
+                  <span class="stat__value" id="out-ft-threshold">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">분리과세 15.4% 세금 (원천징수)</span>
+                  <span class="stat__value" id="out-ft-separate">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">총 세액 (다른 소득 포함)</span>
+                  <span class="stat__value" id="out-ft-total">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">금융소득이 늘린 세금</span>
+                  <span class="stat__value" id="out-ft-finburden">—</span>
+                </div>
+                <div class="stat stat--accent">
+                  <span class="stat__label">금융소득 실효세율</span>
+                  <span class="stat__value" id="out-ft-effective">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">적용 누진세율 구간</span>
+                  <span class="stat__value" id="out-ft-bracket" style="font-size:.9rem">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">적용 과세 방식</span>
+                  <span class="stat__value" id="out-ft-method" style="font-size:.9rem">—</span>
+                </div>
+              </div>
+
+              <div id="ft-warning" class="alert" hidden></div>
+              <p class="result-note" id="ft-summary"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card result-tools" id="result-tools">
+          <div class="result-tools__head">
+            <h3 id="result-tools-title">결과 저장·공유</h3>
+            <p>지금 계산한 조건을 이미지나 링크로 남겨 두면, 나중에 같은 조건으로 다시 열어 볼 수 있습니다.</p>
+          </div>
+          <div class="result-actions" role="group" aria-label="결과 저장과 공유">
+            <button type="button" class="btn" id="result-save-png">결과 이미지로 저장 (PNG)</button>
+            <button type="button" class="btn btn--ghost" id="result-share-link">조건이 담긴 링크 복사</button>
+            <button type="button" class="btn btn--ghost" id="result-copy-text">결과 요약 복사</button>
+          </div>
+          <p class="save-status" id="result-status" role="status" aria-live="polite" hidden></p>
+          <p class="share-url" id="result-share-url" hidden></p>
+          <figure class="card-preview" id="result-card-preview" hidden>
+            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy">
+            <figcaption>계산 결과를 그대로 담은 요약 카드입니다. 버튼을 다시 누르면 같은 이미지를 새로 저장합니다.</figcaption>
+          </figure>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">15.4% 분리과세 vs 종합소득 합산 비교</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>같은 금융소득을 15.4% 원천징수로 끝냈을 때와 종합소득에 합산했을 때</caption>
+              <thead>
+                <tr><th scope="col">구분</th><th scope="col">종합소득 합산 시</th><th scope="col">분리과세 15.4% 종결</th><th scope="col">비고</th></tr>
+              </thead>
+              <tbody id="ft-compare-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note">종합소득 합산 시에는 제62조 비교과세(종합과세 방식 vs 분리과세 방식 중 큰 금액)를 적용합니다. 배당가산은 국내 법인 배당의 2,000만 원 초과분에만 적용합니다.</p>
+        </div>
+
+        <div class="card" id="ft-bracket-card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">적용 누진세율 구간 변화</h3>
+          <p class="result-note" id="ft-bracket-note"></p>
+          <div class="table-wrap">
+            <table>
+              <caption>다른 종합소득만 있을 때와 금융소득을 합산했을 때의 과세표준 구간</caption>
+              <thead>
+                <tr><th scope="col">구분</th><th scope="col">과세표준</th><th scope="col">적용 구간</th><th scope="col">세율</th></tr>
+              </thead>
+              <tbody id="ft-bracket-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note">기본세율은 6~45% 8단계(소득세법 제55조)입니다. 금융소득 합산으로 구간이 올라가면 2,000만 원을 넘는 금융소득에 높은 세율이 적용되어 추가 납부가 생깁니다.</p>
+        </div>
+
+        <div class="card" id="ft-detail-card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">계산 내역</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>금융소득종합과세 계산 과정 (2026년 귀속)</caption>
+              <thead>
+                <tr><th scope="col">항목</th><th scope="col">금액</th></tr>
+              </thead>
+              <tbody id="ft-detail-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <section class="section" aria-labelledby="reco-h">
+          <div class="card reco" id="reco-list">
+            <div class="reco__head">
+              <h2 id="reco-h">다음에 많이 보는 계산기</h2>
+              <p>금융소득이 2,000만 원을 넘었다면 건보료 피부양자 탈락과 ISA 절세까지 함께 확인하세요.</p>
+            </div>
+            <div class="reco-grid">
+              <a class="reco__card" href="health-ins-dep.html" data-map="intdiv=finTotal,wage=salary">
+                <span class="reco__icon" aria-hidden="true">보</span>
+                <span class="reco__title">건보료 피부양자 탈락 계산기</span>
+                <span class="reco__desc">금융소득 2,000만 원 초과 시 피부양자 자격 상실 여부와 지역가입자 전환 보험료를 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="dividend.html" data-map="mode=~forward">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">배당금·월배당 ETF 복리 계산기</span>
+                <span class="reco__desc">목표 배당금과 ISA 계좌 절세(비과세 200/400만·9.9%)를 반영해 세후 월배당을 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="isa-youth.html" data-map="product=~isa-general">
+                <span class="reco__icon" aria-hidden="true">ISA</span>
+                <span class="reco__title">ISA·청년저축 만기 비교 계산기</span>
+                <span class="reco__desc">ISA 비과세·9.9% 분리과세와 청년도약·청년미래·내일저축 만기 수령액을 비교합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <div class="ad-slot ad-slot--banner" aria-label="광고 영역">
+        <!-- AdSense Slot: 계산기 아래 본문 상단 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+        <small>AdSense 승인 후 이 자리에 광고가 표시됩니다</small>
+      </div>
+
+<section class="section" aria-labelledby="promo-h">
+        <div class="card promo">
+          <div class="promo__head">
+            <h2 id="promo-h">쿠팡 추천 상품</h2>
+            <p class="promo__sub">쿠팡에서 지금 많이 찾는 상품을 모아 두었습니다.</p>
+          </div>
+          <div class="coupang-banner">
+            <iframe class="coupang-banner__frame"
+                    src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=&amp;width=680&amp;height=140&amp;tsource="
+                    width="680" height="140" frameborder="0" scrolling="no"
+                    referrerpolicy="unsafe-url" loading="lazy"
+                    title="쿠팡 추천 상품 배너"></iframe>
+          </div>
+          <p class="promo__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>금융소득 2,000만 원, 넘으면 세금이 달라집니다</h2>
+            <p>
+              이자와 배당을 합쳐 연 <strong>2,000만 원</strong>을 넘으면 금융소득 전체가 종합소득에 합산됩니다.
+              초과분만 합산하는 것이 아니라 전액이 종합과세 대상이 되지만, 소득세법 제62조에 따라
+              <strong>2,000만 원까지는 14% 원천징수세율</strong>을 적용하고, 초과분을 다른 종합소득과 합산해 기본세율(6~45%)로 계산합니다.
+              여기에 지방소득세 10%가 붙어 원천징수는 15.4%가 됩니다.
+            </p>
+            <p>
+              예를 들어 이자 1,500만 원·국내 배당 800만 원·해외 배당 200만 원(합계 2,500만 원)에 연봉 6,000만 원이 있다면
+              금융소득 2,000만 원 초과분 중 국내 배당 500만 원에 배당가산 10%(50만 원)가 붙고,
+              산출세액에서 배당세액공제가 반영됩니다. 다른 소득과 합산된 구간이 15% 구간 안이면 추가 납부는 0원이지만,
+              연봉이 더 높아 24%·35% 구간으로 올라가면 초과분에 그만큼 더 붙어 5월에 추가 납부가 생깁니다.
+            </p>
+            <ul class="assumptions">
+              <li><strong>합산 기준</strong> = 이자 + 국내 배당 + 해외 배당(세전, 배당가산 전 금액). 비과세·분리과세 소득은 제외합니다.</li>
+              <li><strong>2,000만 원 초과 판정</strong>은 배당가산(Gross-up) 전 금액으로 합니다. 초과하면 과세표준에는 배당가산액을 더한 금액이 들어갑니다.</li>
+              <li><strong>배당가산</strong> = 국내 법인 배당 중 2,000만 원 초과분 × 10%(2027년 귀속부터 11%). 이자 → 가산 제외 배당 → 가산 대상 배당 순서로 2,000만 원을 채웁니다.</li>
+              <li><strong>배당세액공제</strong> = min(배당가산액, 산출세액 − 분리과세 방식 산출세액). 배당가산 대상이 아닌 해외 배당·ETF 분배금은 공제 대상이 아닙니다.</li>
+              <li><strong>다른 소득 과세표준</strong> 연봉 입력 시 근로소득공제, 기본공제(1인당 150만 원), 4대보험료만 반영한 추정치입니다.</li>
+              <li><strong>기납부세액</strong> 금융소득 15.4% 원천징수를 가정합니다. 해외에서 직접 받은 배당은 5월에 별도 신고해야 합니다.</li>
+              <li><strong>세액공제</strong> 근로소득세액공제(산출세액 안분)와 표준세액공제(근로 13만·그 외 7만 원)만 반영합니다. 자녀세액공제·연금저축·의료비·월세 등은 제외했습니다.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>배당가산(Gross-up)과 비교과세, 헷갈리는 두 가지</h2>
+            <p>
+              금융소득이 2,000만 원을 넘으면 두 가지 계산이 동시에 일어납니다.
+              첫째, <strong>제62조 비교과세</strong>입니다. ① 2,000만 원 × 14% + (초과분 + 다른 소득) × 기본세율과
+              ② 금융소득 × 14% + 다른 소득 × 기본세율 중 큰 금액을 산출세액으로 합니다.
+              다른 소득이 적으면 ②가 커서 금융소득 전체가 14%로 정리될 수 있습니다.
+            </p>
+            <p>
+              둘째, 국내 법인 배당에는 <strong>배당가산(Gross-up)</strong>이 붙습니다. 2,000만 원을 넘는 국내 배당에 10%를 더해 소득에 포함하고,
+              그 금액을 한도로 배당세액공제를 적용해 법인세와 소득세의 이중과세를 조정합니다.
+              다만 2027년 귀속부터 가산율이 11%로 오르므로, 연말 배당·이자 수령 시점을 조절할 때는 다음 해 기준도 함께 보세요.
+            </p>
+            <div class="callout">
+              <span class="callout__title">2,000만 원을 넘으면 건보료 피부양자 자격도 위험합니다</span>
+              <p>직장가입자의 피부양자는 금융소득 합산 2,000만 원을 넘으면 자격이 상실되고 지역가입자로 전환됩니다. <a href="health-ins-dep.html">건보료 피부양자 탈락 계산기</a>에서 예상 월 보험료를 바로 확인하세요.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>계산 기준과 가정</h2>
+            <ul>
+              <li><strong>기준 시점</strong>: 2026년 귀속(2027년 5월 신고) 소득세법 제14조·제17조·제55조·제56조·제62조 기준입니다.</li>
+              <li><strong>금융소득 기준선</strong>: 2,000만 원 이하는 15.4% 원천징수로 분리과세 종결, 초과하면 금융소득 전체가 종합과세 대상(다만 2,000만 원까지 14% 적용).</li>
+              <li><strong>비교과세</strong>: 종합과세 방식과 분리과세 방식(금융소득 14% + 다른 소득 기본세율) 중 큰 금액을 산출세액으로 합니다.</li>
+              <li><strong>배당가산</strong>: 국내 법인 배당 2,000만 원 초과분 × 10%(2027년부터 11%). 해외 배당·ETF·펀드 분배금은 제외합니다.</li>
+              <li><strong>세액공제</strong>: 근로소득세액공제(제59조), 표준세액공제(근로 13만·그 외 7만 원)만 반영했습니다. 자녀세액공제·연금저축·IRP·의료비·교육비·기부금·월세 등은 반영하지 않았습니다.</li>
+              <li><strong>기납부세액</strong>: 금융소득에 대해 15.4%(소득세 14% + 지방소득세 1.4%) 원천징수를 가정했습니다.</li>
+              <li><strong>반영하지 않은 것</strong>: 출자공동사업자 배당(25% 원천징수), 비영업대금 이익(25% 원천징수), 외국납부세액공제, 비과세·세금우대·분리과세 금융상품, 금융소득 반영 시기.</li>
+              <li>이 계산기는 참고용 추정치이며 세무 자문이 아닙니다. 실제 세액은 국세청 홈택스·세무 전문가 확인이 필요합니다.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details open>
+              <summary>금융소득종합과세 기준은 얼마인가요?</summary>
+              <p class="faq-a">이자·배당소득 합계가 연 2,000만 원을 넘으면 금융소득 전체가 종합과세 대상이 됩니다. 다만 소득세법 제62조에 따라 2,000만 원까지는 14% 원천징수세율을 적용하고, 초과분을 다른 종합소득과 합산해 기본세율(6~45%)로 계산합니다.</p>
+            </details>
+            <details>
+              <summary>2,000만 원을 넘으면 세금을 얼마나 더 내나요?</summary>
+              <p class="faq-a">다른 소득과 합산한 과세표준 구간에 따라 달라집니다. 15.4% 원천징수로 끝났을 때와 비교해 추가 납부 또는 환급액이 계산되며, 종합과세 방식과 분리과세 방식 중 큰 금액이 산출세액이 됩니다.</p>
+            </details>
+            <details>
+              <summary>배당가산(Gross-up)은 무엇인가요?</summary>
+              <p class="faq-a">국내 법인 배당 중 2,000만 원을 넘는 부분에 10%(2027년 귀속부터 11%)를 배당소득에 더해 과세하고, 같은 금액을 한도로 배당세액공제를 적용하는 이중과세 조정입니다. 해외 배당과 ETF 분배금은 대상이 아닙니다.</p>
+            </details>
+            <details>
+              <summary>금융소득 2,000만 원을 넘으면 건보료도 오르나요?</summary>
+              <p class="faq-a">네. 직장가입자의 피부양자는 금융소득 합산 2,000만 원을 넘으면 자격이 상실되고 지역가입자로 전환됩니다. 지역가입자 보험료는 소득·재산을 합산해 별도로 부과됩니다.</p>
+            </details>
+            <details>
+              <summary>실효세율은 어떻게 계산하나요?</summary>
+              <p class="faq-a">금융소득을 합산해 늘어난 총 세액(소득세+지방소득세)을 금융소득으로 나눈 비율입니다. 15.4%보다 높으면 추가 납부, 낮으면 환급입니다.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>이 계산기 소개</h2>
+          <div class="prose">
+            <p>
+              예금·배당에서 이자가 조금 더 들어왔는데 5월에 생각보다 세금을 많이 냈다면, 금융소득종합과세를 겪은 것입니다.
+              이 계산기는 이자·배당을 종류별로 나눠 넣고 다른 종합소득(연봉 또는 과세표준)과 합산했을 때의 세금을
+              15.4% 원천징수로 끝났을 때와 나란히 보여줍니다.
+            </p>
+            <p>
+              조건을 바꾸면 판정·추가 납부액·세율 구간이 바로 갱신되고, 결과는 이미지나 링크로 저장할 수 있습니다.
+              건보료 피부양자 탈락은 <a href="health-ins-dep.html">건보료 피부양자 탈락 계산기</a>, ISA 절세는 <a href="isa-youth.html">ISA·청년저축 만기 비교 계산기</a>, 배당 세후 금액은 <a href="dividend.html">배당금·ISA 절세 계산기</a>에서 이어서 확인하세요.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="next-tools">
+          <a href="health-ins-dep.html">건보료 피부양자 탈락 계산기 <span>2,000만 원 초과 시 탈락 →</span></a>
+          <a href="dividend.html">배당금·ISA 절세 계산기 <span>세후 월배당·목표 역산 →</span></a>
+          <a href="isa-youth.html">ISA·청년저축 만기 비교 계산기 <span>ISA 비과세·9.9% →</span></a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sidebar">
+<div class="ad-slot ad-slot--sidebar" aria-label="광고 영역">
+        <!-- AdSense Slot: 사이드바 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+        <small>AdSense 승인 후 표시됩니다</small>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3 style="font-size:.95rem;margin-bottom:8px">바로가기</h3>
+        <ul class="assumptions">
+          <li><a href="#calc-h">계산기로 돌아가기</a></li>
+          <li><a href="health-ins-dep.html">건보료 피부양자 탈락 계산기</a></li>
+          <li><a href="dividend.html">배당금·ISA 절세 계산기</a></li>
+          <li><a href="isa-youth.html">ISA·청년저축 만기 비교</a></li>
+          <li><a href="income.html">종합소득세(N잡) 계산기</a></li>
+          <li><a href="guide.html">실전 금융·절세 가이드</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer__brand">머니랩 계산기</p>
+      <p class="footer__desc">배당·절세·전월세·퇴직금·국민연금처럼 숫자로 판단해야 하는 돈 문제를 위한 계산기 모음입니다.</p>
+    </div>
+    <nav class="footer__links" aria-label="바닥글 메뉴">
+      <a href="yearend.html">2026 연말정산 환급 계산기</a>
+      <a href="card-deduction.html">카드 소득공제 최적화 계산기</a>
+      <a href="dividend.html">배당·ISA 절세 계산기</a>
+      <a href="isa-youth.html">ISA·청년도약·청년미래·내일저축 비교 계산기</a>
+      <a href="salary.html">연봉 실수령액 계산기</a>
+      <a href="salary-raise.html">연봉 인상·성과급 실수령 계산기</a>
+      <a href="freelance.html">프리랜서 원천징수 계산기</a>
+      <a href="income.html">종합소득세 계산기</a>
+      <a href="fin-income-tax.html">금융소득종합과세 계산기</a>
+      <a href="rent.html">전세 vs 월세 계산기</a>
+      <a href="rent-vs-jeonse.html">전세 vs 월세·반전세 손익 비교 계산기</a>
+      <a href="realestate.html">부동산 취득세·중개보수 계산기</a>
+      <a href="housing-loan.html">정책대출 비교 계산기(디딤돌·버팀목)</a>
+      <a href="subscription-score.html">주택청약 가점·특별공급·청약저축 공제 계산기</a>
+      <a href="real-estate-fee.html">부동산 복비·취득세·등기비용 계산기</a>
+      <a href="jeonse-safety.html">전세사기 위험도·보증보험료 체크기</a>
+      <a href="refinance.html">대환대출 갈아타기 손익분기 계산기</a>
+      <a href="four-insurance.html">4대보험료 비교 계산기(직장인·개인사업자)</a>
+      <a href="gift.html">증여세·상속세 계산기</a>
+      <a href="capital.html">양도소득세 계산기</a>
+      <a href="severance.html">퇴직금·실업급여 계산기</a>
+      <a href="retire.html">퇴직금·퇴직소득세 계산기</a>
+      <a href="loan.html">대출 이자 계산기</a>
+      <a href="dsr.html">주담대 DSR 한도 계산기</a>
+      <a href="savings.html">예·적금 이자 계산기</a>
+      <a href="pension.html">연금저축·IRP·연말정산 계산기</a>
+      <a href="national-pension.html">국민연금 예상 수령액 계산기</a>
+      <a href="car.html">자동차세·취득세 계산기</a>
+      <a href="insurance.html">건강보험료·피부양자 계산기</a>
+      <a href="health-ins-dep.html">건보료 피부양자 탈락·지역가입자 계산기</a>
+      <a href="eitc.html">근로·자녀장려금 계산기</a>
+      <a href="vat.html">부가가치세 계산기(간이·일반)</a>
+      <a href="guide.html">실전 금융·절세 가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="footer__note">
+      본 사이트의 계산 결과는 입력값과 공개된 세율·제도를 바탕으로 한 참고용 추정치이며, 투자·세무·법률 자문이 아닙니다.
+      실제 세액과 수익은 개인 상황과 제도 변경에 따라 달라질 수 있습니다.
+    </p>
+    <p class="footer__copy">© 2026 머니랩 계산기</p>
+  </div>
+</footer>
+
+<script src="assets/calc-core.js?v=22"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/card.js?v=4"></script>
+<script src="assets/share.js?v=1"></script>
+<script src="assets/fin-income-tax.js?v=1"></script>
+<script>
+(function () {
+  var box = document.querySelector('.coupang-banner');
+  if (!box) return;
+  var frame = box.querySelector('iframe');
+  if (!frame) return;
+  var W = 680, H = 140;
+  function fit() {
+    var avail = box.clientWidth;
+    if (!avail) return;
+    var s = Math.min(1, avail / W);
+    frame.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.ceil(H * s) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+})();
+</script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

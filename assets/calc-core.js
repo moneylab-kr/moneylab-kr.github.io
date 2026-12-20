@@ -8494,9 +8494,424 @@
     };
   }
 
+  /* =========================================================
+     34) 건보료 피부양자 탈락 · 지역가입자 전환 건강보험료 (health-ins-dep.html)
+     ---------------------------------------------------------
+     · 피부양자 요건(2026년): dependentCheck 와 같은 기준
+       - 합산소득(이자·배당·사업·근로·공적연금·기타) 연 2,000만 원 이하
+       - 사업자등록 있으면 사업소득 0원, 없으면 연 500만 원 이하
+         (장애인·국가유공자 등은 등록 여부와 관계없이 500만 원 이하)
+       - 주택임대소득이 있으면 제외
+       - 재산세 과세표준 5.4억 원 이하 / 5.4억 초과~9억 이하 + 연소득 1,000만 원 이하 / 9억 초과 탈락
+     · 지역가입자 전환 시 월 보험료(2026년, regionalPremium 과 같은 산식)
+       - 건강보험료율 7.19%, 장기요양보험료율 0.9448%(건강보험료의 13.14%)
+       - 소득분: (사업·기타 + 이자·배당 1,000만 원 초과 시 전액 + (근로·공적연금)×50%) ÷ 12 × 7.19%
+       - 재산분: (재산세 과세표준 − 기본공제 1억 원 − 주택금융부채 공제 최대 5,000만 원)
+         → 60등급 재산점수 × 211.5원
+         ※ 2024.2.13. 시행령 개정으로 재산 기본공제는 5,000만 원 → 1억 원
+       - 소득분 하한 20,160원(연 336만 원 이하), 건강보험료 상한 4,591,740원
+       - 장기요양보험료 = 건강보험료 × 0.9448% ÷ 7.19%
+     ========================================================= */
+  function healthInsDepCalc(input) {
+    input = input || {};
+    var I = INSURANCE;
+    var interestDiv = won(nonNeg(input.interestDiv));
+    var business = won(nonNeg(input.business));
+    var wage = won(nonNeg(input.wage));
+    var pension = won(nonNeg(input.pension));
+    var property = won(nonNeg(input.propertyTaxBase));
+    var mortgageRaw = won(nonNeg(input.mortgageDeduction));
+    var mortgage = Math.min(mortgageRaw, I.mortgageDeductionMax);
+    var bizRegistered = !!input.bizRegistered;
+    var rental = !!input.rentalIncome;
+    var disabled = !!input.disabled;
+    var valid = (interestDiv + business + wage + pension + property) > 0 || bizRegistered || rental;
+
+    var dep = dependentCheck({
+      relation: 'spouse',
+      interestDiv: interestDiv,
+      business: business,
+      bizRegistered: bizRegistered,
+      rentalIncome: rental,
+      wage: wage,
+      pension: pension,
+      other: 0,
+      propertyTaxBase: property,
+      disabled: disabled
+    });
+
+    var reg = regionalPremium({
+      bizIncome: business,
+      finIncome: interestDiv,
+      workPensionIncome: wage + pension,
+      propertyTaxBase: property,
+      jeonseDeposit: 0,
+      monthlyRent: 0,
+      mortgageDeduction: mortgage
+    });
+
+    var totalIncome = dep.totalIncome;
+    var overIncome = Math.max(0, totalIncome - I.incomeThreshold);
+    var incomeMargin = Math.max(0, I.incomeThreshold - totalIncome);
+    var reasons = dep.reasons.slice();
+    var reasonLine;
+    if (dep.eligible) {
+      reasonLine = '합산소득 ' + comma(totalIncome) + '원·재산세 과표 ' + comma(property) + '원으로 피부양자 요건을 모두 충족합니다.';
+    } else if (reasons.length > 1) {
+      reasonLine = reasons[0] + ' 외 ' + (reasons.length - 1) + '건';
+    } else {
+      reasonLine = reasons[0] || '피부양자 요건을 충족하지 못합니다.';
+    }
+
+    var tips = [];
+    tips.push('ISA 계좌로 이자·배당을 옮기면 비과세(일반형 200만·서민형 400만 원)와 초과분 9.9% 분리과세 구조가 되어 피부양자 합산소득(2,000만 원) 기준선에서 빠집니다.');
+    tips.push('배우자의 금융소득은 부부 합산하지 않습니다. 부부 공동자금이라도 배우자 명의 계좌로 나누면 각자 2,000만 원 이하로 관리할 수 있습니다.');
+    tips.push('연금저축·IRP에 납입하면 세액공제와 과세이연을 받고, 연금으로 받기 전까지는 합산소득에 잡히지 않습니다.');
+    if (totalIncome > 0 && totalIncome <= I.incomeThreshold) {
+      tips.push('지금 합산소득은 2,000만 원까지 ' + comma(incomeMargin) + '원 여유가 있습니다. 이자·배당이 늘어날 때는 ISA 전환·배우자 분산을 먼저 검토하세요.');
+    }
+    if (!dep.eligible) {
+      tips.push('지역가입자로 전환되면 소득분 보험료는 사업소득 100%, 이자·배당 1,000만 원 초과 시 전액, 근로·공적연금 50%가 반영됩니다.');
+    }
+    if (business > 0 && bizRegistered) {
+      tips.push('사업자등록이 있으면 사업소득이 0원이어야 피부양자가 될 수 있습니다. 폐업 신고나 사업소득 정리로 기준선 아래로 내릴 수 있는지 확인하세요.');
+    }
+    if (property > I.propertyLimit) {
+      tips.push('재산세 과세표준이 5.4억 원을 넘으면 연소득 1,000만 원 이하여야 하고, 9억 원을 넘으면 소득과 관계없이 피부양자가 될 수 없습니다. 주택금융부채 공제 신청(최대 5,000만 원)을 확인하세요.');
+    }
+
+    var warnings = reasons.slice();
+    if (mortgageRaw > I.mortgageDeductionMax) {
+      warnings.push('주택금융부채 공제는 최대 5,000만 원까지만 반영합니다(입력 ' + comma(mortgageRaw) + '원 → 반영 ' + comma(mortgage) + '원).');
+    }
+
+    return {
+      valid: valid,
+      year: I.year,
+      ratePct: I.ratePct,
+      ltcRatePct: I.ltcRatePct,
+      pointWon: I.pointWon,
+      interestDiv: interestDiv,
+      business: business,
+      wage: wage,
+      pension: pension,
+      totalIncome: totalIncome,
+      propertyTaxBase: property,
+      mortgageDeduction: mortgage,
+      mortgageCapped: mortgageRaw > I.mortgageDeductionMax,
+      bizRegistered: bizRegistered,
+      rentalIncome: rental,
+      disabled: disabled,
+      eligible: dep.eligible,
+      verdict: dep.eligible ? '유지 가능' : '탈락 위험',
+      badge: dep.eligible ? '피부양자 유지 가능' : '피부양자 탈락 위험 (지역가입자 전환)',
+      reasons: reasons,
+      reasonLine: reasonLine,
+      checks: dep.checks,
+      overIncome: overIncome,
+      incomeMargin: incomeMargin,
+      incomeThreshold: I.incomeThreshold,
+      propertyLimit: I.propertyLimit,
+      propertyLimitHigh: I.propertyLimitHigh,
+      regional: reg,
+      monthlyHealth: reg.health,
+      monthlyLtc: reg.ltc,
+      monthlyTotal: reg.total,
+      annualTotal: reg.total * 12,
+      additionalAnnual: dep.eligible ? 0 : reg.total * 12,
+      tips: tips,
+      warnings: warnings
+    };
+  }
+
+  /* =========================================================
+     35) 금융소득종합과세(연 2,000만 원 초과) 추가 세금 (fin-income-tax.html)
+     ---------------------------------------------------------
+     2026년 귀속 소득세법 기준
+       · 금융소득(이자+배당) 합계 2,000만 원 초과 → 전체 종합과세
+         기준 판단은 배당가산(Gross-up) 전 금액(제14조④)
+       · 2,000만 원까지는 14% 원천징수세율, 초과분은 다른 종합소득과 합산해 기본세율
+       · 제62조 비교과세: ① 종합과세 방식과 ② 분리과세 방식(금융소득 14%) 중 큰 세액
+       · 국내 법인 배당의 2,000만 원 초과분은 10% 배당가산(Gross-up, 2027년부터 11%)
+         → 배당세액공제 = min(배당가산액, 산출세액 − 분리과세 방식 산출세액)
+       · 세액공제: 근로소득세액공제(안분), 표준세액공제(근로 13만·그 외 7만 원)
+       · 지방소득세 10%, 기납부세액 = 금융소득 × 15.4% 원천징수 가정
+       · 추가 납부(환급) = 금융소득 합산으로 늘어난 총 세액 − 15.4% 기납부세액
+     ========================================================= */
+  var FIN_TAX = {
+    year: 2026,
+    threshold: 20000000,
+    grossUpPct: 10,
+    grossUpPctFrom2027: 11,
+    financeRatePct: 14,
+    financeTotalRatePct: 15.4,
+    localRatePct: 10,
+    standardCreditWorker: 130000,
+    standardCreditOther: 70000
+  };
+
+  /** 과세표준이 속한 기본세율 구간 */
+  function taxBracketDetail(base) {
+    var b = Math.max(0, toNum(base, 0));
+    var lower = 0;
+    for (var i = 0; i < INCOME_TAX_BRACKETS.length; i++) {
+      var row = INCOME_TAX_BRACKETS[i];
+      if (b <= row.limit) {
+        return {
+          ratePct: row.rate * 100,
+          lower: lower,
+          upper: row.limit,
+          label: (row.rate * 100) + '% 구간 (' + (lower > 0 ? comma(lower) + ' 초과~' : '') +
+            (isFinite(row.limit) ? comma(row.limit) + ' 이하' : '10억 초과') + ')'
+        };
+      }
+      lower = row.limit;
+    }
+    return { ratePct: 45, lower: 1000000000, upper: Infinity, label: '45% 구간 (10억 초과)' };
+  }
+
+  function finIncomeTaxCalc(input) {
+    input = input || {};
+    var F = FIN_TAX;
+    var warnings = [];
+
+    var interest = won(nonNeg(input.interest));
+    var dividendDomestic = won(nonNeg(input.dividendDomestic));
+    var dividendForeign = won(nonNeg(input.dividendForeign));
+    var actualFin = interest + dividendDomestic + dividendForeign;
+    var grossUp = input.grossUp === undefined ? true : !!input.grossUp;
+    var modeRaw = String(input.otherIncomeMode || 'salary');
+    var mode = (modeRaw === 'direct' || modeRaw === 'none') ? modeRaw : 'salary';
+    var salaryGross = mode === 'salary' ? won(nonNeg(input.salaryGross)) : 0;
+    var pd = personalDeductionOf(input.dependents);
+
+    if (actualFin <= 0) {
+      return {
+        valid: false,
+        year: F.year,
+        mode: mode,
+        warnings: ['이자·배당소득(세전)을 입력하면 2,000만 원 초과 여부와 추가 납부(환급) 세액을 계산합니다.']
+      };
+    }
+
+    /* 1) 다른 종합소득 과세표준 */
+    var earnedDeduction = 0;
+    var salaryIncome = 0;
+    var salaryInsurance = { total: 0, pension: 0, health: 0, longTerm: 0, employment: 0 };
+    var otherTaxBase = 0;
+    var hasSalary = salaryGross > 0;
+    if (mode === 'salary' && hasSalary) {
+      earnedDeduction = earnedIncomeDeduction(salaryGross);
+      salaryIncome = Math.max(0, salaryGross - earnedDeduction);
+      salaryInsurance = yearendInsuranceEstimate(salaryGross);
+      otherTaxBase = Math.max(0, salaryIncome - pd.amount - salaryInsurance.total);
+    } else if (mode === 'direct') {
+      otherTaxBase = won(nonNeg(input.otherTaxBase));
+    }
+
+    /* 2) 2,000만 원 초과 판정 — 배당가산 전 금액 기준 */
+    var aggregated = actualFin > F.threshold;
+    var overThreshold = Math.max(0, actualFin - F.threshold);
+    var remainingToThreshold = Math.max(0, F.threshold - actualFin);
+
+    /* 3) 배당가산(Gross-up) — 2,000만 원까지 이자 → 가산 제외 배당 순서로 채움 */
+    var grossUpBase = 0;
+    var grossUpAmount = 0;
+    var financialIncomeForTax = actualFin;
+    if (aggregated && grossUp && dividendDomestic > 0) {
+      var remainingThreshold = Math.max(0, F.threshold - interest - dividendForeign);
+      grossUpBase = Math.max(0, dividendDomestic - remainingThreshold);
+      grossUpAmount = won(grossUpBase * F.grossUpPct / 100);
+      financialIncomeForTax = actualFin + grossUpAmount;
+    }
+
+    var totalBase = otherTaxBase + financialIncomeForTax;
+    var bracketBefore = taxBracketDetail(otherTaxBase);
+
+    /* 4) 금융소득이 없을 때의 세액(다른 종합소득만) */
+    var baseCalcTax = incomeTaxOf(otherTaxBase).tax;
+    var baseWageCredit = hasSalary ? wageTaxCredit(baseCalcTax, salaryGross) : 0;
+    var baseStandard = hasSalary ? F.standardCreditWorker : F.standardCreditOther;
+    var baseCredits = baseWageCredit + baseStandard;
+    var baseDetermined = Math.max(0, baseCalcTax - baseCredits);
+    var baseLocal = won(baseDetermined * F.localRatePct / 100);
+    var baseTotal = baseDetermined + baseLocal;
+
+    /* 5) 기납부세액 — 금융소득 15.4% 원천징수 가정 */
+    var withholdingIncome = won(actualFin * F.financeRatePct / 100);
+    var withholdingLocal = won(actualFin * (F.financeTotalRatePct - F.financeRatePct) / 100);
+    var withholding = won(actualFin * F.financeTotalRatePct / 100);
+
+    /* 6) 종합과세(제62조 비교과세) */
+    var thresholdTax = won(F.threshold * F.financeRatePct / 100);
+    var aggregateBase = 0;
+    var compareA = 0;
+    var compareB = 0;
+    var calcTax = 0;
+    var method = 'separate';
+    var dividendCredit = 0;
+    var withDivTax = 0;
+    var wageCreditBase = 0;
+    var wageCredit = 0;
+    var standardCredit = 0;
+    var credits = 0;
+    var determined = 0;
+    var localTax = 0;
+    var totalWithFin = 0;
+    var separateTax = withholding;
+    var financeTaxBurden = separateTax;
+    var diff = 0;
+
+    if (aggregated) {
+      aggregateBase = Math.max(0, otherTaxBase + financialIncomeForTax - F.threshold);
+      compareA = incomeTaxOf(aggregateBase).tax + thresholdTax;
+      compareB = incomeTaxOf(otherTaxBase).tax + won(actualFin * F.financeRatePct / 100);
+      method = compareA >= compareB ? 'aggregate' : 'separate';
+      calcTax = Math.max(compareA, compareB);
+      if (grossUpAmount > 0) {
+        dividendCredit = Math.min(grossUpAmount, Math.max(0, calcTax - compareB));
+      }
+      if (method === 'separate') dividendCredit = 0;
+
+      withDivTax = Math.max(0, calcTax - dividendCredit);
+      var totalIncomeShare = salaryIncome + financialIncomeForTax;
+      wageCreditBase = (hasSalary && totalIncomeShare > 0) ? won(withDivTax * salaryIncome / totalIncomeShare) : 0;
+      wageCredit = hasSalary ? wageTaxCredit(wageCreditBase, salaryGross) : 0;
+      standardCredit = hasSalary ? F.standardCreditWorker : F.standardCreditOther;
+      credits = wageCredit + standardCredit;
+      determined = Math.max(0, withDivTax - credits);
+      localTax = won(determined * F.localRatePct / 100);
+      totalWithFin = determined + localTax;
+      financeTaxBurden = totalWithFin - baseTotal;
+      diff = financeTaxBurden - withholding;
+    }
+
+    /* 적용된 과세 방식의 과세표준 구간 — 종합과세 방식은 2,000만 원을 뺀 금액에 기본세율 */
+    var bracketAfterBase = aggregated ? (method === 'aggregate' ? aggregateBase : otherTaxBase) : otherTaxBase;
+    var bracketAfter = taxBracketDetail(bracketAfterBase);
+
+    var additional = diff > 0 ? diff : 0;
+    var refund = diff < 0 ? -diff : 0;
+    var totalTaxBurden = aggregated ? totalWithFin : (baseTotal + separateTax);
+    var otherGross = hasSalary ? salaryGross : otherTaxBase;
+    var incomeForRate = otherGross + actualFin;
+    var effectiveFinRatePct = actualFin > 0 ? financeTaxBurden / actualFin * 100 : 0;
+    var effectiveTotalRatePct = incomeForRate > 0 ? totalTaxBurden / incomeForRate * 100 : 0;
+
+    /* 7) 누진세율 구간 안내 */
+    var bracketNote;
+    if (!aggregated) {
+      bracketNote = '금융소득이 2,000만 원 이하라 종합소득에 합산되지 않아 다른 소득 구간(' + bracketBefore.label + ')이 그대로 유지됩니다.';
+    } else if (method === 'separate') {
+      bracketNote = '제62조 비교과세 결과 분리과세 방식이 적용되어 다른 소득 구간(' + bracketBefore.label + ') 변화는 없고, 금융소득은 14% 원천징수세율로 계산합니다.';
+    } else if (bracketAfter.ratePct > bracketBefore.ratePct) {
+      bracketNote = '다른 소득만: ' + bracketBefore.label + ' → 금융소득 합산 후: ' + bracketAfter.label +
+        ' (한계세율 ' + bracketBefore.ratePct + '% → ' + bracketAfter.ratePct + '%)';
+    } else if (bracketAfter.ratePct < bracketBefore.ratePct) {
+      bracketNote = '다른 소득만과 합산 후 ' + bracketAfter.label + '으로 구간이 낮아졌습니다.';
+    } else {
+      bracketNote = '다른 소득만과 합산 후 모두 ' + bracketAfter.label + '으로 구간 변화는 없습니다.';
+    }
+
+    /* 8) 안내 문구 */
+    if (aggregated) {
+      warnings.push('금융소득이 2,000만 원을 초과해 이자·배당 전액이 종합소득에 합산됩니다(소득세법 제14조·제62조). 2,000만 원까지는 14% 원천징수세율, 초과분은 다른 종합소득과 합산한 기본세율을 적용합니다.');
+      if (method === 'separate') {
+        warnings.push('제62조 비교과세 결과 분리과세 방식(금융소득 × 14% + 다른 소득 × 기본세율)이 더 커서 그 금액을 산출세액으로 적용했습니다.');
+      }
+      if (grossUpAmount > 0) {
+        warnings.push('국내 법인 배당 중 2,000만 원 초과분 ' + comma(grossUpBase) + '원에 배당가산(Gross-up) 10%(' + comma(grossUpAmount) + '원)를 더하고, 배당세액공제 ' + comma(dividendCredit) + '원을 산출세액에서 뺐습니다(2027년 귀속부터 가산율 11%).');
+        if (dividendCredit < grossUpAmount) {
+          warnings.push('배당세액공제는 산출세액과 분리과세 방식 산출세액의 차이를 한도로 해서 가산액 전부(' + comma(grossUpAmount) + '원)를 공제하지 못했습니다.');
+        }
+      } else if (!grossUp && dividendDomestic > 0) {
+        warnings.push('배당가산(Gross-up)을 꺼서 국내 법인 배당도 실제 배당액만 합산했습니다. ISA·해외 배당·ETF 분배금 등 가산 대상이 아닌 배당만 이 설정을 쓰세요.');
+      }
+      warnings.push('금융소득이 2,000만 원을 넘으면 직장가입자의 피부양자 자격이 상실되고 지역가입자 건강보험료가 소득·재산을 합산해 별도로 부과됩니다. 건강보험료 피부양자 탈락 계산기에서 확인하세요.');
+    } else {
+      warnings.push('금융소득이 2,000만 원 이하라 15.4% 원천징수로 분리과세 종결됩니다. 국내 원천징수분은 5월 종합소득세 신고 대상이 아닙니다.');
+      if (remainingToThreshold <= 5000000) {
+        warnings.push('2,000만 원 기준까지 ' + comma(remainingToThreshold) + '원 남았습니다. 이자·배당이 조금만 늘어도 종합과세와 건보료 피부양자 탈락 대상이 됩니다.');
+      }
+    }
+    if (dividendForeign > 0) {
+      warnings.push('해외 배당은 배당가산 대상이 아닙니다. 국내 증권사가 원천징수한 경우로 보고 15.4%를 기납부세액에 넣었지만, 해외에서 직접 받은 배당은 5월에 별도로 신고·납부해야 합니다.');
+    }
+    if (mode === 'salary' && hasSalary) {
+      warnings.push('연봉 입력 시 과세표준은 근로소득공제, 기본공제(부양가족 ' + pd.count + '명), 4대보험료만 반영한 추정치입니다. 실제 과세표준은 다른 소득공제·세액공제에 따라 달라집니다.');
+    }
+    if (mode === 'direct') {
+      warnings.push('과세표준 직접 입력은 사업·연금 등 다른 종합소득의 과세표준(소득금액 − 소득공제)을 그대로 쓰는 방식입니다. 근로소득세액공제는 반영하지 않았습니다.');
+    }
+
+    return {
+      valid: true,
+      year: F.year,
+      threshold: F.threshold,
+      interest: interest,
+      dividendDomestic: dividendDomestic,
+      dividendForeign: dividendForeign,
+      actualFin: actualFin,
+      grossUp: grossUp,
+      grossUpBase: grossUpBase,
+      grossUpAmount: grossUpAmount,
+      financialIncomeForTax: financialIncomeForTax,
+      aggregated: aggregated,
+      overThreshold: overThreshold,
+      remainingToThreshold: remainingToThreshold,
+      mode: mode,
+      salaryGross: salaryGross,
+      earnedDeduction: earnedDeduction,
+      salaryIncome: salaryIncome,
+      salaryInsurance: salaryInsurance,
+      dependents: pd.count,
+      personalDeduction: pd.amount,
+      otherTaxBase: otherTaxBase,
+      totalBase: totalBase,
+      aggregateBase: aggregateBase,
+      bracketBefore: bracketBefore,
+      bracketAfter: bracketAfter,
+      bracketNote: bracketNote,
+      thresholdTax: thresholdTax,
+      compareA: compareA,
+      compareB: compareB,
+      method: method,
+      methodLabel: aggregated ? (method === 'aggregate' ? '종합과세 방식' : '분리과세 방식(비교과세)') : '분리과세 15.4% 종결',
+      calcTax: calcTax,
+      dividendCredit: dividendCredit,
+      withDivTax: withDivTax,
+      wageCreditBase: wageCreditBase,
+      wageCredit: wageCredit,
+      standardCredit: standardCredit,
+      credits: credits,
+      determined: determined,
+      localTax: localTax,
+      totalWithFin: totalWithFin,
+      baseCalcTax: baseCalcTax,
+      baseWageCredit: baseWageCredit,
+      baseStandard: baseStandard,
+      baseDetermined: baseDetermined,
+      baseLocal: baseLocal,
+      baseTotal: baseTotal,
+      separateTax: separateTax,
+      withholding: withholding,
+      withholdingIncome: withholdingIncome,
+      withholdingLocal: withholdingLocal,
+      financeTaxBurden: financeTaxBurden,
+      totalTaxBurden: totalTaxBurden,
+      diff: diff,
+      additional: additional,
+      refund: refund,
+      effectiveFinRatePct: effectiveFinRatePct,
+      effectiveTotalRatePct: effectiveTotalRatePct,
+      verdict: aggregated ? '금융소득종합과세 대상' : '분리과세(15.4%) 종결',
+      warnings: warnings
+    };
+  }
+
   /* ---------- 내보내기 ---------- */
   var Calc = { 
-    version: '1.9.0',
+    version: '1.10.0',
     // 배당
     ACCOUNTS: ACCOUNTS,
     simulateDividend: simulateDividend,
@@ -8718,6 +9133,12 @@
     subscriptionAccountOf: subscriptionAccountOf,
     subscriptionSpouseAccountOf: subscriptionSpouseAccountOf,
     subscriptionScoreCalc: subscriptionScoreCalc,
+    // 건보료 피부양자 탈락·지역가입자 전환 (health-ins-dep.html)
+    healthInsDepCalc: healthInsDepCalc,
+    // 금융소득종합과세 (fin-income-tax.html)
+    FIN_TAX: FIN_TAX,
+    taxBracketDetail: taxBracketDetail,
+    finIncomeTaxCalc: finIncomeTaxCalc,
     // 유틸
     floorTo: floorTo
   };
