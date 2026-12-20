@@ -7789,9 +7789,290 @@
     };
   }
 
+
+  /* =========================================================
+     32) 전세 vs 월세·반전세 손익 비교 + 월세 세액공제 (rent-vs-jeonse.html)
+     ---------------------------------------------------------
+     - 전세: 전세대출 = max(0, 전세보증금 − 보유 현금), 자기자본 = 보증금 − 대출
+       연 비용 = 대출 이자 + 자기자본 기회비용 + 전세보증보험료
+       전세보증보험료 = 전세보증금 × 연 보증료율 (거주 기간만큼 부담)
+     - 월세(반전세):
+       연 비용 = 월세 × 12 + 관리비 차이 × 12 + 월세 보증금 대출이자
+                 + (월세 보증금 − 대출) 기회비용 − 월세 세액공제
+       월세 세액공제 = min(연 월세, 1,000만 원) × 17%(총급여 5,500만 이하) / 15%(~8,000만 이하)
+     - 거주 기간(년) 총액 = 연 비용 × 거주 기간
+     - 전월세 전환율 = 월세 × 12 ÷ (전세보증금 − 월세보증금) × 100
+       법정 전환율 = min(한국은행 기준금리 + 2%p, 10%)   (주택임대차보호법 제7조의2)
+     - 월 평균 비용 차이가 1만 원 미만이면 '거의 동일'로 판정
+     ========================================================= */
+  var RENT_VS = {
+    year: 2026,
+    baseRatePct: 3.25,           // 한국은행 기준금리 (2026.11.26 기준)
+    legalSpreadPct: 2,
+    legalCapPct: 10,
+    creditLimit: 10000000,       // 연 월세 세액공제 한도
+    creditRates: { '17': 0.17, '15': 0.15, 'none': 0 },
+    guaranteeDefaultPct: 0.128,  // 전세보증보험료율 기본값(연, 참고)
+    defaultOppPct: 3.0,
+    tieMonthly: 10000,           // 월 평균 차이 1만 원 미만 → 거의 동일
+    maxRatePct: 30,
+    maxGuaranteePct: 5,
+    maxOppPct: 20,
+    maxBaseRatePct: 10,
+    minYears: 0.5,
+    maxYears: 10
+  };
+
+  function rentVsJeonseCalc(input) {
+    input = input || {};
+    var jDeposit = nonNeg(input.jeonseDeposit);
+    var jCashRaw = nonNeg(input.jeonseCash);
+    var jRatePct = Math.max(0, Math.min(toNum(input.jeonseRatePct, 0), RENT_VS.maxRatePct));
+    var gRatePct = Math.max(0, Math.min(toNum(input.jeonseGuaranteeRatePct, RENT_VS.guaranteeDefaultPct), RENT_VS.maxGuaranteePct));
+    var wDeposit = nonNeg(input.monthlyDeposit);
+    var wRentMonthly = nonNeg(input.monthlyRent);
+    var maintDiff = toNum(input.maintDiff, 0);
+    var wLoanRaw = nonNeg(input.monthlyLoan);
+    var wLoanRatePct = Math.max(0, Math.min(toNum(input.monthlyLoanRatePct, 0), RENT_VS.maxRatePct));
+    var oppPct = Math.max(0, Math.min(toNum(input.opportunityPct, RENT_VS.defaultOppPct), RENT_VS.maxOppPct));
+    var baseRatePct = Math.max(0, Math.min(toNum(input.baseRatePct, RENT_VS.baseRatePct), RENT_VS.maxBaseRatePct));
+    var termYearsIn = toNum(input.termYears, 2);
+    var termYears = termYearsIn > 0 ? Math.min(Math.max(termYearsIn, RENT_VS.minYears), RENT_VS.maxYears) : 2;
+    var creditKey = String(input.creditKey == null ? '17' : input.creditKey);
+    if (!Object.prototype.hasOwnProperty.call(RENT_VS.creditRates, creditKey)) creditKey = '17';
+    var creditRate = RENT_VS.creditRates[creditKey];
+
+    var warnings = [];
+    var valid = jDeposit > 0 && (wRentMonthly > 0 || wDeposit > 0);
+
+    /* --- 전세 --- */
+    var jLoan = Math.max(0, jDeposit - jCashRaw);
+    if (jDeposit > 0 && jCashRaw > jDeposit) {
+      warnings.push('보유 현금이 전세 보증금보다 큽니다. 자기자본은 전세 보증금(' + comma(jDeposit) + '원)까지만 반영했습니다.');
+    }
+    var jOwn = jDeposit - jLoan;
+    var jInterestYear = jLoan * jRatePct / 100;
+    var jOpportunityYear = jOwn * oppPct / 100;
+    var jGuaranteeYear = jDeposit * gRatePct / 100;
+    var jYearR = won(jInterestYear + jOpportunityYear + jGuaranteeYear);
+
+    /* --- 월세(반전세) --- */
+    var wLoan = Math.min(wLoanRaw, wDeposit);
+    if (wDeposit > 0 && wLoanRaw > wDeposit) {
+      warnings.push('월세 보증금 대출이 보증금보다 큽니다. 보증금과 같은 금액으로 계산했습니다.');
+    }
+    var wOwn = wDeposit - wLoan;
+    var wInterestYear = wLoan * wLoanRatePct / 100;
+    var wOpportunityYear = wOwn * oppPct / 100;
+    var wRentYear = wRentMonthly * 12;
+    var wMaintYear = maintDiff * 12;
+    var creditBase = Math.min(wRentYear, RENT_VS.creditLimit);
+    var credit = creditRate > 0 ? won(creditBase * creditRate) : 0;
+    var creditCapped = creditRate > 0 && wRentYear > RENT_VS.creditLimit;
+    var wYearR = won(wRentYear + wMaintYear + wInterestYear + wOpportunityYear - credit);
+    if (maintDiff < 0) {
+      warnings.push('관리비 차이가 음수입니다. 월세 쪽 관리비가 전세 쪽보다 적다는 뜻으로 넣었습니다.');
+    }
+
+    var diffYear = jYearR - wYearR;          // 양수면 전세가 비쌈 → 월세 유리
+    var diffMonthRaw = diffYear / 12;
+    var tie = Math.abs(diffMonthRaw) < RENT_VS.tieMonthly;
+    var winner = tie ? 'tie' : (diffYear > 0 ? 'monthly' : 'jeonse');
+    var winnerLabel = winner === 'monthly' ? '월세 유리' : (winner === 'jeonse' ? '전세 유리' : '거의 동일');
+    var jTotal = won(jYearR * termYears);
+    var wTotal = won(wYearR * termYears);
+    var diffTerm = jTotal - wTotal;
+
+    /* --- 전월세 전환율 --- */
+    var conversionBase = jDeposit - wDeposit;
+    var conversionRatePct = conversionBase > 0 ? (wRentMonthly * 12) / conversionBase * 100 : null;
+    var legalRatePct = Math.min(baseRatePct + RENT_VS.legalSpreadPct, RENT_VS.legalCapPct);
+    var legalMonthlyRent = conversionBase > 0 ? won(conversionBase * legalRatePct / 100 / 12) : null;
+
+    if (!valid) {
+      warnings.push('전세 보증금과 월세(또는 월세 보증금)를 입력하면 두 조건의 주거비를 비교합니다.');
+    }
+
+    return {
+      year: RENT_VS.year,
+      valid: valid,
+      warnings: warnings,
+      termYears: termYears,
+      termMonths: Math.round(termYears * 12),
+      jeonse: {
+        deposit: won(jDeposit),
+        cash: won(jCashRaw),
+        loan: won(jLoan),
+        ownCapital: won(jOwn),
+        ratePct: jRatePct,
+        guaranteeRatePct: gRatePct,
+        interestYear: won(jInterestYear),
+        opportunityYear: won(jOpportunityYear),
+        guaranteeYear: won(jGuaranteeYear),
+        guaranteeTotal: won(jGuaranteeYear * termYears),
+        totalYear: jYearR,
+        totalMonth: won(jYearR / 12),
+        totalTerm: jTotal
+      },
+      monthly: {
+        deposit: won(wDeposit),
+        loan: won(wLoan),
+        ownCapital: won(wOwn),
+        loanRatePct: wLoanRatePct,
+        rentMonthly: won(wRentMonthly),
+        rentYear: won(wRentYear),
+        maintDiff: won(maintDiff),
+        maintYear: won(wMaintYear),
+        interestYear: won(wInterestYear),
+        opportunityYear: won(wOpportunityYear),
+        creditBase: won(creditBase),
+        creditRatePct: creditRate * 100,
+        credit: won(credit),
+        creditCapped: creditCapped,
+        creditLimit: RENT_VS.creditLimit,
+        totalYear: wYearR,
+        totalMonth: won(wYearR / 12),
+        totalTerm: wTotal
+      },
+      diffYear: won(diffYear),
+      diffMonth: won(diffMonthRaw),
+      diffTerm: won(diffTerm),
+      winner: winner,
+      winnerLabel: winnerLabel,
+      savingsYear: won(Math.abs(diffYear)),
+      savingsMonth: won(Math.abs(diffMonthRaw)),
+      savingsTerm: won(Math.abs(diffTerm)),
+      conversionBase: won(conversionBase),
+      conversionRatePct: conversionRatePct,
+      legalRatePct: legalRatePct,
+      legalMonthlyRent: legalMonthlyRent,
+      baseRatePct: baseRatePct,
+      creditKey: creditKey,
+      creditApplied: creditRate > 0,
+      opportunityPct: oppPct
+    };
+  }
+
+  /* =========================================================
+     33) 연봉 인상률·성과급 실수령액 + 이직 연봉 협상 (salary-raise.html)
+     ---------------------------------------------------------
+     - 현재 연봉과 변경 후 연봉(또는 연봉 + 성과급)을 각각 salaryNetPay 로 계산해
+       실제 월·연 실수령액 증가액을 구합니다.
+     - 비과세 식대(월 20만 원) 포함 여부는 monthlyNonTaxable 로 넘깁니다.
+     - 실효 한계공제율 = (명목 증가액 − 실수령 증가액) ÷ 명목 증가액 × 100
+     - 성과급 모드: 연봉은 그대로 두고 연간 총급여에 성과급을 더해
+       세금·4대보험 증가분(원천징수 예상)과 연말정산 기준 최종 실수령 증가액을 계산합니다.
+     ========================================================= */
+  var SALARY_RAISE = {
+    year: 2026,
+    mealMonthly: 200000,
+    maxAnnual: 10000000000,
+    maxRatePct: 100,
+    minRatePct: -100,
+    maxDependents: 11,
+    modeLabels: { rate: '연봉 인상률', offer: '희망 이직 연봉', bonus: '성과급·상여금' }
+  };
+
+  function salaryRaiseCalc(input) {
+    input = input || {};
+    var currentAnnual = Math.min(nonNeg(input.currentAnnual), SALARY_RAISE.maxAnnual);
+    var dependents = Math.floor(toNum(input.dependents, 1));
+    if (dependents < 1) dependents = 1;
+    if (dependents > SALARY_RAISE.maxDependents) dependents = SALARY_RAISE.maxDependents;
+    var mealRaw = input.mealIncluded;
+    var meal = !(mealRaw === false || mealRaw === 0 || mealRaw === '0' || mealRaw === 'false' || mealRaw === 'no');
+    var monthlyNonTaxable = meal ? SALARY_RAISE.mealMonthly : 0;
+    var mode = ['rate', 'offer', 'bonus'].indexOf(input.mode) >= 0 ? input.mode : 'rate';
+
+    var warnings = [];
+    var valid = currentAnnual > 0;
+
+    var before = salaryNetPay({ annualSalary: currentAnnual, monthlyNonTaxable: monthlyNonTaxable, dependents: dependents, children: 0 });
+
+    var newAnnual = currentAnnual;
+    var nominalIncrease = 0;
+    var raisePct = 0;
+    var offerAnnual = null;
+    var bonus = 0;
+
+    if (mode === 'rate') {
+      raisePct = Math.max(SALARY_RAISE.minRatePct, Math.min(toNum(input.raisePct, 0), SALARY_RAISE.maxRatePct));
+      newAnnual = won(currentAnnual * (1 + raisePct / 100));
+      nominalIncrease = newAnnual - currentAnnual;
+    } else if (mode === 'offer') {
+      offerAnnual = Math.min(nonNeg(input.offerAnnual), SALARY_RAISE.maxAnnual);
+      newAnnual = won(offerAnnual);
+      nominalIncrease = newAnnual - currentAnnual;
+      raisePct = currentAnnual > 0 ? nominalIncrease / currentAnnual * 100 : 0;
+      if (offerAnnual <= 0) warnings.push('희망 이직 연봉을 입력하면 현재 연봉과 비교합니다.');
+      if (offerAnnual > 0 && offerAnnual < currentAnnual) warnings.push('희망 연봉이 현재 연봉보다 낮습니다. 이직 시 연봉이 내려가는 조건입니다.');
+    } else {
+      bonus = Math.min(nonNeg(input.bonus), SALARY_RAISE.maxAnnual);
+      newAnnual = currentAnnual;
+      nominalIncrease = won(bonus);
+      raisePct = currentAnnual > 0 ? nominalIncrease / currentAnnual * 100 : 0;
+    }
+
+    var afterAnnual = mode === 'bonus' ? currentAnnual + nominalIncrease : newAnnual;
+    var after = salaryNetPay({ annualSalary: afterAnnual, monthlyNonTaxable: monthlyNonTaxable, dependents: dependents, children: 0 });
+
+    var netIncreaseAnnual = after.netAnnual - before.netAnnual;
+    var netIncreaseMonthly = after.netMonthly - before.netMonthly;
+    var insuranceIncreaseAnnual = (after.insurance.total - before.insurance.total) * 12;
+    var taxIncreaseAnnual = (after.tax.monthlyIncomeTax + after.tax.monthlyLocalTax - before.tax.monthlyIncomeTax - before.tax.monthlyLocalTax) * 12;
+    var deductionIncreaseAnnual = nominalIncrease - netIncreaseAnnual;
+
+    var direction = nominalIncrease > 0 ? 'up' : (nominalIncrease < 0 ? 'down' : 'same');
+    var effectiveDeductionRatePct = nominalIncrease > 0 ? (deductionIncreaseAnnual / nominalIncrease) * 100 : null;
+    var takeHomeRatePct = nominalIncrease > 0 ? (netIncreaseAnnual / nominalIncrease) * 100 : null;
+
+    var bonusInfo = null;
+    if (mode === 'bonus') {
+      bonusInfo = {
+        gross: won(nominalIncrease),
+        withholdingTax: won(taxIncreaseAnnual),
+        withholdingInsurance: won(insuranceIncreaseAnnual),
+        withholdingTotal: won(taxIncreaseAnnual + insuranceIncreaseAnnual),
+        immediateNet: won(nominalIncrease - taxIncreaseAnnual - insuranceIncreaseAnnual),
+        settlementNet: won(netIncreaseAnnual)
+      };
+    }
+
+    if (!valid) warnings.push('현재 연봉을 입력하면 인상 후 실수령액을 계산합니다.');
+
+    return {
+      year: SALARY_RAISE.year,
+      valid: valid,
+      warnings: warnings,
+      mode: mode,
+      modeLabel: SALARY_RAISE.modeLabels[mode],
+      currentAnnual: won(currentAnnual),
+      newAnnual: won(newAnnual),
+      totalAnnualAfter: won(afterAnnual),
+      monthlyNonTaxable: won(monthlyNonTaxable),
+      mealIncluded: meal,
+      dependents: dependents,
+      offerAnnual: offerAnnual === null ? null : won(offerAnnual),
+      raisePct: raisePct,
+      nominalIncrease: won(nominalIncrease),
+      nominalPct: currentAnnual > 0 ? nominalIncrease / currentAnnual * 100 : 0,
+      before: before,
+      after: after,
+      netIncreaseAnnual: won(netIncreaseAnnual),
+      netIncreaseMonthly: won(netIncreaseMonthly),
+      insuranceIncreaseAnnual: won(insuranceIncreaseAnnual),
+      taxIncreaseAnnual: won(taxIncreaseAnnual),
+      deductionIncreaseAnnual: won(deductionIncreaseAnnual),
+      effectiveDeductionRatePct: effectiveDeductionRatePct,
+      takeHomeRatePct: takeHomeRatePct,
+      direction: direction,
+      bonusInfo: bonusInfo
+    };
+  }
+
   /* ---------- 내보내기 ---------- */
   var Calc = { 
-    version: '1.7.0',
+    version: '1.8.0',
     // 배당
     ACCOUNTS: ACCOUNTS,
     simulateDividend: simulateDividend,
@@ -7995,6 +8276,12 @@
     REFINANCE: REFINANCE,
     refinanceStampTaxOf: refinanceStampTaxOf,
     refinanceCalc: refinanceCalc,
+    // 전세 vs 월세·반전세 손익 비교 (rent-vs-jeonse.html)
+    RENT_VS: RENT_VS,
+    rentVsJeonseCalc: rentVsJeonseCalc,
+    // 연봉 인상률·성과급 실수령액 (salary-raise.html)
+    SALARY_RAISE: SALARY_RAISE,
+    salaryRaiseCalc: salaryRaiseCalc,
     // 유틸
     floorTo: floorTo
   };
