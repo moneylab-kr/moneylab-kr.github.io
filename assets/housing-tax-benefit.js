@@ -190,6 +190,8 @@
     var tab = readTab();
     if ($('hb-transfer-grid')) $('hb-transfer-grid').hidden = tab !== 'transfer';
     if ($('hb-first-grid')) $('hb-first-grid').hidden = tab !== 'first';
+    if ($('hb-t-check-wrap')) $('hb-t-check-wrap').hidden = tab !== 'transfer';
+    if ($('hb-f-check-wrap')) $('hb-f-check-wrap').hidden = tab !== 'first';
     if ($('hb-temp-panel')) $('hb-temp-panel').hidden = readCaseKey() !== 'temp';
   }
 
