@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>육아휴직 급여 계산기 2026 — 6+6 부모육아휴직제·부모급여 | 머니랩</title>
+<meta name="description" content="월 통상임금과 육아휴직 기간, 6+6 부모육아휴직제 적용 여부를 넣으면 2026년 기준 일반 육아휴직 급여(1~3개월 상한 250만·4~6개월 200만·7개월 이후 160만 원)와 6+6 부모육아휴직제(250~450만 원), 부모급여(0세 월 100만·1세 월 50만 원)를 합산한 월별 수령액과 소득 대체율을 계산합니다.">
+<link rel="canonical" href="https://moneylab-kr.github.io/parental-leave.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="머니랩 계산기">
+<meta property="og:title" content="육아휴직 급여 계산기 2026 — 6+6 부모육아휴직제·부모급여 | 머니랩">
+<meta property="og:description" content="2026년 기준 육아휴직 급여와 6+6 부모육아휴직제 월별 수령액, 소득 대체율, 부모급여를 합산한 가구 현금흐름을 계산합니다.">
+<meta property="og:url" content="https://moneylab-kr.github.io/parental-leave.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="머니랩 계산기 — 돈 문제를 숫자로 결정하는 금융 계산기 34종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="육아휴직 급여 계산기 2026 — 6+6 부모육아휴직제·부모급여 | 머니랩">
+<meta name="twitter:description" content="통상임금·기간·6+6 적용 여부로 육아휴직 급여 월별 수령액과 소득 대체율, 부모급여 합산 가구 현금흐름을 계산합니다.">
+<meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="assets/style.css?v=27">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "육아휴직 급여·6+6 부모육아휴직제·부모급여 계산기",
+      "url": "https://moneylab-kr.github.io/parental-leave.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "통상임금과 육아휴직 기간, 6+6 부모육아휴직제 적용 여부로 2026년 기준 일반 육아휴직 급여와 6+6 부모육아휴직제 월별 수령액, 소득 대체율, 부모급여를 합산한 가구 현금흐름을 계산하는 계산기."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://moneylab-kr.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "육아휴직 급여 계산기", "item": "https://moneylab-kr.github.io/parental-leave.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2026년 육아휴직 급여 월 상한은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "일반 육아휴직 급여는 1~3개월 통상임금 100%에 월 상한 250만 원, 4~6개월 통상임금 100%에 월 상한 200만 원, 7개월 이후는 통상임금 80%에 월 상한 160만 원입니다. 월 하한액은 70만 원이고, 2025년 1월 1일 이후 사용분부터 사후지급금이 폐지되어 매월 전액 지급됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "6+6 부모육아휴직제는 언제 적용되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "생후 18개월 이내 같은 자녀에 대해 부모가 모두 육아휴직을 사용하면(동시에 또는 순서대로, 기간이 겹치지 않아도 됨) 부모가 공통으로 사용한 기간의 첫 6개월까지 통상임금 100%에 월 상한 250만·250만·300만·350만·400만·450만 원을 각각 적용합니다. 7개월째부터는 일반과 같이 통상임금 80%, 월 상한 160만 원입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "부모가 둘 다 6개월씩 육아휴직을 쓰면 최대 얼마를 받나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "6+6 부모육아휴직제의 월 상한 합계는 1인당 2,200만 원(250+250+300+350+400+450만 원)이고, 부모가 각각 6개월을 모두 쓰면 두 사람 합계 최대 4,400만 원입니다. 다만 실제 지급액은 각자의 통상임금을 기준으로 계산하므로 통상임금이 상한보다 낮으면 금액이 줄어듭니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년 부모급여는 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 부모급여는 만 2세 미만(0~23개월) 아동에게 소득·재산 기준 없이 지급하며, 만 0세 월 100만 원, 만 1세 월 50만 원입니다. 가정양육은 현금으로 지급되고, 어린이집을 이용하면 보육료를 뺀 차액만 현금으로 지급합니다(0세 차액 41만 6,000원, 1세 차액 없음). 출생일 포함 60일 이내에 신청해야 출생한 달부터 소급 지원됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "육아휴직 급여를 12개월 넘게 받을 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "같은 자녀에 대해 부모가 모두 3개월 이상 육아휴직을 사용하면 부모 각각 6개월을 추가해 최대 1년 6개월(18개월)까지 육아휴직을 사용할 수 있고 급여도 받을 수 있습니다. 한부모 가정이나 중증장애 아동의 부모도 6개월을 추가할 수 있습니다. 배우자가 육아휴직을 3개월 이상 사용하지 않았는데 12개월 넘게 쓰면 급여는 최대 12개월까지만 지급됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "사후지급금은 없어졌나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 2025년 1월 1일 이후 육아휴직 사용기간부터 사후지급금 제도가 폐지되어 육아휴직 급여 전액을 휴직 기간 중 매월 지급받습니다. 2024년 12월 31일까지의 기간에 대해서는 종전 규정이 적용됩니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 🎄 xmas-season: 2026 연말·크리스마스 시즌 에디션 (2026-12-26까지 노출 / 2026-12-27 00:00 KST 자동 해제) -->
+<script>
+/* 🎄 xmas-season — 시즌 에디션 자동 원복: 2026-12-27 00:00 KST 이후에는 클래스를 붙이지 않습니다. */
+(function () {
+  if (Date.now() < Date.UTC(2026, 11, 26, 15, 0, 0)) {
+    document.documentElement.classList.add("xmas-season");
+  }
+})();
+</script>
+</head>
+<!-- 🎄 xmas-season: 연말·크리스마스 시즌 리본 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
+<div class="xmas-ribbon" role="note">
+  <p class="container xmas-ribbon__inner">
+    <span class="xmas-ribbon__tag"><svg class="xmas-ribbon__santa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13.4" r="6" fill="#f7c9a3"/><path d="M6.4 12.6c.7 4.7 2.8 7.2 5.6 7.2s4.9-2.5 5.6-7.2c-1.8 1-9.4 1-11.2 0z" fill="#ffffff"/><circle cx="12" cy="13" r="1.7" fill="#ef8f7a"/><circle cx="9.7" cy="11.4" r=".85" fill="#2f2320"/><circle cx="14.3" cy="11.4" r=".85" fill="#2f2320"/><path d="M12 2.4c3.9 0 6.3 2.8 6.7 6.2H5.3C5.7 5.2 8.1 2.4 12 2.4z" fill="#d92b2b"/><rect x="4.6" y="7.9" width="14.8" height="3.2" rx="1.6" fill="#ffffff"/><path d="M18.1 5.9c1.5-1.4 2.6-.5 2.2.8-.4 1.1-1.5 1.6-2.5 1.1" fill="#d92b2b"/><circle cx="21.1" cy="4.6" r="2.3" fill="#ffffff"/></svg>연말·크리스마스 시즌 에디션</span>
+    <span class="xmas-ribbon__sep" aria-hidden="true">·</span>
+    <span class="xmas-ribbon__year">육아휴직 급여 · 6+6 부모육아휴직제 · 부모급여</span>
+  </p>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">₩</span>
+      <span class="brand__text">머니랩<span class="brand__sub">계산기</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav__primary" href="salary.html">연봉 실수령액</a>
+      <a class="nav__primary" href="yearend.html">연말정산</a>
+      <a class="nav__primary" href="loan.html">대출 이자</a>
+      <a class="nav__primary" href="dsr.html">DSR 한도</a>
+      <details class="nav-more">
+        <summary class="nav-more__btn">계산기 전체<svg class="nav-more__caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="nav-more__panel">
+          <div class="nav-more__group">
+            <p class="nav-more__title">소득·세금</p>
+            <a href="salary.html">연봉 실수령액</a>
+            <a href="salary-raise.html">연봉 인상·성과급</a>
+            <a href="yearend.html">2026 연말정산 환급</a>
+            <a href="card-deduction.html">카드 소득공제 최적화</a>
+            <a href="freelance.html">프리랜서 원천징수</a>
+            <a href="income.html">종합소득세(N잡)</a>
+            <a href="fin-income-tax.html">금융소득종합과세</a>
+            <a href="gift.html">증여·상속세</a>
+            <a href="capital.html">양도소득세</a>
+            <a href="eitc.html">근로·자녀장려금</a>
+            <a href="vat.html">부가가치세(간이·일반)</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">대출·주거</p>
+            <a href="dsr.html">주담대 DSR 한도</a>
+            <a href="loan.html">대출 이자·상환 방식</a>
+            <a href="rent.html">전세 vs 월세</a>
+            <a href="rent-vs-jeonse.html">전세·반전세 손익 비교</a>
+            <a href="realestate.html">취득세·중개보수</a>
+            <a href="housing-loan.html">정책대출(디딤돌·버팀목)</a>
+            <a href="subscription-score.html">청약 가점·특공 체크</a>
+            <a href="real-estate-fee.html">중개료·취득세·등기비용</a>
+            <a href="jeonse-safety.html">전세 안전 체크(HUG 126%)</a>
+            <a href="refinance.html">대환대출 손익분기</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">저축·투자</p>
+            <a href="savings.html">예·적금 이자</a>
+            <a href="dividend.html">배당금·ISA 절세</a>
+            <a href="isa-youth.html">ISA·청년저축 만기 비교</a>
+            <a href="pension.html">연금저축·IRP</a>
+            <a href="national-pension.html">국민연금 조기·연기</a>
+            <a href="severance.html">퇴직금·실업급여</a>
+            <a href="retire.html">퇴직금·퇴직소득세</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">생활·보험</p>
+            <a href="car.html">자동차세·취득세</a>
+            <a href="insurance.html">건강보험료 피부양자</a>
+            <a href="health-ins-dep.html">피부양자 탈락·건보료</a>
+            <a href="four-insurance.html">4대보험료 비교(직장인·개인사업자)</a>
+            <a href="parental-leave.html" aria-current="page">육아휴직·부모급여</a>
+            <a href="installment-vs-cash.html">카드 할부 vs 일시불</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">머니랩</p>
+            <a href="guide.html">실전 금융 가이드</a>
+            <a href="about.html">사이트 소개</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav__primary" href="guide.html">가이드</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="container layout">
+    <div class="main">
+      <div class="page-head">
+        <ol class="breadcrumb">
+          <li><a href="index.html">홈</a></li>
+          <li>육아휴직 급여 계산기</li>
+        </ol>
+        <h1>육아휴직 급여·6+6 부모육아휴직제·부모급여 계산기</h1>
+        <p class="page-head__lede">월 통상임금과 육아휴직 기간, 6+6 부모육아휴직제 적용 여부를 넣으면 2026년 기준 월별 육아휴직 급여와 총 수령액, 소득 대체율, 부모급여를 합산한 가구 현금흐름을 보여줍니다.</p>
+      </div>
+
+      <section class="section" aria-labelledby="calc-h">
+        <div class="card calc-card">
+          <div class="calc-card__head">
+            <h2 id="calc-h">육아휴직 급여 &amp; 6+6 부모육아휴직제</h2>
+            <span style="font-size:.8rem;color:var(--muted)">2026년 · 상한 250·200·160만 · 6+6 250~450만 · 하한 70만</span>
+          </div>
+
+          <div class="calc-grid">
+            <form id="ps-form" class="calc-form" autocomplete="off" novalidate>
+              <p class="field-group">내 육아휴직</p>
+
+              <div class="field">
+                <label class="field__label" for="ps-wage">월 통상임금 (세전 월급)</label>
+                <div class="inputwrap">
+                  <input id="ps-wage" name="ps-wage" type="text" inputmode="numeric" value="4,000,000">
+                  <span class="unit">원 / 월</span>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip" data-set="ps-wage" data-value="2500000">250만</button>
+                  <button type="button" class="chip" data-set="ps-wage" data-value="3000000">300만</button>
+                  <button type="button" class="chip" data-set="ps-wage" data-value="3500000">350만</button>
+                  <button type="button" class="chip" data-set="ps-wage" data-value="4000000">400만</button>
+                  <button type="button" class="chip" data-set="ps-wage" data-value="5000000">500만</button>
+                  <button type="button" class="chip" data-set="ps-wage" data-value="6000000">600만</button>
+                </div>
+                <p class="field__hint">육아휴직 시작일을 기준으로 한 월 통상임금입니다. 고정 상여·수당 포함 여부는 급여명세서와 고용센터 기준을 확인하세요.</p>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label class="field__label" for="ps-months">육아휴직 기간</label>
+                  <div class="inputwrap">
+                    <input id="ps-months" name="ps-months" type="text" inputmode="numeric" value="12">
+                    <span class="unit">개월 (1~18)</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="ps-months" data-value="3">3개월</button>
+                    <button type="button" class="chip" data-set="ps-months" data-value="6">6개월</button>
+                    <button type="button" class="chip" data-set="ps-months" data-value="12">12개월</button>
+                    <button type="button" class="chip" data-set="ps-months" data-value="18">18개월</button>
+                  </div>
+                  <p class="field__hint">부모 모두 3개월 이상 사용하면 최대 18개월까지 가능합니다.</p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="ps-net">기존 월 실수령액 (세후, 선택)</label>
+                  <div class="inputwrap">
+                    <input id="ps-net" name="ps-net" type="text" inputmode="numeric" value="3,200,000">
+                    <span class="unit">원 / 월</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="ps-net" data-value="0">입력 안 함</button>
+                    <button type="button" class="chip" data-set="ps-net" data-value="2500000">250만</button>
+                    <button type="button" class="chip" data-set="ps-net" data-value="3200000">320만</button>
+                    <button type="button" class="chip" data-set="ps-net" data-value="4000000">400만</button>
+                  </div>
+                  <p class="field__hint">실수령액을 넣으면 실수령 대비 소득 대체율을 보여줍니다. 0으로 두면 통상임금(세전) 기준으로 계산합니다.</p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label">6+6 부모육아휴직제</label>
+                <div class="check-row">
+                  <label class="checkline"><input type="checkbox" id="ps-use66" name="ps-use66" checked> 6+6 부모육아휴직제 적용 <span class="field__hint">(생후 18개월 이내 자녀, 부모 모두 육아휴직)</span></label>
+                </div>
+              </div>
+
+              <div id="ps-66-panel">
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field__label" for="ps-spouse">배우자 육아휴직 사용 개월</label>
+                    <div class="inputwrap">
+                      <input id="ps-spouse" name="ps-spouse" type="text" inputmode="numeric" value="6">
+                      <span class="unit">개월</span>
+                    </div>
+                    <div class="chips">
+                      <button type="button" class="chip" data-set="ps-spouse" data-value="0">0</button>
+                      <button type="button" class="chip" data-set="ps-spouse" data-value="3">3개월</button>
+                      <button type="button" class="chip" data-set="ps-spouse" data-value="6">6개월</button>
+                      <button type="button" class="chip" data-set="ps-spouse" data-value="12">12개월</button>
+                    </div>
+                    <p class="field__hint">같은 자녀에 대해 배우자가 쓴 육아휴직 개월 수입니다. 부모가 공통으로 쓴 기간(최대 6개월)만큼 6+6 상한이 적용됩니다.</p>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="ps-order">6+6 사용 순서</label>
+                    <div class="inputwrap inputwrap--plain">
+                      <select id="ps-order" name="ps-order">
+                        <option value="first" selected>내가 먼저 사용 (첫 번째 부모)</option>
+                        <option value="second">배우자 다음 사용 (두 번째 부모)</option>
+                      </select>
+                    </div>
+                    <p class="field__hint">동시에 써도 순서대로 써도 상한은 같습니다. 두 번째 부모도 자녀가 생후 18개월이 되기 전에 휴직을 시작해야 합니다.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="ps-benefit">부모급여 합산 보기 (2026년)</label>
+                <div class="inputwrap inputwrap--plain">
+                  <select id="ps-benefit" name="ps-benefit">
+                    <option value="none" selected>포함하지 않음</option>
+                    <option value="age0">만 0세 — 월 100만 원</option>
+                    <option value="age1">만 1세 — 월 50만 원</option>
+                  </select>
+                </div>
+                <p class="field__hint">부모급여는 만 2세 미만(0~23개월) 아동에게 지급합니다. 육아휴직 기간 동안 매월 같은 금액이 나온다고 단순 가정합니다.</p>
+              </div>
+            </form>
+
+            <div class="calc-result" id="result-ps">
+              <p class="result-head"><span>계산 결과</span><span id="out-ps-badge" class="badge">—</span></p>
+              <p class="hero-number">
+                <span class="hn-label" id="out-ps-hero-label">총 육아휴직 급여</span>
+                <span class="hn-value" id="out-ps-hero" aria-live="polite">—</span>
+                <span class="hn-sub" id="out-ps-hero-sub"></span>
+              </p>
+
+              <div class="stat-grid">
+                <div class="stat">
+                  <span class="stat__label">총 육아휴직 급여</span>
+                  <span class="stat__value" id="out-ps-total">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">일반 육아휴직제 총액</span>
+                  <span class="stat__value" id="out-ps-general-total">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">6+6 차이</span>
+                  <span class="stat__value" id="out-ps-diff">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">월 평균 수령액</span>
+                  <span class="stat__value" id="out-ps-avg">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">최고 월 수령액</span>
+                  <span class="stat__value" id="out-ps-peak">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">소득 대체율 (평균)</span>
+                  <span class="stat__value" id="out-ps-replace">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">부모급여 합산</span>
+                  <span class="stat__value" id="out-ps-benefit">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">가구 월 현금흐름 (첫 달)</span>
+                  <span class="stat__value" id="out-ps-cashflow">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">사후지급금</span>
+                  <span class="stat__value" id="out-ps-afterpay">—</span>
+                </div>
+              </div>
+
+              <div id="ps-warning" class="alert" hidden></div>
+              <p class="result-note" id="ps-summary"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card result-tools" id="result-tools">
+          <div class="result-tools__head">
+            <h3 id="result-tools-title">결과 저장·공유</h3>
+            <p>지금 계산한 조건을 이미지나 링크로 남겨 두면, 나중에 같은 조건으로 다시 열어 볼 수 있습니다.</p>
+          </div>
+          <div class="result-actions" role="group" aria-label="결과 저장과 공유">
+            <button type="button" class="btn" id="result-save-png">결과 이미지로 저장 (PNG)</button>
+            <button type="button" class="btn btn--ghost" id="result-share-link">조건이 담긴 링크 복사</button>
+            <button type="button" class="btn btn--ghost" id="result-copy-text">결과 요약 복사</button>
+          </div>
+          <p class="save-status" id="result-status" role="status" aria-live="polite" hidden></p>
+          <p class="share-url" id="result-share-url" hidden></p>
+          <figure class="card-preview" id="result-card-preview" hidden>
+            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy">
+            <figcaption>계산 결과를 그대로 담은 요약 카드입니다. 버튼을 다시 누르면 같은 이미지를 새로 저장합니다.</figcaption>
+          </figure>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">월별 수령액 — 일반 vs 6+6 부모육아휴직제</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>통상임금·기간·6+6 적용 조건에 따른 월별 육아휴직 급여와 부모급여 포함 가구 현금흐름</caption>
+              <thead>
+                <tr><th scope="col">월차</th><th scope="col">일반 육아휴직</th><th scope="col">6+6 부모육아휴직제</th><th scope="col">차이 (6+6 − 일반)</th><th scope="col">부모급여</th><th scope="col">가구 월 현금흐름</th></tr>
+              </thead>
+              <tbody id="ps-monthly-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note">가구 월 현금흐름은 현재 선택한 방식(6+6 적용 시 6+6, 미적용 시 일반)의 육아휴직 급여에 부모급여를 더한 금액입니다. 급여는 10원 미만 절사 없이 원 단위로 계산했습니다.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">일반 육아휴직 vs 6+6 부모육아휴직제 합계 비교</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>두 방식의 기간별 합계·평균·소득 대체율 비교</caption>
+              <thead>
+                <tr><th scope="col">구분</th><th scope="col">일반 육아휴직</th><th scope="col">6+6 부모육아휴직제</th></tr>
+              </thead>
+              <tbody id="ps-compare-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note">6+6은 부모가 공통으로 육아휴직을 사용한 개월 수(최대 6개월)까지만 높은 상한이 적용됩니다. 배우자 사용 개월이 적으면 그 이후 개월은 일반 기준으로 계산합니다.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">2026년 육아휴직 급여·부모급여 기준표</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>2026년 고용보험법 시행령 제95조·제95조의3 및 보건복지부 부모급여 안내</caption>
+              <thead>
+                <tr><th scope="col">구분</th><th scope="col">기간</th><th scope="col">지급률</th><th scope="col">월 상한</th><th scope="col">월 하한</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>일반 육아휴직</td><td>1~3개월</td><td>통상임금 100%</td><td>250만 원</td><td>70만 원</td></tr>
+                <tr><td>일반 육아휴직</td><td>4~6개월</td><td>통상임금 100%</td><td>200만 원</td><td>70만 원</td></tr>
+                <tr><td>일반 육아휴직</td><td>7개월~종료</td><td>통상임금 80%</td><td>160만 원</td><td>70만 원</td></tr>
+                <tr><td>6+6 부모육아휴직제</td><td>1개월차</td><td>통상임금 100%</td><td>250만 원</td><td>70만 원</td></tr>
+                <tr><td>6+6 부모육아휴직제</td><td>2개월차</td><td>통상임금 100%</td><td>250만 원</td><td>70만 원</td></tr>
+                <tr><td>6+6 부모육아휴직제</td><td>3개월차</td><td>통상임금 100%</td><td>300만 원</td><td>70만 원</td></tr>
+                <tr><td>6+6 부모육아휴직제</td><td>4개월차</td><td>통상임금 100%</td><td>350만 원</td><td>70만 원</td></tr>
+                <tr><td>6+6 부모육아휴직제</td><td>5개월차</td><td>통상임금 100%</td><td>400만 원</td><td>70만 원</td></tr>
+                <tr><td>6+6 부모육아휴직제</td><td>6개월차</td><td>통상임금 100%</td><td>450만 원</td><td>70만 원</td></tr>
+                <tr><td>6+6 부모육아휴직제</td><td>7개월~종료</td><td>통상임금 80%</td><td>160만 원</td><td>70만 원</td></tr>
+                <tr><td>부모급여 (가정양육)</td><td>만 0세 (0~11개월)</td><td>—</td><td>월 100만 원</td><td>—</td></tr>
+                <tr><td>부모급여 (가정양육)</td><td>만 1세 (12~23개월)</td><td>—</td><td>월 50만 원</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">한부모 근로자는 일반 육아휴직 1~3개월 상한이 월 300만 원으로 더 높습니다. 2025년 1월 1일 이후 사용분부터 사후지급금 제도가 폐지되어 전액 매월 지급합니다.</p>
+        </div>
+
+        <div class="card" id="ps-tips-card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">신청 전에 확인할 것</h3>
+          <ul class="assumptions" id="ps-tips"></ul>
+        </div>
+
+        <section class="section" aria-labelledby="reco-h">
+          <div class="card reco" id="reco-list">
+            <div class="reco__head">
+              <h2 id="reco-h">다음에 많이 보는 계산기</h2>
+              <p>육아휴직 전후의 월 실수령액과 가구 지원금까지 이어서 확인해 보세요.</p>
+            </div>
+            <div class="reco-grid">
+              <a class="reco__card" href="salary.html" data-map="mode=~monthly,amount=wage">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">연봉 실수령액 계산기</span>
+                <span class="reco__desc">통상임금(월급)을 넣으면 4대 보험과 세금을 뺀 기존 월 실수령액을 확인할 수 있습니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="eitc.html" data-map="household=~dualEarner,income=annualWage,children=~1">
+                <span class="reco__icon" aria-hidden="true">장</span>
+                <span class="reco__title">근로·자녀장려금 모의계산기</span>
+                <span class="reco__desc">육아휴직으로 소득이 줄어든 해에 근로장려금·자녀장려금 대상이 되는지 확인합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="four-insurance.html" data-map="basis=~monthly,amount=wage">
+                <span class="reco__icon" aria-hidden="true">4</span>
+                <span class="reco__title">4대보험료 비교 계산기</span>
+                <span class="reco__desc">직장인·지역가입자·개인사업자의 국민연금·건강·장기요양·고용·산재보험료를 월·연으로 비교합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <div class="ad-slot ad-slot--banner" aria-label="광고 영역">
+        <!-- AdSense Slot: 계산기 아래 본문 상단 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+        <small>AdSense 승인 후 이 자리에 광고가 표시됩니다</small>
+      </div>
+
+<section class="section" aria-labelledby="promo-h">
+        <div class="card promo">
+          <div class="promo__head">
+            <h2 id="promo-h">쿠팡 추천 상품</h2>
+            <p class="promo__sub">쿠팡에서 지금 많이 찾는 상품을 모아 두었습니다.</p>
+          </div>
+          <div class="coupang-banner">
+            <iframe class="coupang-banner__frame"
+                    src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=&amp;width=680&amp;height=140&amp;tsource="
+                    width="680" height="140" frameborder="0" scrolling="no"
+                    referrerpolicy="unsafe-url" loading="lazy"
+                    title="쿠팡 추천 상품 배너"></iframe>
+          </div>
+          <p class="promo__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>2025년 개편 이후 달라진 육아휴직 급여</h2>
+            <p>
+              2025년 1월 1일 이후 육아휴직 사용분부터 급여 상한이 크게 올랐고, 복직 후에 몰아 받던
+              <strong>사후지급금도 폐지</strong>됐습니다. 지금은 휴직 기간 중 매월 전액 받습니다.
+              일반 육아휴직 급여는 1~3개월 통상임금 100%(월 상한 250만 원), 4~6개월 통상임금 100%(월 상한 200만 원),
+              7개월 이후는 통상임금 80%(월 상한 160만 원)이고, 어느 구간이든 월 70만 원의 하한이 있습니다.
+            </p>
+            <p>
+              <strong>6+6 부모육아휴직제</strong>는 생후 18개월 이내 같은 자녀에 대해 부모가 모두 육아휴직을 쓸 때
+              부모가 공통으로 사용한 기간(최대 6개월)까지 통상임금 100%에 월 상한을 단계적으로 올려 주는 제도입니다.
+              부모 각자 1개월 250만·2개월 250만·3개월 300만·4개월 350만·5개월 400만·6개월 450만 원이고,
+              7개월째부터는 일반과 같이 통상임금 80%, 월 상한 160만 원입니다.
+              부모가 동시에 쓰지 않아도 되고 순서대로 써도 공통 사용 개월만큼 적용됩니다.
+            </p>
+            <p>
+              위 기본값(통상임금 월 400만 원, 12개월, 배우자 6개월, 6+6 적용)이면 일반 육아휴직은 2,310만 원인데
+              6+6을 적용하면 2,910만 원으로 <strong>600만 원</strong> 더 받습니다. 6+6은 통상임금이 상한보다 높을 때
+              효과가 크고, 통상임금이 낮으면 상한 대신 통상임금만큼만 받습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>부모급여와 함께 보는 가구 현금흐름</h2>
+            <p>
+              2026년 부모급여는 만 2세 미만(0~23개월) 아동에게 소득·재산 기준 없이 지급합니다.
+              <strong>만 0세 월 100만 원, 만 1세 월 50만 원</strong>이고, 가정양육은 현금으로 받습니다.
+              어린이집을 이용하면 영유아보육료를 뺀 차액만 현금으로 받습니다(0세 차액 41만 6,000원, 1세 차액 없음).
+            </p>
+            <ul class="assumptions">
+              <li><strong>부모급여 신청</strong>: 출생일을 포함한 60일 이내에 신청해야 출생한 달부터 소급 지원됩니다. 지급일은 매월 25일(가정양육)입니다.</li>
+              <li><strong>지급 기간</strong>: 2세 생일이 도래하는 달의 전 달까지 최대 24개월(0~23개월)이며, 2세부터는 가정양육수당으로 이어집니다.</li>
+              <li><strong>부모급여 합산</strong>: 이 계산기는 육아휴직 기간 동안 선택한 부모급여가 매월 나온다고 단순 가정합니다. 자녀 개월 수가 바뀌면 금액이 달라집니다.</li>
+            </ul>
+            <div class="callout">
+              <span class="callout__title">월 실수령액과 대체율이 궁금하다면</span>
+              <p>기존 월 실수령액을 직접 넣거나 <a href="salary.html">연봉 실수령액 계산기</a>에서 먼저 확인해 보세요. 육아휴직 중 급여가 줄면 <a href="eitc.html">근로·자녀장려금</a> 대상이 될 수도 있습니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>계산 기준과 가정</h2>
+            <ul>
+              <li><strong>기준 시점</strong>: 2026년 고용보험법 시행령 제95조·제95조의3(2025.1.1 개편 이후 기준, 2026.8.18 개정 반영), 보건복지부 2026년 부모급여 안내.</li>
+              <li><strong>일반 육아휴직</strong>: 1~3개월 통상임금 100%·상한 250만 원, 4~6개월 통상임금 100%·상한 200만 원, 7개월~종료 통상임금 80%·상한 160만 원, 월 하한 70만 원.</li>
+              <li><strong>6+6 부모육아휴직제</strong>: 생후 18개월 이내 같은 자녀에 대해 부모가 모두 육아휴직을 한 경우 공통 사용 개월(최대 6개월)까지 통상임금 100%·상한 250·250·300·350·400·450만 원을 각자 적용하고, 이후는 일반 기준을 적용합니다.</li>
+              <li><strong>사후지급금</strong>: 2025년 1월 1일 이후 사용기간부터 폐지되어 매월 전액 지급(사후지급금 0원)으로 계산합니다.</li>
+              <li><strong>부모급여</strong>: 2026년 만 0세 월 100만 원, 만 1세 월 50만 원(가정양육 현금 기준)을 육아휴직 기간 동안 매월 지급되는 것으로 단순 가정합니다.</li>
+              <li><strong>반영하지 않은 것</strong>: 고용보험 피보험 단위기간 180일 요건, 30일 미만 단기 육아휴직 일할 계산, 기간 분할 사용, 임신 중 배우자 돌봄 휴직 특례, 한부모 300만 원 상한, 회사 규정·단체협약상 추가 지원금, 휴직 중 4대보험료 부과.</li>
+              <li>이 계산기는 참고용 추정치입니다. 최종 수급액은 고용24 모의계산과 관할 고용센터에서 확인하세요.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details open>
+              <summary>2026년 육아휴직 급여 월 상한은 얼마인가요?</summary>
+              <p class="faq-a">일반 육아휴직 급여는 1~3개월 통상임금 100%에 월 상한 250만 원, 4~6개월 통상임금 100%에 월 상한 200만 원, 7개월 이후는 통상임금 80%에 월 상한 160만 원입니다. 월 하한액은 70만 원이고, 2025년 1월 1일 이후 사용분부터 사후지급금이 폐지되어 매월 전액 지급됩니다.</p>
+            </details>
+            <details>
+              <summary>6+6 부모육아휴직제는 언제 적용되나요?</summary>
+              <p class="faq-a">생후 18개월 이내 같은 자녀에 대해 부모가 모두 육아휴직을 사용하면(동시에 또는 순서대로, 기간이 겹치지 않아도 됨) 부모가 공통으로 사용한 기간의 첫 6개월까지 통상임금 100%에 월 상한 250만·250만·300만·350만·400만·450만 원을 각각 적용합니다. 7개월째부터는 일반과 같이 통상임금 80%, 월 상한 160만 원입니다.</p>
+            </details>
+            <details>
+              <summary>부모가 둘 다 6개월씩 육아휴직을 쓰면 최대 얼마를 받나요?</summary>
+              <p class="faq-a">6+6 부모육아휴직제의 월 상한 합계는 1인당 2,200만 원(250+250+300+350+400+450만 원)이고, 부모가 각각 6개월을 모두 쓰면 두 사람 합계 최대 4,400만 원입니다. 다만 실제 지급액은 각자의 통상임금을 기준으로 계산하므로 통상임금이 상한보다 낮으면 금액이 줄어듭니다.</p>
+            </details>
+            <details>
+              <summary>2026년 부모급여는 얼마인가요?</summary>
+              <p class="faq-a">2026년 부모급여는 만 2세 미만(0~23개월) 아동에게 소득·재산 기준 없이 지급하며, 만 0세 월 100만 원, 만 1세 월 50만 원입니다. 가정양육은 현금으로 지급되고, 어린이집을 이용하면 보육료를 뺀 차액만 현금으로 지급합니다(0세 차액 41만 6,000원, 1세 차액 없음). 출생일 포함 60일 이내에 신청해야 출생한 달부터 소급 지원됩니다.</p>
+            </details>
+            <details>
+              <summary>육아휴직 급여를 12개월 넘게 받을 수 있나요?</summary>
+              <p class="faq-a">같은 자녀에 대해 부모가 모두 3개월 이상 육아휴직을 사용하면 부모 각각 6개월을 추가해 최대 1년 6개월(18개월)까지 육아휴직을 사용할 수 있고 급여도 받을 수 있습니다. 한부모 가정이나 중증장애 아동의 부모도 6개월을 추가할 수 있습니다. 배우자가 육아휴직을 3개월 이상 사용하지 않았는데 12개월 넘게 쓰면 급여는 최대 12개월까지만 지급됩니다.</p>
+            </details>
+            <details>
+              <summary>사후지급금은 없어졌나요?</summary>
+              <p class="faq-a">네. 2025년 1월 1일 이후 육아휴직 사용기간부터 사후지급금 제도가 폐지되어 육아휴직 급여 전액을 휴직 기간 중 매월 지급받습니다. 2024년 12월 31일까지의 기간에 대해서는 종전 규정이 적용됩니다.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>이 계산기 소개</h2>
+          <div class="prose">
+            <p>
+              "육아휴직하면 한 달에 얼마 받지?", "6+6을 쓰면 얼마나 더 받을까?"를 숫자로 확인하는 계산기입니다.
+              통상임금과 기간, 배우자의 육아휴직 개월을 넣으면 일반 육아휴직 급여와 6+6 부모육아휴직제의
+              월별 수령액을 나란히 보여주고, 기존 월 실수령액 대비 소득 대체율과 부모급여를 합산한 가구 현금흐름까지 계산합니다.
+            </p>
+            <p>
+              조건을 바꾸면 표와 요약이 바로 갱신되고, 결과는 이미지나 링크로 저장할 수 있습니다.
+              연봉 실수령액은 <a href="salary.html">연봉 실수령액 계산기</a>, 육아휴직으로 소득이 줄었을 때 받을 수 있는 장려금은
+              <a href="eitc.html">근로·자녀장려금 모의계산기</a>에서 이어서 확인하세요.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="next-tools">
+          <a href="salary.html">연봉 실수령액 계산기 <span>4대 보험·세금 공제 →</span></a>
+          <a href="eitc.html">근로·자녀장려금 모의계산기 <span>육아휴직 해 소득 기준 →</span></a>
+          <a href="four-insurance.html">4대보험료 비교 계산기 <span>직장인·지역·개인사업자 →</span></a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sidebar">
+<div class="ad-slot ad-slot--sidebar" aria-label="광고 영역">
+        <!-- AdSense Slot: 사이드바 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+        <small>AdSense 승인 후 표시됩니다</small>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3 style="font-size:.95rem;margin-bottom:8px">바로가기</h3>
+        <ul class="assumptions">
+          <li><a href="#calc-h">계산기로 돌아가기</a></li>
+          <li><a href="salary.html">연봉 실수령액 계산기</a></li>
+          <li><a href="eitc.html">근로·자녀장려금 모의계산기</a></li>
+          <li><a href="four-insurance.html">4대보험료 비교 계산기</a></li>
+          <li><a href="installment-vs-cash.html">카드 할부 vs 일시불 계산기</a></li>
+          <li><a href="guide.html">실전 금융·절세 가이드</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer__brand">머니랩 계산기</p>
+      <p class="footer__desc">배당·절세·전월세·퇴직금·국민연금처럼 숫자로 판단해야 하는 돈 문제를 위한 계산기 모음입니다.</p>
+    </div>
+    <nav class="footer__links" aria-label="바닥글 메뉴">
+      <a href="yearend.html">2026 연말정산 환급 계산기</a>
+      <a href="card-deduction.html">카드 소득공제 최적화 계산기</a>
+      <a href="dividend.html">배당·ISA 절세 계산기</a>
+      <a href="isa-youth.html">ISA·청년도약·청년미래·내일저축 비교 계산기</a>
+      <a href="salary.html">연봉 실수령액 계산기</a>
+      <a href="salary-raise.html">연봉 인상·성과급 실수령 계산기</a>
+      <a href="freelance.html">프리랜서 원천징수 계산기</a>
+      <a href="income.html">종합소득세 계산기</a>
+      <a href="fin-income-tax.html">금융소득종합과세 계산기</a>
+      <a href="rent.html">전세 vs 월세 계산기</a>
+      <a href="rent-vs-jeonse.html">전세 vs 월세·반전세 손익 비교 계산기</a>
+      <a href="realestate.html">부동산 취득세·중개보수 계산기</a>
+      <a href="housing-loan.html">정책대출 비교 계산기(디딤돌·버팀목)</a>
+      <a href="subscription-score.html">주택청약 가점·특별공급·청약저축 공제 계산기</a>
+      <a href="real-estate-fee.html">부동산 복비·취득세·등기비용 계산기</a>
+      <a href="jeonse-safety.html">전세사기 위험도·보증보험료 체크기</a>
+      <a href="refinance.html">대환대출 갈아타기 손익분기 계산기</a>
+      <a href="four-insurance.html">4대보험료 비교 계산기(직장인·개인사업자)</a>
+      <a href="gift.html">증여세·상속세 계산기</a>
+      <a href="capital.html">양도소득세 계산기</a>
+      <a href="severance.html">퇴직금·실업급여 계산기</a>
+      <a href="retire.html">퇴직금·퇴직소득세 계산기</a>
+      <a href="loan.html">대출 이자 계산기</a>
+      <a href="dsr.html">주담대 DSR 한도 계산기</a>
+      <a href="savings.html">예·적금 이자 계산기</a>
+      <a href="pension.html">연금저축·IRP·연말정산 계산기</a>
+      <a href="national-pension.html">국민연금 예상 수령액 계산기</a>
+      <a href="car.html">자동차세·취득세 계산기</a>
+      <a href="insurance.html">건강보험료·피부양자 계산기</a>
+      <a href="health-ins-dep.html">건보료 피부양자 탈락·지역가입자 계산기</a>
+      <a href="parental-leave.html">육아휴직 급여·6+6·부모급여 계산기</a>
+      <a href="installment-vs-cash.html">카드 할부 vs 일시불·리볼빙 비교 계산기</a>
+      <a href="eitc.html">근로·자녀장려금 계산기</a>
+      <a href="vat.html">부가가치세 계산기(간이·일반)</a>
+      <a href="guide.html">실전 금융·절세 가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="footer__note">
+      본 사이트의 계산 결과는 입력값과 공개된 세율·제도를 바탕으로 한 참고용 추정치이며, 투자·세무·법률 자문이 아닙니다.
+      실제 세액과 수익은 개인 상황과 제도 변경에 따라 달라질 수 있습니다.
+    </p>
+    <p class="footer__copy">© 2026 머니랩 계산기</p>
+  </div>
+</footer>
+
+<script src="assets/calc-core.js?v=23"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/card.js?v=4"></script>
+<script src="assets/share.js?v=1"></script>
+<script src="assets/parental-leave.js?v=1"></script>
+<script>
+(function () {
+  var box = document.querySelector('.coupang-banner');
+  if (!box) return;
+  var frame = box.querySelector('iframe');
+  if (!frame) return;
+  var W = 680, H = 140;
+  function fit() {
+    var avail = box.clientWidth;
+    if (!avail) return;
+    var s = Math.min(1, avail / W);
+    frame.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.ceil(H * s) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+})();
+</script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

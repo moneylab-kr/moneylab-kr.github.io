@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>카드 할부 vs 일시불 계산기 2026 — 무이자·유이자 손익·리볼빙 이자 비교 | 머니랩</title>
+<meta name="description" content="결제 금액과 할부 개월 수, 카드 할부 연 이자율(무이자 0%·유이자 10~19.9%), 파킹통장 기회비용 금리, 일시불 할인·포인트를 넣으면 월 납부액과 총 할부 이자, 일시불 대비 순손익을 계산하고 리볼빙·현금서비스·카드론의 1년 이자와 비교합니다.">
+<link rel="canonical" href="https://moneylab-kr.github.io/installment-vs-cash.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="머니랩 계산기">
+<meta property="og:title" content="카드 할부 vs 일시불 계산기 2026 — 무이자·유이자 손익·리볼빙 이자 비교 | 머니랩">
+<meta property="og:description" content="무이자·유이자 카드 할부와 일시불의 순손익을 계산하고 리볼빙·현금서비스·카드론의 1년 이자 위험과 비교합니다.">
+<meta property="og:url" content="https://moneylab-kr.github.io/installment-vs-cash.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="머니랩 계산기 — 돈 문제를 숫자로 결정하는 금융 계산기 34종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="카드 할부 vs 일시불 계산기 2026 — 무이자·유이자 손익·리볼빙 이자 비교 | 머니랩">
+<meta name="twitter:description" content="무이자·유이자 할부와 일시불의 손익, 리볼빙·현금서비스·카드론 1년 이자를 비교합니다.">
+<meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="assets/style.css?v=27">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "카드 할부 vs 일시불 손익·리볼빙 이자 비교기",
+      "url": "https://moneylab-kr.github.io/installment-vs-cash.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "결제 금액과 할부 개월 수, 카드 할부 연 이자율(무이자·유이자), 파킹통장 기회비용, 일시불 할인을 넣어 월 납부액·총 할부 이자·일시불 대비 순손익을 계산하고 리볼빙·현금서비스·카드론의 1년 이자와 비교하는 계산기."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://moneylab-kr.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "카드 할부 vs 일시불 계산기", "item": "https://moneylab-kr.github.io/installment-vs-cash.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "무이자 할부는 정말 이득인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "일시불로 낼 돈을 파킹통장·예금에 두고 매달 할부금을 내면 그만큼 이자가 남아 무이자 할부는 이론적으로 파킹 이자만큼 이득입니다. 다만 일시불 할인이나 포인트 적립이 있으면 그 혜택과 비교해야 합니다. 예를 들어 100만 원을 6개월 무이자 할부로 결제하고 파킹 금리가 연 3.0%라면 약 8,750원이 남습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "유이자 할부 이자는 어떻게 계산되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "여신금융협회 기준 할부 수수료 = 할부잔액 × 할부수수료율 × 이용일수 ÷ 365입니다. 카드 할부는 매달 원금을 똑같이 갚아 나가므로 잔액이 줄고 이자도 함께 줄어듭니다. 100만 원을 6개월 유이자 연 15%로 할부하면 총이자는 약 43,750원, 월 납부액은 첫 달 179,167원에서 마지막 달 168,750원으로 줄어듭니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "리볼빙은 할부보다 이자가 비싼가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 11월 여신금융협회 공시(전업카드사 평균) 기준 결제성 리볼빙 수수료율은 연 16.1~18.6%(평균 약 17.5%), 현금서비스 16.5~18.8%, 카드론 10.8~15.6%입니다. 리볼빙은 결제대금 일부만 갚고 이월하면 잔액이 거의 줄지 않아 100만 원을 1년 빌린 것으로 단순 계산하면 이자가 약 175,000원으로 할부보다 훨씬 큽니다. 법정 최고금리는 연 20%입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "카드 할부 수수료율은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "카드사와 신용도, 할부 기간에 따라 다릅니다. 신한카드 공시 기준 할부 수수료율은 연 9.50~19.90% 수준이고 카드사마다 다릅니다. 무이자 할부는 카드사가 특정 가맹점·기간에 대해 수수료를 받지 않는 프로모션입니다. 본인 카드의 실제 수수료율은 이용대금명세서나 카드사 앱에서 확인하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "일시불 할인과 포인트는 어떻게 비교하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "일시불 할인이 결제 금액의 d%라면 금액으로 환산해 파킹 이자와 할부 이자를 합친 것과 비교하면 됩니다. 무이자 할부의 이득(파킹 이자)보다 일시불 할인이 크면 일시불이 유리하고, 유이자 할부는 이미 이자만큼 손해라 할인까지 포기하면 일시불이 확실히 유리합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "할부를 중도상환하면 이자가 줄어드나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "카드 할부는 남은 잔액에 대해 이용일수만큼 수수료를 계산하므로 중도 결제하면 남은 기간의 이자를 아낄 수 있습니다. 중도상환수수료나 부분결제 조건은 카드사 약관에 따라 다르니 결제 전에 확인하세요." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 🎄 xmas-season: 2026 연말·크리스마스 시즌 에디션 (2026-12-26까지 노출 / 2026-12-27 00:00 KST 자동 해제) -->
+<script>
+/* 🎄 xmas-season — 시즌 에디션 자동 원복: 2026-12-27 00:00 KST 이후에는 클래스를 붙이지 않습니다. */
+(function () {
+  if (Date.now() < Date.UTC(2026, 11, 26, 15, 0, 0)) {
+    document.documentElement.classList.add("xmas-season");
+  }
+})();
+</script>
+</head>
+<!-- 🎄 xmas-season: 연말·크리스마스 시즌 리본 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
+<div class="xmas-ribbon" role="note">
+  <p class="container xmas-ribbon__inner">
+    <span class="xmas-ribbon__tag"><svg class="xmas-ribbon__santa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13.4" r="6" fill="#f7c9a3"/><path d="M6.4 12.6c.7 4.7 2.8 7.2 5.6 7.2s4.9-2.5 5.6-7.2c-1.8 1-9.4 1-11.2 0z" fill="#ffffff"/><circle cx="12" cy="13" r="1.7" fill="#ef8f7a"/><circle cx="9.7" cy="11.4" r=".85" fill="#2f2320"/><circle cx="14.3" cy="11.4" r=".85" fill="#2f2320"/><path d="M12 2.4c3.9 0 6.3 2.8 6.7 6.2H5.3C5.7 5.2 8.1 2.4 12 2.4z" fill="#d92b2b"/><rect x="4.6" y="7.9" width="14.8" height="3.2" rx="1.6" fill="#ffffff"/><path d="M18.1 5.9c1.5-1.4 2.6-.5 2.2.8-.4 1.1-1.5 1.6-2.5 1.1" fill="#d92b2b"/><circle cx="21.1" cy="4.6" r="2.3" fill="#ffffff"/></svg>연말·크리스마스 시즌 에디션</span>
+    <span class="xmas-ribbon__sep" aria-hidden="true">·</span>
+    <span class="xmas-ribbon__year">카드 할부 vs 일시불 · 리볼빙 이자 비교</span>
+  </p>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">₩</span>
+      <span class="brand__text">머니랩<span class="brand__sub">계산기</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav__primary" href="salary.html">연봉 실수령액</a>
+      <a class="nav__primary" href="yearend.html">연말정산</a>
+      <a class="nav__primary" href="loan.html">대출 이자</a>
+      <a class="nav__primary" href="dsr.html">DSR 한도</a>
+      <details class="nav-more">
+        <summary class="nav-more__btn">계산기 전체<svg class="nav-more__caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="nav-more__panel">
+          <div class="nav-more__group">
+            <p class="nav-more__title">소득·세금</p>
+            <a href="salary.html">연봉 실수령액</a>
+            <a href="salary-raise.html">연봉 인상·성과급</a>
+            <a href="yearend.html">2026 연말정산 환급</a>
+            <a href="card-deduction.html">카드 소득공제 최적화</a>
+            <a href="freelance.html">프리랜서 원천징수</a>
+            <a href="income.html">종합소득세(N잡)</a>
+            <a href="fin-income-tax.html">금융소득종합과세</a>
+            <a href="gift.html">증여·상속세</a>
+            <a href="capital.html">양도소득세</a>
+            <a href="eitc.html">근로·자녀장려금</a>
+            <a href="vat.html">부가가치세(간이·일반)</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">대출·주거</p>
+            <a href="dsr.html">주담대 DSR 한도</a>
+            <a href="loan.html">대출 이자·상환 방식</a>
+            <a href="rent.html">전세 vs 월세</a>
+            <a href="rent-vs-jeonse.html">전세·반전세 손익 비교</a>
+            <a href="realestate.html">취득세·중개보수</a>
+            <a href="housing-loan.html">정책대출(디딤돌·버팀목)</a>
+            <a href="subscription-score.html">청약 가점·특공 체크</a>
+            <a href="real-estate-fee.html">중개료·취득세·등기비용</a>
+            <a href="jeonse-safety.html">전세 안전 체크(HUG 126%)</a>
+            <a href="refinance.html">대환대출 손익분기</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">저축·투자</p>
+            <a href="savings.html">예·적금 이자</a>
+            <a href="dividend.html">배당금·ISA 절세</a>
+            <a href="isa-youth.html">ISA·청년저축 만기 비교</a>
+            <a href="pension.html">연금저축·IRP</a>
+            <a href="national-pension.html">국민연금 조기·연기</a>
+            <a href="severance.html">퇴직금·실업급여</a>
+            <a href="retire.html">퇴직금·퇴직소득세</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">생활·보험</p>
+            <a href="car.html">자동차세·취득세</a>
+            <a href="insurance.html">건강보험료 피부양자</a>
+            <a href="health-ins-dep.html">피부양자 탈락·건보료</a>
+            <a href="four-insurance.html">4대보험료 비교(직장인·개인사업자)</a>
+            <a href="parental-leave.html">육아휴직·부모급여</a>
+            <a href="installment-vs-cash.html" aria-current="page">카드 할부 vs 일시불</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">머니랩</p>
+            <a href="guide.html">실전 금융 가이드</a>
+            <a href="about.html">사이트 소개</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav__primary" href="guide.html">가이드</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="container layout">
+    <div class="main">
+      <div class="page-head">
+        <ol class="breadcrumb">
+          <li><a href="index.html">홈</a></li>
+          <li>카드 할부 vs 일시불 계산기</li>
+        </ol>
+        <h1>카드 할부 vs 일시불 손익 &amp; 리볼빙·현금서비스 이자 비교기</h1>
+        <p class="page-head__lede">결제 금액과 할부 개월 수, 무이자·유이자 이자율을 넣으면 월 납부액과 총 할부 이자, 파킹통장 기회이용까지 반영한 일시불 대비 순손익을 계산하고 리볼빙·현금서비스·카드론의 1년 이자 위험과 비교합니다.</p>
+      </div>
+
+      <section class="section" aria-labelledby="calc-h">
+        <div class="card calc-card">
+          <div class="calc-card__head">
+            <h2 id="calc-h">카드 할부 vs 일시불 · 리볼빙 이자 비교</h2>
+            <span style="font-size:.8rem;color:var(--muted)">2026년 · 할부 2~24개월 · 리볼빙 평균 17.5% · 법정 최고 20%</span>
+          </div>
+
+          <div class="calc-grid">
+            <form id="ic-form" class="calc-form" autocomplete="off" novalidate>
+              <p class="field-group">결제 조건</p>
+
+              <div class="field-row">
+                <div class="field">
+                  <label class="field__label" for="ic-amount">결제 금액</label>
+                  <div class="inputwrap">
+                    <input id="ic-amount" name="ic-amount" type="text" inputmode="numeric" value="1,000,000">
+                    <span class="unit">원</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="ic-amount" data-value="300000">30만</button>
+                    <button type="button" class="chip" data-set="ic-amount" data-value="500000">50만</button>
+                    <button type="button" class="chip" data-set="ic-amount" data-value="1000000">100만</button>
+                    <button type="button" class="chip" data-set="ic-amount" data-value="2000000">200만</button>
+                    <button type="button" class="chip" data-set="ic-amount" data-value="5000000">500만</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="ic-months">할부 개월 수</label>
+                  <div class="inputwrap">
+                    <input id="ic-months" name="ic-months" type="text" inputmode="numeric" value="6">
+                    <span class="unit">개월 (2~24)</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="ic-months" data-value="2">2개월</button>
+                    <button type="button" class="chip" data-set="ic-months" data-value="3">3개월</button>
+                    <button type="button" class="chip" data-set="ic-months" data-value="6">6개월</button>
+                    <button type="button" class="chip" data-set="ic-months" data-value="9">9개월</button>
+                    <button type="button" class="chip" data-set="ic-months" data-value="12">12개월</button>
+                    <button type="button" class="chip" data-set="ic-months" data-value="24">24개월</button>
+                  </div>
+                  <p class="field__hint">카드 할부는 보통 2~24개월까지 선택할 수 있습니다.</p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label">할부 수수료 유형</label>
+                <div class="segmented" role="group" aria-label="할부 수수료 유형">
+                  <label><input type="radio" id="ic-type-free" name="ictype" value="free" checked><span>무이자 할부 (0%)</span></label>
+                  <label><input type="radio" id="ic-type-paid" name="ictype" value="paid"><span>유이자 할부</span></label>
+                </div>
+              </div>
+
+              <div id="ic-paid-panel" hidden>
+                <div class="field">
+                  <label class="field__label" for="ic-rate">카드 할부 연 이자율 (수수료율)</label>
+                  <div class="inputwrap">
+                    <input id="ic-rate" name="ic-rate" type="text" inputmode="decimal" value="15">
+                    <span class="unit">% / 년</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="ic-rate" data-value="10">10%</button>
+                    <button type="button" class="chip" data-set="ic-rate" data-value="13">13%</button>
+                    <button type="button" class="chip" data-set="ic-rate" data-value="15">15%</button>
+                    <button type="button" class="chip" data-set="ic-rate" data-value="17">17%</button>
+                    <button type="button" class="chip" data-set="ic-rate" data-value="19.9">19.9%</button>
+                  </div>
+                  <p class="field__hint">유이자 할부는 카드사·신용도별로 연 9.5~19.9% 수준입니다(법정 최고 연 20%). 무이자 할부는 0%로 계산합니다.</p>
+                </div>
+              </div>
+
+              <p class="field-group field-group--muted">일시불로 냈다면</p>
+
+              <div class="field-row">
+                <div class="field">
+                  <label class="field__label" for="ic-opp">예금·파킹통장 기회비용 금리</label>
+                  <div class="inputwrap">
+                    <input id="ic-opp" name="ic-opp" type="text" inputmode="decimal" value="3.0">
+                    <span class="unit">% / 년</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="ic-opp" data-value="2">2%</button>
+                    <button type="button" class="chip" data-set="ic-opp" data-value="3">3%</button>
+                    <button type="button" class="chip" data-set="ic-opp" data-value="3.5">3.5%</button>
+                    <button type="button" class="chip" data-set="ic-opp" data-value="4">4%</button>
+                  </div>
+                  <p class="field__hint">일시불로 안 쓴 돈을 파킹통장·예금에 두면 받는 이자입니다. 할부로 매달 갚으면 그만큼 원금이 줄어 이자도 줄어듭니다.</p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="ic-discount">일시불 할인·포인트 혜택</label>
+                  <div class="inputwrap">
+                    <input id="ic-discount" name="ic-discount" type="text" inputmode="decimal" value="0">
+                    <span class="unit">%</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="ic-discount" data-value="0">0%</button>
+                    <button type="button" class="chip" data-set="ic-discount" data-value="1">1%</button>
+                    <button type="button" class="chip" data-set="ic-discount" data-value="2">2%</button>
+                    <button type="button" class="chip" data-set="ic-discount" data-value="3">3%</button>
+                    <button type="button" class="chip" data-set="ic-discount" data-value="5">5%</button>
+                  </div>
+                  <p class="field__hint">일시불로 결제할 때 받는 즉시 할인이나 포인트 적립률을 결제 금액 대비 %로 넣습니다.</p>
+                </div>
+              </div>
+            </form>
+
+            <div class="calc-result" id="result-ic">
+              <p class="result-head"><span>계산 결과</span><span id="out-ic-verdict" class="badge">—</span></p>
+              <p class="hero-number">
+                <span class="hn-label" id="out-ic-hero-label">일시불 대비 할부 손익</span>
+                <span class="hn-value" id="out-ic-hero" aria-live="polite">—</span>
+                <span class="hn-sub" id="out-ic-hero-sub"></span>
+              </p>
+
+              <div class="stat-grid">
+                <div class="stat">
+                  <span class="stat__label">월 납부액 (첫 달)</span>
+                  <span class="stat__value" id="out-ic-first">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">월 납부액 (마지막 달)</span>
+                  <span class="stat__value" id="out-ic-last">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">월 평균 납부액</span>
+                  <span class="stat__value" id="out-ic-avg">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">총 할부 이자</span>
+                  <span class="stat__value" id="out-ic-fee">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">파킹 이자 (기회이득)</span>
+                  <span class="stat__value" id="out-ic-opp">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">일시불 할인·포인트</span>
+                  <span class="stat__value" id="out-ic-discount">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">일시불 대비 순손익</span>
+                  <span class="stat__value" id="out-ic-net">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">손익분기 일시불 할인율</span>
+                  <span class="stat__value" id="out-ic-breakeven">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">리볼빙 1년 이자 (참고)</span>
+                  <span class="stat__value" id="out-ic-revolving">—</span>
+                </div>
+              </div>
+
+              <div id="ic-warning" class="alert" hidden></div>
+              <p class="result-note" id="ic-summary"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card result-tools" id="result-tools">
+          <div class="result-tools__head">
+            <h3 id="result-tools-title">결과 저장·공유</h3>
+            <p>지금 계산한 조건을 이미지나 링크로 남겨 두면, 나중에 같은 조건으로 다시 열어 볼 수 있습니다.</p>
+          </div>
+          <div class="result-actions" role="group" aria-label="결과 저장과 공유">
+            <button type="button" class="btn" id="result-save-png">결과 이미지로 저장 (PNG)</button>
+            <button type="button" class="btn btn--ghost" id="result-share-link">조건이 담긴 링크 복사</button>
+            <button type="button" class="btn btn--ghost" id="result-copy-text">결과 요약 복사</button>
+          </div>
+          <p class="save-status" id="result-status" role="status" aria-live="polite" hidden></p>
+          <p class="share-url" id="result-share-url" hidden></p>
+          <figure class="card-preview" id="result-card-preview" hidden>
+            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy">
+            <figcaption>계산 결과를 그대로 담은 요약 카드입니다. 버튼을 다시 누르면 같은 이미지를 새로 저장합니다.</figcaption>
+          </figure>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">3가지 결제 방식 비교 — 무이자·유이자·일시불</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>같은 결제 금액을 무이자 할부, 유이자 할부(입력 이율), 일시불로 결제했을 때 비교</caption>
+              <thead>
+                <tr><th scope="col">방식</th><th scope="col">할부 이자</th><th scope="col">파킹 이자 (기회)</th><th scope="col">일시불 할인</th><th scope="col">실질 부담</th><th scope="col">일시불 대비 순손익</th></tr>
+              </thead>
+              <tbody id="ic-compare-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note">실질 부담 = 할부는 명목 납부액 + 할부 이자 − 파킹 이자, 일시불은 결제 금액 − 할인·포인트입니다. 파킹 이자는 이자소득세 15.4%를 떼기 전 기준입니다.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">월별 납부 스케줄</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>원금 균등 상환 기준 회차별 납부액·이자·남은 원금 (원 단위 반올림)</caption>
+              <thead>
+                <tr><th scope="col">회차</th><th scope="col">월 납부액</th><th scope="col">원금</th><th scope="col">이자</th><th scope="col">남은 원금</th></tr>
+              </thead>
+              <tbody id="ic-schedule-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note">여신금융협회 기준 할부 수수료 = 할부잔액 × 수수료율 × 이용일수 ÷ 365. 이 계산기는 월 단위로 연 12개월로 단순화해 잔액에 연이율 ÷ 12를 적용했습니다.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">리볼빙·현금서비스·카드론과 비교 — 1년 이자 위험</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>2026년 11월 여신금융협회 공시(전업카드사 평균)와 같은 결제 금액 1년 이자 단순 비교</caption>
+              <thead>
+                <tr><th scope="col">수단</th><th scope="col">2026년 금리</th><th scope="col">금리 범위</th><th scope="col">같은 금액 1년 이자</th><th scope="col">내 할부 이자 대비</th></tr>
+              </thead>
+              <tbody id="ic-risk-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note" id="ic-risk-note"></p>
+          <p class="table-note">리볼빙·현금서비스·카드론은 원금을 1년 내내 빌린 것으로 단순 계산했습니다(카드론은 분할상환이라 실제 이자가 더 작을 수 있음). 700점 이하 회원 평균은 리볼빙 18.9%·현금서비스 19.3%·카드론 17.6%입니다. 법정 최고금리는 연 20%입니다.</p>
+        </div>
+
+        <section class="section" aria-labelledby="reco-h">
+          <div class="card reco" id="reco-list">
+            <div class="reco__head">
+              <h2 id="reco-h">다음에 많이 보는 계산기</h2>
+              <p>카드 소비가 연말정산과 대출 이자에 어떤 영향을 주는지 이어서 확인해 보세요.</p>
+            </div>
+            <div class="reco-grid">
+              <a class="reco__card" href="card-deduction.html" data-map="credit=amount">
+                <span class="reco__icon" aria-hidden="true">카</span>
+                <span class="reco__title">카드 소득공제 최적화 계산기</span>
+                <span class="reco__desc">이 결제를 신용카드로 했다면 연말정산 소득공제에 얼마나 반영되는지 확인합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="loan.html" data-map="amount=amount,rate=rate,term=months,unit=~month,method=~equalPrincipal">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">대출 이자·상환 방식 계산기</span>
+                <span class="reco__desc">같은 금액·이율을 원리금균등·원금균등·만기일시로 빌렸을 때 총이자를 비교합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="savings.html" data-map="type=~deposit,amount=amount,rate=opp,months=months,method=~simple,tax=~general">
+                <span class="reco__icon" aria-hidden="true">저</span>
+                <span class="reco__title">예·적금 이자 계산기</span>
+                <span class="reco__desc">일시불로 안 쓴 돈을 예금·파킹통장에 두면 세후 이자가 얼마인지 확인합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <div class="ad-slot ad-slot--banner" aria-label="광고 영역">
+        <!-- AdSense Slot: 계산기 아래 본문 상단 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+        <small>AdSense 승인 후 이 자리에 광고가 표시됩니다</small>
+      </div>
+
+<section class="section" aria-labelledby="promo-h">
+        <div class="card promo">
+          <div class="promo__head">
+            <h2 id="promo-h">쿠팡 추천 상품</h2>
+            <p class="promo__sub">쿠팡에서 지금 많이 찾는 상품을 모아 두었습니다.</p>
+          </div>
+          <div class="coupang-banner">
+            <iframe class="coupang-banner__frame"
+                    src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=&amp;width=680&amp;height=140&amp;tsource="
+                    width="680" height="140" frameborder="0" scrolling="no"
+                    referrerpolicy="unsafe-url" loading="lazy"
+                    title="쿠팡 추천 상품 배너"></iframe>
+          </div>
+          <p class="promo__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>무이자 할부는 파킹 이자만큼 이득, 유이자는 일시불이 유리</h2>
+            <p>
+              무이자 할부를 "공짜"로만 보는 사람이 많은데, 숫자로 보면 <strong>일시불로 낼 돈을 파킹통장에 두고 매달 나눠 내는 것</strong>과 같습니다.
+              결제 금액 100만 원을 6개월 무이자 할부로 결제하고 파킹 금리가 연 3.0%라면,
+              매달 갚는 원금만큼 예금 잔액이 줄어도 이자로 약 <strong>8,750원</strong>이 남습니다. 일시불 할인·포인트가 이보다 작으면 무이자 할부가 유리합니다.
+            </p>
+            <p>
+              유이자 할부는 다릅니다. 카드 할부 수수료는 <strong>할부잔액 × 연 수수료율 × 이용일수 ÷ 365</strong>로 계산하고,
+              원금을 매달 똑같이 갚아 나가기 때문에 잔액과 이자가 매달 줄어듭니다.
+              100만 원을 6개월 유이자 연 15%로 할부하면 총이자는 약 43,750원, 파킹 이자 8,750원을 빼도
+              <strong>일시불보다 35,000원 불리</strong>합니다. 기간이 길수록, 금리가 높을수록 차이는 커집니다.
+            </p>
+            <p>
+              리볼빙·현금서비스·카드론은 더 비쌉니다. 2026년 11월 여신금융협회 공시 기준 전업카드사 평균 수수료율은
+              리볼빙 약 17.5%, 현금서비스 약 18.3%, 카드론 약 14.2%입니다. 같은 100만 원을 1년 빌린 것으로 단순 계산하면
+              리볼빙 이자만 175,000원으로, 12개월 할부 이자보다 훨씬 큽니다. 특히 리볼빙은 결제대금 일부만 갚고 이월하면
+              잔액이 거의 줄지 않아 다음 달에도 비슷한 이자가 반복됩니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>할부를 쓰기 전에 확인할 세 가지</h2>
+            <ul class="assumptions">
+              <li><strong>무이자 할부 조건</strong>: 카드사 프로모션은 가맹점·기간·결제 금액 하한이 정해져 있는 경우가 많고, 일부는 나중에 취소되거나 조건이 바뀔 수 있습니다. 결제 전에 카드사 앱에서 무이자 조건을 확인하세요.</li>
+              <li><strong>일시불 할인·포인트</strong>: 카드 즉시 할인, 포인트 적립, 상품권 증정 등이 있으면 %로 환산해 비교해야 합니다. 유이자 할부라면 할인까지 포기하는 셈이라 더 불리합니다.</li>
+              <li><strong>현금흐름</strong>: 할부는 매달 나가는 돈을 고정시킵니다. 파킹 이자 몇천 원을 아끼려고 월 여유자금이 빠듯해진다면 일시불이 낫습니다.</li>
+            </ul>
+            <div class="callout">
+              <span class="callout__title">카드 소비가 늘었다면</span>
+              <p>결제 금액을 <a href="card-deduction.html">카드 소득공제 최적화 계산기</a>에 넣어 연말정산 공제 혜택도 함께 확인해 보세요. 대출 이자와 비교하려면 <a href="loan.html">대출 이자·상환 방식 계산기</a>, 파킹 이자는 <a href="savings.html">예·적금 이자 계산기</a>에서 세후 금액까지 볼 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>계산 기준과 가정</h2>
+            <ul>
+              <li><strong>카드 할부 이자</strong>: 여신금융협회 안내(할부잔액 × 할부수수료율 × 이용일수 ÷ 365)를 따르되 월 단위로 단순화해 잔액 × 연이율 ÷ 12를 적용했습니다. 원금은 매달 균등 상환하고 마지막 회차에서 원 단위 오차를 정리합니다.</li>
+              <li><strong>파킹·예금 기회비용</strong>: 원금 × 연 이율 × (개월 + 1) ÷ 24. 할부 기간 동안 매달 원금이 균등하게 줄어드는 것을 반영한 금액입니다. 이자소득세 15.4%를 떼기 전 기준입니다.</li>
+              <li><strong>일시불 할인·포인트</strong>: 결제 금액 × 할인율(%)로 금액을 환산했습니다.</li>
+              <li><strong>순손익</strong>: 파킹 이자 − 할부 이자 − 일시불 할인·포인트. 양수면 할부가, 음수면 일시불이 유리합니다.</li>
+              <li><strong>리볼빙·현금서비스·카드론</strong>: 2026년 11월 여신금융협회 공시(전업카드사 8곳 평균 범위) 기준 참고값입니다. 리볼빙 16.1~18.6%(평균 약 17.5%), 현금서비스 16.5~18.8%(평균 약 18.3%), 카드론 10.8~15.6%(평균 약 14.2%)이며 700점 이하 회원 평균은 더 높습니다. 법정 최고금리는 연 20%입니다.</li>
+              <li><strong>반영하지 않은 것</strong>: 카드사별 실제 수수료율·수수료 할인, 상환일·휴일 차이에 따른 일할 계산, 연체이자, 결제일 변경, 부분결제·중도상환 조건, 포인트 사용처·가치 차이, 이자소득세.</li>
+              <li>이 계산기는 참고용 추정치입니다. 실제 청구액은 카드사 이용대금명세서와 약관으로 확인하세요.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details open>
+              <summary>무이자 할부는 정말 이득인가요?</summary>
+              <p class="faq-a">일시불로 낼 돈을 파킹통장·예금에 두고 매달 할부금을 내면 그만큼 이자가 남아 무이자 할부는 이론적으로 파킹 이자만큼 이득입니다. 다만 일시불 할인이나 포인트 적립이 있으면 그 혜택과 비교해야 합니다. 예를 들어 100만 원을 6개월 무이자 할부로 결제하고 파킹 금리가 연 3.0%라면 약 8,750원이 남습니다.</p>
+            </details>
+            <details>
+              <summary>유이자 할부 이자는 어떻게 계산되나요?</summary>
+              <p class="faq-a">여신금융협회 기준 할부 수수료 = 할부잔액 × 할부수수료율 × 이용일수 ÷ 365입니다. 카드 할부는 매달 원금을 똑같이 갚아 나가므로 잔액이 줄고 이자도 함께 줄어듭니다. 100만 원을 6개월 유이자 연 15%로 할부하면 총이자는 약 43,750원, 월 납부액은 첫 달 179,167원에서 마지막 달 168,750원으로 줄어듭니다.</p>
+            </details>
+            <details>
+              <summary>리볼빙은 할부보다 이자가 비싼가요?</summary>
+              <p class="faq-a">2026년 11월 여신금융협회 공시(전업카드사 평균) 기준 결제성 리볼빙 수수료율은 연 16.1~18.6%(평균 약 17.5%), 현금서비스 16.5~18.8%, 카드론 10.8~15.6%입니다. 리볼빙은 결제대금 일부만 갚고 이월하면 잔액이 거의 줄지 않아 100만 원을 1년 빌린 것으로 단순 계산하면 이자가 약 175,000원으로 할부보다 훨씬 큽니다. 법정 최고금리는 연 20%입니다.</p>
+            </details>
+            <details>
+              <summary>카드 할부 수수료율은 얼마인가요?</summary>
+              <p class="faq-a">카드사와 신용도, 할부 기간에 따라 다릅니다. 신한카드 공시 기준 할부 수수료율은 연 9.50~19.90% 수준이고 카드사마다 다릅니다. 무이자 할부는 카드사가 특정 가맹점·기간에 대해 수수료를 받지 않는 프로모션입니다. 본인 카드의 실제 수수료율은 이용대금명세서나 카드사 앱에서 확인하세요.</p>
+            </details>
+            <details>
+              <summary>일시불 할인과 포인트는 어떻게 비교하나요?</summary>
+              <p class="faq-a">일시불 할인이 결제 금액의 d%라면 금액으로 환산해 파킹 이자와 할부 이자를 합친 것과 비교하면 됩니다. 무이자 할부의 이득(파킹 이자)보다 일시불 할인이 크면 일시불이 유리하고, 유이자 할부는 이미 이자만큼 손해라 할인까지 포기하면 일시불이 확실히 유리합니다.</p>
+            </details>
+            <details>
+              <summary>할부를 중도상환하면 이자가 줄어드나요?</summary>
+              <p class="faq-a">카드 할부는 남은 잔액에 대해 이용일수만큼 수수료를 계산하므로 중도 결제하면 남은 기간의 이자를 아낄 수 있습니다. 중도상환수수료나 부분결제 조건은 카드사 약관에 따라 다르니 결제 전에 확인하세요.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>이 계산기 소개</h2>
+          <div class="prose">
+            <p>
+              "신용카드 할부로 할까, 일시불로 할까?"를 금액으로 결정하는 계산기입니다.
+              결제 금액과 할부 개월 수, 무이자·유이자 여부, 파킹통장 금리, 일시불 할인율을 넣으면
+              월 납부액과 총 할부 이자, 일시불 대비 순손익을 바로 보여주고,
+              같은 금액을 리볼빙·현금서비스·카드론으로 돌렸을 때의 1년 이자까지 한 화면에서 비교합니다.
+            </p>
+            <p>
+              조건을 바꾸면 표와 요약이 바로 갱신되고, 결과는 이미지나 링크로 저장할 수 있습니다.
+              카드 소비의 연말정산 혜택은 <a href="card-deduction.html">카드 소득공제 최적화 계산기</a>,
+              대출과의 비교는 <a href="loan.html">대출 이자·상환 방식 계산기</a>,
+              파킹 이자는 <a href="savings.html">예·적금 이자 계산기</a>에서 이어서 확인하세요.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="next-tools">
+          <a href="card-deduction.html">카드 소득공제 최적화 계산기 <span>신용 vs 체크 황금비율 →</span></a>
+          <a href="loan.html">대출 이자·상환 방식 계산기 <span>총이자 비교 →</span></a>
+          <a href="savings.html">예·적금 이자 계산기 <span>세후 만기 수령액 →</span></a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sidebar">
+<div class="ad-slot ad-slot--sidebar" aria-label="광고 영역">
+        <!-- AdSense Slot: 사이드바 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+        <small>AdSense 승인 후 표시됩니다</small>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3 style="font-size:.95rem;margin-bottom:8px">바로가기</h3>
+        <ul class="assumptions">
+          <li><a href="#calc-h">계산기로 돌아가기</a></li>
+          <li><a href="card-deduction.html">카드 소득공제 최적화 계산기</a></li>
+          <li><a href="loan.html">대출 이자·상환 방식 계산기</a></li>
+          <li><a href="savings.html">예·적금 이자 계산기</a></li>
+          <li><a href="parental-leave.html">육아휴직 급여 계산기</a></li>
+          <li><a href="guide.html">실전 금융·절세 가이드</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer__brand">머니랩 계산기</p>
+      <p class="footer__desc">배당·절세·전월세·퇴직금·국민연금처럼 숫자로 판단해야 하는 돈 문제를 위한 계산기 모음입니다.</p>
+    </div>
+    <nav class="footer__links" aria-label="바닥글 메뉴">
+      <a href="yearend.html">2026 연말정산 환급 계산기</a>
+      <a href="card-deduction.html">카드 소득공제 최적화 계산기</a>
+      <a href="dividend.html">배당·ISA 절세 계산기</a>
+      <a href="isa-youth.html">ISA·청년도약·청년미래·내일저축 비교 계산기</a>
+      <a href="salary.html">연봉 실수령액 계산기</a>
+      <a href="salary-raise.html">연봉 인상·성과급 실수령 계산기</a>
+      <a href="freelance.html">프리랜서 원천징수 계산기</a>
+      <a href="income.html">종합소득세 계산기</a>
+      <a href="fin-income-tax.html">금융소득종합과세 계산기</a>
+      <a href="rent.html">전세 vs 월세 계산기</a>
+      <a href="rent-vs-jeonse.html">전세 vs 월세·반전세 손익 비교 계산기</a>
+      <a href="realestate.html">부동산 취득세·중개보수 계산기</a>
+      <a href="housing-loan.html">정책대출 비교 계산기(디딤돌·버팀목)</a>
+      <a href="subscription-score.html">주택청약 가점·특별공급·청약저축 공제 계산기</a>
+      <a href="real-estate-fee.html">부동산 복비·취득세·등기비용 계산기</a>
+      <a href="jeonse-safety.html">전세사기 위험도·보증보험료 체크기</a>
+      <a href="refinance.html">대환대출 갈아타기 손익분기 계산기</a>
+      <a href="four-insurance.html">4대보험료 비교 계산기(직장인·개인사업자)</a>
+      <a href="gift.html">증여세·상속세 계산기</a>
+      <a href="capital.html">양도소득세 계산기</a>
+      <a href="severance.html">퇴직금·실업급여 계산기</a>
+      <a href="retire.html">퇴직금·퇴직소득세 계산기</a>
+      <a href="loan.html">대출 이자 계산기</a>
+      <a href="dsr.html">주담대 DSR 한도 계산기</a>
+      <a href="savings.html">예·적금 이자 계산기</a>
+      <a href="pension.html">연금저축·IRP·연말정산 계산기</a>
+      <a href="national-pension.html">국민연금 예상 수령액 계산기</a>
+      <a href="car.html">자동차세·취득세 계산기</a>
+      <a href="insurance.html">건강보험료·피부양자 계산기</a>
+      <a href="health-ins-dep.html">건보료 피부양자 탈락·지역가입자 계산기</a>
+      <a href="parental-leave.html">육아휴직 급여·6+6·부모급여 계산기</a>
+      <a href="installment-vs-cash.html">카드 할부 vs 일시불·리볼빙 비교 계산기</a>
+      <a href="eitc.html">근로·자녀장려금 계산기</a>
+      <a href="vat.html">부가가치세 계산기(간이·일반)</a>
+      <a href="guide.html">실전 금융·절세 가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="footer__note">
+      본 사이트의 계산 결과는 입력값과 공개된 세율·제도를 바탕으로 한 참고용 추정치이며, 투자·세무·법률 자문이 아닙니다.
+      실제 세액과 수익은 개인 상황과 제도 변경에 따라 달라질 수 있습니다.
+    </p>
+    <p class="footer__copy">© 2026 머니랩 계산기</p>
+  </div>
+</footer>
+
+<script src="assets/calc-core.js?v=23"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/card.js?v=4"></script>
+<script src="assets/share.js?v=1"></script>
+<script src="assets/installment-vs-cash.js?v=1"></script>
+<script>
+(function () {
+  var box = document.querySelector('.coupang-banner');
+  if (!box) return;
+  var frame = box.querySelector('iframe');
+  if (!frame) return;
+  var W = 680, H = 140;
+  function fit() {
+    var avail = box.clientWidth;
+    if (!avail) return;
+    var s = Math.min(1, avail / W);
+    frame.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.ceil(H * s) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+})();
+</script>
+<script src="assets/nav.js"></script>
+</body>
+</html>
