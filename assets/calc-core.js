@@ -5769,6 +5769,931 @@
     };
   }
 
+  /* =========================================================
+     21) 정책대출 비교 — 내집마련 디딤돌 · 신생아 특례 · 보금자리론 · 버팀목 (housing-loan.html)
+     ---------------------------------------------------------
+     2026년 11~12월 공시·고시 + 2027.1.1 신규 접수분 순자산 기준
+       · 내집마련 디딤돌 (HF 2026-11-01 공시, 국토교통부 고시)
+           일반 6,000만 / 생애최초·2자녀 이상 7,000만 / 신혼 8,500만 원 이하
+           주택가격 5억(신혼·2자녀 이상 6억) 이하, 한도 2억·생애최초 2.4억·신혼·2자녀 3.2억
+           LTV 70%(생애최초 80%, 수도권·규제지역 70%), DTI 60%, 만기 10·15·20·30년
+       · 신생아 특례 디딤돌·버팀목 (국토교통부 고시 2026-11-26)
+           접수일 기준 2년 내 출산(2023.1.1 이후 출생아), 소득 1.3억(맞벌이 2억, 각 1.3억 이하)
+           디딤돌: 한도 4억, 주택 9억 이하, 특례금리 1.80~4.50%(10~30년)
+           버팀목: 한도 2.4억, 보증금 수도권 5억·지방 4억 이하, 특례금리 1.30~4.30%
+       · 보금자리론 아낌e (HF 2026-12-02 공시) — 특례보금자리론은 2024.1.29 종료
+           소득 7,000만(신혼 8,500만·1자녀 9,000만·다자녀 1억), 주택 6억 이하
+           한도 3.6억·다자녀 4억·생애최초 4.2억, LTV 70%(생애최초 80%·수도권 70%), DTI 60%, 만기 10~50년
+           금리 5.00~5.30%(10~50년), 규제지역 +0.2%p(미반영)
+       · 버팀목 전세대출 (국토교통부 고시 2026-10-19)
+           소득 5,000만(신혼 7,500만·2자녀 이상 6,000만), 보증금 수도권 3억·지방 2억(신혼·2자녀 4억·3억)
+           한도 수도권 1.2억·지방 0.8억(신혼·2자녀 2.5억·1.6억), 보증금의 70%(신혼·2자녀 80%)
+           금리 2.5~3.5%(신혼부부 전용 1.9~3.3%), 지방 -0.2%p
+       · 순자산 기준: 구입자금 5.11억(2026)→5.39억(2027.1.1 접수분~),
+                     전월세자금 3.45억(2026)→3.74억(2027.1.1 접수분~)
+       · 우대금리: 공시·상품 안내 기준을 반영(상한·하한 있음). 실제 적용은 은행 심사에 따름.
+       · 체증식: 매년 3%씩 월 상환액이 늘어나는 모델(현재가치 합계 = 원금이 되도록 첫해 금액 역산).
+     ========================================================= */
+  var HOUSING_LOAN = {
+    updated: '2026년 11~12월 공시 기준',
+    graduatedStepPct: 3,
+    netAsset: {
+      purchase: { 2026: 511000000, 2027: 539000000 },
+      rent: { 2026: 345000000, 2027: 374000000 }
+    },
+    products: {
+      didimdol: { key: 'didimdol', mode: 'purchase', label: '내집마련 디딤돌대출', shortLabel: '내집마련 디딤돌' },
+      newbornDidimdol: { key: 'newbornDidimdol', mode: 'purchase', label: '신생아 특례 디딤돌대출', shortLabel: '신생아 특례 디딤돌' },
+      bogeumjari: { key: 'bogeumjari', mode: 'purchase', label: '보금자리론(아낌e)', shortLabel: '보금자리론' },
+      buttimok: { key: 'buttimok', mode: 'rent', label: '버팀목 전세자금대출', shortLabel: '버팀목' },
+      newbornButtimok: { key: 'newbornButtimok', mode: 'rent', label: '신생아 특례 버팀목대출', shortLabel: '신생아 특례 버팀목' }
+    },
+    /* 디딤돌 [10년, 15년, 20년, 30년] — HF 2026-11-01 공시 */
+    didimdolRates: [
+      { max: 20000000, r: [2.85, 2.95, 3.05, 3.10] },
+      { max: 40000000, r: [3.20, 3.30, 3.40, 3.45] },
+      { max: 70000000, r: [3.55, 3.65, 3.75, 3.85] },
+      { max: 85000000, r: [3.90, 4.00, 4.10, 4.15] }
+    ],
+    /* 신생아 특례 디딤돌 [10년, 15년, 20년, 30년] — 2026-11-26 고시 */
+    newbornDidimdolRates: [
+      { max: 20000000, r: [1.80, 1.90, 2.00, 2.05] },
+      { max: 40000000, r: [2.15, 2.25, 2.35, 2.40] },
+      { max: 60000000, r: [2.40, 2.50, 2.60, 2.65] },
+      { max: 85000000, r: [2.65, 2.75, 2.85, 2.90] },
+      { max: 100000000, r: [2.90, 3.00, 3.10, 3.20] },
+      { max: 130000000, r: [3.20, 3.30, 3.40, 3.50] },
+      { max: 150000000, r: [3.50, 3.60, 3.70, 3.80] },
+      { max: 170000000, r: [3.85, 3.95, 4.05, 4.15] },
+      { max: 200000000, r: [4.20, 4.30, 4.40, 4.50] }
+    ],
+    /* 보금자리론 아낌e — HF 2026-12-02 공시 (u·t는 +0.1%p) */
+    bogeumjariRates: { 10: 5.00, 15: 5.10, 20: 5.15, 30: 5.20, 40: 5.25, 50: 5.30 },
+    /* 버팀목 일반 [보증금 5천 이하, 5천~1억, 1억 초과] — 2026-10-19 고시 */
+    buttimokRates: [
+      { max: 20000000, r: [2.5, 2.6, 2.7] },
+      { max: 40000000, r: [2.7, 2.8, 2.9] },
+      { max: 60000000, r: [3.0, 3.1, 3.2] }
+    ],
+    /* 신혼부부 전용 버팀목 [5천 이하, 5천~1억, 1억~1.5억, 1.5억 초과] */
+    newlywedButtimokRates: [
+      { max: 20000000, r: [1.9, 2.0, 2.1, 2.2] },
+      { max: 40000000, r: [2.2, 2.3, 2.4, 2.5] },
+      { max: 60000000, r: [2.6, 2.7, 2.8, 2.9] },
+      { max: 75000000, r: [3.0, 3.1, 3.2, 3.3] }
+    ],
+    /* 신생아 특례 버팀목 [5천 이하, 5천~1억, 1억~1.5억, 1.5억 초과] — 2026-11-26 고시 */
+    newbornButtimokRates: [
+      { max: 20000000, r: [1.30, 1.40, 1.50, 1.60] },
+      { max: 40000000, r: [1.60, 1.70, 1.80, 1.90] },
+      { max: 60000000, r: [1.90, 2.00, 2.10, 2.20] },
+      { max: 75000000, r: [2.20, 2.30, 2.40, 2.50] },
+      { max: 100000000, r: [2.55, 2.65, 2.75, 2.85] },
+      { max: 130000000, r: [2.90, 3.00, 3.10, 3.20] },
+      { max: 150000000, r: [3.25, 3.35, 3.45, 3.55] },
+      { max: 170000000, r: [3.60, 3.70, 3.80, 3.90] },
+      { max: 200000000, r: [4.00, 4.10, 4.20, 4.30] }
+    ]
+  };
+
+  function hlBandRate(bands, income, col) {
+    if (!bands || !bands.length) return 0;
+    for (var i = 0; i < bands.length; i++) {
+      if (income <= bands[i].max) {
+        var row = bands[i].r;
+        return row[Math.min(col, row.length - 1)];
+      }
+    }
+    var last = bands[bands.length - 1].r;
+    return last[Math.min(col, last.length - 1)];
+  }
+
+  function hlYearCol(years) {
+    if (years <= 10) return 0;
+    if (years <= 15) return 1;
+    if (years <= 20) return 2;
+    return 3;
+  }
+
+  function hlDepositCol(amount) {
+    if (amount <= 50000000) return 0;
+    if (amount <= 100000000) return 1;
+    if (amount <= 150000000) return 2;
+    return 3;
+  }
+
+  function hlPrefRate(baseRate, prefPct, floorRate) {
+    var r = baseRate - prefPct;
+    if (r < floorRate) r = floorRate;
+    if (r < 0) r = 0;
+    return Math.round(r * 100) / 100;
+  }
+
+  /** DTI 60% 기준 최대 원금 (원리금균등, 기존 대출 이자 없음 가정) */
+  function hlDtiLimit(income, ratePct, months) {
+    var monthly = nonNeg(income) * 0.6 / 12;
+    if (monthly <= 0) return 0;
+    var i = Math.max(0, toNum(ratePct, 0)) / 12 / 100;
+    if (i === 0) return won(monthly * months);
+    return won(monthly * (1 - Math.pow(1 + i, -months)) / i);
+  }
+
+  /**
+   * 정책대출 상환 스케줄 요약
+   * method: equalPayment | equalPrincipal | graduated(매년 3% 체증)
+   */
+  function hlSchedule(principal, ratePct, months, method) {
+    principal = won(nonNeg(principal));
+    ratePct = Math.max(0, toNum(ratePct, 0));
+    months = Math.max(1, Math.round(nonNeg(months)));
+    var key = (method === 'equalPrincipal' || method === 'graduated') ? method : 'equalPayment';
+    var labels = { equalPayment: '원리금균등', equalPrincipal: '원금균등', graduated: '체증식' };
+
+    if (key === 'graduated') {
+      var i = ratePct / 12 / 100;
+      var g = HOUSING_LOAN.graduatedStepPct / 100;
+      var factor = 0;
+      for (var k = 1; k <= months; k++) {
+        factor += Math.pow(1 + g, Math.floor((k - 1) / 12)) / Math.pow(1 + i, k);
+      }
+      var basePay = factor > 0 ? principal / factor : 0;
+      var balance = principal;
+      var totalInterest = 0, totalPayment = 0;
+      var firstPay = 0, lastPay = 0, peak = 0, negAmort = false;
+      for (var m = 1; m <= months; m++) {
+        var interest = won(balance * i);
+        var pay = won(basePay * Math.pow(1 + g, Math.floor((m - 1) / 12)));
+        if (m === months) pay = won(balance + interest);
+        var principalPart = pay - interest;
+        if (principalPart < 0) {
+          negAmort = true;
+          balance -= principalPart;
+        } else {
+          balance -= principalPart;
+        }
+        if (balance < 0) balance = 0;
+        totalInterest += interest;
+        totalPayment += pay;
+        if (m === 1) firstPay = pay;
+        if (pay > peak) peak = pay;
+        lastPay = pay;
+      }
+      return {
+        method: key,
+        methodLabel: labels[key],
+        principal: principal,
+        ratePct: ratePct,
+        months: months,
+        firstPayment: won(firstPay),
+        lastPayment: won(lastPay),
+        peakPayment: won(peak),
+        totalInterest: won(totalInterest),
+        totalPayment: won(totalPayment),
+        negAmort: negAmort
+      };
+    }
+
+    var plan = loanPlan({ principal: principal, ratePct: ratePct, months: months, method: key });
+    return {
+      method: key,
+      methodLabel: labels[key],
+      principal: principal,
+      ratePct: ratePct,
+      months: months,
+      firstPayment: plan.firstPayment,
+      lastPayment: plan.lastPayment,
+      peakPayment: plan.peakPayment,
+      totalInterest: plan.totalInterest,
+      totalPayment: plan.totalPayment,
+      negAmort: false
+    };
+  }
+
+  function hlEvaluate(key, c) {
+    var def = HOUSING_LOAN.products[key];
+    var fails = [];
+    var warns = [];
+    var income = c.income;
+    var netWorth = c.netWorth;
+    var price = c.price;
+    var local = c.region === 'local';
+    var localAdj = local ? 0.2 : 0;
+    var kids = c.children;
+    var child2 = kids >= 2;
+
+    var incomeLimit = 0, netLimit = 0, priceLimit = 0, cap = 0;
+    var ltvPct = 70, dtiPct = 60;
+    var maxYears = 30;
+    var effYears = c.years;
+    var baseRate = 0, prefPct = 0, floorRate = 0;
+    var limitExtra = null;
+
+    if (key === 'didimdol') {
+      incomeLimit = c.newlywed ? 85000000 : ((c.firstTime || child2) ? 70000000 : 60000000);
+      netLimit = HOUSING_LOAN.netAsset.purchase[c.intakeYear];
+      priceLimit = (c.newlywed || child2) ? 600000000 : 500000000;
+      cap = (c.newlywed || child2) ? 320000000 : (c.firstTime ? 240000000 : 200000000);
+      ltvPct = c.firstTime ? (local ? 80 : 70) : 70;
+      maxYears = 30;
+      effYears = Math.min(c.years, maxYears);
+      baseRate = hlBandRate(HOUSING_LOAN.didimdolRates, income, hlYearCol(effYears)) - localAdj;
+      var childCredit = kids >= 3 ? 0.7 : (kids === 2 ? 0.5 : (kids === 1 ? 0.3 : 0));
+      var primary = Math.max(childCredit, c.newlywed ? 0.2 : 0, c.firstTime ? 0.2 : 0);
+      var savings = c.savingsYears >= 15 ? 0.5 : (c.savingsYears >= 10 ? 0.4 : (c.savingsYears >= 5 ? 0.3 : 0));
+      var extra = savings + ((c.eContract && c.intakeYear === 2026) ? 0.1 : 0);
+      var prefCap = Math.max(0.5, childCredit);
+      prefPct = Math.round(Math.min(primary + extra, prefCap) * 100) / 100;
+      floorRate = (c.firstTime && c.newlywed) ? 1.2 : 1.5;
+
+      if (income > incomeLimit) fails.push('부부합산 연소득이 기준(' + comma(incomeLimit) + '원)을 넘습니다');
+      if (netWorth > netLimit) fails.push('순자산이 기준(' + comma(netLimit) + '원)을 넘습니다');
+      if (price > priceLimit) fails.push('주택가격(평가액)이 기준(' + comma(priceLimit) + '원)을 넘습니다');
+    } else if (key === 'newbornDidimdol') {
+      incomeLimit = c.dualIncome ? 200000000 : 130000000;
+      netLimit = HOUSING_LOAN.netAsset.purchase[c.intakeYear];
+      priceLimit = 900000000;
+      cap = 400000000;
+      ltvPct = c.firstTime ? (local ? 80 : 70) : 70;
+      maxYears = 30;
+      effYears = Math.min(c.years, maxYears);
+      baseRate = hlBandRate(HOUSING_LOAN.newbornDidimdolRates, income, hlYearCol(effYears)) - localAdj;
+      var existing = Math.max(0, kids - 1);
+      var existCredit = existing >= 2 ? existing * 0.2 : existing * 0.1;
+      var savings2 = c.savingsYears >= 15 ? 0.5 : (c.savingsYears >= 10 ? 0.4 : (c.savingsYears >= 5 ? 0.3 : 0));
+      var extra2 = savings2 + ((c.eContract && c.intakeYear === 2026) ? 0.1 : 0);
+      prefPct = Math.round(Math.min(existCredit + extra2, 0.5) * 100) / 100;
+      floorRate = 1.2;
+
+      if (!c.newborn) fails.push('접수일 기준 2년 내 출산(2023.1.1 이후 출생아) 가구만 신청할 수 있습니다');
+      if (income > incomeLimit) fails.push('부부합산 연소득이 기준(' + comma(incomeLimit) + '원' + (c.dualIncome ? ', 맞벌이' : '') + ')을 넘습니다');
+      if (c.dualIncome && income > 130000000) warns.push('맞벌이 기준은 부부 중 한 사람의 소득도 1억 3,000만 원 이하여야 합니다.');
+      if (netWorth > netLimit) fails.push('순자산이 기준(' + comma(netLimit) + '원)을 넘습니다');
+      if (price > priceLimit) fails.push('주택가격(평가액)이 기준(' + comma(priceLimit) + '원)을 넘습니다');
+    } else if (key === 'bogeumjari') {
+      incomeLimit = child2 ? 100000000 : (kids === 1 ? 90000000 : (c.newlywed ? 85000000 : 70000000));
+      netLimit = 0;
+      priceLimit = 600000000;
+      cap = c.firstTime ? 420000000 : (child2 ? 400000000 : 360000000);
+      ltvPct = c.firstTime ? (local ? 80 : 70) : 70;
+      maxYears = 50;
+      effYears = Math.min(c.years, 40);
+      var bgYear = c.years <= 10 ? 10 : (c.years <= 15 ? 15 : (c.years <= 20 ? 20 : (c.years <= 30 ? 30 : 40)));
+      effYears = Math.min(bgYear, 40);
+      baseRate = HOUSING_LOAN.bogeumjariRates[effYears] || HOUSING_LOAN.bogeumjariRates[30];
+      var prefBase = 0;
+      if (c.newlywed && income <= 70000000) prefBase = Math.max(prefBase, 0.3);
+      if (c.newborn && income <= 70000000) prefBase = Math.max(prefBase, 0.2);
+      if (income <= 100000000) prefBase = Math.max(prefBase, kids >= 3 ? 0.7 : (kids === 2 ? 0.5 : 0));
+      prefPct = Math.round(Math.min(prefBase, 1.0) * 100) / 100 + 0.1; // 아낌e 전자약정·전자등기 0.1%p 별도
+      prefPct = Math.round(prefPct * 100) / 100;
+      floorRate = 0;
+
+      if (income > incomeLimit) fails.push('부부합산 연소득이 기준(' + comma(incomeLimit) + '원)을 넘습니다');
+      if (price > priceLimit) fails.push('주택가격이 기준(' + comma(priceLimit) + '원)을 넘습니다');
+      warns.push('보금자리론은 규제지역 담보주택이면 기본금리에 0.2%p가 가산되고, 아파트 외 주택은 LTV 65%입니다.');
+    } else if (key === 'buttimok') {
+      incomeLimit = c.newlywed ? 75000000 : (child2 ? 60000000 : 50000000);
+      netLimit = HOUSING_LOAN.netAsset.rent[c.intakeYear];
+      priceLimit = (c.newlywed || child2) ? (local ? 300000000 : 400000000) : (local ? 200000000 : 300000000);
+      cap = (c.newlywed || child2) ? (local ? 160000000 : 250000000) : (local ? 80000000 : 120000000);
+      var ratio = (c.newlywed || child2) ? 0.80 : 0.70;
+      maxYears = kids > 0 ? 20 : 12;
+      effYears = Math.min(c.years, maxYears);
+      var table = c.newlywed ? HOUSING_LOAN.newlywedButtimokRates : HOUSING_LOAN.buttimokRates;
+      baseRate = hlBandRate(table, income, c.newlywed ? hlDepositCol(price) : Math.min(2, hlDepositCol(price))) - localAdj;
+      var childCredit3 = kids >= 3 ? 0.7 : (kids === 2 ? 0.5 : (kids === 1 ? 0.3 : 0));
+      var extra3 = (c.eContract && c.intakeYear === 2026) ? 0.1 : 0;
+      prefPct = Math.round(Math.min(childCredit3 + extra3, Math.max(0.5, kids >= 3 ? 0.7 : 0)) * 100) / 100;
+      floorRate = 1.0;
+      limitExtra = ratio;
+
+      if (income > incomeLimit) fails.push('부부합산 연소득이 기준(' + comma(incomeLimit) + '원)을 넘습니다');
+      if (netWorth > netLimit) fails.push('순자산이 기준(' + comma(netLimit) + '원)을 넘습니다');
+      if (price > priceLimit) fails.push('전세보증금이 기준(' + comma(priceLimit) + '원)을 넘습니다');
+    } else if (key === 'newbornButtimok') {
+      incomeLimit = c.dualIncome ? 200000000 : 130000000;
+      netLimit = HOUSING_LOAN.netAsset.rent[c.intakeYear];
+      priceLimit = local ? 400000000 : 500000000;
+      cap = 240000000;
+      var ratio2 = 0.80;
+      limitExtra = ratio2;
+      maxYears = kids > 0 ? 20 : 12;
+      effYears = Math.min(c.years, maxYears);
+      baseRate = hlBandRate(HOUSING_LOAN.newbornButtimokRates, income, hlDepositCol(price)) - localAdj;
+      var existing2 = Math.max(0, kids - 1);
+      var existCredit2 = existing2 >= 2 ? existing2 * 0.2 : existing2 * 0.1;
+      var extra4 = (c.eContract && c.intakeYear === 2026) ? 0.1 : 0;
+      prefPct = Math.round(Math.min(existCredit2 + extra4, 0.5) * 100) / 100;
+      floorRate = 1.0;
+
+      if (!c.newborn) fails.push('접수일 기준 2년 내 출산(2023.1.1 이후 출생아) 가구만 신청할 수 있습니다');
+      if (income > incomeLimit) fails.push('부부합산 연소득이 기준(' + comma(incomeLimit) + '원' + (c.dualIncome ? ', 맞벌이' : '') + ')을 넘습니다');
+      if (netWorth > netLimit) fails.push('순자산이 기준(' + comma(netLimit) + '원)을 넘습니다');
+      if (price > priceLimit) fails.push('전세보증금이 기준(' + comma(priceLimit) + '원)을 넘습니다');
+    }
+
+    var ratePct = hlPrefRate(baseRate, prefPct, floorRate);
+    var months = Math.max(1, effYears * 12);
+    var ltvLimit = won(price * ltvPct / 100);
+    var extraLimit = 0;
+    if (key === 'buttimok' || key === 'newbornButtimok') {
+      extraLimit = won(price * (limitExtra || 0));
+    }
+    var capLimit = cap;
+    var dtiLimit = (key === 'buttimok' || key === 'newbornButtimok') ? null : hlDtiLimit(income, ratePct, months);
+    var limit = Math.min(capLimit, key === 'buttimok' || key === 'newbornButtimok' ? extraLimit : ltvLimit, price);
+    if (dtiLimit != null) limit = Math.min(limit, dtiLimit);
+    limit = Math.max(0, won(limit));
+
+    var wish = c.loanAmount;
+    var loan = wish > 0 ? Math.min(wish, limit) : limit;
+    var schedule = hlSchedule(loan, ratePct, months, c.method);
+
+    if (c.years > maxYears && (key === 'didimdol' || key === 'newbornDidimdol')) {
+      warns.push('기금 대출 만기는 최대 ' + maxYears + '년이라 ' + effYears + '년으로 계산했습니다.');
+    }
+    if ((key === 'buttimok' || key === 'newbornButtimok') && c.years > maxYears) {
+      warns.push('전세대출 기간은 2년 단위로 최장 ' + maxYears + '년이라 ' + effYears + '년으로 계산했습니다.');
+    }
+    if (schedule.negAmort) {
+      warns.push('첫해 월 상환액이 이자보다 적어 원금이 잠시 늘어나는 구간이 있습니다(음의 상각).');
+    }
+    if (key === 'newbornDidimdol') warns.push('신생아 특례 디딤돌 특례금리는 기본 5년(추가 출산 시 최장 20년) 적용 후 소득 구간별 금리로 바뀝니다.');
+    if (key === 'newbornButtimok') warns.push('신생아 특례 버팀목 특례금리는 기본 4년(추가 출산 시 최장 16년) 적용 후 금리로 바뀝니다.');
+    if (key === 'newbornDidimdol' || key === 'newbornButtimok') {
+      if (c.dualIncome && income <= 130000000) { /* 일반 기준도 충족 */ }
+    }
+
+    return {
+      key: key,
+      mode: def.mode,
+      label: def.label,
+      shortLabel: def.shortLabel,
+      eligible: fails.length === 0,
+      fails: fails,
+      incomeLimit: incomeLimit,
+      netWorthLimit: netLimit,
+      priceLimit: priceLimit,
+      cap: cap,
+      ltvPct: ltvPct,
+      dtiPct: dtiPct,
+      years: effYears,
+      requestedYears: c.years,
+      months: months,
+      baseRatePct: Math.round(baseRate * 100) / 100,
+      preferencePct: prefPct,
+      ratePct: ratePct,
+      floorPct: floorRate,
+      limit: limit,
+      ltvLimit: ltvLimit,
+      dtiLimit: dtiLimit,
+      depositRatioPct: (key === 'buttimok' || key === 'newbornButtimok') ? Math.round((limitExtra || 0) * 100) : null,
+      wish: c.loanAmount,
+      loan: loan,
+      limited: wish > 0 && wish > limit,
+      schedule: schedule,
+      warnings: warns
+    };
+  }
+
+  /**
+   * 정책대출 비교 계산
+   * @param {Object} input
+   *   mode 'purchase' | 'rent', product, income, netWorth, newlywed, newborn, firstTime,
+   *   dualIncome, children(0~3), region 'metro' | 'local', price, loanAmount, years(10~40),
+   *   method 'equalPayment' | 'equalPrincipal' | 'graduated', intakeYear 2026 | 2027,
+   *   eContract(bool), savingsYears(0|5|10|15)
+   */
+  function housingLoanCalc(input) {
+    input = input || {};
+    var mode = input.mode === 'rent' ? 'rent' : 'purchase';
+    var years = Math.round(nonNeg(input.years));
+    if (!years) years = 30;
+    if (years > 50) years = 50;
+    var method = (input.method === 'equalPrincipal' || input.method === 'graduated') ? input.method : 'equalPayment';
+    var c = {
+      mode: mode,
+      income: won(nonNeg(input.income)),
+      netWorth: won(nonNeg(input.netWorth)),
+      price: won(nonNeg(input.price)),
+      loanAmount: won(nonNeg(input.loanAmount)),
+      newlywed: !!input.newlywed,
+      newborn: !!input.newborn,
+      firstTime: !!input.firstTime,
+      dualIncome: !!input.dualIncome,
+      children: Math.max(0, Math.min(3, Math.round(toNum(input.children, 0)))),
+      region: input.region === 'local' ? 'local' : 'metro',
+      intakeYear: toNum(input.intakeYear, 2027) === 2026 ? 2026 : 2027,
+      eContract: !!input.eContract,
+      savingsYears: Math.round(toNum(input.savingsYears, 0)),
+      years: years,
+      method: method
+    };
+    var keys = mode === 'rent' ? ['buttimok', 'newbornButtimok'] : ['didimdol', 'newbornDidimdol', 'bogeumjari'];
+    var list = [];
+    for (var i = 0; i < keys.length; i++) list.push(hlEvaluate(keys[i], c));
+
+    var selectedKey = input.product;
+    if (keys.indexOf(selectedKey) < 0) selectedKey = keys[0];
+    var selected = list[0];
+    for (var j = 0; j < list.length; j++) if (list[j].key === selectedKey) selected = list[j];
+
+    /* 상환방식 비교 (선택 상품 같은 조건) */
+    var methodKeys = ['equalPayment', 'equalPrincipal', 'graduated'];
+    var methodRows = [];
+    for (var m = 0; m < methodKeys.length; m++) {
+      var sch = hlSchedule(selected.loan, selected.ratePct, selected.months, methodKeys[m]);
+      methodRows.push({ key: methodKeys[m], label: sch.methodLabel, schedule: sch });
+    }
+
+    /* 자격 충족 상품 중 최저 금리 */
+    var bestKey = null;
+    for (var b = 0; b < list.length; b++) {
+      if (!list[b].eligible) continue;
+      if (bestKey === null) { bestKey = list[b].key; continue; }
+      var cur = list[0];
+      for (var q = 0; q < list.length; q++) if (list[q].key === bestKey) cur = list[q];
+      if (list[b].ratePct < cur.ratePct) bestKey = list[b].key;
+    }
+
+    var valid = c.income > 0 && c.price > 0;
+    var warnings = [];
+    if (!valid) {
+      warnings.push(mode === 'rent'
+        ? '부부합산 연소득과 전세보증금을 입력하면 상품별 자격·한도·금리·월 상환액을 계산합니다.'
+        : '부부합산 연소득과 주택가격을 입력하면 상품별 자격·한도·금리·월 상환액을 계산합니다.');
+    }
+    if (selected.limited) {
+      warnings.push('희망 대출금액이 예상 한도(' + comma(selected.limit) + '원)를 넘어 한도까지만 계산했습니다.');
+    }
+    warnings = warnings.concat(selected.warnings);
+
+    return {
+      valid: valid,
+      mode: mode,
+      years: years,
+      method: method,
+      children: c.children,
+      region: c.region,
+      intakeYear: c.intakeYear,
+      netAssetBuy: HOUSING_LOAN.netAsset.purchase[c.intakeYear],
+      netAssetRent: HOUSING_LOAN.netAsset.rent[c.intakeYear],
+      selectedKey: selected.key,
+      selected: selected,
+      list: list,
+      methodRows: methodRows,
+      bestKey: bestKey,
+      warnings: warnings
+    };
+  }
+
+  /* =========================================================
+     22) 부동산 중개수수료 · 취득세 · 등기비용 통합 (real-estate-fee.html)
+     ---------------------------------------------------------
+     · 중개보수(공인중개사법 시행규칙 제20조·별표 1·별표 2, 2026.8.28 시행)
+         주택: 매매·교환 0.6/0.5/0.4/0.5/0.6/0.7%(앞 두 구간 한도 25만·80만),
+               임대차 0.5/0.4/0.3/0.4/0.5/0.6%(한도 20만·30만)
+         오피스텔(85㎡ 이하·주거용 시설): 매매·교환 0.5%, 임대차 0.4% 상한 (별표 2)
+         그 외 오피스텔·상가·토지: 거래금액의 0.9% 이내 협의
+         월세 거래금액 = 보증금 + 월세×100 (5천만 원 미만이면 보증금 + 월세×70)
+         부가세: 일반과세 10% · 간이과세 4%
+     · 취득세: 주택 표준세율 1~3%, 다주택 중과 8%·12%(지방세법 제11조·제13조의2),
+               생애최초 감면 200만·300만 원(지방세특례제한법 제36조의3, 2028년까지),
+               주택 외(오피스텔·상가) 4% + 지방교육세 0.4% + 농특세 0.2% = 4.6%
+               분양권 자체에는 취득세 없음 — 준공 후 잔금(취득일)에 분양가 기준 과세,
+               주택 수는 분양계약일 기준
+     · 국민주택채권: 주택도시기금법 시행령 제8조 별표 매입률(서울·광역시 / 그 밖의 지역)
+               × 시가표준액, 즉시매도 할인율(매일 변동)
+     · 인지세(인지세법 제3조·제6조), 등기신청수수료(전자 1만·전자표준 1.5만·서면 1.8만),
+       법무사 보수 기준(2026.8.20 개정) 기본보수 + 대지권 가산 2만 + 대행료 14만 + VAT 10%
+     ========================================================= */
+  var RE_FEE = {
+    vatRates: { general: 10, simple: 4 },
+    officetel: { sale: 0.5, rent: 0.4, other: 0.9 },
+    commercialPct: 0.9,
+    bondHouse: {
+      seoulMetro: [
+        { under: 20000000, rate: 0, label: '2,000만 원 미만 매입 대상 아님' },
+        { under: 50000000, rate: 0.013, label: '2,000만~5,000만 원 미만 1.3%' },
+        { under: 100000000, rate: 0.019, label: '5,000만~1억 원 미만 1.9%' },
+        { under: 160000000, rate: 0.021, label: '1억~1억 6,000만 원 미만 2.1%' },
+        { under: 260000000, rate: 0.023, label: '1억 6,000만~2억 6,000만 원 미만 2.3%' },
+        { under: 600000000, rate: 0.026, label: '2억 6,000만~6억 원 미만 2.6%' },
+        { under: Infinity, rate: 0.031, label: '6억 원 이상 3.1%' }
+      ],
+      other: [
+        { under: 20000000, rate: 0, label: '2,000만 원 미만 매입 대상 아님' },
+        { under: 50000000, rate: 0.013, label: '2,000만~5,000만 원 미만 1.3%' },
+        { under: 100000000, rate: 0.014, label: '5,000만~1억 원 미만 1.4%' },
+        { under: 160000000, rate: 0.016, label: '1억~1억 6,000만 원 미만 1.6%' },
+        { under: 260000000, rate: 0.018, label: '1억 6,000만~2억 6,000만 원 미만 1.8%' },
+        { under: 600000000, rate: 0.021, label: '2억 6,000만~6억 원 미만 2.1%' },
+        { under: Infinity, rate: 0.026, label: '6억 원 이상 2.6%' }
+      ]
+    },
+    bondOther: {
+      seoulMetro: [
+        { under: 10000000, rate: 0, label: '1,000만 원 미만 매입 대상 아님' },
+        { under: 130000000, rate: 0.010, label: '1,000만~1억 3,000만 원 미만 1.0%' },
+        { under: 250000000, rate: 0.016, label: '1억 3,000만~2억 5,000만 원 미만 1.6%' },
+        { under: Infinity, rate: 0.020, label: '2억 5,000만 원 이상 2.0%' }
+      ],
+      other: [
+        { under: 10000000, rate: 0, label: '1,000만 원 미만 매입 대상 아님' },
+        { under: 130000000, rate: 0.008, label: '1,000만~1억 3,000만 원 미만 0.8%' },
+        { under: 250000000, rate: 0.014, label: '1억 3,000만~2억 5,000만 원 미만 1.4%' },
+        { under: Infinity, rate: 0.016, label: '2억 5,000만 원 이상 1.6%' }
+      ]
+    },
+    legal: {
+      basic: [
+        { under: 50000000, base: 210000, rate: 0 },
+        { under: 100000000, base: 210000, rate: 0.001 },
+        { under: 300000000, base: 260000, rate: 0.0009 },
+        { under: 500000000, base: 440000, rate: 0.0008 },
+        { under: 1000000000, base: 600000, rate: 0.0007 },
+        { under: 2000000000, base: 950000, rate: 0.0005 },
+        { under: 20000000000, base: 1450000, rate: 0.0004 },
+        { under: Infinity, base: 8650000, rate: 0.0001 }
+      ],
+      baseThresholds: [0, 50000000, 100000000, 300000000, 500000000, 1000000000, 2000000000, 20000000000],
+      coOwnAddon: 20000,      // 대지권 있는 구분건물 소유권이전 건당
+      agencyDeed: 50000,      // 등기원인증서 작성·검인, 부동산거래신고 대행
+      agencyAcq: 50000,       // 취득세 신고·납부 대행
+      agencyBond: 40000,      // 국민주택채권 매입·즉시매도 대행
+      regFee: 10000,          // 등기신청수수료 전자신청 (서면 18,000)
+      vatPct: 10
+    }
+  };
+
+  function legalBasicFee(base) {
+    var p = nonNeg(base);
+    var rows = RE_FEE.legal.basic;
+    for (var i = 0; i < rows.length; i++) {
+      if (p <= rows[i].under) {
+        var start = RE_FEE.legal.baseThresholds[i];
+        return Math.round(rows[i].base + (p - start) * rows[i].rate);
+      }
+    }
+    return rows[rows.length - 1].base;
+  }
+
+  function stampTaxOf(price, isHouse) {
+    var p = nonNeg(price);
+    if (p <= 10000000) return 0;
+    if (isHouse && p <= 100000000) return 0;
+    if (p <= 30000000) return 20000;
+    if (p <= 50000000) return 40000;
+    if (p <= 100000000) return 70000;
+    if (p <= 1000000000) return 150000;
+    return 350000;
+  }
+
+  function bondPurchaseOf(input) {
+    input = input || {};
+    var base = won(nonNeg(input.base));
+    var kind = input.kind === 'house' ? 'house' : 'other';
+    var area = input.area === 'seoulMetro' ? 'seoulMetro' : 'other';
+    var table = (kind === 'house' ? RE_FEE.bondHouse : RE_FEE.bondOther)[area];
+    var rate = 0, label = '매입 대상 아님';
+    for (var i = 0; i < table.length; i++) {
+      if (base < table[i].under) { rate = table[i].rate; label = table[i].label; break; }
+    }
+    if (base <= 0) { rate = 0; label = '시가표준액 없음'; }
+    var raw = base * rate;
+    var amount = 0;
+    if (rate > 0 && raw > 0) {
+      amount = Math.floor((raw + 5000) / 10000) * 10000;
+      if (amount < 10000) amount = 10000;
+    }
+    var discountRate = Math.max(0, Math.min(100, toNum(input.discountPct, 15.4)));
+    var discount = won(amount * discountRate / 100);
+    return {
+      base: base,
+      kind: kind,
+      area: area,
+      ratePct: Math.round(rate * 10000) / 100,
+      label: label,
+      amount: amount,
+      discountRatePct: discountRate,
+      discount: discount
+    };
+  }
+
+  function brokerFeeUnified(input) {
+    input = input || {};
+    var propertyType = input.propertyType === 'officetel' ? 'officetel' : (input.propertyType === 'commercial' ? 'commercial' : 'house');
+    var dealType = (input.dealType === 'presale' || input.dealType === 'jeonse' || input.dealType === 'monthly') ? input.dealType : 'sale';
+    var isRent = dealType === 'jeonse' || dealType === 'monthly';
+    var vatKey = input.vatKey === 'simple' ? 'simple' : 'general';
+    var vatRate = RE_FEE.vatRates[vatKey];
+    var dealAmount = 0, factor = 0, converted = false, by100 = 0;
+
+    if (dealType === 'monthly') {
+      var dep = won(nonNeg(input.deposit));
+      var rent = won(nonNeg(input.monthlyRent));
+      by100 = dep + rent * 100;
+      if (by100 < 50000000) { dealAmount = dep + rent * 70; factor = 70; }
+      else { dealAmount = by100; factor = 100; }
+      converted = true;
+    } else if (dealType === 'jeonse') {
+      dealAmount = won(nonNeg(input.deposit));
+    } else {
+      dealAmount = won(nonNeg(input.price));
+    }
+
+    var ratePct = 0, bandLabel = '', cap = null, capApplied = false;
+    if (propertyType === 'house') {
+      var bands = BROKER_BANDS[isRent ? 'rent' : 'sale'];
+      var band = bands[bands.length - 1];
+      for (var i = 0; i < bands.length; i++) {
+        if (dealAmount < bands[i].max) { band = bands[i]; break; }
+      }
+      ratePct = band.ratePct;
+      bandLabel = band.label;
+      cap = band.cap;
+    } else if (propertyType === 'officetel') {
+      if (!input.areaOver85) {
+        ratePct = isRent ? RE_FEE.officetel.rent : RE_FEE.officetel.sale;
+        bandLabel = '오피스텔 85㎡ 이하 주거용 상한';
+      } else {
+        ratePct = RE_FEE.officetel.other;
+        bandLabel = '오피스텔 85㎡ 초과·비주거 상한';
+      }
+    } else {
+      ratePct = RE_FEE.commercialPct;
+      bandLabel = '상가·토지 등 주택 외 상한';
+    }
+
+    var raw = dealAmount * ratePct / 100;
+    if (cap != null && raw > cap) { raw = cap; capApplied = true; }
+    var fee = won(raw);
+    var vat = won(fee * vatRate / 100);
+    return {
+      propertyType: propertyType,
+      dealType: dealType,
+      isRent: isRent,
+      dealAmount: dealAmount,
+      factor: factor,
+      converted: converted,
+      by100: by100,
+      ratePct: ratePct,
+      bandLabel: bandLabel,
+      capApplied: capApplied,
+      fee: fee,
+      vatKey: vatKey,
+      vatRatePct: vatRate,
+      vat: vat,
+      total: fee + vat,
+      effectiveRatePct: dealAmount > 0 ? fee / dealAmount * 100 : 0
+    };
+  }
+
+  function acqTaxUnified(input) {
+    input = input || {};
+    var propertyType = input.propertyType === 'officetel' ? 'officetel' : (input.propertyType === 'commercial' ? 'commercial' : 'house');
+    var dealType = (input.dealType === 'presale' || input.dealType === 'jeonse' || input.dealType === 'monthly') ? input.dealType : 'sale';
+    var price = won(nonNeg(input.price));
+    var applicable = dealType === 'sale' || dealType === 'presale';
+    var notes = [];
+
+    if (!applicable) {
+      return {
+        applicable: false, propertyType: propertyType, price: price, ratePct: 0,
+        acquisitionTax: 0, taxAfterRelief: 0, educationTax: 0, ruralTax: 0, total: 0,
+        relief: 0, reliefLimit: 0, reliefEligible: false, houseKey: '', houseLabel: '',
+        surcharge: false, warnings: [], notes: ['전세·월세는 취득세 과세 대상이 아닙니다.']
+      };
+    }
+
+    if (propertyType === 'house') {
+      var adjust = !!input.adjust;
+      var count = Math.max(1, Math.round(toNum(input.houseCount, 1)));
+      var houseKey = 'one';
+      if (!input.firstTime) {
+        if (count === 2) houseKey = adjust ? 'adj2' : 'one';
+        else if (count === 3) houseKey = adjust ? 'adj3' : 'nonAdj3';
+        else if (count >= 4) houseKey = adjust ? 'adj3' : 'nonAdj4';
+      }
+      var firstLimit = (input.popDecline || input.small60) ? ACQ_TAX.reliefSmall : ACQ_TAX.reliefNormal;
+      var acq = acquisitionTaxOf({
+        price: price,
+        houseKey: houseKey,
+        areaOver85: !!input.areaOver85,
+        firstTime: !!input.firstTime,
+        firstLimit: firstLimit
+      });
+      return {
+        applicable: true,
+        propertyType: propertyType,
+        price: price,
+        ratePct: acq.ratePct,
+        standardRatePct: acq.standardRatePct,
+        acquisitionTax: acq.acquisitionTax,
+        taxAfterRelief: acq.taxAfterRelief,
+        educationTax: acq.educationTax,
+        ruralTax: acq.ruralTax,
+        total: acq.total,
+        relief: acq.relief,
+        reliefLimit: acq.firstLimit,
+        reliefEligible: acq.reliefEligible,
+        houseKey: acq.houseKey,
+        houseLabel: acq.houseLabel,
+        surcharge: acq.surcharge,
+        warnings: acq.warnings,
+        notes: notes
+      };
+    }
+
+    /* 오피스텔·상가: 취득세 4% + 지방교육세 0.4% + 농어촌특별세 0.2% = 4.6% */
+    var acqTax = roundTo10(price * 40000 / 1000000);
+    var eduTax = roundTo10(price * 4000 / 1000000);
+    var ruralTax = roundTo10(price * 2000 / 1000000);
+    if (input.firstTime) {
+      notes.push('현행법상 생애최초 취득세 감면은 주택만 대상입니다. 주거용 오피스텔 포함 개편안은 국회 심사 중(2026.8 정부안)이라 감면을 반영하지 않았습니다.');
+    }
+    if (propertyType === 'commercial') {
+      notes.push('상가 취득세는 건물분 기준 4.6%입니다. 토지분은 별도 과세표준으로 계산합니다.');
+    }
+    return {
+      applicable: true,
+      propertyType: propertyType,
+      price: price,
+      ratePct: 4,
+      standardRatePct: 4,
+      acquisitionTax: acqTax,
+      taxAfterRelief: acqTax,
+      educationTax: eduTax,
+      ruralTax: ruralTax,
+      total: acqTax + eduTax + ruralTax,
+      relief: 0,
+      reliefLimit: 0,
+      reliefEligible: false,
+      houseKey: 'none',
+      houseLabel: '주택 외(4.6%)',
+      surcharge: false,
+      warnings: [],
+      notes: notes
+    };
+  }
+
+  function registrationRefOf(input) {
+    input = input || {};
+    var propertyType = input.propertyType === 'officetel' ? 'officetel' : (input.propertyType === 'commercial' ? 'commercial' : 'house');
+    var dealType = (input.dealType === 'presale' || input.dealType === 'jeonse' || input.dealType === 'monthly') ? input.dealType : 'sale';
+    var price = won(nonNeg(input.price));
+    var applicable = dealType === 'sale' || dealType === 'presale';
+    if (!applicable) {
+      return { applicable: false, bond: null, stamp: 0, stampNote: '', regFee: 0, legal: null, total: 0, announced: 0 };
+    }
+    var announced = won(nonNeg(input.announcedPrice));
+    if (!(announced > 0)) announced = won(price * 0.7);
+    var region = input.region || 'other';
+    var area = (region === 'seoul' || region === 'incheon' || region === 'metro') ? 'seoulMetro' : 'other';
+    var bond = bondPurchaseOf({
+      base: announced,
+      kind: propertyType === 'house' ? 'house' : 'other',
+      area: area,
+      discountPct: input.bondDiscountPct
+    });
+    var stamp = stampTaxOf(price, propertyType === 'house');
+    var regFee = RE_FEE.legal.regFee;
+    var basic = legalBasicFee(price);
+    var addon = propertyType === 'commercial' ? 0 : RE_FEE.legal.coOwnAddon;
+    var agency = RE_FEE.legal.agencyDeed + RE_FEE.legal.agencyAcq + (bond.amount > 0 ? RE_FEE.legal.agencyBond : 0);
+    var subtotal = basic + addon + agency;
+    var vat = roundTo10(subtotal * RE_FEE.legal.vatPct / 100);
+    var legalTotal = subtotal + vat;
+    return {
+      applicable: true,
+      announced: announced,
+      announcedEstimated: !(nonNeg(input.announcedPrice) > 0),
+      bondArea: area,
+      bond: bond,
+      stamp: stamp,
+      regFee: regFee,
+      legal: { basic: basic, addon: addon, agency: agency, subtotal: subtotal, vat: vat, total: legalTotal },
+      total: bond.discount + stamp + regFee + legalTotal
+    };
+  }
+
+  /**
+   * 부동산 중개수수료·취득세·등기비용 통합 계산
+   * @param {Object} input
+   *   dealType 'sale' | 'presale' | 'jeonse' | 'monthly'
+   *   propertyType 'house' | 'officetel' | 'commercial'
+   *   region 'seoul' | 'incheon' | 'gyeonggi' | 'metro' | 'other' | 'pop'
+   *   adjust(조정대상지역), houseCount(1~4), firstTime, areaOver85, small60,
+   *   price, deposit, monthlyRent, announcedPrice, vatKey 'general' | 'simple', bondDiscountPct
+   */
+  function realEstateFeeCalc(input) {
+    input = input || {};
+    var dealType = (input.dealType === 'presale' || input.dealType === 'jeonse' || input.dealType === 'monthly') ? input.dealType : 'sale';
+    var propertyType = input.propertyType === 'officetel' ? 'officetel' : (input.propertyType === 'commercial' ? 'commercial' : 'house');
+    var region = ['seoul', 'incheon', 'gyeonggi', 'metro', 'other', 'pop'].indexOf(input.region) >= 0 ? input.region : 'other';
+    var popDecline = region === 'pop';
+    var adjust = popDecline ? false : !!input.adjust;
+    var houseCount = Math.max(1, Math.min(4, Math.round(toNum(input.houseCount, 1))));
+    var price = won(nonNeg(input.price));
+    var deposit = won(nonNeg(input.deposit));
+    var monthlyRent = won(nonNeg(input.monthlyRent));
+
+    var f = {
+      dealType: dealType,
+      propertyType: propertyType,
+      region: region,
+      adjust: adjust,
+      houseCount: houseCount,
+      firstTime: !!input.firstTime,
+      areaOver85: !!input.areaOver85,
+      small60: !!input.small60,
+      popDecline: popDecline,
+      price: price,
+      deposit: deposit,
+      monthlyRent: monthlyRent,
+      announcedPrice: won(nonNeg(input.announcedPrice)),
+      vatKey: input.vatKey === 'simple' ? 'simple' : 'general',
+      bondDiscountPct: input.bondDiscountPct
+    };
+
+    var broker = brokerFeeUnified(f);
+    var acq = acqTaxUnified(f);
+    var reg = registrationRefOf(f);
+
+    var valid = false;
+    if (dealType === 'monthly') valid = (deposit + monthlyRent) > 0;
+    else if (dealType === 'jeonse') valid = deposit > 0;
+    else valid = price > 0;
+
+    var warnings = [];
+    if (!valid) {
+      warnings.push(dealType === 'monthly' ? '보증금과 월세를 입력하면 중개보수 상한을 계산합니다.'
+        : (dealType === 'jeonse' ? '전세보증금을 입력하면 중개보수 상한을 계산합니다.' : '거래금액을 입력하면 중개보수·취득세·등기비용을 계산합니다.'));
+    }
+    if (dealType === 'monthly' && broker.converted) {
+      if (broker.factor === 70) warnings.push('보증금 + 월세×100이 5,000만 원 미만이라 월세×70으로 환산한 금액(' + comma(broker.dealAmount) + '원)을 거래금액으로 썼습니다.');
+      else warnings.push('월세 거래금액은 보증금 + 월세×100 = ' + comma(broker.dealAmount) + '원입니다.');
+    }
+    warnings = warnings.concat(acq.warnings || []);
+    if (dealType === 'presale') {
+      warnings.push('분양권 자체에는 취득세가 없고, 준공 후 잔금을 치르는 취득일에 분양가 기준으로 주택 취득세를 냅니다. 다주택 중과 주택 수는 분양계약일 기준입니다.');
+    }
+    if (acq.applicable && acq.surcharge) {
+      warnings.push('다주택 중과(취득세 ' + acq.ratePct + '%)가 적용됐습니다. 일시적 2주택 등 중과 배제 대상은 세율이 달라집니다.');
+    }
+    if (f.firstTime && propertyType === 'house' && price > ACQ_TAX.firstTimeMaxPrice) {
+      warnings.push('생애최초 감면은 취득당시가액 12억 원 이하 주택만 대상입니다. 감면 없이 표준세율로 계산했습니다.');
+    }
+    if (f.firstTime && propertyType === 'house' && houseCount > 1) {
+      warnings.push('생애최초 감면은 본인과 배우자가 무주택일 때만 받을 수 있습니다. 주택 수 선택과 관계없이 1주택 표준세율과 감면으로 계산했습니다.');
+    }
+    if (f.firstTime && propertyType === 'house' && acq.relief === 0 && acq.reliefEligible) { /* noop */ }
+    if (propertyType === 'officetel' && !f.areaOver85 && !f.firstTime) { /* noop */ }
+    if (propertyType === 'officetel') {
+      warnings.push('오피스텔 85㎡ 이하 주거용(전용입식 부엌·화장실·목욕시설) 상한요율 0.5%/0.4%입니다. 요건을 갖추지 못한 오피스텔은 0.9% 이내에서 협의합니다.');
+    }
+    if (propertyType === 'commercial') {
+      warnings.push('상가·토지 등 주택 외 중개보수는 거래금액의 0.9% 이내에서 협의하는 상한입니다.');
+    }
+    if (reg.applicable) {
+      warnings.push('국민주택채권 즉시매도 할인율은 매일 바뀌는 시장 금리입니다. 기본 15.4%로 계산했으니 등기 당일 주택도시기금 고시(고객부담률)로 확인하세요.');
+      if (reg.announcedEstimated) warnings.push('시가표준액을 비워 매매가의 70%로 추정했습니다. 실제 공시가격(시가표준액)을 넣으면 채권 매입액이 정확해집니다.');
+      if (region === 'gyeonggi' || region === 'other' || region === 'pop') {
+        warnings.push('국민주택채권 매입률은 서울·광역시와 그 밖의 지역이 다릅니다. 경기도·그 밖의 지역은 낮은 매입률을 적용했습니다.');
+      }
+      warnings.push('법무사 보수는 2026.8.20 법무사 보수기준의 기본보수 + 대지권 가산 2만 원 + 대행료(거래신고·취득세·채권) 14만 원 + VAT 10%를 반영한 참고 금액입니다.');
+    }
+
+    var totalFees = broker.total + acq.total + reg.total;
+    var baseCash = 0;
+    if (dealType === 'sale' || dealType === 'presale') baseCash = price;
+    else if (dealType === 'jeonse') baseCash = deposit;
+    else baseCash = deposit;
+
+    return {
+      valid: valid,
+      dealType: dealType,
+      propertyType: propertyType,
+      region: region,
+      adjust: adjust,
+      houseCount: houseCount,
+      firstTime: f.firstTime,
+      areaOver85: f.areaOver85,
+      small60: f.small60,
+      popDecline: popDecline,
+      price: price,
+      deposit: deposit,
+      monthlyRent: monthlyRent,
+      broker: broker,
+      acq: acq,
+      reg: reg,
+      totalFees: totalFees,
+      baseCash: baseCash,
+      totalCash: baseCash + totalFees,
+      warnings: warnings
+    };
+  }
+
   /* ---------- 내보내기 ---------- */
   var Calc = { 
     version: '1.5.0',
@@ -5944,6 +6869,20 @@
     eitcChildPerChild: eitcChildPerChild,
     eitcDecide: eitcDecide,
     eitcCalc: eitcCalc,
+    // 정책대출 비교 (housing-loan.html)
+    HOUSING_LOAN: HOUSING_LOAN,
+    hlSchedule: hlSchedule,
+    hlDtiLimit: hlDtiLimit,
+    housingLoanCalc: housingLoanCalc,
+    // 부동산 중개수수료·취득세·등기비용 통합 (real-estate-fee.html)
+    RE_FEE: RE_FEE,
+    legalBasicFee: legalBasicFee,
+    stampTaxOf: stampTaxOf,
+    bondPurchaseOf: bondPurchaseOf,
+    brokerFeeUnified: brokerFeeUnified,
+    acqTaxUnified: acqTaxUnified,
+    registrationRefOf: registrationRefOf,
+    realEstateFeeCalc: realEstateFeeCalc,
     // 유틸
     floorTo: floorTo
   };
