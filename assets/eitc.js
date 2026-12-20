@@ -304,18 +304,18 @@
       ' · 총소득 기준금액 ' + wonText(r.incomeLimit) + ' 미만 (판정 총소득 ' + wonText(r.totalIncome) + ')');
 
     var noteParts = [];
-    noteParts.push(r.householdLabel + ' · 총급여액 등 ' + wonText(r.income) + '원은 ' + r.segmentLabel + '입니다.');
+    noteParts.push(r.householdLabel + ' · 총급여액 등 ' + wonText(r.income) + '은 ' + r.segmentLabel + '입니다.');
     if (r.eitc.eligible) {
-      noteParts.push('근로장려금은 산정액 ' + wonText(r.eitc.raw) + '원' +
+      noteParts.push('근로장려금은 산정액 ' + wonText(r.eitc.raw) +
         (r.propertyReduced ? ' × 재산 감액 50%' : '') + (r.late ? ' × 기한 후 95%' : '') +
-        ' → ' + wonText(r.eitc.final) + '원으로 계산했습니다.');
+        ' → ' + wonText(r.eitc.final) + '으로 계산했습니다.');
     } else {
       noteParts.push('근로장려금은 신청 요건을 충족하지 않아 0원입니다' +
         (r.propertyOverLimit ? '(재산 2억 4천만 원 이상)' : (r.eitc.incomeOk ? '' : '(총소득 기준금액 이상)')) + '.');
     }
     if (r.ctc.eligible) {
-      noteParts.push('자녀장려금은 부양자녀 ' + r.children + '명 × 1명당 ' + wonText(r.ctc.perChild) + '원' +
-        (r.propertyReduced ? ' × 50%' : '') + (r.late ? ' × 95%' : '') + ' = ' + wonText(r.ctc.final) + '원입니다.');
+      noteParts.push('자녀장려금은 부양자녀 ' + r.children + '명 × 1명당 ' + wonText(r.ctc.perChild) +
+        (r.propertyReduced ? ' × 50%' : '') + (r.late ? ' × 95%' : '') + ' = ' + wonText(r.ctc.final) + '입니다.');
     } else if (r.household === 'single') {
       noteParts.push('자녀장려금은 홑벌이·맞벌이 가구에만 해당합니다(단독가구 없음).');
     } else if (r.children === 0) {
@@ -332,7 +332,7 @@
     var maxAt = '';
     if (r.rampEnd < r.flatEnd) {
       maxAt = '근로장려금은 총급여액 등 ' + short(r.rampEnd) + '~' + short(r.flatEnd) + '원(평탄구간)에서 최대 ' +
-        wonText(r.maxEitc) + '원입니다. 현재 총급여액 등 ' + wonText(r.income) + '원은 ' + r.segmentLabel + '이며, ' +
+        wonText(r.maxEitc) + '입니다. 현재 총급여액 등 ' + wonText(r.income) + '은 ' + r.segmentLabel + '이며, ' +
         wonText(r.incomeLimit) + ' 이상이면 근로장려금이 0원입니다.';
     }
     var childTxt = r.household === 'single'

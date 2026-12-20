@@ -209,6 +209,7 @@
 
     kit.statusEl = ids.status ? doc.getElementById(ids.status) : null;
     kit.urlEl = ids.url ? doc.getElementById(ids.url) : null;
+    kit.textEl = null;
 
     kit.say = function (msg, bad) {
       var el = kit.statusEl;
@@ -302,10 +303,57 @@
     var el = kit.urlEl;
     if (!el) return;
     if (!show) { el.hidden = true; el.textContent = ''; return; }
+    Share.showText(kit, false);
     el.hidden = false;
     el.textContent = url || Share.shareURL(kit);
     if (el.select && typeof el.focus === 'function') {
       try { el.focus(); el.select(); } catch (e) { /* 무시 */ }
+    }
+  };
+
+  /**
+   * 자동 복사가 막힌 환경에서 요약 문구를 화면에 그대로 펼쳐 보여 줍니다.
+   * 전용 요소(ids.text)가 없으면 상태 문구 아래에 요소를 하나 만들어 씁니다.
+   */
+  function ensureTextEl(kit) {
+    if (kit.textEl) return kit.textEl;
+    var doc = global.document;
+    if (kit.ids && kit.ids.text) {
+      kit.textEl = doc.getElementById(kit.ids.text);
+      if (kit.textEl) return kit.textEl;
+    }
+    if (!doc || typeof doc.createElement !== 'function' || !doc.body) return null;
+    try {
+      var el = doc.createElement('p');
+      el.className = 'share-url share-text';
+      el.id = 'result-share-text';
+      el.setAttribute('role', 'textbox');
+      el.setAttribute('aria-label', '복사할 결과 요약');
+      el.hidden = true;
+      var anchor = kit.urlEl || kit.statusEl;
+      if (anchor && anchor.parentNode && typeof anchor.parentNode.insertBefore === 'function') {
+        if (anchor.nextSibling) anchor.parentNode.insertBefore(el, anchor.nextSibling);
+        else anchor.parentNode.appendChild(el);
+      } else {
+        doc.body.appendChild(el);
+      }
+      kit.textEl = el;
+    } catch (e) {
+      kit.textEl = null;
+    }
+    return kit.textEl;
+  }
+
+  Share.showText = function (kit, show, text) {
+    if (!kit) return;
+    var el = show ? ensureTextEl(kit) : kit.textEl;
+    if (!el) return;
+    if (!show) { el.hidden = true; el.textContent = ''; return; }
+    if (kit.urlEl && !kit.urlEl.hidden) { kit.urlEl.hidden = true; kit.urlEl.textContent = ''; }
+    el.hidden = false;
+    el.textContent = text || '';
+    if (typeof el.focus === 'function') {
+      try { el.focus(); } catch (e) { /* 무시 */ }
     }
   };
 
@@ -317,6 +365,7 @@
       if (ok) {
         rememberURL(url);
         Share.showURL(target, false);
+        Share.showText(target, false);
         target.say('조건이 담긴 링크를 복사했습니다. 주소창에 붙여 넣으면 같은 입력값으로 열립니다.');
       } else {
         Share.showURL(target, true, url);
@@ -348,8 +397,13 @@
       return '';
     }
     Share.copy(text, function (ok) {
-      if (ok) target.say('결과 요약을 복사했습니다. 메모·메신저에 그대로 붙여 넣으세요.');
-      else target.say('자동 복사가 막혔습니다. 결과 요약 영역을 직접 선택해 복사해 주세요.', true);
+      if (ok) {
+        Share.showText(target, false);
+        target.say('결과 요약을 복사했습니다. 메모·메신저에 그대로 붙여 넣으세요.');
+      } else {
+        Share.showText(target, true, text);
+        target.say('자동 복사가 막혔습니다. 아래 요약을 길게 눌러 복사하세요.', true);
+      }
     });
     return text;
   };

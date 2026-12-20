@@ -143,7 +143,7 @@
     var r = lastSev;
     if (!r || !r.valid) { lastSummary = ''; lastCard = null; return; }
     var cond = ($('retire-start') ? $('retire-start').value : '') + ' ~ ' + ($('retire-end') ? $('retire-end').value : '') +
-      ' · ' + (r.wageMode === 'salary' ? '연봉 ' + wonText(r.annualSalary) + ' 간편 입력' : '3개월 임금 ' + wonText(r.wage3m) + '원');
+      ' · ' + (r.wageMode === 'salary' ? '연봉 ' + wonText(r.annualSalary) + ' 간편 입력' : '3개월 임금 ' + wonText(r.wage3m));
     lastSummary =
       '[머니랩 퇴직금·퇴직소득세 계산기]\n' +
       '조건: ' + cond + '\n' +
@@ -277,7 +277,7 @@
       UI.text('retire-note',
         (r.wageMode === 'salary'
           ? '연봉 ' + wonText(r.annualSalary) + '을 12개월로 나눠 3개월분(' + wonText(r.wage3m) + ')을 임금 총액으로 환산했습니다. '
-          : '퇴직 전 3개월 임금 총액 ' + wonText(r.wage3m) + '원으로 계산했습니다. ') +
+          : '퇴직 전 3개월 임금 총액 ' + wonText(r.wage3m) + '으로 계산했습니다. ') +
         '퇴직 전 3개월(' + r.periodStart + ' ~ ' + r.periodEnd + ', ' + r.days3m + '일) 1일 평균임금 ' + wonText(r.avgDaily) +
         ' · 재직 ' + UI.won(r.workDays) + '일(근속 ' + r.years + '년, 1년 미만 기간은 1년으로 올림)입니다. ' +
         '평균임금이 통상임금보다 낮으면 통상임금을 기준으로 해야 하며, 상여·연차수당의 산입 범위는 회사 규정과 법령에 따라 달라집니다.');
@@ -292,9 +292,9 @@
 
     var rows = [];
     if (r.wageMode === 'salary') {
-      rows.push(row('연봉 (간편 입력)', wonText(r.annualSalary) + ' (3개월 임금 ' + wonText(r.wage3m) + '원 = 연봉 ÷ 4)'));
+      rows.push(row('연봉 (간편 입력)', wonText(r.annualSalary) + ' (3개월 임금 ' + wonText(r.wage3m) + ' = 연봉 ÷ 4)'));
     } else {
-      rows.push(row('퇴직 전 3개월 임금 총액', wonText(r.wage3m) + '원'));
+      rows.push(row('퇴직 전 3개월 임금 총액', wonText(r.wage3m)));
     }
     rows.push(row('재직일수', UI.won(r.workDays) + '일 (' + ($('retire-start') ? $('retire-start').value : '') + ' ~ ' + ($('retire-end') ? $('retire-end').value : '') + ')'));
     rows.push(row('퇴직 전 3개월 일수', r.days3m + '일 (' + r.periodStart + ' ~ ' + r.periodEnd + ')'));
@@ -347,10 +347,10 @@
         : '이직 사유상 원칙적으로 수급 불가 — 아래 판정을 확인하세요');
 
     var note = '이직 전 3개월(' + (r.periodStart ? r.periodStart + ' ~ ' + r.periodEnd : '90일 가정') + ', ' + r.days3m + '일) 임금 총액 ' +
-      wonText(r.wage3m) + '원 ÷ ' + r.days3m + '일 = 1일 평균임금 ' + wonText(r.avgDaily) + '원, 그 60%는 ' + wonText(r.benefit) + '원입니다. ';
-    if (r.applied === 'lower') note += '하한액 ' + wonText(r.lowerDaily) + '원보다 낮아 하한액을 적용했습니다. ';
-    else if (r.applied === 'upper') note += '기초일액 상한 113,500원을 넘어 상한액 ' + wonText(r.upperDaily) + '원을 적용했습니다. ';
-    else note += '하한액 ' + wonText(r.lowerDaily) + '원과 상한액 ' + wonText(r.upperDaily) + '원 사이여서 그대로 적용했습니다. ';
+      wonText(r.wage3m) + ' ÷ ' + r.days3m + '일 = 1일 평균임금 ' + wonText(r.avgDaily) + ', 그 60%는 ' + wonText(r.benefit) + '입니다. ';
+    if (r.applied === 'lower') note += '하한액 ' + wonText(r.lowerDaily) + '보다 낮아 하한액을 적용했습니다. ';
+    else if (r.applied === 'upper') note += '기초일액 상한 113,500원을 넘어 상한액 ' + wonText(r.upperDaily) + '을 적용했습니다. ';
+    else note += '하한액 ' + wonText(r.lowerDaily) + '과 상한액 ' + wonText(r.upperDaily) + ' 사이여서 그대로 적용했습니다. ';
     note += r.hours + '시간 근무 기준, ' + seniorText + '·고용보험 가입 ' + r.insuredYears + '년 → 소정급여일수 ' + r.days + '일(약 ' +
       UI.pct(r.monthsApprox, 1) + '개월)입니다. 수급 가능 기간은 이직일 다음 날부터 12개월이며, 2026년 1월 1일 이후 이직자 기준입니다.';
     UI.text('ru-note', note);

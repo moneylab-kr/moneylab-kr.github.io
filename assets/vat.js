@@ -233,8 +233,8 @@
       UI.text('vat-note',
         '일반과세자는 매출세액 ' + wonText(g.output) + '(공급가액 ' + wonText(r.supply) + ' × 10%)에서 매입세액 ' +
         wonText(g.inputVat) + '을 빼고' + (g.cardCredit > 0 ? ' 신용카드·현금영수증 세액공제 ' + wonText(g.cardCredit) + '을 더 빼' : '') +
-        ' 납부세액 ' + wonText(g.tax) + '원으로 계산했습니다.' +
-        (g.refund > 0 ? ' 매입세액이 매출세액보다 많아 ' + wonText(g.refund) + '원은 환급세액입니다.' : '') +
+        ' 납부세액 ' + wonText(g.tax) + '으로 계산했습니다.' +
+        (g.refund > 0 ? ' 매입세액이 매출세액보다 많아 ' + wonText(g.refund) + '은 환급세액입니다.' : '') +
         ' 신용카드·현금영수증 매출 세액공제는 2026년까지 발급금액의 1.3%(연 1,000만 원 한도)이며 주로 소비자 대상 사업자에게 적용됩니다.');
     } else {
       UI.text('out-vat-tax', wonText(s.tax));
@@ -246,10 +246,10 @@
         ' → ' + (s.exempt ? '납부의무 면제 0원' : '납부 ' + wonText(s.tax)) +
         ' · 공급대가 대비 ' + UI.pct(s.effectivePct, 2));
       UI.text('vat-note',
-        '간이과세자는 공급대가 ' + wonText(r.total) + '원에 업종별 부가가치율 ' + r.valueRatePct + '%(' + r.industryLabel + ')와 10%를 곱한 ' +
-        wonText(s.output) + '원에서 매입세금계산서 등 공급대가의 0.5%(' + wonText(s.purchaseDeduction) + '원)' +
-        (s.cardCredit > 0 ? '과 카드 세액공제 ' + wonText(s.cardCredit) + '원' : '') +
-        '을 빼 ' + wonText(s.beforeExemption) + '원이 계산됐습니다.' +
+        '간이과세자는 공급대가 ' + wonText(r.total) + '에 업종별 부가가치율 ' + r.valueRatePct + '%(' + r.industryLabel + ')와 10%를 곱한 ' +
+        wonText(s.output) + '에서 매입세금계산서 등 공급대가의 0.5%(' + wonText(s.purchaseDeduction) + ')' +
+        (s.cardCredit > 0 ? '과 카드 세액공제 ' + wonText(s.cardCredit) : '') +
+        '을 빼 ' + wonText(s.beforeExemption) + '이 계산됐습니다.' +
         (s.exempt ? ' 다만 공급대가가 4,800만 원 미만이라 납부의무가 면제되어 실제 납부세액은 0원입니다(신고 의무는 남습니다).' : '') +
         (!s.applicable ? ' 공급대가가 1억 400만 원 이상이라 간이과세 기준(직전 연도 공급대가 1억 400만 원 미만)을 넘습니다.' : ''));
     }

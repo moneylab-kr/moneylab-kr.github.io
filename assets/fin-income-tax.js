@@ -244,8 +244,8 @@
     }
     var head = '금융소득 ' + wonText(r.actualFin) + '이 2,000만 원을 ' + wonText(r.overThreshold) + ' 초과해 종합과세 대상입니다. ' +
       r.bracketNote + ' ';
-    if (r.diff > 0) head += '15.4% 원천징수로 끝났을 때보다 ' + wonText(r.diff) + '원을 더 내야 합니다(실효세율 ' + pctText(r.effectiveFinRatePct, 1) + ').';
-    else if (r.diff < 0) head += '15.4% 원천징수보다 ' + wonText(-r.diff) + '원 환급받습니다(실효세율 ' + pctText(r.effectiveFinRatePct, 1) + ').';
+    if (r.diff > 0) head += '15.4% 원천징수로 끝났을 때보다 ' + wonText(r.diff) + '을 더 내야 합니다(실효세율 ' + pctText(r.effectiveFinRatePct, 1) + ').';
+    else if (r.diff < 0) head += '15.4% 원천징수보다 ' + wonText(-r.diff) + ' 환급받습니다(실효세율 ' + pctText(r.effectiveFinRatePct, 1) + ').';
     else head += '추가 납부나 환급 없이 15.4% 원천징수와 같습니다(실효세율 ' + pctText(r.effectiveFinRatePct, 1) + ').';
     return head;
   }

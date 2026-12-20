@@ -262,9 +262,9 @@
       note = '가입기간이 10년(120개월)이 안 되면 노령연금 대신 그동안 낸 보험료와 이자를 돌려받는 반환일시금 대상입니다. ' +
         '2026년 기준 가입기간 지급률은 10년 50%에서 1년마다 5%씩 늘어 20년 100%, 이후 20년 초과 1년마다 5%가 더해집니다.';
     } else {
-      note = '2026년 A값 ' + UI.won(r.aValue) + '원과 내 기준소득월액 ' + wonText(r.baseIncome) + '원을 더한 뒤 비례상수 ' +
+      note = '2026년 A값 ' + UI.won(r.aValue) + '원과 내 기준소득월액 ' + wonText(r.baseIncome) + '을 더한 뒤 비례상수 ' +
         r.coefficient + '(소득대체율 43%)와 가입기간 지급률 ' + UI.pct(r.payoutRatePct, 1) + '을 곱해 연 ' + wonText(r.annualBasic) +
-        ', 월 ' + wonText(r.monthlyNormal) + '원의 기본연금액을 계산했습니다. ' + (r.birthYear + '년생은 정상 지급개시연령 ' + r.normalAge + '세') +
+        ', 월 ' + wonText(r.monthlyNormal) + '의 기본연금액을 계산했습니다. ' + (r.birthYear + '년생은 정상 지급개시연령 ' + r.normalAge + '세') +
         '이며, 여기에 수령 시기 조정률을 적용했습니다.';
     }
     UI.text('np-note', note);

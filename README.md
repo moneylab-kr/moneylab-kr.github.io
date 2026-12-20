@@ -51,10 +51,10 @@
 | `assets/dividend.js`, `salary.js`, `freelance.js`, `income.js`, `car.js`, `insurance.js`, `retire.js`, `national-pension.js`, `vat.js`, `eitc.js`, `housing-loan.js`, `real-estate-fee.js`, `four-insurance.js`, `jeonse-safety.js`, `isa-youth.js`, `refinance.js`, `rent-vs-jeonse.js`, `salary-raise.js`, `card-deduction.js`, `subscription-score.js`, `rent.js`, `realestate.js`, `gift.js`, `capital.js`, `severance.js`, `loan.js`, `dsr.js`, `savings.js`, `pension.js`, `yearend.js`, `health-ins-dep.js`, `fin-income-tax.js`, `parental-leave.js`, `installment-vs-cash.js`, `pension-tax.js`, `housing-tax-benefit.js` | 각 페이지의 화면 연결 (pension.js는 연말정산 카드·월세 탭 포함) |
 | `assets/nav.js` | 상단 '계산기 전체' 드롭다운(<details>) 바깥 클릭·Esc 닫기 |
 | `assets/card.js` | 계산 결과를 PNG 요약 카드로 그려 저장 (계산기 공통 레이아웃) |
-| `assets/share.js` | 조건이 담긴 공유 링크(쿼리스트링) 복원·복사, 결과 요약 텍스트 복사, 교차 추천 링크에 현재 조건 전달 |
+| `assets/share.js` | 조건이 담긴 공유 링크(쿼리스트링) 복원·복사, 결과 요약 텍스트 복사(자동 복사가 막히면 요약 상자를 펼쳐 안내), 교차 추천 링크에 현재 조건 전달 |
 | `tests/calc.test.js` | 계산 로직 단위 테스트 2,312건 (DSR·스트레스 DSR, ISA·청년도약·청년미래·청년내일저축 만기 비교, 대환대출 갈아타기 손익분기, 전세 vs 월세·반전세 손익 비교, 연봉 인상률·성과급 실수령액, 카드 소득공제 최적화, 주택청약 가점·특별공급·청약저축 소득공제, 건보료 피부양자 탈락·지역가입자 전환, 금융소득종합과세, 육아휴직 급여·6+6 부모육아휴직제·부모급여, 카드 할부 vs 일시불·리볼빙 비교, 연금저축·IRP 세액공제·수령세율, 1세대 1주택 양도세 비과세·생애최초 취득세 감면, 취득세·중개보수, 복비·취득세·등기비용 통합, 정책대출 비교, 4대보험료 비교, 전세사기 위험도·보증보험료, 증여세·상속세, 양도소득세, 종합소득세, 자동차세·취득세, 건강보험료 피부양자·임의계속가입, 퇴직금·퇴직소득세·실업급여, 국민연금 조기·연기, 부가가치세, 근로·자녀장려금 포함) |
-| `tests/verify_site.py` | HTTP·HTML·링크·id 바인딩·실행·공유 URL 복원·PNG 카드 검증 + FAQ JSON-LD 일치·OG/canonical/sitemap 정합성 검증 |
-| `tests/share.test.js` | 공유 링크(직렬화·파싱·교차 추천 매핑)·요약 복사 단위 테스트 |
+| `tests/verify_site.py` | HTTP·HTML·링크·id 바인딩·실행·공유 URL 복원·PNG 카드 검증 + FAQ JSON-LD 일치·OG/canonical/sitemap 정합성·주제별 쿠팡 추천 카드(위치·subId·고지문)·단위 중복 검증 |
+| `tests/share.test.js` | 공유 링크(직렬화·파싱·교차 추천 매핑)·요약 복사·복사 차단 시 요약 상자 단위 테스트 |
 | `tests/dom-stub.js` | 검증용 최소 DOM 스텁 |
 
 ---
@@ -91,6 +91,7 @@ python3 -m http.server 8000
 - [x] **ads.txt** — `google.com, pub-2802554156227715, DIRECT, f08c47fec0942fa0` 저장.
 - [ ] `robots.txt`의 `Sitemap:` 주소 확인, 배포 후 Search Console·네이버 서치어드바이저에 `sitemap.xml` 제출.
 - [x] 모바일에서 계산기 36종을 한 번씩 직접 만져 보기 (입력 → 결과 → 차트).
+- [x] **주제별 쿠팡 파트너스 추천 카드** — 계산기 36종의 결과·공유 영역 바로 아래에 주제군(`tax`·`home`·`work`·`invest`·`loan`·`life`)별 문구와 쿠팡 다이나믹 배너(위젯 `1068092` · `AF5533407` · `subId=주제`)를 두고, 배너 아래에 수수료 고지 문구를 함께 표시합니다. `index.html`·`guide.html` 하단에는 공용 배너 1개를 유지합니다.
 
 ### AdSense 관점에서 갖춘 것
 
@@ -119,7 +120,7 @@ python3 tests/verify_site.py
 pip install quickjs        # 선택(있으면 JS 실행 검증까지 수행)
 ```
 
-최근 실행 결과: **1,065개 검사 전부 통과**, 단위 테스트 2,312건·공유 단위 테스트 33건 통과.
+최근 실행 결과: **1,102개 검사 전부 통과**, 단위 테스트 2,312건·공유 단위 테스트 37건 통과.
 
 ### 세율·제도가 바뀌면 고칠 곳
 

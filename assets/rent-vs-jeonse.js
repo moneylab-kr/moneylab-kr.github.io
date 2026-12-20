@@ -212,9 +212,9 @@
     if (r.conversionRatePct > r.legalRatePct + 0.005) cmp = '높습니다. 월세가 법정 전환율보다 비싼 조건이라 전세 쪽이 유리한 방향입니다.';
     else if (r.conversionRatePct < r.legalRatePct - 0.005) cmp = '낮습니다. 월세가 법정 전환율보다 싼 조건입니다.';
     else cmp = '같습니다.';
-    return '전세보증금과 월세보증금의 차액 ' + wonText(r.conversionBase) + '원을 월세로 바꾼 비율입니다. 입력한 전환율 ' +
+    return '전세보증금과 월세보증금의 차액 ' + wonText(r.conversionBase) + '을 월세로 바꾼 비율입니다. 입력한 전환율 ' +
       pctText(r.conversionRatePct, 2) + '는 법정 전환율 ' + pctText(r.legalRatePct, 2) + '보다 ' + cmp +
-      ' 법정 전환율 기준 월세는 ' + wonText(r.legalMonthlyRent) + '원입니다.';
+      ' 법정 전환율 기준 월세는 ' + wonText(r.legalMonthlyRent) + '입니다.';
   }
 
   /* ---------- 공유 요약·카드 ---------- */
@@ -241,7 +241,7 @@
       headline: {
         label: '거주 ' + t + '년 총 주거비 차이',
         value: r.winner === 'tie' ? '거의 동일' : wonText(r.savingsTerm),
-        sub: r.winnerLabel + (r.winner === 'tie' ? ' · 월 ' + wonText(r.savingsMonth) + '원 차이' : ' · 월 ' + wonText(r.savingsMonth) + '원 · 연 ' + wonText(r.savingsYear) + '원')
+        sub: r.winnerLabel + (r.winner === 'tie' ? ' · 월 ' + wonText(r.savingsMonth) + ' 차이' : ' · 월 ' + wonText(r.savingsMonth) + ' · 연 ' + wonText(r.savingsYear))
       },
       rows: [
         { label: '전세 월 실질 주거비', value: wonText(r.jeonse.totalMonth) },
@@ -293,8 +293,8 @@
       ? '월 평균 차이가 1만 원 미만이라 거의 같은 조건입니다'
       : r.winnerLabel + ' · 월 ' + wonText(r.savingsMonth) + ', 연 ' + wonText(r.savingsYear) + ' 덜 나갑니다');
     UI.text('out-rv-hero-sub', r.winner === 'tie'
-      ? '월 ' + wonText(r.savingsMonth) + '원 차이 · 전세 연 ' + wonText(r.jeonse.totalYear) + ' vs 월세 연 ' + wonText(r.monthly.totalYear)
-      : '월 ' + wonText(r.savingsMonth) + '원 · 연 ' + wonText(r.savingsYear) + '원 차이');
+      ? '월 ' + wonText(r.savingsMonth) + ' 차이 · 전세 연 ' + wonText(r.jeonse.totalYear) + ' vs 월세 연 ' + wonText(r.monthly.totalYear)
+      : '월 ' + wonText(r.savingsMonth) + ' · 연 ' + wonText(r.savingsYear) + ' 차이');
 
     UI.text('out-rv-j-monthly', wonText(r.jeonse.totalMonth));
     UI.text('out-rv-w-monthly', wonText(r.monthly.totalMonth));
@@ -309,10 +309,9 @@
     UI.html('rv-conv-body', conversionHtml(r));
     UI.text('out-rv-conv-note', conversionNote(r));
 
-    var summary = '전세는 월 ' + wonText(r.jeonse.totalMonth) + '원(연 ' + wonText(r.jeonse.totalYear) + '원, ' + t + '년 ' + wonText(r.jeonse.totalTerm) +
-      '원), 월세는 월 ' + wonText(r.monthly.totalMonth) + '원(연 ' + wonText(r.monthly.totalYear) + '원, ' + t + '년 ' + wonText(r.monthly.totalTerm) + '원)이 나가는 조건입니다. ';
+    var summary = '전세는 월 ' + wonText(r.jeonse.totalMonth) + '(연 ' + wonText(r.jeonse.totalYear) + ', ' + t + '년 ' + wonText(r.jeonse.totalTerm) + '), 월세는 월 ' + wonText(r.monthly.totalMonth) + '(연 ' + wonText(r.monthly.totalYear) + ', ' + t + '년 ' + wonText(r.monthly.totalTerm) + ')이 나가는 조건입니다. ';
     if (r.winner === 'tie') summary += '두 조건의 월 평균 차이가 1만 원 미만이라 거의 동일합니다. ';
-    else summary += (r.winner === 'monthly' ? '월세' : '전세') + '를 고르면 거주 ' + t + '년 동안 ' + wonText(r.savingsTerm) + '원(월 ' + wonText(r.savingsMonth) + '원)을 아낄 수 있습니다. ';
+    else summary += (r.winner === 'monthly' ? '월세' : '전세') + '를 고르면 거주 ' + t + '년 동안 ' + wonText(r.savingsTerm) + '(월 ' + wonText(r.savingsMonth) + ')을 아낄 수 있습니다. ';
     summary += '전월세 전환율은 ' + (r.conversionRatePct === null ? '—' : pctText(r.conversionRatePct, 2)) + ', 법정 전환율은 ' + pctText(r.legalRatePct, 2) + '입니다.';
     UI.text('rv-summary', summary);
 
