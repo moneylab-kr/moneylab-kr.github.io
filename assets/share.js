@@ -239,6 +239,9 @@
     var copyBtn = ids.copy ? doc.getElementById(ids.copy) : null;
     if (copyBtn) copyBtn.addEventListener('click', function () { Share.copySummary(kit); });
 
+    var printBtn = doc.getElementById(ids.print || 'result-print');
+    if (printBtn) printBtn.addEventListener('click', function () { Share.print(kit); });
+
     return kit;
   };
 
@@ -407,6 +410,147 @@
     });
     return text;
   };
+
+  /* ---------- 결과 인쇄 · PDF 저장 ---------- */
+  var PRINT_SHEET_ID = 'print-sheet';
+
+  function printRoot() {
+    var doc = global.document;
+    return (doc && doc.documentElement) ? doc.documentElement : null;
+  }
+
+  /** 인쇄 제목: 화면의 h1 → 없으면 문서 title 앞부분 */
+  function printTitle() {
+    var doc = global.document;
+    if (doc && typeof doc.querySelector === 'function') {
+      var h1 = doc.querySelector('.page-head h1');
+      if (h1 && h1.textContent) return String(h1.textContent).replace(/\s+/g, ' ').trim();
+    }
+    var t = String((doc && doc.title) || '');
+    var bar = t.indexOf('|');
+    if (bar > 0) t = t.slice(0, bar);
+    return t.replace(/\s+/g, ' ').trim();
+  }
+
+  /** 화면에 보이는 결과 카드들 — 인쇄 시 요약 시트에 그대로 복제합니다 */
+  function visibleResultCards() {
+    var doc = global.document;
+    if (!doc || typeof doc.querySelectorAll !== 'function') return [];
+    var all = doc.querySelectorAll('.calc-result');
+    var out = [];
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (el.hidden) continue;
+      if (typeof el.getClientRects === 'function' && el.getClientRects().length === 0) continue;
+      out.push(el);
+    }
+    return out;
+  }
+
+  /** 복제 카드의 id 제거(문서에 같은 id가 둘로 남지 않게) */
+  function stripIds(node) {
+    if (!node) return;
+    if (typeof node.removeAttribute === 'function') node.removeAttribute('id');
+    var kids = node.children || [];
+    for (var i = 0; i < kids.length; i++) stripIds(kids[i]);
+    if (typeof node.querySelectorAll === 'function') {
+      var withIds = node.querySelectorAll('[id]');
+      for (var j = 0; j < withIds.length; j++) {
+        if (typeof withIds[j].removeAttribute === 'function') withIds[j].removeAttribute('id');
+      }
+    }
+  }
+
+  /** 인쇄 전용 시트(화면에서는 CSS로 숨김)를 .main 안에 만듭니다 */
+  function buildPrintSheet(kit, text) {
+    var doc = global.document;
+    if (!doc || !doc.body) return null;
+    if (kit.printSheet && kit.printSheet.parentNode && typeof kit.printSheet.parentNode.removeChild === 'function') {
+      try { kit.printSheet.parentNode.removeChild(kit.printSheet); } catch (e) { /* 무시 */ }
+    }
+    var sheet = doc.createElement('div');
+    sheet.id = PRINT_SHEET_ID;
+    sheet.className = 'print-sheet';
+    if (typeof sheet.setAttribute === 'function') sheet.setAttribute('aria-hidden', 'true');
+
+    function row(cls, content) {
+      var p = doc.createElement('p');
+      p.className = cls;
+      if (content != null) p.textContent = content;
+      sheet.appendChild(p);
+      return p;
+    }
+    var head = row('print-sheet__head', null);
+    var label = doc.createElement('span');
+    label.className = 'print-sheet__label';
+    label.textContent = '머니랩 계산기 · 계산 결과';
+    var date = doc.createElement('span');
+    date.className = 'print-sheet__date';
+    date.textContent = Share.koToday();
+    head.appendChild(label);
+    head.appendChild(date);
+    var title = printTitle();
+    if (title) row('print-sheet__title', title);
+
+    var cards = visibleResultCards();
+    for (var i = 0; i < cards.length; i++) {
+      if (typeof cards[i].cloneNode !== 'function') continue;
+      var clone = cards[i].cloneNode(true);
+      stripIds(clone);
+      if (clone.classList) clone.classList.add('print-sheet__card');
+      sheet.appendChild(clone);
+    }
+
+    row('print-sheet__label print-sheet__label--summary', '계산 요약');
+    row('print-sheet__summary', text);
+    row('print-sheet__url', '같은 조건으로 다시 열기: ' + Share.shareURL(kit));
+    row('print-sheet__note', '이 결과는 입력값과 공개된 세율·제도를 바탕으로 한 추정치이며, 실제 세액·수익은 개인 상황과 제도 변경에 따라 달라질 수 있습니다.');
+
+    var host = null;
+    if (typeof doc.querySelector === 'function') host = doc.querySelector('.main');
+    if (host && typeof host.appendChild === 'function') host.appendChild(sheet);
+    else doc.body.appendChild(sheet);
+    kit.printSheet = sheet;
+    return sheet;
+  }
+
+  /** 인쇄용 화면을 준비만 합니다(window.print 는 부르지 않음). */
+  Share.preparePrint = function (kit) {
+    var target = kit || currentKit;
+    if (!target) return { ok: false, reason: 'kit' };
+    var text = '';
+    try { text = String(target.summary() || ''); } catch (e) { text = ''; }
+    if (!text) {
+      target.say('금액과 조건을 입력하면 결과를 인쇄하거나 PDF로 저장할 수 있습니다.', true);
+      return { ok: false, reason: 'empty' };
+    }
+    var sheet = buildPrintSheet(target, text);
+    var root = printRoot();
+    if (root && root.classList) root.classList.add('printing-result');
+    return { ok: true, text: text, url: Share.shareURL(target), sheet: sheet };
+  };
+
+  /** 결과 인쇄 / PDF 저장: 인쇄 전용 요약을 준비하고 브라우저 인쇄 창을 엽니다 */
+  Share.print = function (kit) {
+    var target = kit || currentKit;
+    var res = Share.preparePrint(target);
+    if (!res.ok) return res;
+    target.say('인쇄 창이 열리면 대상을 ‘PDF로 저장’으로 고르면 파일로 남길 수 있습니다.');
+    if (typeof global.print === 'function') {
+      try { global.print(); } catch (e) { /* 인쇄 창을 열지 못해도 준비 결과는 남깁니다 */ }
+    }
+    return res;
+  };
+
+  function endPrint() {
+    var root = printRoot();
+    if (root && root.classList) root.classList.remove('printing-result');
+  }
+  Share.endPrint = endPrint;
+
+  if (typeof global.addEventListener === 'function') {
+    global.addEventListener('afterprint', endPrint);
+  }
 
   /* ---------- 교차 추천 링크 ---------- */
   Share.syncReco = function (kit) {
