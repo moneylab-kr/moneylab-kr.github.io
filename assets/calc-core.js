@@ -10467,9 +10467,671 @@
     };
   }
 
+  /* =========================================================
+     15-6) 퇴직연금 DB형 vs DC형 vs IRP 비교 (retirement-pension.html)
+     ---------------------------------------------------------
+     [공통]
+       · n = 근속 예정 연수(총 재직기간), 현재 연봉(월급 × 12)
+       · 임금상승률 g: 1년차 연봉 = 현재 연봉, t년차 연봉 = 현재 연봉 × (1+g)^(t−1)
+     [DB형]
+       · 퇴직 직전 월급 = 현재 월급 × (1+g)^(n−1)
+       · DB 퇴직금 = 퇴직 직전 월급 × n (1년당 1개월분, 퇴직 전 3개월 평균임금 단순화)
+     [DC형]
+       · 매년 연간 임금총액의 1/12을 부담금으로 적립(근로자퇴직급여 보장법 제20조)
+       · t년차 부담금 = 연봉_t ÷ 12, 연초 납입 후 (n−t+1)년 동안 (1+r) 복리
+       · DC 퇴직금(r) = Σ 부담금_t × (1+r)^(n−t+1)
+       · 손익분기 수익률 r*: DC(r*) = DB (0~50% 구간 이분법)
+     [퇴직소득세] 소득세법 제48조·제55조
+       · 근속연수공제 → 환산급여 = (퇴직소득 − 근속연수공제) × 12 ÷ n
+       · 환산급여공제 → 과세표준 × 기본세율 = 환산산출세액
+       · 퇴직소득세 = 환산산출세액 × n ÷ 12, 지방소득세 10%
+     [연금 수령 감면] 소득세법 제129조·시행령(2026. 1. 1. 시행)
+       · 이연퇴직소득을 IRP에서 연금으로 수령할 때 실제 연금수령연차
+         1~10년차 30%, 11~20년차 40%, 21년차 이상 50% 감면(퇴직소득세 기준)
+     [IRP]
+       · DC 퇴직금을 IRP로 이체해 연금 수령 + 매년 개인 추가납입(연 900만 원까지 세액공제)
+       · 추가납입 적립액 = Σ 추가납입 × (1+r)^(n−t+1)
+       · 세액공제 = 연금계좌 세액공제(총급여 5,500만 원 이하 16.5%, 초과 13.2%) × n년
+       · 추가납입·운용수익 연금 수령 시 연금소득세: 55~69세 5.5%, 70~79세 4.4%, 80세 이상 3.3%
+     ========================================================= */
+  var RETIREMENT_PENSION = {
+    minYears: 1,
+    maxYears: 40,
+    maxWageGrowthPct: 20,
+    maxReturnPct: 20,
+    payoutAgeMin: 55,
+    payoutAgeMax: 90,
+    payoutYearsMin: 1,
+    payoutYearsMax: 40,
+    irpExtraMax: 18000000,
+    breakevenMaxPct: 50,
+    reductionTiers: [
+      { maxYear: 10, pct: 30, label: '연금수령 1~10년차 · 30% 감면' },
+      { maxYear: 20, pct: 40, label: '연금수령 11~20년차 · 40% 감면' },
+      { maxYear: 9999, pct: 50, label: '연금수령 21년차 이상 · 50% 감면' }
+    ]
+  };
+
+  function retirementPensionReductionOf(payoutYears) {
+    var y = Math.max(1, Math.round(toNum(payoutYears, 10)));
+    for (var i = 0; i < RETIREMENT_PENSION.reductionTiers.length; i++) {
+      if (y <= RETIREMENT_PENSION.reductionTiers[i].maxYear) return RETIREMENT_PENSION.reductionTiers[i];
+    }
+    return RETIREMENT_PENSION.reductionTiers[RETIREMENT_PENSION.reductionTiers.length - 1];
+  }
+
+  /** 퇴직소득세 (근속연수공제·환산급여공제·기본세율) — 퇴직금과 근속연수만으로 계산 */
+  function retireIncomeTaxOf(amount, years) {
+    var amt = won(nonNeg(amount));
+    var n = Math.max(1, Math.round(toNum(years, 1)));
+    var svcDed = serviceDeduction(n);
+    var taxableRetire = Math.max(0, amt - svcDed);
+    var converted = taxableRetire * 12 / n;
+    var convDed = Math.min(converted, convertedSalaryDeduction(converted));
+    var taxBase = Math.max(0, converted - convDed);
+    var bracket = incomeTaxBracketOf(taxBase);
+    var convertedTax = Math.max(0, taxBase * bracket.rate - bracket.deduction);
+    var incomeTax = won(convertedTax * n / 12);
+    var localTax = won(incomeTax * 0.1);
+    var totalTax = incomeTax + localTax;
+    return {
+      amount: amt,
+      years: n,
+      serviceDeduction: svcDed,
+      taxableRetire: taxableRetire,
+      convertedSalary: converted,
+      convertedDeduction: convDed,
+      taxBase: taxBase,
+      ratePct: bracket.rate * 100,
+      progressiveDeduction: bracket.deduction,
+      convertedTax: convertedTax,
+      incomeTax: incomeTax,
+      localTax: localTax,
+      totalTax: totalTax,
+      net: Math.max(0, amt - totalTax),
+      effectiveRatePct: amt > 0 ? Math.round(totalTax / amt * 10000) / 100 : 0
+    };
+  }
+
+  function retirementPensionCalc(input) {
+    input = input || {};
+    var warnings = [];
+    var P = RETIREMENT_PENSION;
+    var payMode = String(input.payMode) === 'monthly' ? 'monthly' : 'annual';
+    var pay = won(nonNeg(input.pay));
+    var annualSalary = payMode === 'monthly' ? pay * 12 : pay;
+    var monthlySalary = annualSalary / 12;
+
+    var yearsRaw = Math.round(toNum(input.years, 20));
+    var years = Math.max(P.minYears, Math.min(P.maxYears, yearsRaw));
+    if (yearsRaw !== years) {
+      warnings.push('근속 예정 연수는 ' + P.minYears + '~' + P.maxYears + '년 범위로 계산합니다. ' + years + '년을 적용했습니다.');
+    }
+    var growthRaw = nonNeg(input.wageGrowthPct);
+    var growthPct = Math.min(growthRaw, P.maxWageGrowthPct);
+    if (growthRaw > P.maxWageGrowthPct) warnings.push('임금상승률은 연 ' + P.maxWageGrowthPct + '%까지만 반영합니다.');
+    var returnRaw = nonNeg(input.returnPct);
+    var returnPct = Math.min(returnRaw, P.maxReturnPct);
+    if (returnRaw > P.maxReturnPct) warnings.push('운용수익률은 연 ' + P.maxReturnPct + '%까지만 반영합니다.');
+
+    var payoutAgeRaw = Math.round(toNum(input.payoutAge, 60));
+    var payoutAge = Math.max(P.payoutAgeMin, Math.min(P.payoutAgeMax, payoutAgeRaw));
+    if (payoutAgeRaw !== payoutAge) {
+      warnings.push('연금 수령 시작 나이는 만 ' + P.payoutAgeMin + '~' + P.payoutAgeMax + '세 범위로 계산합니다.');
+    }
+    var payoutYearsRaw = Math.round(toNum(input.payoutYears, 10));
+    var payoutYears = Math.max(P.payoutYearsMin, Math.min(P.payoutYearsMax, payoutYearsRaw));
+    if (payoutYearsRaw !== payoutYears) {
+      warnings.push('연금 수령 연차는 ' + P.payoutYearsMin + '~' + P.payoutYearsMax + '년차 범위로 계산합니다.');
+    }
+    var irpExtraRaw = won(nonNeg(input.irpExtra));
+    var irpExtra = Math.min(irpExtraRaw, P.irpExtraMax);
+    if (irpExtraRaw > P.irpExtraMax) {
+      warnings.push('IRP 납입한도는 연 1,800만 원(세액공제는 연금저축 합산 900만 원)이라 연 1,800만 원까지만 반영합니다.');
+    }
+
+    var valid = annualSalary > 0;
+    var g = growthPct / 100;
+    var r = returnPct / 100;
+
+    /* --- DB형 --- */
+    var finalMonthly = monthlySalary * Math.pow(1 + g, years - 1);
+    var dbLump = valid ? won(finalMonthly * years) : 0;
+
+    /* --- DC형: t년차 부담금(연봉_t ÷ 12)을 연초에 넣고 (n−t+1)년 복리 --- */
+    var dcPrincipalRaw = 0;
+    var dcBalanceRaw = 0;
+    var yearly = [];
+    for (var t = 1; t <= years; t++) {
+      var salaryT = annualSalary * Math.pow(1 + g, t - 1);
+      var contribution = salaryT / 12;
+      dcPrincipalRaw += contribution;
+      dcBalanceRaw = (dcBalanceRaw + contribution) * (1 + r);
+      yearly.push({
+        year: t,
+        salary: won(salaryT),
+        contribution: won(contribution),
+        balance: valid ? won(dcBalanceRaw) : 0
+      });
+    }
+    var dcPrincipal = valid ? won(dcPrincipalRaw) : 0;
+    var dcLump = valid ? won(dcBalanceRaw) : 0;
+    var dcGain = dcLump - dcPrincipal;
+
+    /* --- 손익분기 수익률 r*: DC(r*) = DB --- */
+    function dcAt(rate) {
+      var rr = rate / 100;
+      var s = 0;
+      for (var tt = 1; tt <= years; tt++) {
+        s += (annualSalary * Math.pow(1 + g, tt - 1) / 12) * Math.pow(1 + rr, years - tt + 1);
+      }
+      return s;
+    }
+    var breakevenPct = null;
+    var breakevenOverMax = false;
+    if (valid) {
+      if (dcAt(0) >= dbLump) {
+        breakevenPct = 0;
+      } else if (dcAt(P.breakevenMaxPct) < dbLump) {
+        breakevenPct = null;
+        breakevenOverMax = true;
+      } else {
+        var lo = 0, hi = P.breakevenMaxPct;
+        for (var it = 0; it < 100; it++) {
+          var mid = (lo + hi) / 2;
+          if (dcAt(mid) >= dbLump) hi = mid; else lo = mid;
+        }
+        breakevenPct = Math.round(hi * 100) / 100;
+      }
+    }
+
+    /* --- 퇴직소득세 + 연금 수령 감면 --- */
+    var dbTax = retireIncomeTaxOf(dbLump, years);
+    var dcTax = retireIncomeTaxOf(dcLump, years);
+    var tier = retirementPensionReductionOf(payoutYears);
+    function reducedTax(baseTax) {
+      var income = won(baseTax.incomeTax * (1 - tier.pct / 100));
+      var local = won(income * 0.1);
+      var total = income + local;
+      return {
+        reductionPct: tier.pct,
+        tierLabel: tier.label,
+        incomeTax: income,
+        localTax: local,
+        totalTax: total,
+        savedTax: baseTax.totalTax - total,
+        net: Math.max(0, baseTax.amount - total)
+      };
+    }
+    var dbPension = reducedTax(dbTax);
+    var dcPension = reducedTax(dcTax);
+
+    /* --- IRP: DC 퇴직금 이체 + 매년 개인 추가납입 --- */
+    var extraBalanceRaw = 0;
+    for (var e = 1; e <= years; e++) {
+      extraBalanceRaw += irpExtra * Math.pow(1 + r, years - e + 1);
+    }
+    var irpExtraBalance = valid ? won(extraBalanceRaw) : 0;
+    var credit = pensionCredit(0, irpExtra, annualSalary);
+    var creditAnnual = credit.total;
+    var creditTotal = valid ? creditAnnual * years : 0;
+    var payoutTax = pensionPayoutTaxOf(payoutAge);
+    var extraTax = valid ? won(irpExtraBalance * payoutTax.ratePct / 100) : 0;
+    var irpTotal = dcLump + irpExtraBalance;
+    var irpPensionTax = dcPension.totalTax + extraTax;
+    var irpNet = Math.max(0, irpTotal - irpPensionTax);
+    var irpNetWithCredit = irpNet + creditTotal;
+
+    /* --- 비교 --- */
+    var diff = dcLump - dbLump;
+    var diffPct = dbLump > 0 ? Math.round(diff / dbLump * 10000) / 100 : 0;
+    var diffNetLump = dcTax.net - dbTax.net;
+    var diffNetPension = dcPension.net - dbPension.net;
+
+    var verdict, verdictKey;
+    if (!valid) {
+      verdict = '입력 대기';
+      verdictKey = 'none';
+      warnings.push('현재 연봉(또는 월급)을 입력하면 DB형·DC형·IRP를 비교합니다.');
+    } else if (diff > 0) {
+      verdict = 'DC형 유리';
+      verdictKey = 'dc';
+    } else if (diff < 0) {
+      verdict = 'DB형 유리';
+      verdictKey = 'db';
+    } else {
+      verdict = '두 방식 동일';
+      verdictKey = 'equal';
+    }
+    if (valid && breakevenOverMax) {
+      warnings.push('운용수익률 ' + P.breakevenMaxPct + '% 이내에서는 DC형이 DB형을 넘지 못합니다. 임금상승률이 높거나 근속연수가 길수록 DB형이 유리합니다.');
+    }
+
+    return {
+      valid: valid,
+      warnings: warnings,
+      payMode: payMode,
+      pay: pay,
+      annualSalary: annualSalary,
+      monthlySalary: monthlySalary,
+      years: years,
+      wageGrowthPct: growthPct,
+      returnPct: returnPct,
+      payoutAge: payoutAge,
+      payoutYears: payoutYears,
+      reductionPct: tier.pct,
+      reductionLabel: tier.label,
+      breakevenPct: breakevenPct,
+      breakevenOverMax: breakevenOverMax,
+      db: {
+        finalMonthly: valid ? won(finalMonthly) : 0,
+        lump: dbLump,
+        tax: dbTax,
+        pension: dbPension,
+        netLump: dbTax.net,
+        netPension: dbPension.net
+      },
+      dc: {
+        principal: dcPrincipal,
+        lump: dcLump,
+        gain: dcGain,
+        tax: dcTax,
+        pension: dcPension,
+        netLump: dcTax.net,
+        netPension: dcPension.net,
+        yearly: yearly
+      },
+      irp: {
+        extra: irpExtra,
+        extraBalance: irpExtraBalance,
+        creditRatePct: credit.bracket.ratePct,
+        creditEligibleAnnual: credit.eligible,
+        creditAnnual: creditAnnual,
+        creditTotal: creditTotal,
+        payoutTaxLabel: payoutTax.label,
+        payoutTaxRatePct: payoutTax.ratePct,
+        extraTax: extraTax,
+        dcLump: dcLump,
+        dcPensionTax: dcPension.totalTax,
+        total: irpTotal,
+        pensionTax: irpPensionTax,
+        net: irpNet,
+        netWithCredit: irpNetWithCredit
+      },
+      diff: diff,
+      diffPct: diffPct,
+      diffNetLump: diffNetLump,
+      diffNetPension: diffNetPension,
+      verdict: verdict,
+      verdictKey: verdictKey
+    };
+  }
+
+  /* =========================================================
+     15-7) 상속·증여 절세 분할 시뮬레이터 (gift-tax-plan.html)
+     ---------------------------------------------------------
+     상속세 및 증여세법(시행 2026. 1. 2.) 기준
+       · 증여재산공제(제53조, 수증자별 10년 합산): 배우자 6억,
+         직계존속→성인 자녀 5천만, 미성년 자녀 2천만, 기타친족(사위·며느리) 1천만
+       · 혼인·출산 증여재산공제(제53조의2): 직계존속→자녀 1억(평생 합산 1억)
+       · 세율(제26조·제56조): 1억 이하 10% … 30억 초과 50%, 과세표준 50만 원 미만 비과세
+       · 기한 내 신고세액공제 3%(제69조)
+     전략
+       ① 한 번에 증여: 총 이전 재산을 수증자 수로 균등 분배
+       ② 10년 단위 분할 증여: 회차마다 공제·세율 구간을 새로 적용(10년 경과 가정)
+       ③ 사전증여 + 상속 혼합: 사전증여 비율만큼 지금 증여, 나머지는 상속
+          — 상속세 과세가액에 10년 내 사전증여 합산(제13조)
+          — 일괄공제 5억과 기초공제 2억+자녀 1인 5천만 중 큰 금액
+          — 배우자 상속공제(법정지분 1.5/(1.5+자녀), 최소 5억·최대 30억)
+          — 기납부 증여세액 공제(제28조) 후 신고세액공제 3%
+     ========================================================= */
+  var GIFT_PLAN = {
+    maxRounds: 5,
+    filingCreditRatePct: 3,
+    adultMax: 5,
+    minorMax: 5,
+    inlawMax: 4,
+    deductions: {
+      spouse: 600000000,
+      adultChild: 50000000,
+      minorChild: 20000000,
+      inlaw: 10000000
+    },
+    marriageBirthDeduction: 100000000,
+    inheritBasicDeduction: 200000000,
+    inheritLumpSumDeduction: 500000000,
+    inheritChildDeduction: 50000000,
+    spouseInheritMin: 500000000,
+    spouseInheritMax: 3000000000
+  };
+
+  /** 총액을 n명에게 균등 분배(1원 단위 나머지는 첫 번째 수증자에게) */
+  function giftPlanShares(total, n) {
+    var out = [];
+    if (n <= 0) return out;
+    var base = Math.floor(total / n);
+    var rem = total - base * n;
+    for (var i = 0; i < n; i++) out.push(base + (i === 0 ? rem : 0));
+    return out;
+  }
+
+  /** 수증자 1명에 대한 증여세: 공제 → 과세표준 → 누진세율 → 신고세액공제 3% */
+  function giftPlanTaxOf(amount, deduction) {
+    var amt = won(nonNeg(amount));
+    var ded = nonNeg(deduction);
+    var taxable = Math.max(0, amt - ded);
+    var bt = bracketTaxOf(taxable);
+    var computed = bt.tax;
+    var filing = Math.round(computed * GIFT_PLAN.filingCreditRatePct / 100);
+    return {
+      amount: amt,
+      deduction: ded,
+      taxable: taxable,
+      ratePct: bt.ratePct,
+      bracketLabel: bt.label,
+      computedTax: computed,
+      filingCredit: filing,
+      tax: computed - filing
+    };
+  }
+
+  function giftTaxPlanCalc(input) {
+    input = input || {};
+    var warnings = [];
+    var G = GIFT_PLAN;
+
+    var total = won(nonNeg(input.total));
+    var spouseRaw = Math.round(toNum(input.spouse, 0));
+    var spouse = spouseRaw > 0 ? 1 : 0;
+    var adultRaw = Math.round(toNum(input.adultChildren, 0));
+    var adult = Math.max(0, Math.min(G.adultMax, adultRaw));
+    if (adultRaw !== adult) warnings.push('성인 자녀는 0~' + G.adultMax + '명 범위로 계산합니다. ' + adult + '명을 적용했습니다.');
+    var minorRaw = Math.round(toNum(input.minorChildren, 0));
+    var minor = Math.max(0, Math.min(G.minorMax, minorRaw));
+    if (minorRaw !== minor) warnings.push('미성년 자녀는 0~' + G.minorMax + '명 범위로 계산합니다. ' + minor + '명을 적용했습니다.');
+    var inlawRaw = Math.round(toNum(input.inlaws, 0));
+    var inlaw = Math.max(0, Math.min(G.inlawMax, inlawRaw));
+    if (inlawRaw !== inlaw) warnings.push('사위·며느리는 0~' + G.inlawMax + '명 범위로 계산합니다. ' + inlaw + '명을 적용했습니다.');
+    var marriageBirth = !!input.marriageBirth;
+
+    var roundsRaw = Math.round(toNum(input.rounds, 2));
+    var rounds = Math.max(2, Math.min(G.maxRounds, roundsRaw));
+    if (roundsRaw !== rounds) warnings.push('10년 단위 분할 횟수는 2~' + G.maxRounds + '회 범위로 계산합니다. ' + rounds + '회를 적용했습니다.');
+    var pctRaw = Math.round(toNum(input.preGiftPct, 50));
+    var preGiftPct = Math.max(0, Math.min(100, pctRaw));
+    if (pctRaw !== preGiftPct) warnings.push('사전증여 비율은 0~100% 범위로 계산합니다. ' + preGiftPct + '%를 적용했습니다.');
+
+    /* --- 수증자 목록 --- */
+    var recipients = [];
+    if (spouse) {
+      recipients.push({ type: 'spouse', label: '배우자', deduction: G.deductions.spouse, mb: 0, heir: true });
+    }
+    for (var a = 1; a <= adult; a++) {
+      recipients.push({ type: 'adultChild', label: '성인 자녀 ' + a, deduction: G.deductions.adultChild,
+        mb: marriageBirth ? G.marriageBirthDeduction : 0, heir: true });
+    }
+    for (var m = 1; m <= minor; m++) {
+      recipients.push({ type: 'minorChild', label: '미성년 자녀 ' + m, deduction: G.deductions.minorChild,
+        mb: marriageBirth ? G.marriageBirthDeduction : 0, heir: true });
+    }
+    for (var l = 1; l <= inlaw; l++) {
+      recipients.push({ type: 'inlaw', label: '사위·며느리 ' + l, deduction: G.deductions.inlaw, mb: 0, heir: false });
+    }
+    for (var ri = 0; ri < recipients.length; ri++) {
+      recipients[ri].deductionTotal = recipients[ri].deduction + recipients[ri].mb;
+    }
+    var peopleCount = recipients.length;
+    var heirCount = spouse + adult + minor;
+    var valid = total > 0 && peopleCount > 0;
+
+    if (total <= 0) warnings.push('총 이전 재산을 입력하면 세 가지 전략의 세금을 비교합니다.');
+    if (peopleCount === 0) warnings.push('수증자를 1명 이상 지정해야 증여세를 계산할 수 있습니다.');
+    if (valid && marriageBirth && adult + minor === 0) {
+      warnings.push('혼인·출산 증여재산공제는 직계존속이 자녀에게 증여할 때만 적용됩니다. 자녀가 없어 반영하지 않았습니다.');
+    }
+
+    function taxForRecipients(amount) {
+      var shares = giftPlanShares(amount, peopleCount);
+      var rows = [];
+      var sumTax = 0, sumComputed = 0, sumBase = 0, sumDeduction = 0;
+      for (var i = 0; i < peopleCount; i++) {
+        var rec = recipients[i];
+        var row = giftPlanTaxOf(shares[i], rec.deductionTotal);
+        rows.push({
+          label: rec.label,
+          type: rec.type,
+          amount: row.amount,
+          deduction: row.deduction,
+          taxable: row.taxable,
+          computedTax: row.computedTax,
+          filingCredit: row.filingCredit,
+          tax: row.tax
+        });
+        sumTax += row.tax;
+        sumComputed += row.computedTax;
+        sumBase += row.taxable;
+        sumDeduction += row.deduction;
+      }
+      return { amount: amount, rows: rows, tax: sumTax, computedTax: sumComputed, taxBase: sumBase, deductionTotal: sumDeduction };
+    }
+
+    /* --- 전략 ① 한 번에 증여 --- */
+    var oneTax, oneComputed, oneBase, oneRows;
+    if (valid) {
+      var one = taxForRecipients(total);
+      oneTax = one.tax; oneComputed = one.computedTax; oneBase = one.taxBase; oneRows = one.rows;
+    } else {
+      oneTax = 0; oneComputed = 0; oneBase = 0; oneRows = [];
+    }
+
+    /* --- 전략 ② 10년 단위 분할 증여 --- */
+    var splitRounds = [];
+    var splitTax = 0, splitComputed = 0, splitBase = 0;
+    if (valid) {
+      var perRound = Math.floor(total / rounds);
+      for (var rd = 1; rd <= rounds; rd++) {
+        var roundAmount = (rd === rounds) ? (total - perRound * (rounds - 1)) : perRound;
+        var rr = taxForRecipients(roundAmount);
+        splitTax += rr.tax;
+        splitComputed += rr.computedTax;
+        splitBase += rr.taxBase;
+        splitRounds.push({
+          round: rd,
+          amount: roundAmount,
+          tax: rr.tax,
+          computedTax: rr.computedTax,
+          taxBase: rr.taxBase,
+          cumulativeTax: splitTax,
+          rows: rr.rows
+        });
+      }
+    }
+
+    /* --- 전략 ③ 사전증여 + 상속 혼합 --- */
+    function mixedAt(pct) {
+      var p = Math.max(0, Math.min(100, Math.round(pct)));
+      var preGift = Math.floor(total * p / 100);
+      var remaining = total - preGift;
+      var pre = valid ? taxForRecipients(preGift) : { amount: 0, rows: [], tax: 0, computedTax: 0, taxBase: 0, deductionTotal: 0 };
+      var out = {
+        pct: p,
+        preGift: preGift,
+        remaining: remaining,
+        preGiftTax: pre.tax,
+        preGiftComputedTax: pre.computedTax,
+        preGiftTaxBase: pre.taxBase,
+        preRows: pre.rows,
+        inheritTaxBase: 0,
+        inheritComputedTax: 0,
+        basicOrLump: 0,
+        personalTotal: 0,
+        baseMode: 'lump',
+        spouseDeduction: 0,
+        totalDeduction: 0,
+        priorCredit: 0,
+        inhFilingCredit: 0,
+        inheritTax: 0,
+        totalTax: pre.tax
+      };
+      if (!valid) return out;
+      if (remaining <= 0) return out;
+
+      if (heirCount === 0) {
+        /* 상속 대상자가 없으면 상속세를 계산하지 않고, 남은 재산은 전액 증여로 계산 */
+        var allNow = taxForRecipients(total);
+        out.preGiftTax = allNow.tax;
+        out.preGiftComputedTax = allNow.computedTax;
+        out.preGiftTaxBase = allNow.taxBase;
+        out.preRows = allNow.rows;
+        out.remaining = 0;
+        out.totalTax = allNow.tax;
+        out.noHeirFallback = true;
+        return out;
+      }
+
+      /* 상속세 과세가액 = 상속재산(remaining) + 10년 내 사전증여(preGift) */
+      var estateAggregate = remaining + preGift;
+      var childCount = adult + minor;
+      var personalTotal = G.inheritBasicDeduction + childCount * G.inheritChildDeduction;
+      var spouseOnly = spouse === 1 && childCount === 0;
+      var lumpAllowed = !spouseOnly;
+      var basicOrLump = Math.max(personalTotal, lumpAllowed ? G.inheritLumpSumDeduction : 0);
+
+      var spouseDeduction = 0;
+      if (spouse === 1) {
+        var share = childCount > 0 ? 1.5 / (1.5 + childCount) : 1;
+        var spouseActual = Math.floor(remaining * share);
+        var spouseLimit = Math.min(G.spouseInheritMax, Math.floor(estateAggregate * share));
+        spouseDeduction = Math.max(G.spouseInheritMin, Math.min(spouseActual, spouseLimit));
+      }
+      var totalDeduction = Math.min(estateAggregate, basicOrLump + spouseDeduction);
+      var inheritTaxBase = Math.max(0, estateAggregate - totalDeduction);
+      var inhBracket = bracketTaxOf(inheritTaxBase);
+      var inheritComputed = inhBracket.tax;
+
+      /* 기납부 증여세액 공제(제28조): 산출세액 × 사전증여 과세표준 ÷ 상속세 과세표준, 기납부 증여세 한도 */
+      var priorCap = inheritTaxBase > 0 ? Math.floor(inheritComputed * pre.taxBase / inheritTaxBase) : 0;
+      var priorCredit = Math.min(pre.computedTax, priorCap, inheritComputed);
+      var afterCredit = inheritComputed - priorCredit;
+      var inhFiling = Math.round(afterCredit * G.filingCreditRatePct / 100);
+      var inheritTax = afterCredit - inhFiling;
+
+      out.inheritTaxBase = inheritTaxBase;
+      out.inheritComputedTax = inheritComputed;
+      out.personalTotal = personalTotal;
+      out.basicOrLump = basicOrLump;
+      out.baseMode = (lumpAllowed && G.inheritLumpSumDeduction >= personalTotal) ? 'lump' : 'basic';
+      out.spouseDeduction = spouseDeduction;
+      out.totalDeduction = totalDeduction;
+      out.priorCredit = priorCredit;
+      out.inhFilingCredit = inhFiling;
+      out.inheritTax = inheritTax;
+      out.totalTax = pre.tax + inheritTax;
+      return out;
+    }
+
+    var mixed = valid ? mixedAt(preGiftPct) : mixedAt(50);
+    if (valid && heirCount === 0) {
+      warnings.push('배우자·자녀가 없어 상속 대상이 없습니다. 사전증여+상속 혼합은 전액 한 번에 증여로 계산했습니다.');
+    }
+
+    /* --- 상속만(사전증여 0%)과 최적 사전증여 비율 --- */
+    var inheritOnlyTax = 0;
+    var bestMixPct = null, bestMixTax = null;
+    if (valid && heirCount > 0) {
+      inheritOnlyTax = mixedAt(0).totalTax;
+      for (var p = 0; p <= 100; p += 5) {
+        var mm = mixedAt(p).totalTax;
+        if (bestMixTax === null || mm < bestMixTax) { bestMixTax = mm; bestMixPct = p; }
+      }
+    } else if (valid) {
+      inheritOnlyTax = 0;
+    }
+
+    /* --- 판정 --- */
+    var options = [
+      { key: 'one', label: '한 번에 증여', tax: oneTax },
+      { key: 'split', label: '10년 단위 분할 증여', tax: splitTax },
+      { key: 'mixed', label: '사전증여+상속 혼합', tax: mixed.totalTax }
+    ];
+    var best = options[0];
+    for (var oi = 1; oi < options.length; oi++) {
+      if (options[oi].tax < best.tax) best = options[oi];
+    }
+    var bestSaving = oneTax - best.tax;
+    var verdict, verdictKey;
+    if (!valid) {
+      verdict = '입력 대기';
+      verdictKey = 'none';
+    } else if (best.key === 'one' || bestSaving <= 0) {
+      verdict = '한 번에 증여가 그대로 최선';
+      verdictKey = 'one';
+      bestSaving = 0;
+    } else if (best.key === 'split') {
+      verdict = '10년 단위 분할 증여가 유리';
+      verdictKey = 'split';
+    } else {
+      verdict = '사전증여+상속 혼합이 유리';
+      verdictKey = 'mixed';
+    }
+
+    if (valid && spouse === 1 && mixed.remaining > 0 && oneRows.length) {
+      var spouseRow = oneRows[0];
+      if (spouseRow.type === 'spouse' && spouseRow.amount < G.deductions.spouse) {
+        warnings.push('한 번에 증여할 때 배우자에게 배정된 금액(' + comma(spouseRow.amount) + '원)이 배우자 공제 한도 6억 원보다 적어 공제가 일부 남습니다. 배우자 몫을 늘리는 배분은 세금이 더 줄 수 있습니다.');
+      }
+    }
+
+    if (valid && heirCount > 0 && bestMixPct !== null && (bestMixTax < mixed.totalTax)) {
+      warnings.push('이 구성에서는 사전증여 ' + bestMixPct + '%·상속 ' + (100 - bestMixPct) + '%일 때 세금이 가장 적습니다(' + comma(bestMixTax) + '원).');
+    }
+
+    return {
+      valid: valid,
+      warnings: warnings,
+      total: total,
+      spouse: spouse,
+      adultChildren: adult,
+      minorChildren: minor,
+      inlaws: inlaw,
+      marriageBirth: marriageBirth,
+      peopleCount: peopleCount,
+      heirCount: heirCount,
+      rounds: rounds,
+      preGiftPct: preGiftPct,
+      one: {
+        tax: oneTax,
+        computedTax: oneComputed,
+        taxBase: oneBase,
+        rows: oneRows,
+        netAfterTax: total - oneTax,
+        effectiveRatePct: total > 0 ? Math.round(oneTax / total * 10000) / 100 : 0
+      },
+      split: {
+        rounds: splitRounds,
+        tax: splitTax,
+        computedTax: splitComputed,
+        taxBase: splitBase,
+        saving: oneTax - splitTax,
+        netAfterTax: total - splitTax
+      },
+      mixed: mixed,
+      mixedSaving: oneTax - mixed.totalTax,
+      inheritOnlyTax: inheritOnlyTax,
+      bestMixPct: bestMixPct,
+      bestMixTax: bestMixTax,
+      bestKey: best.key,
+      bestLabel: best.label,
+      bestTax: best.tax,
+      bestSaving: bestSaving,
+      verdict: verdict,
+      verdictKey: verdictKey
+    };
+  }
+
   /* ---------- 내보내기 ---------- */
   var Calc = { 
-    version: '1.13.0',
+    version: '1.14.0',
     // 배당
     ACCOUNTS: ACCOUNTS,
     simulateDividend: simulateDividend,
@@ -10722,6 +11384,16 @@
     smeTypeOf: smeTypeOf,
     smeReductionFor: smeReductionFor,
     smeTaxReductionCalc: smeTaxReductionCalc,
+    // 퇴직연금 DB형 vs DC형 vs IRP 비교 (retirement-pension.html)
+    RETIREMENT_PENSION: RETIREMENT_PENSION,
+    retirementPensionReductionOf: retirementPensionReductionOf,
+    retireIncomeTaxOf: retireIncomeTaxOf,
+    retirementPensionCalc: retirementPensionCalc,
+    // 상속·증여 절세 분할 시뮬레이터 (gift-tax-plan.html)
+    GIFT_PLAN: GIFT_PLAN,
+    giftPlanShares: giftPlanShares,
+    giftPlanTaxOf: giftPlanTaxOf,
+    giftTaxPlanCalc: giftTaxPlanCalc,
     // 유틸
     floorTo: floorTo
   };
