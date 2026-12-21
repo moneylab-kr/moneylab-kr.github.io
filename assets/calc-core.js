@@ -11524,9 +11524,519 @@
     };
   }
 
+
+  /* =========================================================
+     43) 해외주식 양도소득세 · 연말 손익통산 절세 계산기 (overseas-stock-tax.html)
+     ---------------------------------------------------------
+     근거: 소득세법 제94조 제1항 제3호 다목(국외주식), 제102조(주식 손익통산),
+           제103조(양도소득 기본공제 연 250만 원), 제104조 제1항 제12호(20%),
+           지방세법 제103조의3(지방소득세 10% → 합계 22%),
+           제98조(양도 시기 = 대금을 청산한 날 = 결제일)
+     2024.12.31. 공포·2025.1.1. 시행 소득세법 개정으로 금융투자소득세(금투세) 폐지
+     ---------------------------------------------------------
+     · 과세표준 = max(0, 실현 손익 합계(국내 과세 주식 포함) − 기본공제)
+       → 소득세 20% + 지방소득세 2% = 22%
+     · 보유 종목을 입력한 매도 비율만큼 실현(손익통산)했을 때의 세액·절감액
+     · 세금 0원(기본공제 250만 원 한도)에 맞추기 위한 추가 손실 역산과
+       보유 손실 종목별 매도 비율·매도 금액(원·달러)
+     ========================================================= */
+  var OVERSEAS_STOCK = {
+    maxAmount: 1000000000000,
+    defaultDeduct: 2500000,
+    maxDeduct: 10000000,
+    taxRatePct: 20,
+    localRatePct: 2,
+    defaultFx: 1450,
+    minFx: 500,
+    maxFx: 5000,
+    maxSellPct: 100,
+    rowCount: 3
+  };
+
+  /** 과세표준 → 소득세 20% · 지방소득세 2% (원 단위 반올림) */
+  function overseasStockTaxOf(taxable) {
+    if (!(taxable > 0)) return { incomeTax: 0, localTax: 0, total: 0 };
+    var incomeTax = won(taxable * OVERSEAS_STOCK.taxRatePct / 100);
+    var localTax = won(taxable * OVERSEAS_STOCK.localRatePct / 100);
+    return { incomeTax: incomeTax, localTax: localTax, total: incomeTax + localTax };
+  }
+
+  function overseasStockTaxCalc(input) {
+    input = input || {};
+    var fx = toNum(input.fx, OVERSEAS_STOCK.defaultFx);
+    if (!(fx > 0)) fx = OVERSEAS_STOCK.defaultFx;
+    if (fx < OVERSEAS_STOCK.minFx) fx = OVERSEAS_STOCK.minFx;
+    if (fx > OVERSEAS_STOCK.maxFx) fx = OVERSEAS_STOCK.maxFx;
+
+    var deductRaw = input.deduct;
+    var deduct = (deductRaw === undefined || deductRaw === null || deductRaw === '')
+      ? OVERSEAS_STOCK.defaultDeduct : nonNeg(deductRaw);
+    if (deduct > OVERSEAS_STOCK.maxDeduct) deduct = OVERSEAS_STOCK.maxDeduct;
+    deduct = won(deduct);
+
+    function clampPnl(v) {
+      var n = toNum(v, 0);
+      if (n < -OVERSEAS_STOCK.maxAmount) n = -OVERSEAS_STOCK.maxAmount;
+      if (n > OVERSEAS_STOCK.maxAmount) n = OVERSEAS_STOCK.maxAmount;
+      return won(n);
+    }
+    function clampAmt(v) {
+      return won(Math.min(nonNeg(v), OVERSEAS_STOCK.maxAmount));
+    }
+    function cleanName(v, fallback) {
+      var s = String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+      if (!s) s = fallback;
+      if (s.length > 24) s = s.slice(0, 24);
+      return s;
+    }
+
+    var anyData = false;
+    var realizedRows = [];
+    var realizedTotal = 0;
+    for (var i = 1; i <= OVERSEAS_STOCK.rowCount; i++) {
+      var rName = cleanName(input['r' + i + 'n'], '종목 ' + i);
+      var rPnl = clampPnl(input['r' + i]);
+      if (Math.abs(rPnl) > 0) anyData = true;
+      realizedRows.push({ name: rName, pnl: rPnl, usd: Math.round(rPnl / fx) });
+      realizedTotal += rPnl;
+    }
+    var domestic = clampPnl(input.domestic);
+    if (Math.abs(domestic) > 0) anyData = true;
+
+    var holdingRows = [];
+    var availableLoss = 0;
+    var totalUnrealized = 0;
+    for (var j = 1; j <= OVERSEAS_STOCK.rowCount; j++) {
+      var hName = cleanName(input['h' + j + 'n'], '보유 ' + j);
+      var hValue = clampAmt(input['h' + j + 'v']);
+      var hPnl = clampPnl(input['h' + j + 'p']);
+      var sellPct = toNum(input['h' + j + 's'], 0);
+      if (sellPct < 0) sellPct = 0;
+      if (sellPct > OVERSEAS_STOCK.maxSellPct) sellPct = OVERSEAS_STOCK.maxSellPct;
+      sellPct = Math.round(sellPct * 10) / 10;
+      if (hValue > 0 || Math.abs(hPnl) > 0 || sellPct > 0) anyData = true;
+      var soldPnl = won(hPnl * sellPct / 100);
+      var soldAmount = won(hValue * sellPct / 100);
+      if (hPnl < 0) availableLoss += -hPnl;
+      totalUnrealized += hPnl;
+      holdingRows.push({
+        name: hName, value: hValue, pnl: hPnl, sellPct: sellPct,
+        usdValue: Math.round(hValue / fx), usdPnl: Math.round(hPnl / fx),
+        soldPnl: soldPnl, soldAmount: soldAmount, soldUsd: Math.round(soldAmount / fx)
+      });
+    }
+
+    /* (1) 지금 확정 세액 — 실현 손익만 반영 */
+    var netRealized = realizedTotal + domestic;
+    var taxableBefore = Math.max(0, netRealized - deduct);
+    var deductionUsedBefore = Math.min(Math.max(0, netRealized), deduct);
+    var before = overseasStockTaxOf(taxableBefore);
+
+    /* (2) 입력한 매도 비율로 손익통산 후 */
+    var harvestPnl = 0;
+    for (var k = 0; k < holdingRows.length; k++) harvestPnl += holdingRows[k].soldPnl;
+    var netAfter = netRealized + harvestPnl;
+    var taxableAfter = Math.max(0, netAfter - deduct);
+    var deductionUsedAfter = Math.min(Math.max(0, netAfter), deduct);
+    var after = overseasStockTaxOf(taxableAfter);
+    var saving = before.total - after.total;
+    var savingRatePct = before.total > 0 ? saving / before.total * 100 : 0;
+
+    /* (3) 손실 종목 전부 매도 (평가이익 종목은 그대로) */
+    var allLossPnl = 0;
+    for (var a = 0; a < holdingRows.length; a++) {
+      if (holdingRows[a].pnl < 0) allLossPnl += holdingRows[a].pnl;
+    }
+    var netAll = netRealized + allLossPnl;
+    var taxableAll = Math.max(0, netAll - deduct);
+    var all = overseasStockTaxOf(taxableAll);
+    var savingAll = before.total - all.total;
+
+    /* (4) 절세 한도(250만 원 공제) 맞춤 — 세금 0원까지 필요한 추가 손실 역산 */
+    var requiredLoss = Math.max(0, netRealized - deduct);
+    var feasible = availableLoss >= requiredLoss;
+    var shortfall = Math.max(0, requiredLoss - availableLoss);
+    var alloc = [];
+    var remaining = Math.min(requiredLoss, availableLoss);
+    for (var b = 0; b < holdingRows.length; b++) {
+      var h = holdingRows[b];
+      var lossAbs = h.pnl < 0 ? -h.pnl : 0;
+      var take = 0;
+      if (lossAbs > 0 && remaining > 0) {
+        take = Math.min(lossAbs, remaining);
+        remaining -= take;
+      }
+      var ratioPct = lossAbs > 0 ? take / lossAbs * 100 : 0;
+      var saleAmount = won(h.value * ratioPct / 100);
+      alloc.push({
+        name: h.name, lossAbs: lossAbs, value: h.value, take: take,
+        ratioPct: ratioPct, saleAmount: saleAmount, saleUsd: Math.round(saleAmount / fx),
+        needed: take > 0
+      });
+    }
+    var targetNet = netRealized - Math.min(requiredLoss, availableLoss);
+    var taxableTarget = Math.max(0, targetNet - deduct);
+    var taxTarget = overseasStockTaxOf(taxableTarget).total;
+    var maxSaving = before.total - taxTarget;
+    var extraNeeded = Math.max(0, netAfter - deduct);
+
+    var verdictKey = 'none';
+    var verdictLabel = '—';
+    if (anyData) {
+      if (saving > 0) {
+        verdictKey = 'good';
+        verdictLabel = '절세 ' + comma(saving) + '원';
+      } else if (saving < 0) {
+        verdictKey = 'over';
+        verdictLabel = '세금 ' + comma(-saving) + '원 증가';
+      } else if (before.total === 0) {
+        verdictKey = 'safe';
+        verdictLabel = '공제 한도 이내';
+      } else {
+        verdictKey = 'warn';
+        verdictLabel = '변동 없음';
+      }
+    }
+
+    var warnings = [];
+    if (anyData) {
+      if (netRealized < 0) {
+        warnings.push('올해 실현 손익이 순손실 ' + comma(-netRealized) + '원입니다. 양도차손은 다음 해로 이월되지 않습니다.');
+      }
+      if (before.total === 0 && netRealized >= 0) {
+        warnings.push('이미 기본공제 ' + comma(deduct) + '원 범위 안이라 낼 세금이 없습니다. 쓰지 않은 공제는 다음 해로 넘어가지 않습니다.');
+      }
+      if (saving < 0) {
+        warnings.push('매도 비율을 올린 이익 종목의 평가이익이 손실보다 커서 과세표준이 늘었습니다. 이익 종목 매도는 손실 통산 뒤에 검토하세요.');
+      }
+      if (requiredLoss > 0 && !feasible) {
+        warnings.push('세금 0원까지 손실 ' + comma(requiredLoss) + '원이 필요한데 보유 손실은 ' + comma(availableLoss) + '원뿐입니다(' + comma(shortfall) + '원 부족). 국내 과세 주식(대주주·비상장) 손실이나 다른 해외주식 손실을 함께 검토하세요.');
+      }
+      if (requiredLoss > 0 && feasible && taxableAfter > 0) {
+        warnings.push('지금 매도 비율이면 과세표준이 ' + comma(taxableAfter) + '원 남습니다. 아래 절세 한도 역산표를 참고해 손실 ' + comma(extraNeeded) + '원을 더 실현하면 세금이 0원이 됩니다.');
+      }
+      if (requiredLoss > 0 && feasible && taxableAfter === 0) {
+        warnings.push('매도 비율을 맞춰 과세표준이 0원이 됐습니다. 기본공제 ' + comma(deduct) + '원을 다 채우고 세금을 0원으로 만들었습니다.');
+      }
+      if (deduct === 0) {
+        warnings.push('기본공제를 0원으로 두어 250만 원 공제 없이 계산했습니다.');
+      }
+      for (var w = 0; w < holdingRows.length; w++) {
+        if (holdingRows[w].pnl > 0 && holdingRows[w].sellPct > 0) {
+          warnings.push('"' + holdingRows[w].name + '"은(는) 평가이익 종목입니다. 매도 비율 ' + holdingRows[w].sellPct + '%만큼 과세표준이 늘어납니다.');
+        }
+      }
+    }
+
+    return {
+      valid: anyData,
+      fx: fx,
+      deduct: deduct,
+      domestic: domestic,
+      realizedRows: realizedRows,
+      realizedTotal: realizedTotal,
+      netRealized: netRealized,
+      usdNetRealized: Math.round(netRealized / fx),
+      deductionUsedBefore: deductionUsedBefore,
+      taxableBefore: taxableBefore,
+      incomeTaxBefore: before.incomeTax,
+      localTaxBefore: before.localTax,
+      taxBefore: before.total,
+      usdTaxBefore: Math.round(before.total / fx),
+      harvestPnl: harvestPnl,
+      netAfter: netAfter,
+      usdNetAfter: Math.round(netAfter / fx),
+      deductionUsedAfter: deductionUsedAfter,
+      taxableAfter: taxableAfter,
+      incomeTaxAfter: after.incomeTax,
+      localTaxAfter: after.localTax,
+      taxAfter: after.total,
+      usdTaxAfter: Math.round(after.total / fx),
+      saving: saving,
+      usdSaving: Math.round(saving / fx),
+      savingRatePct: savingRatePct,
+      allLossPnl: allLossPnl,
+      netAll: netAll,
+      taxableAll: taxableAll,
+      taxAll: all.total,
+      savingAll: savingAll,
+      requiredLoss: requiredLoss,
+      availableLoss: availableLoss,
+      feasible: feasible,
+      shortfall: shortfall,
+      targetNet: targetNet,
+      taxableTarget: taxableTarget,
+      taxTarget: taxTarget,
+      maxSaving: maxSaving,
+      extraNeeded: extraNeeded,
+      totalUnrealized: totalUnrealized,
+      holdingRows: holdingRows,
+      alloc: alloc,
+      verdict: verdictLabel,
+      verdictKey: verdictKey,
+      verdictLabel: verdictLabel,
+      warnings: warnings
+    };
+  }
+
+  /* =========================================================
+     44) 연차수당 · 미사용 연차 보상금 계산기 (annual-leave-pay.html)
+     ---------------------------------------------------------
+     근거: 근로기준법 제60조(연차 유급휴가)
+           ① 1년간 80% 이상 출근 15일 ② 1년 미만·80% 미만 출근 1개월 개근 시 1일
+           ④ 3년 이상 근속: 최초 1년 초과 계속 근로 연수 매 2년마다 1일 가산 (최대 25일)
+           제61조(사용 촉진) · 제36조(퇴직 시 14일 이내 지급) · 제11조(5인 미만 미적용)
+           시행령 제6조(통상임금) → 월급제 주 40시간제 통상시급 = 월 통상임금 ÷ 209시간
+     · 1년 미만: 개근한 개월 수(최대 11일) / 1년 이상: 15 + floor((근속연수−1)/2), 최대 25일
+     · 연차수당 = 미사용 연차 일수 × 1일 통상임금(통상시급 × 1일 소정근로시간)
+     ========================================================= */
+  var ANNUAL_LEAVE = {
+    maxYears: 60,
+    firstYearMaxDays: 11,
+    baseDays: 15,
+    maxDays: 25,
+    defaultMonthHours: 209,
+    maxMonthHours: 400,
+    maxDayHours: 24,
+    maxUnusedDays: 60,
+    maxWage: 1000000000000
+  };
+
+  function alDaysInMonth(y, m) { /* m: 1~12 */ return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+
+  /** 'YYYY-MM-DD' UTC ms + n개월 (말일 보정: 1/31 + 1개월 → 2/28) */
+  function alAddMonths(ms, n) {
+    var d = new Date(ms);
+    var y = d.getUTCFullYear();
+    var m = d.getUTCMonth();
+    var day = d.getUTCDate();
+    var total = m + n;
+    var ny = y + Math.floor(total / 12);
+    var nm = ((total % 12) + 12) % 12;
+    var nd = Math.min(day, alDaysInMonth(ny, nm + 1));
+    return Date.UTC(ny, nm, nd);
+  }
+
+  function alAddYears(ms, n) { return alAddMonths(ms, n * 12); }
+
+  /** 근속연수별 법정 연차 일수 — 1년 15일, 3년 이상 매 2년 1일 가산, 최대 25일 */
+  function annualLeaveDaysOf(years) {
+    var y = Math.floor(toNum(years, 0));
+    if (y < 1) return 0;
+    var days = ANNUAL_LEAVE.baseDays + Math.floor((y - 1) / 2);
+    if (days > ANNUAL_LEAVE.maxDays) days = ANNUAL_LEAVE.maxDays;
+    return days;
+  }
+
+  /** 입사일·기준일 → 연차 발생 일수와 이번 연차연도 기간 (입사일 기준) */
+  function annualLeaveAccrual(hire, base) {
+    var hireMs = parseISODate(hire);
+    var baseMs = parseISODate(base);
+    if (hireMs === null || baseMs === null || baseMs < hireMs) return { valid: false };
+
+    var fullYears = 0;
+    var guard = 0;
+    while (guard < ANNUAL_LEAVE.maxYears && alAddYears(hireMs, fullYears + 1) <= baseMs) {
+      fullYears++;
+      guard++;
+    }
+
+    var anchor = alAddYears(hireMs, fullYears);
+    var fullMonths = 0;
+    while (fullMonths < 11 && alAddMonths(anchor, fullMonths + 1) <= baseMs) fullMonths++;
+    var monthAnchor = alAddMonths(anchor, fullMonths);
+    var extraDays = Math.floor((baseMs - monthAnchor) / DAY_MS);
+
+    var firstYear = fullYears < 1;
+    var accruedDays;
+    var periodStartMs;
+    var nextMs;
+    if (firstYear) {
+      var monthsElapsed = 0;
+      while (monthsElapsed < 11 && alAddMonths(hireMs, monthsElapsed + 1) <= baseMs) monthsElapsed++;
+      accruedDays = Math.min(ANNUAL_LEAVE.firstYearMaxDays, monthsElapsed);
+      periodStartMs = hireMs;
+      nextMs = alAddYears(hireMs, 1);
+    } else {
+      accruedDays = annualLeaveDaysOf(fullYears);
+      periodStartMs = alAddYears(hireMs, fullYears);
+      nextMs = alAddYears(hireMs, fullYears + 1);
+    }
+    return {
+      valid: true,
+      hire: formatISODate(hireMs),
+      base: formatISODate(baseMs),
+      firstYear: firstYear,
+      anniversaryCount: fullYears,
+      accruedDays: accruedDays,
+      nextAccrualDays: annualLeaveDaysOf(fullYears + 1),
+      periodStart: formatISODate(periodStartMs),
+      periodEnd: formatISODate(nextMs - DAY_MS),
+      nextAccrualDate: formatISODate(nextMs),
+      daysToNext: Math.floor((nextMs - baseMs) / DAY_MS),
+      serviceYears: fullYears,
+      serviceMonths: fullMonths,
+      serviceDays: extraDays,
+      totalDays: Math.floor((baseMs - hireMs) / DAY_MS)
+    };
+  }
+
+  function annualLeavePayCalc(input) {
+    input = input || {};
+    var hire = String(input.hire == null ? '' : input.hire).trim();
+    var base = String(input.base == null ? '' : input.base).trim();
+    var mode = input.mode === 'daily' ? 'daily' : 'monthly';
+
+    var dayHours = toNum(input.dayHours, 8);
+    if (!(dayHours > 0)) dayHours = 8;
+    if (dayHours > ANNUAL_LEAVE.maxDayHours) dayHours = ANNUAL_LEAVE.maxDayHours;
+    var monthHours = toNum(input.monthHours, ANNUAL_LEAVE.defaultMonthHours);
+    if (!(monthHours > 0)) monthHours = ANNUAL_LEAVE.defaultMonthHours;
+    if (monthHours > ANNUAL_LEAVE.maxMonthHours) monthHours = ANNUAL_LEAVE.maxMonthHours;
+
+    var monthlyWage = Math.min(nonNeg(input.monthlyWage), ANNUAL_LEAVE.maxWage);
+    var dailyWageInput = Math.min(nonNeg(input.dailyWage), ANNUAL_LEAVE.maxWage);
+
+    var unusedRaw = toNum(input.unusedDays, 0);
+    if (unusedRaw < 0) unusedRaw = 0;
+    if (unusedRaw > ANNUAL_LEAVE.maxUnusedDays) unusedRaw = ANNUAL_LEAVE.maxUnusedDays;
+    var unusedDays = Math.round(unusedRaw * 10) / 10;
+
+    var size = input.size === 'underFive' ? 'underFive' : 'fivePlus';
+    var promote = !!input.promote;
+    var quit = !!input.quit;
+
+    var acc = annualLeaveAccrual(hire, base);
+    var wage = mode === 'daily' ? dailyWageInput : monthlyWage;
+    var valid = acc.valid && wage > 0;
+
+    var hourlyWage = mode === 'daily' ? (dailyWageInput / dayHours) : (monthlyWage / monthHours);
+    var dailyWage = mode === 'daily' ? dailyWageInput : hourlyWage * dayHours;
+    var monthlyWageEquiv = mode === 'daily' ? (dailyWageInput * monthHours / dayHours) : monthlyWage;
+
+    if (!valid) {
+      var invalidReason = !acc.valid
+        ? ((parseISODate(hire) === null || parseISODate(base) === null) ? 'date' : 'order')
+        : 'wage';
+      return {
+        valid: false,
+        reason: invalidReason,
+        hire: hire,
+        base: base,
+        mode: mode,
+        dayHours: dayHours,
+        monthHours: monthHours,
+        unusedDays: unusedDays,
+        size: size,
+        promote: promote,
+        quit: quit,
+        accruedDays: acc.valid ? acc.accruedDays : 0,
+        firstYear: acc.valid ? acc.firstYear : false,
+        serviceYears: acc.valid ? acc.serviceYears : 0,
+        serviceMonths: acc.valid ? acc.serviceMonths : 0,
+        serviceDays: acc.valid ? acc.serviceDays : 0,
+        hourlyWage: 0,
+        hourlyWageWon: 0,
+        dailyWage: 0,
+        dailyWageWon: 0,
+        monthlyWageEquiv: 0,
+        annualLeavePay: 0,
+        usedDays: 0,
+        overAccrued: false,
+        verdict: '—',
+        verdictKey: 'none',
+        verdictLabel: '—',
+        warnings: []
+      };
+    }
+
+    var dailyWageWon = won(dailyWage);
+    var pay = won(dailyWageWon * unusedDays);
+    var usedDays = Math.max(0, Math.round((acc.accruedDays - unusedDays) * 10) / 10);
+    var overAccrued = unusedDays > acc.accruedDays;
+
+    var verdictKey = 'good';
+    var verdictLabel = '청구 가능';
+    if (size === 'underFive') {
+      verdictKey = 'over';
+      verdictLabel = '5인 미만 제외';
+    } else if (unusedDays <= 0) {
+      verdictKey = 'warn';
+      verdictLabel = '미사용 없음';
+    } else if (quit) {
+      verdictKey = 'good';
+      verdictLabel = '퇴직 정산 대상';
+    } else if (promote) {
+      verdictKey = 'warn';
+      verdictLabel = '사용촉진 주의';
+    }
+
+    var warnings = [];
+    if (size === 'underFive') {
+      warnings.push('상시 5명 미만 사업장은 근로기준법 제60조 연차 유급휴가 의무가 적용되지 않습니다(근로기준법 제11조). 취업규칙·근로계약에서 정한 휴가가 있으면 그 기준으로 계산하세요.');
+    }
+    if (acc.firstYear) {
+      warnings.push('입사 1년 미만은 매월 개근 시 1일씩 최대 11일이 발생하고, 입사일로부터 1년 안에 쓰지 않으면 소멸합니다. 1년이 되는 날 새로 15일이 발생합니다.');
+    }
+    if (overAccrued) {
+      warnings.push('미사용 연차 ' + unusedDays + '일이 이번 연차연도 발생 일수 ' + acc.accruedDays + '일보다 많습니다. 회계연도 기준이거나 이월된 연차가 있다면 발생 일수를 확인하세요.');
+    }
+    if (promote && !quit && unusedDays > 0) {
+      warnings.push('회사가 근로기준법 제61조 사용촉진 절차(서면 촉구·통보)를 적법하게 마쳤다면 쓰지 않은 연차의 보상 의무가 없습니다. 절차 없이 소멸시켰다면 수당을 청구할 수 있습니다.');
+    }
+    if (!promote && unusedDays > 0 && !quit && size !== 'underFive') {
+      warnings.push('재직 중 미사용 연차는 발생일로부터 1년이 지나면 소멸합니다. 회사의 사용촉진이 없었다면 미사용 연차수당을 청구할 수 있고, 청구권 소멸시효는 3년입니다.');
+    }
+    if (quit && unusedDays > 0) {
+      warnings.push('퇴사하면 남은 연차는 수당으로 정산받습니다. 퇴직일부터 14일 이내 지급이 원칙입니다(근로기준법 제36조).');
+    }
+    if (dayHours !== 8 || monthHours !== ANNUAL_LEAVE.defaultMonthHours) {
+      warnings.push('소정근로시간을 기본값(1일 8시간·월 209시간)과 다르게 적용했습니다. 단시간·교대 근무는 실제 소정근로시간을 넣으세요.');
+    }
+
+    return {
+      valid: true,
+      hire: acc.hire,
+      base: acc.base,
+      mode: mode,
+      dayHours: dayHours,
+      monthHours: monthHours,
+      monthlyWage: monthlyWage,
+      dailyWageInput: dailyWageInput,
+      unusedDays: unusedDays,
+      size: size,
+      promote: promote,
+      quit: quit,
+      firstYear: acc.firstYear,
+      anniversaryCount: acc.anniversaryCount,
+      accruedDays: acc.accruedDays,
+      usedDays: usedDays,
+      overAccrued: overAccrued,
+      periodStart: acc.periodStart,
+      periodEnd: acc.periodEnd,
+      nextAccrualDate: acc.nextAccrualDate,
+      nextAccrualDays: acc.nextAccrualDays,
+      daysToNext: acc.daysToNext,
+      serviceYears: acc.serviceYears,
+      serviceMonths: acc.serviceMonths,
+      serviceDays: acc.serviceDays,
+      totalDays: acc.totalDays,
+      hourlyWage: hourlyWage,
+      hourlyWageWon: won(hourlyWage),
+      dailyWage: dailyWage,
+      dailyWageWon: dailyWageWon,
+      monthlyWageEquiv: won(monthlyWageEquiv),
+      annualLeavePay: pay,
+      verdict: verdictLabel,
+      verdictKey: verdictKey,
+      verdictLabel: verdictLabel,
+      warnings: warnings
+    };
+  }
+
   /* ---------- 내보내기 ---------- */
   var Calc = { 
-    version: '1.15.0',
+    version: '1.16.0',
     // 배당
     ACCOUNTS: ACCOUNTS,
     simulateDividend: simulateDividend,
@@ -11797,6 +12307,15 @@
     MORTGAGE_REVERSE: MORTGAGE_REVERSE,
     mortgageReversePrincipal: mortgageReversePrincipal,
     mortgageReverseCalc: mortgageReverseCalc,
+    // 해외주식 양도소득세·연말 손익통산 절세 (overseas-stock-tax.html)
+    OVERSEAS_STOCK: OVERSEAS_STOCK,
+    overseasStockTaxOf: overseasStockTaxOf,
+    overseasStockTaxCalc: overseasStockTaxCalc,
+    // 연차수당·미사용 연차 보상금 (annual-leave-pay.html)
+    ANNUAL_LEAVE: ANNUAL_LEAVE,
+    annualLeaveDaysOf: annualLeaveDaysOf,
+    annualLeaveAccrual: annualLeaveAccrual,
+    annualLeavePayCalc: annualLeavePayCalc,
     // 유틸
     floorTo: floorTo
   };
