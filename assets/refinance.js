@@ -98,6 +98,7 @@
     var out = {};
     if (last && last.valid) {
       out.balance = String(last.balance);
+      out.oldRate = String(last.oldRatePct);
       out.newRate = String(last.newRatePct);
       out.months = String(last.months);
       out.method = last.method;
