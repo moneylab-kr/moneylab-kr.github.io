@@ -58,7 +58,9 @@
 | `404.html` | 오류 페이지 (noindex) |
 | `sitemap.xml`, `robots.txt`, `ads.txt` | 검색엔진·AdSense용 |
 | `assets/style.css` | 전체 디자인(라이트/다크, 반응형) |
-| `assets/calc-core.js` | **계산 로직 전부** (DOM 비의존, 브라우저·Node 공용) |
+| `assets/calc-core.js` | **계산 로직 전부** (DOM 비의존, Node·quickjs 테스트 원본) |
+| `assets/calc/base.js`, `assets/calc/*.js` | `tools/build_calc_modules.py`가 `calc-core.js`에서 생성한 브라우저용 분할 모듈 — 공통 유틸(`base.js`) + 페이지별로 실제 쓰는 계산 로직만 로드 |
+| `tools/build_calc_modules.py` | `assets/calc/*.js` 재생성·최신 상태 확인(`python3 tools/build_calc_modules.py --check`) |
 | `assets/ui.js` | 숫자 포맷·입력 바인딩·SVG 차트 |
 | `assets/dividend.js`, `salary.js`, `freelance.js`, `income.js`, `car.js`, `insurance.js`, `retire.js`, `national-pension.js`, `vat.js`, `eitc.js`, `housing-loan.js`, `real-estate-fee.js`, `four-insurance.js`, `jeonse-safety.js`, `isa-youth.js`, `refinance.js`, `rent-vs-jeonse.js`, `salary-raise.js`, `card-deduction.js`, `subscription-score.js`, `rent.js`, `realestate.js`, `gift.js`, `capital.js`, `severance.js`, `loan.js`, `dsr.js`, `savings.js`, `pension.js`, `yearend.js`, `health-ins-dep.js`, `fin-income-tax.js`, `parental-leave.js`, `installment-vs-cash.js`, `pension-tax.js`, `housing-tax-benefit.js`, `car-finance.js`, `sme-tax-reduction.js`, `retirement-pension.js`, `gift-tax-plan.js`, `prepayment-fee.js`, `mortgage-reverse.js`, `overseas-stock-tax.js`, `annual-leave-pay.js`, `rent-tax-credit.js`, `student-loan.js`, `congrat-money.js`, `median-income.js` | 각 페이지의 화면 연결 (pension.js는 연말정산 카드·월세 탭 포함) |
 | `assets/nav.js` | 상단 '계산기 전체' 드롭다운(<details>) 바깥 클릭·Esc 닫기 |
@@ -116,7 +118,7 @@ python3 -m http.server 8000
 
 ## 4. 계산 로직과 테스트
 
-계산은 전부 `assets/calc-core.js`에 있습니다. 화면(HTML)과 분리되어 있어 숫자만 따로 검증할 수 있습니다.
+계산은 전부 `assets/calc-core.js`에 있습니다(브라우저에는 이 파일에서 뽑아낸 `assets/calc/` 분할 모듈이 로드됩니다). 화면(HTML)과 분리되어 있어 숫자만 따로 검증할 수 있습니다. 로직을 고친 뒤에는 `python3 tools/build_calc_modules.py`로 분할 모듈을 재생성하세요.
 
 ```bash
 # 1) 로직 단위 테스트 (Node.js가 있을 때)
