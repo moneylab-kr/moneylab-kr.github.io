@@ -27,7 +27,7 @@
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<link rel="stylesheet" href="assets/style.css?v=33">
+<link rel="stylesheet" href="assets/style.css?v=34">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       <div class="hero__main">
       <p class="eyebrow">2026년 세법·금리 기준 · 로그인 없이 계산</p>
       <h1>세금 떼고 실제로 얼마 남는지,<br>먼저 계산해 봅니다</h1>
-      <p class="lede">연봉·연말정산·종합소득세·배당·전월세·퇴직금·대출·세금·자동차세·건강보험료·부가가치세·근로장려금·정책대출·복비·4대보험·전세보증·ISA·청년저축·대환대출·전월세 비교·연봉 인상·카드 공제 최적화·청약 가점·피부양자 탈락·금융소득종합과세·육아휴직 급여·6+6 부모육아휴직제·부모급여·카드 할부 vs 일시불·연금 세액공제·1주택 비과세·생애최초 감면·차량 할부·리스·렌트 비교·중소기업 취업자 소득세 감면·퇴직연금 DB형 vs DC형 vs IRP 비교·상속·증여 절세 분할·대출 중도상환수수료·월 상환액 기준 대출 한도 역산·해외주식 양도소득세·연말 손익통산·연차수당·미사용 연차 보상금까지 44가지 계산을 세후 기준으로 바로 계산합니다.</p>
+      <p class="lede">연봉·연말정산·대출·세금·전월세, 44가지 계산을 로그인 없이 세후 기준으로 바로 확인합니다.</p>
       </div>
 
       <!-- 🎄 xmas-season: 산타클로스·트리·선물 보따리 일러스트 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
@@ -307,67 +307,27 @@
         <a class="xmas-quest__item" href="yearend.html">
           <svg class="xmas-quest__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2" fill="#d92b2b"/><rect x="2.8" y="6" width="18.4" height="5" rx="1.6" fill="#c02424"/><rect x="10.4" y="6" width="3.2" height="15" fill="#fde68a"/><path d="M12 6C9.6 6 8 4.6 8 3.3 8 2.1 9 1.4 10 1.4c1.5 0 2 1.6 2 4.6z" fill="#c02424"/><path d="M12 6c2.4 0 4-1.4 4-2.7 0-1.2-1-1.9-2-1.9-1.5 0-2 1.6-2 4.6z" fill="#c02424"/></svg>
           <span class="xmas-quest__k">13월의 월급</span>
-          <span class="xmas-quest__d">연말정산 환급액 계산</span>
         </a>
-        <a class="xmas-quest__item" href="salary.html">
+        <a class="xmas-quest__item" href="salary-raise.html">
           <svg class="xmas-quest__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c4 0 6.6 2.8 7 6.8H5C5.4 5.8 8 3 12 3z" fill="#d92b2b"/><circle cx="19.6" cy="4.8" r="2.6" fill="#ffffff"/><rect x="3.6" y="9.2" width="16.8" height="3.8" rx="1.9" fill="#ffffff"/></svg>
           <span class="xmas-quest__k">보너스 실수령</span>
-          <span class="xmas-quest__d">세금·4대 보험 떼고</span>
         </a>
         <a class="xmas-quest__item" href="guide.html">
           <svg class="xmas-quest__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="8" cy="10" rx="6" ry="3.4" fill="#1a8a56" transform="rotate(-30 8 10)"/><ellipse cx="16" cy="10" rx="6" ry="3.4" fill="#22a468" transform="rotate(30 16 10)"/><circle cx="10.6" cy="16.2" r="2.8" fill="#d92b2b"/><circle cx="14.4" cy="17.6" r="2.8" fill="#c02424"/></svg>
           <span class="xmas-quest__k">절세 체크리스트</span>
-          <span class="xmas-quest__d">가이드에서 항목별 점검</span>
         </a>
       </div>
     </section>
 
-    <!-- 계산기 44종 빠른 바로가기 (첫 화면 최상단) -->
-    <nav class="quickbar" aria-label="계산기 44종 빠른 바로가기">
+    <!-- 인기 계산기 빠른 바로가기 (나머지 37종은 '계산기 전체' 메뉴·아래 44종 목록에 있음) -->
+    <nav class="quickbar" aria-label="인기 계산기 빠른 바로가기">
       <a class="quickbar__item" href="salary.html">연봉 실수령</a>
-      <a class="quickbar__item" href="salary-raise.html">연봉 인상</a>
       <a class="quickbar__item" href="yearend.html">연말정산</a>
-      <a class="quickbar__item" href="card-deduction.html">카드 공제</a>
-      <a class="quickbar__item" href="freelance.html">프리랜서 3.3%</a>
-      <a class="quickbar__item" href="income.html">종소세</a>
-      <a class="quickbar__item" href="fin-income-tax.html">금융소득세</a>
-      <a class="quickbar__item" href="gift.html">증여·상속세</a>
-      <a class="quickbar__item" href="gift-tax-plan.html">증여 절세 분할</a>
-      <a class="quickbar__item" href="capital.html">양도세</a>
-      <a class="quickbar__item" href="eitc.html">근로장려금</a>
-      <a class="quickbar__item" href="sme-tax-reduction.html">중기 취업 감면</a>
-      <a class="quickbar__item" href="vat.html">부가세</a>
-      <a class="quickbar__item" href="dsr.html">주담대 DSR</a>
-      <a class="quickbar__item" href="loan.html">대출 이자</a>
       <a class="quickbar__item" href="rent.html">전세 vs 월세</a>
-      <a class="quickbar__item" href="rent-vs-jeonse.html">전월세 비교</a>
-      <a class="quickbar__item" href="realestate.html">매매 취득세</a>
-      <a class="quickbar__item" href="housing-loan.html">정책대출</a>
-      <a class="quickbar__item" href="subscription-score.html">청약 가점</a>
-      <a class="quickbar__item" href="real-estate-fee.html">복비·취득세</a>
-      <a class="quickbar__item" href="housing-tax-benefit.html">1주택 비과세</a>
-      <a class="quickbar__item" href="jeonse-safety.html">전세 안전</a>
-      <a class="quickbar__item" href="refinance.html">대환대출</a>
-      <a class="quickbar__item" href="prepayment-fee.html">중도상환수수료</a>
-      <a class="quickbar__item" href="mortgage-reverse.html">대출 한도 역산</a>
-      <a class="quickbar__item" href="overseas-stock-tax.html">해외주식 양도세</a>
-      <a class="quickbar__item" href="annual-leave-pay.html">연차수당</a>
-      <a class="quickbar__item" href="savings.html">예·적금 이자</a>
-      <a class="quickbar__item" href="dividend.html">배당금·월배당</a>
-      <a class="quickbar__item" href="isa-youth.html">ISA·청년저축</a>
-      <a class="quickbar__item" href="pension.html">연금저축 IRP</a>
-      <a class="quickbar__item" href="pension-tax.html">연금 세액공제</a>
-      <a class="quickbar__item" href="national-pension.html">국민연금</a>
+      <a class="quickbar__item" href="loan.html">대출 이자</a>
+      <a class="quickbar__item" href="dsr.html">DSR 한도</a>
       <a class="quickbar__item" href="severance.html">퇴직금 실수령</a>
-      <a class="quickbar__item" href="retire.html">퇴직소득세</a>
-      <a class="quickbar__item" href="retirement-pension.html">퇴직연금 DB·DC</a>
-      <a class="quickbar__item" href="car.html">자동차세</a>
-      <a class="quickbar__item" href="car-finance.html">할부·리스·렌트</a>
-      <a class="quickbar__item" href="insurance.html">건보료</a>
-      <a class="quickbar__item" href="health-ins-dep.html">피부양자 탈락</a>
-      <a class="quickbar__item" href="four-insurance.html">4대보험</a>
-      <a class="quickbar__item" href="parental-leave.html">육아휴직 급여</a>
-      <a class="quickbar__item" href="installment-vs-cash.html">할부 vs 일시불</a>
+      <a class="quickbar__item" href="dividend.html">배당·ISA</a>
       <a class="quickbar__item quickbar__item--all" href="#tools-h">전체 44종</a>
     </nav>
 
