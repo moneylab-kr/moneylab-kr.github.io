@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>연금저축·IRP 세액공제·수령세율 계산기 2026·2027 — 연말정산 환급 vs 연금소득세·중도해지 비교 | 머니랩</title>
-<meta name="description" content="총급여 5,500만 원 이하 16.5%·초과 13.2% 세액공제율로 2026·2027년 연말정산 환급 예상액을 계산하고, 55세 이후 연금수령 시 연금소득세(5.5%·4.4%·3.3%, 연 1,500만 원 사적연금 분리과세 한도)와 중도해지 기타소득세(16.5%)를 비교합니다. 연금저축 600만·IRP 합산 900만 원 한도.">
+<title>연금저축·IRP 세액공제 계산기 2026·2027 — 연금소득세·중도해지 | 머니랩</title>
+<meta name="description" content="2026·2027년 연금저축·IRP 세액공제율(16.5%·13.2%, 합산 900만 원 한도)로 환급 예상액을 계산하고, 55세 이후 연금소득세(3.3~5.5%)와 중도해지 기타소득세(16.5%)를 비교합니다.">
 <link rel="canonical" href="https://moneylab-kr.github.io/pension-tax.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="머니랩 계산기">
-<meta property="og:title" content="연금저축·IRP 세액공제·수령세율 계산기 2026·2027 — 연말정산 환급 vs 연금소득세·중도해지 비교 | 머니랩">
+<meta property="og:title" content="연금저축·IRP 세액공제 계산기 2026·2027 — 연금소득세·중도해지 | 머니랩">
 <meta property="og:description" content="연금저축·IRP 세액공제 환급액과 55세 이후 연금소득세, 중도해지 기타소득세를 2026·2027년 기준으로 한 화면에서 비교합니다.">
 <meta property="og:url" content="https://moneylab-kr.github.io/pension-tax.html">
 <meta property="og:locale" content="ko_KR">
@@ -20,13 +20,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="머니랩 계산기 — 돈 문제를 숫자로 결정하는 금융 계산기 48종">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="연금저축·IRP 세액공제·수령세율 계산기 2026·2027 — 연말정산 환급 vs 연금소득세·중도해지 비교 | 머니랩">
+<meta name="twitter:title" content="연금저축·IRP 세액공제 계산기 2026·2027 — 연금소득세·중도해지 | 머니랩">
 <meta name="twitter:description" content="연금저축·IRP 세액공제 환급액과 55세 이후 연금소득세, 중도해지 기타소득세를 2026·2027년 기준으로 한 화면에서 비교합니다.">
 <meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<link rel="stylesheet" href="assets/style.css?v=34">
+<link rel="stylesheet" href="assets/style.css?v=35">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -450,7 +450,7 @@
           <p class="save-status" id="result-status" role="status" aria-live="polite" hidden></p>
           <p class="share-url" id="result-share-url" hidden></p>
           <figure class="card-preview" id="result-card-preview" hidden>
-            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy">
+            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy" width="1080" height="1120" decoding="async">
             <figcaption>계산 결과를 그대로 담은 요약 카드입니다. 휴대폰에서는 이미지를 길게 눌러 사진에 저장할 수 있습니다.</figcaption>
           </figure>
         </div>
@@ -571,7 +571,6 @@
         <!-- AdSense Slot: 계산기 아래 본문 상단 (승인 후 ins 태그로 교체) -->
         <span class="ad-slot__label">AD</span>
         <p>광고 영역</p>
-        <small>AdSense 승인 후 이 자리에 광고가 표시됩니다</small>
       </div>
 
       <section class="section">
@@ -735,7 +734,6 @@
         <!-- AdSense Slot: 사이드바 (승인 후 ins 태그로 교체) -->
         <span class="ad-slot__label">AD</span>
         <p>광고 영역</p>
-        <small>AdSense 승인 후 표시됩니다</small>
       </div>
       <div class="card" style="padding:18px">
         <h3 style="font-size:.95rem;margin-bottom:8px">바로가기</h3>
@@ -819,11 +817,11 @@
   </div>
 </footer>
 
-<script src="assets/calc-core.js?v=30"></script>
-<script src="assets/ui.js"></script>
-<script src="assets/card.js?v=4"></script>
-<script src="assets/share.js?v=3"></script>
-<script src="assets/pension-tax.js?v=1"></script>
+<script src="assets/calc-core.js?v=30" defer></script>
+<script src="assets/ui.js?v=1" defer></script>
+<script src="assets/card.js?v=4" defer></script>
+<script src="assets/share.js?v=3" defer></script>
+<script src="assets/pension-tax.js?v=1" defer></script>
 <script>
 (function () {
   var box = document.querySelector('.coupang-banner');
@@ -843,6 +841,6 @@
   window.addEventListener('load', fit);
 })();
 </script>
-<script src="assets/nav.js"></script>
+<script src="assets/nav.js?v=1" defer></script>
 </body>
 </html>

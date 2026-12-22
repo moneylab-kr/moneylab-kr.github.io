@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>기준 중위소득 계산기 2026·2027 — 복지 지원금 자격 간편 체크 (생계·의료·주거·교육급여·청년월세) | 머니랩</title>
+<title>기준 중위소득 계산기 2026·2027 — 복지 지원금 자격 간편 체크 | 머니랩</title>
 <meta name="description" content="가구원 수와 월 소득인정액을 넣으면 2026·2027년 기준 중위소득(보건복지부 고시) 대비 비율을 계산하고 생계급여 32%·의료급여 40%·주거급여 48%·교육급여 50%·차상위·청년월세·국민취업지원 등 해당 구간을 안내합니다.">
 <link rel="canonical" href="https://moneylab-kr.github.io/median-income.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="머니랩 계산기">
-<meta property="og:title" content="기준 중위소득 계산기 2026·2027 — 복지 지원금 자격 간편 체크 (생계·의료·주거·교육급여·청년월세) | 머니랩">
+<meta property="og:title" content="기준 중위소득 계산기 2026·2027 — 복지 지원금 자격 간편 체크 | 머니랩">
 <meta property="og:description" content="기준 중위소득·복지 지원금 자격 간편 체크(2026·2027) — 1~6인 가구 기준 중위소득 대비 내 소득인정액 비율과 생계·의료·주거·교육급여, 청년월세, 근로장려금 구간을 확인하세요.">
 <meta property="og:url" content="https://moneylab-kr.github.io/median-income.html">
 <meta property="og:locale" content="ko_KR">
@@ -20,13 +20,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="머니랩 계산기 — 돈 문제를 숫자로 결정하는 금융 계산기 48종">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="기준 중위소득 계산기 2026·2027 — 복지 지원금 자격 간편 체크 (생계·의료·주거·교육급여·청년월세) | 머니랩">
+<meta name="twitter:title" content="기준 중위소득 계산기 2026·2027 — 복지 지원금 자격 간편 체크 | 머니랩">
 <meta name="twitter:description" content="기준 중위소득 계산기 — 2026·2027년 보건복지부 고시 기준으로 소득인정액 비율과 복지 급여 구간을 확인합니다.">
 <meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<link rel="stylesheet" href="assets/style.css?v=34">
+<link rel="stylesheet" href="assets/style.css?v=35">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -129,7 +129,7 @@
 })();
 </script>
 </head>
-
+<body class="page-calc">
 <!-- 🎄 xmas-season: 연말·크리스마스 시즌 리본 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
 <div class="xmas-ribbon" role="note">
   <p class="container xmas-ribbon__inner">
@@ -357,7 +357,7 @@
           <p class="save-status" id="result-status" role="status" aria-live="polite" hidden></p>
           <p class="share-url" id="result-share-url" hidden></p>
           <figure class="card-preview" id="result-card-preview" hidden>
-            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy">
+            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy" width="1080" height="1120" decoding="async">
             <figcaption>계산 결과를 그대로 담은 요약 카드입니다. 휴대폰에서는 이미지를 길게 눌러 사진에 저장할 수 있습니다.</figcaption>
           </figure>
         </div>
@@ -492,7 +492,6 @@
         <!-- AdSense Slot: 계산기 아래 본문 상단 (승인 후 ins 태그로 교체) -->
         <span class="ad-slot__label">AD</span>
         <p>광고 영역</p>
-        <small>AdSense 승인 후 이 자리에 광고가 표시됩니다</small>
       </div>
 
       <section class="section">
@@ -653,7 +652,6 @@
         <!-- AdSense Slot: 사이드바 (승인 후 ins 태그로 교체) -->
         <span class="ad-slot__label">AD</span>
         <p>광고 영역</p>
-        <small>AdSense 승인 후 표시됩니다</small>
       </div>
       <div class="card" style="padding:18px">
         <h3 style="font-size:.95rem;margin-bottom:8px">바로가기</h3>
@@ -729,15 +727,19 @@
       <a href="about.html">사이트 소개</a>
       <a href="privacy.html">개인정보처리방침</a>
     </nav>
+    <p class="footer__note">
+      본 사이트의 계산 결과는 입력값과 공개된 세율·제도를 바탕으로 한 참고용 추정치이며, 투자·세무·법률 자문이 아닙니다.
+      실제 세액과 수익은 개인 상황과 제도 변경에 따라 달라질 수 있습니다.
+    </p>
     <p class="footer__copy">© 2026 머니랩 계산기</p>
   </div>
-</footer></footer>
+</footer>
 
-<script src="assets/calc-core.js?v=30"></script>
-<script src="assets/ui.js"></script>
-<script src="assets/card.js?v=4"></script>
-<script src="assets/share.js?v=3"></script>
-<script src="assets/median-income.js?v=1"></script>
+<script src="assets/calc-core.js?v=30" defer></script>
+<script src="assets/ui.js?v=1" defer></script>
+<script src="assets/card.js?v=4" defer></script>
+<script src="assets/share.js?v=3" defer></script>
+<script src="assets/median-income.js?v=1" defer></script>
 <script>
 (function () {
   var box = document.querySelector('.coupang-banner');
@@ -757,6 +759,6 @@
   window.addEventListener('load', fit);
 })();
 </script>
-<script src="assets/nav.js"></script>
+<script src="assets/nav.js?v=1" defer></script>
 </body>
 </html>

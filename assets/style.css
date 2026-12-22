@@ -1015,6 +1015,7 @@ select {
 .card-preview img {
   display: block;
   width: 100%;
+  height: auto;
   max-width: 300px;
   border-radius: 14px;
   border: 1px solid var(--line);
@@ -1926,25 +1927,24 @@ details.data-table summary::marker { color: var(--faint); }
 
 .strip span { font-size: .79rem; color: var(--muted); }
 
-/* 광고 자리 */
+/* 광고 자리 — 승인 전에는 본문을 가리지 않도록 낮고 옅게 */
 .ad-slot {
   position: relative;
   display: grid;
   place-items: center;
-  gap: 2px;
-  min-height: 92px;
-  padding: 16px 14px;
+  min-height: 72px;
+  padding: 12px 14px;
   border: 1px dashed var(--line-strong);
   border-radius: var(--radius-sm);
-  background: #f4f7fc;
+  background: #f8fafc;
   text-align: center;
   color: var(--muted);
-  font-size: .78rem;
+  font-size: .76rem;
   line-height: 1.45;
 }
 
-.ad-slot--sidebar { min-height: 260px; }
-.ad-slot--banner { min-height: 110px; }
+.ad-slot--sidebar { min-height: 168px; }
+.ad-slot--banner { min-height: 76px; }
 
 .ad-slot__label {
   position: absolute;
@@ -1956,8 +1956,11 @@ details.data-table summary::marker { color: var(--faint); }
   color: var(--faint);
 }
 
-.ad-slot p { margin: 0; font-size: .78rem; }
-.ad-slot small { color: var(--muted); opacity: .85; font-size: .74rem; }
+.ad-slot p { margin: 0; font-size: .76rem; }
+
+@media (max-width: 980px) {
+  .ad-slot--sidebar { min-height: 92px; }
+}
 
 /* 사이드바 바로가기·목록 안의 링크는 본문 링크가 아니라 목록 항목처럼 */
 .sidebar .assumptions a {

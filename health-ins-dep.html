@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>건보료 피부양자 탈락·지역가입자 전환 건강보험료 계산기 2026·2027 | 머니랩</title>
-<meta name="description" content="연간 합산소득(이자·배당·사업·근로·공적연금)과 재산세 과세표준을 넣으면 피부양자 유지 가능 여부(합산소득 2,000만 원, 사업소득 500만 원, 재산 5.4억·9억 원)를 판정하고, 탈락 시 지역가입자로 전환됐을 때의 예상 월 건강보험료·장기요양보험료와 연간 부담액을 2026년 요율(7.19%·13.14%·점수당 211.5원, 2027년 장기요양 13.90% 인상 예정)로 계산합니다.">
+<meta name="description" content="2026·2027년 건보료 피부양자 탈락 여부를 판정합니다. 합산소득 2,000만 원·사업소득 500만 원·재산 5.4억 원 기준을 체크하고, 지역가입자로 전환될 때의 월·연 건강보험료와 장기요양보험료를 계산합니다.">
 <link rel="canonical" href="https://moneylab-kr.github.io/health-ins-dep.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#ffffff">
@@ -26,7 +26,7 @@
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<link rel="stylesheet" href="assets/style.css?v=34">
+<link rel="stylesheet" href="assets/style.css?v=35">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -122,6 +122,7 @@
 })();
 </script>
 </head>
+<body class="page-calc">
 <!-- 🎄 xmas-season: 연말·크리스마스 시즌 리본 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
 <div class="xmas-ribbon" role="note">
   <p class="container xmas-ribbon__inner">
@@ -392,7 +393,7 @@
           <p class="save-status" id="result-status" role="status" aria-live="polite" hidden></p>
           <p class="share-url" id="result-share-url" hidden></p>
           <figure class="card-preview" id="result-card-preview" hidden>
-            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy">
+            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy" width="1080" height="1120" decoding="async">
             <figcaption>계산 결과를 그대로 담은 요약 카드입니다. 휴대폰에서는 이미지를 길게 눌러 사진에 저장할 수 있습니다.</figcaption>
           </figure>
         </div>
@@ -490,7 +491,6 @@
         <!-- AdSense Slot: 계산기 아래 본문 상단 (승인 후 ins 태그로 교체) -->
         <span class="ad-slot__label">AD</span>
         <p>광고 영역</p>
-        <small>AdSense 승인 후 이 자리에 광고가 표시됩니다</small>
       </div>
 
       <section class="section">
@@ -618,7 +618,6 @@
         <!-- AdSense Slot: 사이드바 (승인 후 ins 태그로 교체) -->
         <span class="ad-slot__label">AD</span>
         <p>광고 영역</p>
-        <small>AdSense 승인 후 표시됩니다</small>
       </div>
       <div class="card" style="padding:18px">
         <h3 style="font-size:.95rem;margin-bottom:8px">바로가기</h3>
@@ -703,11 +702,11 @@
   </div>
 </footer>
 
-<script src="assets/calc-core.js?v=30"></script>
-<script src="assets/ui.js"></script>
-<script src="assets/card.js?v=4"></script>
-<script src="assets/share.js?v=3"></script>
-<script src="assets/health-ins-dep.js?v=1"></script>
+<script src="assets/calc-core.js?v=30" defer></script>
+<script src="assets/ui.js?v=1" defer></script>
+<script src="assets/card.js?v=4" defer></script>
+<script src="assets/share.js?v=3" defer></script>
+<script src="assets/health-ins-dep.js?v=1" defer></script>
 <script>
 (function () {
   var box = document.querySelector('.coupang-banner');
@@ -727,6 +726,6 @@
   window.addEventListener('load', fit);
 })();
 </script>
-<script src="assets/nav.js"></script>
+<script src="assets/nav.js?v=1" defer></script>
 </body>
 </html>
