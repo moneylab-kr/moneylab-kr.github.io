@@ -12034,9 +12034,427 @@
     };
   }
 
+  /* =========================================================
+     월세 세액공제 · 전세대출 이자 소득공제 비교 (rent-tax-credit.html)
+     ---------------------------------------------------------
+     - 조세특례제한법 제95조의2(2026년 귀속): 총급여 8,000만 원·종합소득금액 7,000만 원 이하
+       공제율 17%(총급여 5,500만·종합소득 4,500만 원 이하) / 15%, 월세 연 1,000만 원 한도
+     - 2027.1.1. 지급분부터 한도 1,400만 원, 청년(만 15~34세) 17%(2026.12.2. 국회 통과)
+     - 전세대출: 소득세법 제52조 제4항 — 주택임차차입금 원리금 상환액의 40%,
+       주택청약종합저축 소득공제와 합산 연 400만 원 한도
+     ========================================================= */
+  var RENT_TAX_CREDIT = {
+    salaryLimit: 80000000,
+    salaryHighRateLimit: 55000000,
+    comprehensiveLimit: 70000000,
+    comprehensiveHighRateLimit: 45000000,
+    rateHighPct: 17,
+    rateLowPct: 15,
+    rentCap: 10000000,
+    nextRentCap: 14000000,
+    youthAgeMin: 15,
+    youthAgeMax: 34,
+    localTaxRatePct: 10,
+    jeonseDeductRatePct: 40,
+    jeonseDeductCap: 4000000
+  };
+
+  function rentHouseholdOf(v) {
+    var s = String(v == null ? 'head' : v);
+    if (s === 'member' || s === 'owner') return s;
+    return 'head';
+  }
+
+  /** 전세대출(주택임차차입금) 원리금 상환액 소득공제 — 원리금의 40%, 청약저축 공제와 합산 연 400만 원 */
+  function jeonseLoanDeductCalc(input) {
+    input = input || {};
+    var repay = Math.max(0, toNum(input.repay, 0));
+    var savings = Math.max(0, Math.min(RENT_TAX_CREDIT.jeonseDeductCap, toNum(input.savings, 0)));
+    var ratePct = Math.max(0, Math.min(45, toNum(input.marginalRatePct, 15)));
+    var raw = won(repay * RENT_TAX_CREDIT.jeonseDeductRatePct / 100);
+    var capRemain = Math.max(0, RENT_TAX_CREDIT.jeonseDeductCap - savings);
+    var deduct = Math.min(raw, capRemain);
+    var capped = raw > capRemain;
+    var income = Math.round(deduct * ratePct / 100);
+    var local = Math.round(income * RENT_TAX_CREDIT.localTaxRatePct / 100);
+    return {
+      repay: repay,
+      raw: raw,
+      savings: savings,
+      capRemain: capRemain,
+      deduct: won(deduct),
+      capped: capped,
+      marginalRatePct: ratePct,
+      income: income,
+      local: local,
+      total: income + local,
+      valid: repay > 0
+    };
+  }
+
+  function rentTaxCreditCalc(input) {
+    input = input || {};
+    var salary = Math.max(0, toNum(input.salary, 0));
+    var otherIncome = Math.max(0, toNum(input.otherIncome, 0));
+    var rentMonthly = Math.max(0, toNum(input.rentMonthly, 0));
+    var months = Math.floor(Math.max(0, Math.min(12, toNum(input.months, 12))));
+    var household = rentHouseholdOf(input.household);
+    var memberEligible = !!input.memberEligible;
+    var houseOk = (input.houseOk == null) ? true : !!input.houseOk;
+    var threeKids = !!input.threeKids;
+    var movedIn = (input.movedIn == null) ? true : !!input.movedIn;
+    var age = Math.max(0, toNum(input.age, 0));
+    var taxDue = Math.max(0, toNum(input.taxDue, 0));
+    var marginalRaw = input.marginalRate;
+    var marginalAuto = (marginalRaw == null || marginalRaw === '' || String(marginalRaw) === 'auto');
+    var marginalRatePct = marginalAuto
+      ? (salary > 0 ? estimatedMarginalRatePct(salary) : 15)
+      : Math.max(0, Math.min(45, toNum(marginalRaw, 15)));
+    var jeonseRepay = Math.max(0, toNum(input.jeonseRepay, 0));
+    var jeonseSavings = Math.max(0, toNum(input.jeonseSavings, 0));
+
+    if (!(salary > 0) || !(rentMonthly > 0) || !(months > 0)) {
+      return {
+        valid: false,
+        reason: !(salary > 0) ? 'salary' : 'rent',
+        salary: salary, rentMonthly: rentMonthly, months: months,
+        warnings: [], verdictKey: 'none', verdictLabel: '—'
+      };
+    }
+
+    var earnedDeduction = earnedIncomeDeduction(salary);
+    var earnedIncome = Math.max(0, salary - earnedDeduction);
+    var comprehensive = earnedIncome + otherIncome;
+    var salaryOK = salary <= RENT_TAX_CREDIT.salaryLimit;
+    var compOK = comprehensive <= RENT_TAX_CREDIT.comprehensiveLimit;
+    var incomeOK = salaryOK && compOK;
+    var ratePct = 0;
+    if (incomeOK) {
+      ratePct = (salary <= RENT_TAX_CREDIT.salaryHighRateLimit && comprehensive <= RENT_TAX_CREDIT.comprehensiveHighRateLimit)
+        ? RENT_TAX_CREDIT.rateHighPct : RENT_TAX_CREDIT.rateLowPct;
+    }
+    var householdOK = household === 'head' || (household === 'member' && memberEligible);
+    var houseFinal = houseOk || threeKids;
+    var annualRent = rentMonthly * months;
+    var cappedRent = Math.min(annualRent, RENT_TAX_CREDIT.rentCap);
+    var capApplied = annualRent > RENT_TAX_CREDIT.rentCap;
+    var eligible = incomeOK && householdOK && houseFinal && movedIn;
+    var credit = eligible ? won(cappedRent * ratePct / 100) : 0;
+    var appliedCredit = credit;
+    var taxLimited = false;
+    if (eligible && taxDue > 0 && credit > taxDue) {
+      appliedCredit = taxDue;
+      taxLimited = true;
+    }
+    var localSave = Math.round(appliedCredit * RENT_TAX_CREDIT.localTaxRatePct / 100);
+    var totalSave = appliedCredit + localSave;
+
+    /* 2027년 1월 1일 이후 지급분 미리보기 — 한도 1,400만 원, 청년(만 15~34세) 17% */
+    var youth = age >= RENT_TAX_CREDIT.youthAgeMin && age <= RENT_TAX_CREDIT.youthAgeMax;
+    var nextCappedRent = Math.min(annualRent, RENT_TAX_CREDIT.nextRentCap);
+    var nextRatePct = youth ? RENT_TAX_CREDIT.rateHighPct : ratePct;
+    var nextCredit = eligible ? won(nextCappedRent * nextRatePct / 100) : 0;
+
+    var jeonse = jeonseLoanDeductCalc({ repay: jeonseRepay, savings: jeonseSavings, marginalRatePct: marginalRatePct });
+    var hasJeonse = jeonse.deduct > 0;
+    var better = 'none';
+    if (eligible && totalSave > 0 && hasJeonse) {
+      better = totalSave > jeonse.total ? 'rent' : (jeonse.total > totalSave ? 'jeonse' : 'tie');
+    } else if (eligible && totalSave > 0) {
+      better = 'rent';
+    } else if (hasJeonse) {
+      better = 'jeonse';
+    }
+
+    var warnings = [];
+    if (household === 'owner') {
+      warnings.push('2026년 12월 31일 기준 무주택 세대가 아니면 공제 대상이 아닙니다. 연도 중 주택을 취득하면 그해 월세 전액이 공제 대상에서 빠집니다.');
+    }
+    if (household === 'member' && !memberEligible) {
+      warnings.push('세대원은 세대주가 주택 관련 공제(월세 세액공제·주택임차차입금·장기주택저당·청약저축)를 받지 않는 경우에만 공제받을 수 있습니다.');
+    }
+    if (!houseFinal) {
+      warnings.push('공제 대상 주택은 전용면적 85㎡ 이하(수도권·도시지역 외 읍·면 100㎡) 또는 기준시가 4억 원 이하입니다. 자녀·손자녀가 3명 이상이면 100㎡ 이하까지 인정됩니다.');
+    }
+    if (!movedIn) {
+      warnings.push('임대차계약증서 주소지와 주민등록표 등본 주소지가 같아야 합니다(전입신고 필수).');
+    }
+    if (!salaryOK) {
+      warnings.push('총급여가 8,000만 원을 초과해 월세 세액공제 대상이 아닙니다.');
+    } else if (!compOK) {
+      warnings.push('종합소득금액이 7,000만 원을 초과해 대상이 아닙니다(근로 외 소득 포함).');
+    } else if (ratePct === RENT_TAX_CREDIT.rateLowPct) {
+      if (salary > RENT_TAX_CREDIT.salaryHighRateLimit) {
+        warnings.push('총급여가 5,500만 원을 초과해 공제율 15%가 적용됩니다.');
+      } else {
+        warnings.push('종합소득금액이 4,500만 원을 초과해 공제율 15%가 적용됩니다.');
+      }
+    }
+    if (capApplied) {
+      warnings.push('연간 월세가 1,000만 원을 넘어 초과분 ' + comma(annualRent - cappedRent) + '원은 공제 대상에서 제외했습니다(한도 연 1,000만 원).');
+    }
+    if (taxLimited) {
+      warnings.push('공제 전 결정세액(' + comma(taxDue) + '원)이 공제액보다 적어 실제 세액공제는 결정세액까지만 적용됩니다.');
+    }
+
+    var verdictKey = 'none';
+    var verdictLabel = '—';
+    if (eligible) {
+      verdictKey = 'safe';
+      verdictLabel = ratePct + '% 적용';
+    } else {
+      verdictKey = 'over';
+      verdictLabel = '공제 대상 아님';
+    }
+
+    return {
+      valid: true,
+      salary: salary,
+      otherIncome: otherIncome,
+      earnedDeduction: earnedDeduction,
+      earnedIncome: earnedIncome,
+      comprehensive: won(comprehensive),
+      salaryOK: salaryOK,
+      compOK: compOK,
+      incomeOK: incomeOK,
+      household: household,
+      householdOK: householdOK,
+      memberEligible: memberEligible,
+      houseOk: houseOk,
+      threeKids: threeKids,
+      houseFinal: houseFinal,
+      movedIn: movedIn,
+      eligible: eligible,
+      ratePct: ratePct,
+      rentMonthly: rentMonthly,
+      months: months,
+      annualRent: annualRent,
+      cappedRent: cappedRent,
+      capApplied: capApplied,
+      credit: appliedCredit,
+      creditFull: credit,
+      taxDue: taxDue,
+      taxLimited: taxLimited,
+      localSave: localSave,
+      totalSave: totalSave,
+      age: age,
+      youth: youth,
+      nextCappedRent: nextCappedRent,
+      nextRatePct: nextRatePct,
+      nextCredit: nextCredit,
+      marginalRatePct: marginalRatePct,
+      marginalAuto: marginalAuto,
+      jeonse: jeonse,
+      hasJeonse: hasJeonse,
+      better: better,
+      warnings: warnings,
+      verdictKey: verdictKey,
+      verdictLabel: verdictLabel
+    };
+  }
+
+  /* =========================================================
+     학자금대출 상환 (student-loan.html)
+     ---------------------------------------------------------
+     - 취업 후 상환(ICL): 취업 후 학자금 상환 특별법 제18조, 같은 법 시행령 제10조
+       의무상환액 = (연간 소득금액 − 상환기준소득) × 상환율(학부 20%·대학원 25%)
+                    − 해당 소득 귀속연도의 자발적 상환액
+       소득금액이 기준을 넘으면 최소 연 36만 원(최소부담의무상환액), 남은 원리금 한도
+       2026년 귀속: 총급여 3,037만 원 = 소득금액 2,056만 원(교육부 고시 제2026-12호)
+       2027년 귀속: 총급여 3,240만 원(국무조정실 2026.12.11.), 소득금액 환산 2,229만 원(고시 전 추정)
+     - 일반 상환: 거치기간 이자만 납부, 상환기간 원리금균등·원금균등(거치 10년+상환 10년 이내)
+       금리 1.70% 고정(2026학년도 2학기 고시, 2027학년도 1학기 미고시)
+     ========================================================= */
+  var STUDENT_LOAN = {
+    ratePctDefault: 1.7,
+    iclUndergradPct: 20,
+    iclGradPct: 25,
+    iclMinAnnual: 360000,
+    maxGraceYears: 10,
+    maxRepayYears: 10,
+    years: {
+      '2026': { key: '2026', label: '2026년 귀속', grossThreshold: 30370000, incomeThreshold: 20560000, official: true },
+      '2027': { key: '2027', label: '2027년 귀속', grossThreshold: 32400000, incomeThreshold: 22290000, official: false }
+    }
+  };
+
+  function iclAnnualFor(cfg, annualIncome, ratePct, voluntary, remaining) {
+    var excess = Math.max(0, annualIncome - cfg.incomeThreshold);
+    var over = annualIncome > cfg.incomeThreshold;
+    var rawAmount = over ? Math.round(excess * ratePct / 100) : 0;
+    var minApplied = over && rawAmount < STUDENT_LOAN.iclMinAnnual;
+    var base = over ? Math.max(rawAmount, STUDENT_LOAN.iclMinAnnual) : 0;
+    var afterVoluntary = Math.max(0, base - voluntary);
+    var cappedByRemaining = remaining > 0 && afterVoluntary > remaining;
+    var finalAnnual = cappedByRemaining ? remaining : afterVoluntary;
+    return {
+      excess: excess, over: over, rawAmount: rawAmount, minApplied: minApplied,
+      base: base, afterVoluntary: afterVoluntary, cappedByRemaining: cappedByRemaining,
+      finalAnnual: finalAnnual
+    };
+  }
+
+  function studentLoanIclCalc(input) {
+    input = input || {};
+    var year = String(input.year) === '2026' ? '2026' : '2027';
+    var gross = Math.max(0, toNum(input.grossSalary, 0));
+    var other = Math.max(0, toNum(input.otherIncome, 0));
+    var grad = !!input.grad;
+    var voluntary = Math.max(0, toNum(input.voluntary, 0));
+    var remaining = Math.max(0, toNum(input.remaining, 0));
+    var ratePct = grad ? STUDENT_LOAN.iclGradPct : STUDENT_LOAN.iclUndergradPct;
+    var earnedDeduction = gross > 0 ? earnedIncomeDeduction(gross) : 0;
+    var earnedIncome = Math.max(0, gross - earnedDeduction);
+    var annualIncome = earnedIncome + other;
+
+    if (!(annualIncome > 0)) {
+      return {
+        valid: false, reason: 'income', year: year, grad: grad, ratePct: ratePct,
+        warnings: [], verdictKey: 'none', verdictLabel: '—'
+      };
+    }
+
+    var cfg = STUDENT_LOAN.years[year];
+    var cur = iclAnnualFor(cfg, annualIncome, ratePct, voluntary, remaining);
+    var otherKey = year === '2027' ? '2026' : '2027';
+    var otherCfg = STUDENT_LOAN.years[otherKey];
+    var otherRes = iclAnnualFor(otherCfg, annualIncome, ratePct, voluntary, remaining);
+    var monthly = Math.round(cur.finalAnnual / 12);
+    var changed = otherRes.finalAnnual - cur.finalAnnual;
+
+    var warnings = [];
+    if (year === '2027') {
+      warnings.push('2027년 상환기준소득 3,240만 원(총급여 기준, 국무조정실 2026.12.11.)의 소득금액 환산치 2,229만 원은 교육부 고시 전 추정치입니다. 고시가 나오면 달라질 수 있습니다.');
+    }
+    if (!cur.over) {
+      warnings.push('연간 소득금액 ' + comma(annualIncome) + '원이 상환기준소득 ' + comma(cfg.incomeThreshold) +
+        '원 이하라 의무상환액은 0원입니다(총급여 기준 약 ' + comma(cfg.grossThreshold) + '원).');
+    } else if (cur.minApplied) {
+      warnings.push('계산한 의무상환액 ' + comma(cur.rawAmount) + '원이 최소부담의무상환액(연 36만 원)보다 적어 연 36만 원이 적용됩니다.');
+    }
+    if (cur.over && voluntary > 0 && cur.base <= voluntary) {
+      warnings.push('자발적 상환액(' + comma(voluntary) + '원)이 의무상환액 이상이라 올해 통지되는 의무상환액은 0원입니다.');
+    }
+    if (cur.cappedByRemaining) {
+      warnings.push('남은 대출원리금(' + comma(remaining) + '원) 한도 안에서만 상환하므로 ' + comma(cur.finalAnnual) + '원을 적용했습니다.');
+    }
+    if (grad) {
+      warnings.push('대학원 대출은 상환율 25%입니다. 학부·대학원 대출이 모두 남아 있으면 원칙적으로 25%를 적용하고, 대학원 원리금을 먼저 상환해 잔액이 25% 계산액보다 작아지면 20%를 적용합니다(시행령 제10조).');
+    }
+
+    var verdictKey = 'none';
+    var verdictLabel = '—';
+    if (cur.finalAnnual > 0) {
+      verdictKey = 'warn';
+      verdictLabel = '의무상환 대상';
+    } else {
+      verdictKey = 'safe';
+      verdictLabel = '의무상환 없음';
+    }
+
+    return {
+      valid: true,
+      year: year,
+      yearLabel: cfg.label,
+      otherYear: otherKey,
+      grossSalary: gross,
+      otherIncome: other,
+      earnedDeduction: earnedDeduction,
+      earnedIncome: earnedIncome,
+      annualIncome: annualIncome,
+      threshold: cfg.incomeThreshold,
+      grossThreshold: cfg.grossThreshold,
+      thresholdOfficial: cfg.official,
+      ratePct: ratePct,
+      grad: grad,
+      excess: cur.excess,
+      over: cur.over,
+      rawAmount: cur.rawAmount,
+      minApplied: cur.minApplied,
+      base: cur.base,
+      voluntary: voluntary,
+      afterVoluntary: cur.afterVoluntary,
+      cappedByRemaining: cur.cappedByRemaining,
+      finalAnnual: cur.finalAnnual,
+      monthly: monthly,
+      otherFinal: otherRes.finalAnnual,
+      changeAmount: changed,
+      warnings: warnings,
+      verdictKey: verdictKey,
+      verdictLabel: verdictLabel
+    };
+  }
+
+  function studentLoanRepayCalc(input) {
+    input = input || {};
+    var principal = Math.max(0, toNum(input.principal, 0));
+    var ratePct = Math.max(0, Math.min(20, toNum(input.ratePct, STUDENT_LOAN.ratePctDefault)));
+    var graceYears = Math.max(0, Math.min(STUDENT_LOAN.maxGraceYears, Math.floor(toNum(input.graceYears, 0))));
+    var repayYears = Math.max(1, Math.min(STUDENT_LOAN.maxRepayYears, Math.floor(toNum(input.repayYears, 10))));
+    var method = String(input.method) === 'equalPrincipal' ? 'equalPrincipal' : 'equalPayment';
+
+    if (!(principal > 0)) {
+      return { valid: false, reason: 'principal', method: method, warnings: [], verdictKey: 'none', verdictLabel: '—' };
+    }
+
+    var i = ratePct / 100 / 12;
+    var n = repayYears * 12;
+    var monthly, firstMonthly, lastMonthly, phaseInterest;
+    if (method === 'equalPrincipal') {
+      var pr = principal / n;
+      firstMonthly = pr + principal * i;
+      lastMonthly = pr + pr * i;
+      monthly = firstMonthly;
+      phaseInterest = principal * i * (n + 1) / 2;
+    } else {
+      monthly = i === 0 ? principal / n : principal * i / (1 - Math.pow(1 + i, -n));
+      firstMonthly = monthly;
+      lastMonthly = monthly;
+      phaseInterest = monthly * n - principal;
+    }
+    var graceMonthlyInterest = principal * i;
+    var graceInterest = graceMonthlyInterest * graceYears * 12;
+    var totalInterest = Math.round(phaseInterest + graceInterest);
+    var totalPay = Math.round(principal) + totalInterest;
+
+    var warnings = [];
+    if (graceYears > 0) {
+      warnings.push('거치기간 ' + graceYears + '년 동안에는 원금은 그대로이고 이자만 매달 납부합니다(월 ' + comma(Math.round(graceMonthlyInterest)) + '원, 거치기간 이자 합계 ' + comma(Math.round(graceInterest)) + '원).');
+    }
+    if (ratePct === 0) {
+      warnings.push('금리 0%로 가정했습니다. 실제 학자금대출 기본금리는 연 1.7%(2026학년도 2학기 고시)입니다.');
+    }
+
+    var verdictKey = 'safe';
+    var verdictLabel = method === 'equalPrincipal'
+      ? '첫 달 ' + comma(Math.round(firstMonthly)) + '원'
+      : '월 ' + comma(Math.round(monthly)) + '원';
+
+    return {
+      valid: true,
+      principal: principal,
+      ratePct: ratePct,
+      graceYears: graceYears,
+      repayYears: repayYears,
+      method: method,
+      months: n,
+      monthly: Math.round(monthly),
+      firstMonthly: Math.round(firstMonthly),
+      lastMonthly: Math.round(lastMonthly),
+      graceMonthlyInterest: Math.round(graceMonthlyInterest),
+      phaseInterest: Math.round(phaseInterest),
+      graceInterest: Math.round(graceInterest),
+      totalInterest: totalInterest,
+      totalPay: totalPay,
+      warnings: warnings,
+      verdictKey: verdictKey,
+      verdictLabel: verdictLabel
+    };
+  }
+
   /* ---------- 내보내기 ---------- */
   var Calc = { 
-    version: '1.16.0',
+    version: '1.17.0',
     // 배당
     ACCOUNTS: ACCOUNTS,
     simulateDividend: simulateDividend,
@@ -12316,6 +12734,14 @@
     annualLeaveDaysOf: annualLeaveDaysOf,
     annualLeaveAccrual: annualLeaveAccrual,
     annualLeavePayCalc: annualLeavePayCalc,
+    // 월세 세액공제·전세대출 이자 소득공제 비교 (rent-tax-credit.html)
+    RENT_TAX_CREDIT: RENT_TAX_CREDIT,
+    jeonseLoanDeductCalc: jeonseLoanDeductCalc,
+    rentTaxCreditCalc: rentTaxCreditCalc,
+    // 학자금대출 상환 (student-loan.html)
+    STUDENT_LOAN: STUDENT_LOAN,
+    studentLoanIclCalc: studentLoanIclCalc,
+    studentLoanRepayCalc: studentLoanRepayCalc,
     // 유틸
     floorTo: floorTo
   };
