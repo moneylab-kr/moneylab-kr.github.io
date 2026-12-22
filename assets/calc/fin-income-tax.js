@@ -3,7 +3,7 @@
 'use strict';
 var S = root.__ML_CALC__ || (root.__ML_CALC__ = {});
 var Calc = root.Calc || (root.Calc = {});
-var toNum = S.toNum, nonNeg = S.nonNeg, floorTo = S.floorTo, won = S.won, comma = S.comma, INCOME_TAX_BRACKETS = S.INCOME_TAX_BRACKETS, earnedIncomeDeduction = S.earnedIncomeDeduction;
+var toNum = S.toNum, nonNeg = S.nonNeg, won = S.won, comma = S.comma, INCOME_TAX_BRACKETS = S.INCOME_TAX_BRACKETS, PAYROLL = S.PAYROLL, earnedIncomeDeduction = S.earnedIncomeDeduction, pensionBase = S.pensionBase;
 function incomeTaxOf(taxBase) {
 var base = Math.max(0, toNum(taxBase, 0));
 for (var i = 0; i < INCOME_TAX_BRACKETS.length; i++) {
@@ -19,33 +19,6 @@ limit: b.limit
 }
 return { tax: 0, ratePct: 6, deduction: 0, limit: 14000000 };
 }
-var PAYROLL = {
-year: 2026,
-pension: {
-totalRate: 0.095,        // 2026년 9.5% (2027년 10% 예정)
-employeeRate: 0.0475,
-minBase: 410000,         // 2026.7.1.~2027.6.30.
-maxBase: 6590000
-},
-health: {
-totalRate: 0.0719,
-employeeRate: 0.03595,
-minPremium: 10080,       // 본인 부담 하한
-maxPremium: 4591740      // 본인 부담 상한
-},
-ltc: {
-rate: 0.009448,
-ratioOfHealth: 0.1314
-},
-employment: {
-totalRate: 0.018,
-employeeRate: 0.009
-},
-nonTaxableMealMonthly: 200000,
-basicDeductionPerPerson: 1500000,
-standardTaxCredit: 130000,
-maxDependents: 11
-};
 function wageTaxCreditLimit(gross) {
 var g = Math.max(0, toNum(gross, 0));
 if (g <= 33000000) return 740000;
@@ -58,13 +31,6 @@ var tax = Math.max(0, toNum(calculatedTax, 0));
 var credit = tax <= 1300000 ? tax * 0.55 : 715000 + (tax - 1300000) * 0.3;
 var limit = wageTaxCreditLimit(gross);
 return won(Math.min(credit, limit, tax));
-}
-function pensionBase(monthlyPay) {
-var m = Math.max(0, toNum(monthlyPay, 0));
-var base = floorTo(m, 1000);
-if (base < PAYROLL.pension.minBase) base = PAYROLL.pension.minBase;
-if (base > PAYROLL.pension.maxBase) base = PAYROLL.pension.maxBase;
-return won(base);
 }
 function yearendInsuranceEstimate(gross) {
 var g = won(nonNeg(gross));
@@ -362,10 +328,8 @@ warnings: warnings
 };
 }
 Calc.incomeTaxOf = incomeTaxOf;
-Calc.PAYROLL = PAYROLL;
 Calc.wageTaxCredit = wageTaxCredit;
 Calc.wageTaxCreditLimit = wageTaxCreditLimit;
-Calc.pensionBase = pensionBase;
 Calc.yearendInsuranceEstimate = yearendInsuranceEstimate;
 Calc.COMPREHENSIVE = COMPREHENSIVE;
 Calc.personalDeductionOf = personalDeductionOf;

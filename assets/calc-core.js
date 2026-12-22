@@ -12790,9 +12790,450 @@
     };
   }
 
+  /* =========================================================
+     국내 주식 양도소득세 · 증권거래세 · 배당 실수익 (capital-gains-stock.html)
+     ---------------------------------------------------------
+     - 소득세법 제94조·제104조(2026.7.1 시행), 시행령 제157조(2026.12.3 시행)
+       상장 대주주: 코스피 1%·코스닥 2%·코넥스 4% 이상 또는 종목당 시가총액 50억 원 이상
+       (직전 사업연도 종료일, 결제일 T+2 기준)
+     - 대주주 양도세: 3억 원 이하 20% · 초과 6,000만 원 + 초과액 25%,
+       1년 미만 보유 중소기업 외 법인 30% (+지방소득세 10%)
+     - 대주주 아닌 자(비상장·장외): 중소기업 10% · 그 외 20% (+지방소득세 10%)
+     - 기본공제 연 250만 원 (양도소득 합산 1회)
+     - 증권거래세(2026): 코스피 0.05% + 농어촌특별세 0.15% = 0.20%,
+       코스닥 0.20%, 코넥스 0.10%, 비상장(장외) 0.35%, ETF 면제
+     - 국내주식형 ETF 매매차익 비과세, 기타 ETF 매매차익 보유기간과세 15.4%
+     - 배당소득세 15.4% (소득세 14% + 지방소득세 1.4%), 금융소득 연 2,000만 원 초과 시 종합과세
+     ========================================================= */
+  var STOCK_GAIN = {
+    basicDeduction: 2500000,
+    localPct: 10,
+    highThreshold: 300000000,
+    dividendTaxPct: 15.4,
+    dividendThreshold: 20000000,
+    maxAmount: 1000000000000,
+    majorCap: 5000000000,
+    markets: {
+      kospi: { key: 'kospi', label: '코스피(유가증권)', short: '코스피', transferPct: 0.20,
+               transferNote: '증권거래세 0.05% + 농어촌특별세 0.15%', listed: true, etf: false, majorSharePct: 1 },
+      kosdaq: { key: 'kosdaq', label: '코스닥', short: '코스닥', transferPct: 0.20,
+                transferNote: '증권거래세 0.20%', listed: true, etf: false, majorSharePct: 2 },
+      konex: { key: 'konex', label: '코넥스', short: '코넥스', transferPct: 0.10,
+               transferNote: '증권거래세 0.10%', listed: true, etf: false, majorSharePct: 4 },
+      unlisted: { key: 'unlisted', label: '비상장주식(장외)', short: '비상장', transferPct: 0.35,
+                  transferNote: '증권거래세 0.35%', listed: false, etf: false, majorSharePct: 4 },
+      etfDomestic: { key: 'etfDomestic', label: '국내주식형 ETF', short: '국내주식형 ETF', transferPct: 0,
+                     transferNote: 'ETF는 증권거래세 면제', listed: true, etf: true, majorSharePct: null },
+      etfOther: { key: 'etfOther', label: '기타 ETF(해외·채권·레버리지 등)', short: '기타 ETF', transferPct: 0,
+                  transferNote: 'ETF는 증권거래세 면제', listed: true, etf: true, majorSharePct: null },
+      overseas: { key: 'overseas', label: '해외주식(국외주식)', short: '해외주식', transferPct: 0,
+                  transferNote: '해외주식은 증권거래세 없음', listed: false, etf: false, majorSharePct: null }
+    },
+    scenarios: [
+      { key: 'kospiMinor', market: 'kospi', major: false, sme: false, shortTerm: false, label: '코스피 소액주주 (장내)' },
+      { key: 'kosdaqMinor', market: 'kosdaq', major: false, sme: false, shortTerm: false, label: '코스닥 소액주주 (장내)' },
+      { key: 'kospiMajor', market: 'kospi', major: true, sme: false, shortTerm: false, label: '코스피 대주주 (1년 이상)' },
+      { key: 'unlistedSme', market: 'unlisted', major: false, sme: true, shortTerm: false, label: '비상장 소액주주 · 중소기업' },
+      { key: 'unlistedOther', market: 'unlisted', major: false, sme: false, shortTerm: false, label: '비상장 소액주주 · 중소기업 외' },
+      { key: 'etfDomestic', market: 'etfDomestic', major: false, sme: false, shortTerm: false, label: '국내주식형 ETF' },
+      { key: 'etfOther', market: 'etfOther', major: false, sme: false, shortTerm: false, label: '기타 ETF (해외·채권 등)' },
+      { key: 'overseas', market: 'overseas', major: true, sme: false, shortTerm: false, label: '해외주식 직접투자 (22%·250만 원 공제)' }
+    ]
+  };
+
+  function stockGainMarketOf(key) {
+    var k = String(key == null ? 'kospi' : key);
+    return STOCK_GAIN.markets[k] || STOCK_GAIN.markets.kospi;
+  }
+
+  /** 과세 구조별 양도세·거래세 계산 (본 계산과 비교표에서 재사용) */
+  function stockGainTaxBreakdown(opts) {
+    var m = stockGainMarketOf(opts.market);
+    var gain = opts.gain;
+    var ratePct = 0, incomeTax = 0, localTax = 0, taxBase = 0;
+    var kind = 'exemptListed', taxable = false, rateLabel = '0% (비과세)';
+    if (m.etf) {
+      if (m.key === 'etfDomestic') {
+        kind = 'etfDomestic'; taxable = false; ratePct = 0; rateLabel = '0% (매매차익 비과세)';
+      } else {
+        var basis = opts.basisGain;
+        var taxableGain = Math.max(0, Math.min(Math.max(0, gain), basis));
+        kind = 'etfOther'; taxable = taxableGain > 0; ratePct = STOCK_GAIN.dividendTaxPct;
+        taxBase = taxableGain;
+        incomeTax = won(taxableGain * 14 / 100);
+        localTax = won(taxableGain * 1.4 / 100);
+        rateLabel = '15.4% (배당소득세)';
+      }
+    } else if (m.listed && !opts.major) {
+      kind = 'exemptListed'; taxable = false; ratePct = 0; rateLabel = '0% (양도세 비과세)';
+    } else if (!(gain > 0)) {
+      kind = opts.major ? 'major' : 'minorUnlisted'; taxable = false; ratePct = 0; taxBase = 0;
+      rateLabel = '양도차손 (0%)';
+    } else {
+      taxable = true;
+      kind = opts.major ? 'major' : 'minorUnlisted';
+      taxBase = Math.max(0, gain - STOCK_GAIN.basicDeduction);
+      if (opts.major && opts.shortTerm && !opts.sme) {
+        ratePct = 30;
+        incomeTax = won(taxBase * 30 / 100);
+        rateLabel = '30% + 지방소득세 10% = 33%';
+      } else if (opts.major) {
+        if (taxBase <= STOCK_GAIN.highThreshold) {
+          ratePct = 20;
+          incomeTax = won(taxBase * 20 / 100);
+          rateLabel = '20% + 지방소득세 2% = 22%';
+        } else {
+          ratePct = 25;
+          incomeTax = won(60000000 + (taxBase - STOCK_GAIN.highThreshold) * 25 / 100);
+          rateLabel = '25% + 지방소득세 2.5% = 27.5%';
+        }
+      } else {
+        ratePct = opts.sme ? 10 : 20;
+        incomeTax = won(taxBase * ratePct / 100);
+        rateLabel = opts.sme ? '10% + 지방소득세 1% = 11%' : '20% + 지방소득세 2% = 22%';
+      }
+      localTax = won(incomeTax * STOCK_GAIN.localPct / 100);
+    }
+    var transferTax = m.etf ? 0 : won(opts.sell * m.transferPct / 100);
+    return {
+      kind: kind, taxable: taxable, taxBase: taxBase, ratePct: ratePct, rateLabel: rateLabel,
+      incomeTax: incomeTax, localTax: localTax, capitalTax: incomeTax + localTax,
+      transferTax: transferTax, totalTax: incomeTax + localTax + transferTax
+    };
+  }
+
+  function stockGainCalc(input) {
+    input = input || {};
+    var m = stockGainMarketOf(input.market);
+    var sell = Math.min(nonNeg(input.sell), STOCK_GAIN.maxAmount);
+    if (!(sell > 0)) return { valid: false, reason: 'sell' };
+    var buy = Math.min(nonNeg(input.buy), STOCK_GAIN.maxAmount);
+    var expense = Math.min(nonNeg(input.expense), STOCK_GAIN.maxAmount);
+    var gain = won(sell - buy - expense);
+    var major = !!input.major && !m.etf;
+    var sme = !!input.sme;
+    var shortTerm = !!input.shortTerm;
+    var basisRaw = input.basisGain;
+    var basisGain = (basisRaw === undefined || basisRaw === null || basisRaw === '')
+      ? Math.max(0, gain) : Math.min(nonNeg(basisRaw), STOCK_GAIN.maxAmount);
+
+    var r = stockGainTaxBreakdown({
+      market: m.key, major: major, sme: sme, shortTerm: shortTerm,
+      gain: gain, sell: sell, basisGain: basisGain
+    });
+
+    var dividend = Math.min(nonNeg(input.dividend), STOCK_GAIN.maxAmount);
+    var dividendTax = won(dividend * STOCK_GAIN.dividendTaxPct / 100);
+    var dividendNet = dividend - dividendTax;
+    var dividendOver = dividend > STOCK_GAIN.dividendThreshold;
+
+    var netProfit = gain - r.totalTax;
+    var exempt = r.kind === 'exemptListed' || r.kind === 'etfDomestic';
+
+    var verdictKey = 'safe';
+    var verdictLabel = '양도세 비과세';
+    if (r.kind === 'etfDomestic') {
+      verdictKey = 'safe'; verdictLabel = '매매차익 비과세';
+    } else if (r.kind === 'etfOther') {
+      verdictKey = 'warn'; verdictLabel = '배당소득세 15.4%';
+    } else if (r.kind === 'exemptListed') {
+      verdictKey = 'safe'; verdictLabel = '양도세 비과세';
+    } else if (!(gain > 0)) {
+      verdictKey = 'warn'; verdictLabel = '양도차손 · 양도세 0원';
+    } else if (r.ratePct >= 25) {
+      verdictKey = 'over'; verdictLabel = '세금 ' + comma(r.totalTax) + '원';
+    } else {
+      verdictKey = 'warn'; verdictLabel = '세금 ' + comma(r.totalTax) + '원';
+    }
+
+    var scenarios = [];
+    for (var i = 0; i < STOCK_GAIN.scenarios.length; i++) {
+      var sc = STOCK_GAIN.scenarios[i];
+      var sr = stockGainTaxBreakdown({
+        market: sc.market, major: sc.major, sme: sc.sme, shortTerm: sc.shortTerm,
+        gain: gain, sell: sell, basisGain: basisGain
+      });
+      scenarios.push({
+        key: sc.key, label: sc.label, ratePct: sr.ratePct,
+        capitalTax: sr.capitalTax, transferTax: sr.transferTax,
+        totalTax: sr.totalTax, netProfit: gain - sr.totalTax
+      });
+    }
+
+    var warnings = [];
+    if (m.key === 'kospi' || m.key === 'kosdaq') {
+      warnings.push('2026년부터 증권거래세율이 코스피 0.05%(농어촌특별세 0.15% 포함 총 0.20%)·코스닥 0.20%로 인상되었습니다(증권거래세법 시행령 제5조, 2025.12.29. 체결분부터).');
+    }
+    if (m.listed && !m.etf && major) {
+      warnings.push('대주주 여부는 양도일이 속한 해의 직전 사업연도 종료일(12월 결산 법인은 12월 31일) 현재 종목당 시가총액 50억 원 이상이거나 지분율이 코스피 1%·코스닥 2%·코넥스 4% 이상이면 해당합니다. 상장주식은 결제일(T+2) 기준으로 보유분을 셉니다.');
+    }
+    if (m.listed && !m.etf && !major) {
+      warnings.push('소액주주가 증권시장에서 장내 매도한 상장주식의 양도차익은 양도소득세가 비과세입니다. 다만 아래 증권거래세는 매도할 때 부과되고, 장외거래로 넘긴 경우에는 양도소득세가 과세됩니다.');
+    }
+    if (m.key === 'unlisted') {
+      warnings.push('비상장주식은 대주주가 아니어도 양도소득세가 과세됩니다. 세율 판정용 대주주는 지분율 4% 이상 또는 시가총액 10억 원 이상(벤처기업 K-OTC 40억 원) 기준이고, 아니면 중소기업 10%·그 외 20%(지방소득세 포함 11%·22%)입니다.');
+    }
+    if (major && shortTerm && !sme) {
+      warnings.push('대주주가 1년 미만 보유한 중소기업 외 법인 주식을 양도하면 20%·25% 대신 30%(지방소득세 포함 33%)가 적용됩니다.');
+    }
+    if (r.taxable && r.taxBase > STOCK_GAIN.highThreshold) {
+      warnings.push('과세표준이 3억 원을 넘어 초과분에 25%(지방소득세 포함 27.5%)가 적용됩니다.');
+    }
+    if (!(gain > 0) && !exempt) {
+      warnings.push('양도차손입니다. 같은 해 다른 국내 과세 주식·해외주식 양도차익과 손익통산할 수 있고, 양도차손은 다음 해로 이월되지 않습니다.');
+    }
+    if (r.kind === 'etfOther') {
+      warnings.push('기타 ETF의 매매차익은 실제 매매차익과 보유기간 중 과표기준가 상승분 중 적은 금액에 배당소득세 15.4%가 과세됩니다(보유기간과세). 과표기준가 상승분을 모르면 매매차익 전액을 과세 대상으로 계산합니다.');
+    }
+    if (r.kind === 'etfDomestic') {
+      warnings.push('국내주식형 ETF는 매매차익이 비과세이고 증권거래세도 면제됩니다. 다만 분배금에는 배당소득세 15.4%가 붙습니다.');
+    }
+    if (dividendOver) {
+      warnings.push('배당소득이 연 2,000만 원을 넘습니다. 이자소득과 합산한 금융소득이 2,000만 원을 초과하면 금융소득종합과세 대상이 되어 다음 해 5월 다른 소득과 합산 신고합니다.');
+    }
+    if (dividend > 0) {
+      warnings.push('국내 상장주식 현금배당은 배당소득세 15.4%(소득세 14% + 지방소득세 1.4%)가 원천징수된 뒤 입금됩니다.');
+    }
+
+    return {
+      valid: true,
+      market: m.key,
+      marketLabel: m.label,
+      marketShort: m.short,
+      transferPct: m.transferPct,
+      transferNote: m.transferNote,
+      major: major,
+      sme: sme,
+      shortTerm: shortTerm,
+      buy: buy,
+      sell: sell,
+      expense: expense,
+      gain: gain,
+      basisGain: basisGain,
+      kind: r.kind,
+      taxable: r.taxable,
+      taxBase: r.taxBase,
+      ratePct: r.ratePct,
+      rateLabel: r.rateLabel,
+      incomeTax: r.incomeTax,
+      localTax: r.localTax,
+      capitalTax: r.capitalTax,
+      transferTax: r.transferTax,
+      totalTax: r.totalTax,
+      netProfit: netProfit,
+      exempt: exempt,
+      dividend: dividend,
+      dividendTax: dividendTax,
+      dividendNet: dividendNet,
+      dividendOver: dividendOver,
+      verdictKey: verdictKey,
+      verdictLabel: verdictLabel,
+      scenarios: scenarios,
+      warnings: warnings
+    };
+  }
+
+  /* =========================================================
+     알바 주휴수당 · 최저시급 실수령 (parttime-weekly.html)
+     ---------------------------------------------------------
+     - 근로기준법 제55조 제1항·제18조 제3항, 시행령 제30조 제1항
+       주휴수당 = 1주 소정근로시간 ÷ 40 × 8 × 시급 (최대 8시간),
+       4주 평균 1주 소정근로시간 15시간 이상 + 그 주 소정근로일 개근
+     - 2026년 최저임금 10,320원 (고용노동부 고시 제2025-47호, 2025.8.5.)
+       2027년 최저임금 10,700원 (고용노동부 고시 제2026-60호, 2026.8.5., 3.7% 인상)
+     - 월 환산: (주 소정근로시간 + 주휴시간) × 365 ÷ 7 ÷ 12 (주 40시간 → 209시간)
+     - 실수령: 근로자 4대보험·근로소득세(연봉 실수령 계산 재사용) / 프리랜서 3.3% / 공제 없음
+     ========================================================= */
+  var PARTTIME = {
+    years: {
+      '2026': { label: '2026년', minWage: 10320, prevWage: 10030, raisePct: 2.9,
+                source: '고용노동부 고시 제2025-47호 (2025.8.5.)', monthlyMin: 2156880 },
+      '2027': { label: '2027년', minWage: 10700, prevWage: 10320, raisePct: 3.7,
+                source: '고용노동부 고시 제2026-60호 (2026.8.5.)', monthlyMin: 2236300 }
+    },
+    wageHistory: [
+      { year: '2024년', wage: 9860, raisePct: 2.5 },
+      { year: '2025년', wage: 10030, raisePct: 1.7 },
+      { year: '2026년', wage: 10320, raisePct: 2.9 },
+      { year: '2027년', wage: 10700, raisePct: 3.7 }
+    ],
+    thresholdHours: 15,
+    fullHours: 40,
+    maxHolidayHours: 8,
+    maxWeeklyHours: 168,
+    maxWage: 1000000,
+    withholdingPct: 3.3,
+    tableHours: [14, 15, 20, 25, 30, 35, 40]
+  };
+
+  function parttimeHolidayHours(weeklyHours, attend) {
+    if (attend === false) return 0;
+    if (!(weeklyHours >= PARTTIME.thresholdHours)) return 0;
+    var h = weeklyHours / PARTTIME.fullHours * PARTTIME.maxHolidayHours;
+    if (h > PARTTIME.maxHolidayHours) h = PARTTIME.maxHolidayHours;
+    return Math.round(h * 100) / 100;
+  }
+
+  function parttimeCalc(input) {
+    input = input || {};
+    var yearKey = String(input.year) === '2026' ? '2026' : '2027';
+    var y = PARTTIME.years[yearKey];
+    var wage = toNum(input.wage, y.minWage);
+    if (!(wage > 0)) return { valid: false, reason: 'wage' };
+    if (wage > PARTTIME.maxWage) wage = PARTTIME.maxWage;
+    wage = won(wage);
+    var weeklyHours = toNum(input.hours, 20);
+    if (!(weeklyHours > 0)) return { valid: false, reason: 'hours' };
+    if (weeklyHours > PARTTIME.maxWeeklyHours) weeklyHours = PARTTIME.maxWeeklyHours;
+    weeklyHours = Math.round(weeklyHours * 100) / 100;
+    var attend = input.attend !== false;
+    var mode = input.mode === 'freelance' ? 'freelance' : (input.mode === 'none' ? 'none' : 'employee');
+
+    var under15 = weeklyHours < PARTTIME.thresholdHours;
+    var holidayHours = parttimeHolidayHours(weeklyHours, attend);
+    var eligible = attend && !under15;
+    var holidayPay = won(holidayHours * wage);
+    var weeklyBasePay = won(weeklyHours * wage);
+    var weeklyTotal = weeklyBasePay + holidayPay;
+    var effectiveHourly = won(weeklyTotal / weeklyHours);
+
+    var weekFactor = 365 / 7 / 12;
+    var monthlyWorkHours = Math.round(weeklyHours * weekFactor);
+    var monthlyHours = Math.round((weeklyHours + holidayHours) * weekFactor);
+    var monthlyHolidayHours = monthlyHours - monthlyWorkHours;
+    if (monthlyHolidayHours < 0) monthlyHolidayHours = 0;
+    var monthlyGross = won(monthlyHours * wage);
+    var monthlyHolidayPay = won(monthlyHolidayHours * wage);
+    var monthlyWorkPay = monthlyGross - monthlyHolidayPay;
+
+    var effectiveMode = mode;
+    if (mode === 'employee' && under15) effectiveMode = 'none';
+    var insurance = { pensionBase: 0, pension: 0, health: 0, ltc: 0, employment: 0, total: 0 };
+    var incomeTax = 0, localTax = 0, withholding = 0, netMonthly = monthlyGross;
+    if (effectiveMode === 'employee') {
+      var pay = salaryNetPay({ monthlySalary: monthlyGross, monthlyNonTaxable: 0, dependents: 1, children: 0 });
+      insurance = pay.insurance;
+      incomeTax = pay.tax.monthlyIncomeTax;
+      localTax = pay.tax.monthlyLocalTax;
+      netMonthly = pay.netMonthly;
+    } else if (effectiveMode === 'freelance') {
+      withholding = won(monthlyGross * PARTTIME.withholdingPct / 100);
+      netMonthly = monthlyGross - withholding;
+    }
+    var totalDeduction = monthlyGross - netMonthly;
+    var deductionRatePct = monthlyGross > 0 ? Math.round(totalDeduction / monthlyGross * 1000) / 10 : 0;
+
+    var belowMin = wage < y.minWage;
+    var shortfall = Math.max(0, y.minWage - wage);
+
+    var verdictKey = 'safe';
+    var verdictLabel = '주휴수당 대상';
+    if (belowMin) { verdictKey = 'over'; verdictLabel = '최저임금 미달'; }
+    else if (under15) { verdictKey = 'warn'; verdictLabel = '주 15시간 미만'; }
+    else if (!attend) { verdictKey = 'warn'; verdictLabel = '결근 — 이번 주 없음'; }
+
+    var hoursTable = [];
+    for (var i = 0; i < PARTTIME.tableHours.length; i++) {
+      var h = PARTTIME.tableHours[i];
+      var hh = parttimeHolidayHours(h, true);
+      var hp = won(hh * wage);
+      var mh = Math.round((h + hh) * weekFactor);
+      hoursTable.push({
+        hours: h, holidayHours: hh, holidayPay: hp,
+        weeklyBase: won(h * wage), weeklyTotal: won(h * wage) + hp,
+        monthlyHours: mh, monthlyGross: won(mh * wage), eligible: h >= PARTTIME.thresholdHours
+      });
+    }
+
+    var netCompare = [];
+    var empPay = salaryNetPay({ monthlySalary: monthlyGross, monthlyNonTaxable: 0, dependents: 1, children: 0 });
+    netCompare.push({
+      key: 'employee', label: '근로자 (4대보험·근로소득세)',
+      deduction: monthlyGross - empPay.netMonthly, netMonthly: empPay.netMonthly,
+      note: under15 ? '주 15시간 미만은 4대보험 가입 대상이 아닐 수 있음' : '국민연금·건강보험·장기요양·고용보험 + 근로소득세 추정'
+    });
+    var frWithhold = won(monthlyGross * PARTTIME.withholdingPct / 100);
+    netCompare.push({
+      key: 'freelance', label: '프리랜서 (3.3% 원천징수)',
+      deduction: frWithhold, netMonthly: monthlyGross - frWithhold,
+      note: '사업소득 3%(지방소득세 0.3%) 원천징수, 다음 해 5월 종합소득세 정산'
+    });
+    netCompare.push({
+      key: 'none', label: '공제 없음 (단기·무보험)',
+      deduction: 0, netMonthly: monthlyGross,
+      note: '4대보험·세금 공제 없이 받는 세전 금액 그대로'
+    });
+
+    var warnings = [];
+    if (belowMin) {
+      warnings.push('입력한 시급 ' + comma(wage) + '원은 ' + y.label + ' 최저시급 ' + comma(y.minWage) + '원보다 ' + comma(shortfall) + '원 낮습니다. 최저임금법 위반(3년 이하 징역 또는 2,000만 원 이하 벌금)에 해당할 수 있으니 고용노동부 상담 1350에 문의하세요.');
+    } else if (wage === y.minWage) {
+      warnings.push(y.label + ' 최저시급 그대로입니다. 주휴수당을 포함하면 주 15~40시간 기준 실질 시급은 ' + comma(won(wage * 1.2)) + '원(120%)이 됩니다.');
+    }
+    if (under15) {
+      warnings.push('4주 평균 1주 소정근로시간이 15시간 미만이면 주휴수당과 연차유급휴가가 적용되지 않습니다(근로기준법 제18조 제3항). 4주 평균이 15시간 이상이면 15시간 미만인 주가 섞여도 대상이니 계약서·스케줄표로 확인하세요.');
+    } else if (!attend) {
+      warnings.push('그 주 소정근로일에 결근이 있으면 그 주의 주휴수당은 발생하지 않습니다(근로기준법 시행령 제30조 제1항). 지각·조퇴·외출은 결근이 아니어서 개근으로 인정됩니다.');
+    }
+    if (weeklyHours > PARTTIME.fullHours) {
+      warnings.push('주 소정근로시간이 40시간을 넘어도 주휴시간은 최대 8시간까지만 인정됩니다. 40시간을 넘는 연장근로는 가산수당(5인 이상 사업장)을 따로 확인하세요.');
+    }
+    if (mode === 'employee' && under15) {
+      warnings.push('주 15시간 미만은 4대보험 가입 대상이 아닌 경우가 많아 공제 없이 계산했습니다. 실제로 국민연금·건강보험·고용보험이 적용되는지는 사업장에 확인하세요.');
+    } else if (effectiveMode === 'employee') {
+      warnings.push('4대보험료와 근로소득세는 월 급여를 연간으로 환산해 연봉 실수령 계산식으로 추정한 값입니다. 부양가족·비과세·건강보험 최저보험료 등에 따라 실제 공제액은 달라질 수 있습니다.');
+    }
+    if (eligible) {
+      warnings.push('주휴수당은 5인 미만 사업장·아르바이트·계약직에도 모두 적용됩니다. 주휴수당이 월급에 포함돼 있는지 근로계약서의 소정근로시간이 209시간 기준인지 확인하세요.');
+    }
+
+    return {
+      valid: true,
+      year: yearKey,
+      yearLabel: y.label,
+      source: y.source,
+      minWage: y.minWage,
+      prevWage: y.prevWage,
+      raisePct: y.raisePct,
+      monthlyMin: y.monthlyMin,
+      wage: wage,
+      belowMin: belowMin,
+      shortfall: shortfall,
+      weeklyHours: weeklyHours,
+      attend: attend,
+      eligible: eligible,
+      holidayHours: holidayHours,
+      holidayPay: holidayPay,
+      weeklyBasePay: weeklyBasePay,
+      weeklyTotal: weeklyTotal,
+      effectiveHourly: effectiveHourly,
+      monthlyWorkHours: monthlyWorkHours,
+      monthlyHolidayHours: monthlyHolidayHours,
+      monthlyHours: monthlyHours,
+      monthlyGross: monthlyGross,
+      monthlyHolidayPay: monthlyHolidayPay,
+      monthlyWorkPay: monthlyWorkPay,
+      mode: mode,
+      effectiveMode: effectiveMode,
+      insurance: insurance,
+      incomeTax: incomeTax,
+      localTax: localTax,
+      withholding: withholding,
+      totalDeduction: totalDeduction,
+      deductionRatePct: deductionRatePct,
+      netMonthly: netMonthly,
+      verdictKey: verdictKey,
+      verdictLabel: verdictLabel,
+      hoursTable: hoursTable,
+      netCompare: netCompare,
+      wageHistory: PARTTIME.wageHistory,
+      warnings: warnings
+    };
+  }
+
   /* ---------- 내보내기 ---------- */
   var Calc = { 
-    version: '1.18.0',
+    version: '1.19.0',
     // 배당
     ACCOUNTS: ACCOUNTS,
     simulateDividend: simulateDividend,
@@ -13088,6 +13529,15 @@
     medianIncomeBase: medianIncomeBase,
     medianIncomeThreshold: medianIncomeThreshold,
     medianIncomeCalc: medianIncomeCalc,
+    // 국내 주식 양도소득세·증권거래세·배당 실수익 (capital-gains-stock.html)
+    STOCK_GAIN: STOCK_GAIN,
+    stockGainMarketOf: stockGainMarketOf,
+    stockGainTaxBreakdown: stockGainTaxBreakdown,
+    stockGainCalc: stockGainCalc,
+    // 알바 주휴수당·최저시급 실수령 (parttime-weekly.html)
+    PARTTIME: PARTTIME,
+    parttimeHolidayHours: parttimeHolidayHours,
+    parttimeCalc: parttimeCalc,
     // 유틸
     floorTo: floorTo
   };

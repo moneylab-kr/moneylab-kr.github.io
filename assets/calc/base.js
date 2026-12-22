@@ -41,6 +41,33 @@ if (base <= INCOME_TAX_BRACKETS[i].limit) return INCOME_TAX_BRACKETS[i];
 }
 return INCOME_TAX_BRACKETS[INCOME_TAX_BRACKETS.length - 1];
 }
+var PAYROLL = {
+year: 2026,
+pension: {
+totalRate: 0.095,        // 2026년 9.5% (2027년 10% 예정)
+employeeRate: 0.0475,
+minBase: 410000,         // 2026.7.1.~2027.6.30.
+maxBase: 6590000
+},
+health: {
+totalRate: 0.0719,
+employeeRate: 0.03595,
+minPremium: 10080,       // 본인 부담 하한
+maxPremium: 4591740      // 본인 부담 상한
+},
+ltc: {
+rate: 0.009448,
+ratioOfHealth: 0.1314
+},
+employment: {
+totalRate: 0.018,
+employeeRate: 0.009
+},
+nonTaxableMealMonthly: 200000,
+basicDeductionPerPerson: 1500000,
+standardTaxCredit: 130000,
+maxDependents: 11
+};
 function earnedIncomeDeduction(gross) {
 var g = Math.max(0, toNum(gross, 0));
 var d;
@@ -53,6 +80,13 @@ if (d > 20000000) d = 20000000;   // 한도 2,000만 원
 if (d > g) d = g;
 return won(d);
 }
+function pensionBase(monthlyPay) {
+var m = Math.max(0, toNum(monthlyPay, 0));
+var base = floorTo(m, 1000);
+if (base < PAYROLL.pension.minBase) base = PAYROLL.pension.minBase;
+if (base > PAYROLL.pension.maxBase) base = PAYROLL.pension.maxBase;
+return won(base);
+}
 S.toNum = toNum;
 S.nonNeg = nonNeg;
 S.floorTo = floorTo;
@@ -60,9 +94,13 @@ S.won = won;
 S.comma = comma;
 S.INCOME_TAX_BRACKETS = INCOME_TAX_BRACKETS;
 S.incomeTaxBracketOf = incomeTaxBracketOf;
+S.PAYROLL = PAYROLL;
 S.earnedIncomeDeduction = earnedIncomeDeduction;
-Calc.version = '1.18.0';
+S.pensionBase = pensionBase;
+Calc.version = '1.19.0';
 Calc.INCOME_TAX_BRACKETS = INCOME_TAX_BRACKETS;
+Calc.PAYROLL = PAYROLL;
 Calc.earnedIncomeDeduction = earnedIncomeDeduction;
+Calc.pensionBase = pensionBase;
 Calc.floorTo = floorTo;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
