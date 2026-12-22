@@ -64,10 +64,11 @@
 | `assets/ui.js` | 숫자 포맷·입력 바인딩·SVG 차트 |
 | `assets/dividend.js`, `salary.js`, `freelance.js`, `income.js`, `car.js`, `insurance.js`, `retire.js`, `national-pension.js`, `vat.js`, `eitc.js`, `housing-loan.js`, `real-estate-fee.js`, `four-insurance.js`, `jeonse-safety.js`, `isa-youth.js`, `refinance.js`, `rent-vs-jeonse.js`, `salary-raise.js`, `card-deduction.js`, `subscription-score.js`, `rent.js`, `realestate.js`, `gift.js`, `capital.js`, `severance.js`, `loan.js`, `dsr.js`, `savings.js`, `pension.js`, `yearend.js`, `health-ins-dep.js`, `fin-income-tax.js`, `parental-leave.js`, `installment-vs-cash.js`, `pension-tax.js`, `housing-tax-benefit.js`, `car-finance.js`, `sme-tax-reduction.js`, `retirement-pension.js`, `gift-tax-plan.js`, `prepayment-fee.js`, `mortgage-reverse.js`, `overseas-stock-tax.js`, `annual-leave-pay.js`, `rent-tax-credit.js`, `student-loan.js`, `congrat-money.js`, `median-income.js` | 각 페이지의 화면 연결 (pension.js는 연말정산 카드·월세 탭 포함) |
 | `assets/nav.js` | 상단 '계산기 전체' 드롭다운(<details>) 바깥 클릭·Esc 닫기 |
+| `assets/retention.js` | 로그인 없는 재방문 — `localStorage`에 최근 본 계산기 6개(최신순·중복 제거)와 즐겨찾기를 저장하고, 계산기 결과 저장 줄에 `☆ 즐겨찾기` 토글을 붙이며, 홈 `#my-strip`(기본 hidden)에 저장된 항목이 있을 때만 스트립을 그립니다. 계산기별 이름은 `<body data-calc-name>` |
 | `assets/card.js` | 계산 결과를 PNG 요약 카드로 그려 저장 (계산기 공통 레이아웃) |
 | `assets/share.js` | 조건이 담긴 공유 링크(쿼리스트링) 복원·복사, 결과 요약 텍스트 복사(자동 복사가 막히면 요약 상자를 펼쳐 안내), 교차 추천 링크에 현재 조건 전달 |
 | `tests/calc.test.js` | 계산 로직 단위 테스트 3,364건 (축의금·부의금 적정액, 기준 중위소득·복지 자격, 월세 세액공제·전세대출 이자 소득공제 비교, 학자금대출 상환(ICL·일반 상환), 해외주식 양도소득세·연말 손익통산, 연차수당·미사용 연차 보상금, DSR·스트레스 DSR, ISA·청년도약·청년미래·청년내일저축 만기 비교, 대환대출 갈아타기 손익분기, 전세 vs 월세·반전세 손익 비교, 연봉 인상률·성과급 실수령액, 카드 소득공제 최적화, 주택청약 가점·특별공급·청약저축 소득공제, 건보료 피부양자 탈락·지역가입자 전환, 금융소득종합과세, 육아휴직 급여·6+6 부모육아휴직제·부모급여, 카드 할부 vs 일시불·리볼빙 비교, 연금저축·IRP 세액공제·수령세율, 1세대 1주택 양도세 비과세·생애최초 취득세 감면, 차량 할부 vs 리스 vs 장기렌트 총비용 비교, 중소기업 취업자 소득세 감면, 퇴직연금 DB형 vs DC형 vs IRP 비교, 상속·증여 절세 분할 시뮬레이션, 대출 중도상환수수료·갈아타기 실익, 월 상환액 기준 대출 한도 역산, 취득세·중개보수, 복비·취득세·등기비용 통합, 정책대출 비교, 4대보험료 비교, 전세사기 위험도·보증보험료, 증여세·상속세, 양도소득세, 종합소득세, 자동차세·취득세, 건강보험료 피부양자·임의계속가입, 퇴직금·퇴직소득세·실업급여, 국민연금 조기·연기, 부가가치세, 근로·자녀장려금 포함) |
-| `tests/verify_site.py` | HTTP·HTML·링크·id 바인딩·실행·공유 URL 복원·PNG 카드 검증 + FAQ JSON-LD 일치·OG/canonical/sitemap 정합성·title/description/og 2026·2027 연도·sitemap lastmod·index 48종 빠른 바로가기/카테고리 커버리지·교차 추천 3~4개 상호 연결·주제별 쿠팡 추천 카드(위치·subId·고지문)·단위 중복 검증 |
+| `tests/verify_site.py` | HTTP·HTML·링크·id 바인딩·실행·공유 URL 복원·PNG 카드 검증 + FAQ JSON-LD 일치·OG/canonical/sitemap 정합성·title/description/og 2026·2027 연도·sitemap lastmod·index 48종 빠른 바로가기/카테고리 커버리지·교차 추천 3~4개 상호 연결·주제별 쿠팡 추천 카드(위치·subId·고지문)·재방문(retention.js 실행·최근 6개·즐겨찾기 토글·홈 스트립 hidden)·결과 아래 1줄 쿠팡 추천(AFFSRP 링크·고지문)·단위 중복 검증 |
 | `tests/share.test.js` | 공유 링크(직렬화·파싱·교차 추천 매핑)·요약 복사·복사 차단 시 요약 상자 단위 테스트 |
 | `tests/dom-stub.js` | 검증용 최소 DOM 스텁 |
 
@@ -106,6 +107,8 @@ python3 -m http.server 8000
 - [ ] `robots.txt`의 `Sitemap:` 주소 확인, 배포 후 Search Console·네이버 서치어드바이저에 `sitemap.xml` 제출.
 - [x] 모바일에서 계산기 48종을 한 번씩 직접 만져 보기 (입력 → 결과 → 차트).
 - [x] **주제별 쿠팡 파트너스 추천 카드** — 계산기 48종의 결과·공유 영역 바로 아래에 주제군(`tax`·`home`·`work`·`invest`·`loan`·`life`)별 문구와 쿠팡 다이나믹 배너(위젯 `1068092` · `AF5533407` · `subId=주제`)를 두고, 배너 아래에 수수료 고지 문구를 함께 표시합니다. `index.html`·`guide.html` 하단에는 공용 배너 1개를 유지합니다.
+- [x] **재방문 · 즐겨찾기** — 로그인 없이 `localStorage`에 최근 본 계산기(최대 6개, 최신순·중복 제거)와 즐겨찾기를 저장합니다. 계산기 결과 저장 줄에 `☆ 즐겨찾기` 토글을 두고, 홈 빠른 바로가기 아래 `#my-strip`은 저장된 항목이 있을 때만 1~2줄 스트립으로 나타납니다(없으면 `hidden` → 첫 방문 높이 0).
+- [x] **결과 아래 1줄 쿠팡 추천** — 각 계산기 결과 카드 바로 아래에 결과 맥락에 맞는 1줄 추천(`link.coupang.com/re/AFFSRP?lptag=AF5533407&pageKey=…`, `rel="sponsored noopener"`)과 쿠팡 파트너스 수수료 고지 문구를 두고, 하단 추천 카드의 제목·설명·소재도 계산기별로 다르게 맞췄습니다.
 
 ### AdSense 관점에서 갖춘 것
 

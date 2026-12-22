@@ -2770,7 +2770,7 @@ html.xmas-season .xmas-ribbon__santa {
   .skip-link, .xmas-ribbon, .xmas-quest, .xmas-lights, .xmas-hero-art,
   .site-header, .site-footer, .ad-slot, .sidebar, .segmented, .no-print,
   .promo, .reco, .result-tools, .coupang-banner, iframe, .btn, .chips,
-  .guide-jump, .breadcrumb, .quickbar, .season-hub { display: none !important; }
+  .guide-jump, .breadcrumb, .quickbar, .season-hub, .mystrip, .result-pick { display: none !important; }
   .container { width: auto; max-width: none; margin: 0; padding: 0; }
   .layout, .calc-grid { display: block !important; }
   .card, .calc-result { box-shadow: none !important; break-inside: avoid; }
@@ -2945,3 +2945,108 @@ html.xmas-season .xmas-ribbon__santa {
 
 .dsr-rules td:first-child { white-space: nowrap; font-weight: 650; color: var(--ink); }
 
+/* ---------- 최근 본 · 즐겨찾기 (assets/retention.js) ---------- */
+.mystrip {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 8px 12px 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.mystrip[hidden] { display: none; }
+.mystrip__row { display: flex; align-items: center; gap: 6px 10px; min-width: 0; }
+.mystrip__label {
+  flex: 0 0 auto;
+  padding-right: 10px;
+  border-right: 1px solid var(--line);
+  font-size: .77rem;
+  font-weight: 750;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.mystrip__list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.mystrip__item {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: .2rem .66rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--bg-soft);
+  color: var(--ink);
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.mystrip__item:hover { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent-dark); }
+.mystrip__clear {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: .76rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.mystrip__clear:hover { color: var(--ink); }
+.mystrip + .season-hub { margin-top: 8px; }
+
+@media (max-width: 820px) {
+  .mystrip { padding: 7px 10px; }
+  .mystrip__list { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .mystrip__list::-webkit-scrollbar { display: none; }
+  .mystrip__item { flex: 0 0 auto; min-height: 30px; padding: .2rem .62rem; font-size: .79rem; }
+}
+
+/* 계산기 결과 저장 줄의 즐겨찾기 토글 */
+.fav-toggle.is-on {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+.fav-toggle.is-on:hover { background: var(--accent-soft); color: var(--accent-dark); }
+
+/* ---------- 결과 아래 1줄 추천 (쿠팡 파트너스) ---------- */
+.result-pick {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: .84rem;
+  line-height: 1.6;
+}
+.result-pick__lead { margin-right: 8px; font-weight: 750; color: var(--ink); }
+.result-pick__link { color: var(--accent-dark); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.result-pick__link:hover { text-decoration: underline; }
+.result-pick__link + .result-pick__link::before {
+  content: "·";
+  margin: 0 7px;
+  color: var(--faint);
+  font-weight: 400;
+  text-decoration: none;
+}
+.result-pick__note {
+  display: block;
+  margin-top: 2px;
+  font-size: .72rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.result-pick + .card { margin-top: 12px; }
