@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>기준 중위소득 계산기 2026·2027 — 복지 지원금 자격 간편 체크 (생계·의료·주거·교육급여·청년월세) | 머니랩</title>
+<meta name="description" content="가구원 수와 월 소득인정액을 넣으면 2026·2027년 기준 중위소득(보건복지부 고시) 대비 비율을 계산하고 생계급여 32%·의료급여 40%·주거급여 48%·교육급여 50%·차상위·청년월세·국민취업지원 등 해당 구간을 안내합니다.">
+<link rel="canonical" href="https://moneylab-kr.github.io/median-income.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="머니랩 계산기">
+<meta property="og:title" content="기준 중위소득 계산기 2026·2027 — 복지 지원금 자격 간편 체크 (생계·의료·주거·교육급여·청년월세) | 머니랩">
+<meta property="og:description" content="기준 중위소득·복지 지원금 자격 간편 체크(2026·2027) — 1~6인 가구 기준 중위소득 대비 내 소득인정액 비율과 생계·의료·주거·교육급여, 청년월세, 근로장려금 구간을 확인하세요.">
+<meta property="og:url" content="https://moneylab-kr.github.io/median-income.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="머니랩 계산기 — 돈 문제를 숫자로 결정하는 금융 계산기 48종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="기준 중위소득 계산기 2026·2027 — 복지 지원금 자격 간편 체크 (생계·의료·주거·교육급여·청년월세) | 머니랩">
+<meta name="twitter:description" content="기준 중위소득 계산기 — 2026·2027년 보건복지부 고시 기준으로 소득인정액 비율과 복지 급여 구간을 확인합니다.">
+<meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="assets/style.css?v=34">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "기준 중위소득 계산기 2026·2027 — 복지 지원금 자격 간편 체크 (생계·의료·주거·교육급여·청년월세)",
+      "url": "https://moneylab-kr.github.io/median-income.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "기준 중위소득·복지 지원금 자격 간편 체크(2026·2027) — 1~6인 가구 기준 중위소득 대비 내 소득인정액 비율과 생계·의료·주거·교육급여, 청년월세, 근로장려금 구간을 확인하세요."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://moneylab-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "기준 중위소득 계산기 2026·2027 — 복지 지원금 자격 간편 체크 (생계·의료·주거·교육급여·청년월세)",
+          "item": "https://moneylab-kr.github.io/median-income.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "기준 중위소득이 뭐예요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기준 중위소득은 전체 국민 가구를 소득 순서대로 줄 세웠을 때 가운데에 있는 가구의 소득으로, 보건복지부 장관이 중앙생활보장위원회 심의를 거쳐 고시합니다(국민기초생활 보장법 제2조 제11호). 생계·의료·주거·교육급여와 청년월세, 국민취업지원제도 등 15개 부처 80여 개 복지사업이 기준 중위소득의 몇 % 이하라는 방식으로 대상을 정합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년과 2027년 기준 중위소득은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년은 4인 가구 월 6,494,738원·1인 가구 월 2,564,238원(보건복지부 고시 제2025-135호), 2027년은 4인 가구 월 6,929,885원·1인 가구 월 2,736,042원(보건복지부 고시 제2026-157호)입니다. 2027년은 2026년보다 6.70% 인상된 금액으로 2027년 1월 1일부터 적용합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "생계·의료·주거·교육급여는 각각 몇 % 이하인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "생계급여 32%, 의료급여 40%, 주거급여 48%, 교육급여 50% 이하입니다. 차상위계층은 소득인정액이 기준 중위소득 50% 이하이면서 수급자가 아닌 경우입니다. 2027년 1인 가구 기준으로 생계급여 875,533원, 의료급여 1,094,417원, 주거급여 1,313,300원, 교육급여 1,368,021원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "소득인정액은 월급 그대로인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 소득인정액 = 소득평가액 + 재산의 소득환산액입니다. 소득평가액은 실제소득에서 가구특성별 지출비용과 근로소득공제를 뺀 금액이고, 재산의 소득환산액은 (재산 − 기본재산액 − 부채) × 소득환산율로 계산합니다. 그래서 월급이 같아도 집·보증금·예금이 있으면 소득인정액이 높아질 수 있습니다. 정확한 금액은 복지로 모의계산이나 주민센터에서 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "중위소득 60%·100% 기준은 어디에 쓰나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "국민취업지원제도 I유형은 중위 60% 이하, 청년월세 지원은 2026년 청년가구 60% 이하(1인 월 1,538,543원)였다가 2027년에는 1인 가구 기준 월 274만 원(중위 100%) 이하로 완화될 예정입니다. 고용·주거·교육 등 사업마다 기준 비율이 달라 신청하려는 사업 공고문의 기준 연도와 비율을 먼저 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "근로장려금도 기준 중위소득으로 정하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 근로장려금·자녀장려금은 기준 중위소득 비율이 아니라 가구 합산소득과 재산 기준으로 정합니다. 소득·재산 요건과 예상 지급액은 근로·자녀장려금 계산기에서 따로 확인하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- 🎄 xmas-season: 2026 연말·크리스마스 시즌 에디션 (2026-12-26까지 노출 / 2026-12-27 00:00 KST 자동 해제) -->
+<script>
+/* 🎄 xmas-season — 시즌 에디션 자동 원복: 2026-12-27 00:00 KST 이후에는 클래스를 붙이지 않습니다. */
+(function () {
+  if (Date.now() < Date.UTC(2026, 11, 26, 15, 0, 0)) {
+    document.documentElement.classList.add("xmas-season");
+  }
+})();
+</script>
+</head>
+
+<!-- 🎄 xmas-season: 연말·크리스마스 시즌 리본 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
+<div class="xmas-ribbon" role="note">
+  <p class="container xmas-ribbon__inner">
+    <span class="xmas-ribbon__tag"><svg class="xmas-ribbon__santa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13.4" r="6" fill="#f7c9a3"/><path d="M6.4 12.6c.7 4.7 2.8 7.2 5.6 7.2s4.9-2.5 5.6-7.2c-1.8 1-9.4 1-11.2 0z" fill="#ffffff"/><circle cx="12" cy="13" r="1.7" fill="#ef8f7a"/><circle cx="9.7" cy="11.4" r=".85" fill="#2f2320"/><circle cx="14.3" cy="11.4" r=".85" fill="#2f2320"/><path d="M12 2.4c3.9 0 6.3 2.8 6.7 6.2H5.3C5.7 5.2 8.1 2.4 12 2.4z" fill="#d92b2b"/><rect x="4.6" y="7.9" width="14.8" height="3.2" rx="1.6" fill="#ffffff"/><path d="M18.1 5.9c1.5-1.4 2.6-.5 2.2.8-.4 1.1-1.5 1.6-2.5 1.1" fill="#d92b2b"/><circle cx="21.1" cy="4.6" r="2.3" fill="#ffffff"/></svg>연말·크리스마스 시즌 에디션</span>
+    <span class="xmas-ribbon__sep" aria-hidden="true">·</span>
+    <span class="xmas-ribbon__year">2027년 기준 중위소득 · 4인 가구 월 692만 9,885원</span>
+  </p>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">₩</span>
+      <span class="brand__text">머니랩<span class="brand__sub">계산기</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav__primary" href="salary.html">연봉 실수령액</a>
+      <a class="nav__primary" href="yearend.html">연말정산</a>
+      <a class="nav__primary" href="loan.html">대출 이자</a>
+      <a class="nav__primary" href="dsr.html">DSR 한도</a>
+      <details class="nav-more">
+        <summary class="nav-more__btn">계산기 전체<svg class="nav-more__caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="nav-more__panel">
+          <div class="nav-more__group">
+            <p class="nav-more__title">소득·세금</p>
+            <a href="salary.html">연봉 실수령액</a>
+            <a href="salary-raise.html">연봉 인상·성과급</a>
+            <a href="annual-leave-pay.html">연차수당·미사용 연차</a>
+            <a href="yearend.html">2026 연말정산 환급</a>
+            <a href="card-deduction.html">카드 소득공제 최적화</a>
+            <a href="rent-tax-credit.html">월세 세액공제</a>
+            <a href="freelance.html">프리랜서 원천징수</a>
+            <a href="income.html">종합소득세(N잡)</a>
+            <a href="fin-income-tax.html">금융소득종합과세</a>
+            <a href="gift.html">증여·상속세</a>
+            <a href="gift-tax-plan.html">상속·증여 절세 분할</a>
+            <a href="capital.html">양도소득세</a>
+            <a href="overseas-stock-tax.html">해외주식 양도세</a>
+            <a href="eitc.html">근로·자녀장려금</a>
+            <a href="sme-tax-reduction.html">중소기업 취업 감면</a>
+            <a href="vat.html">부가가치세(간이·일반)</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">대출·주거</p>
+            <a href="dsr.html">주담대 DSR 한도</a>
+            <a href="loan.html">대출 이자·상환 방식</a>
+            <a href="student-loan.html">학자금대출 상환</a>
+            <a href="rent.html">전세 vs 월세</a>
+            <a href="rent-vs-jeonse.html">전세·반전세 손익 비교</a>
+            <a href="realestate.html">취득세·중개보수</a>
+            <a href="housing-loan.html">정책대출(디딤돌·버팀목)</a>
+            <a href="subscription-score.html">청약 가점·특공 체크</a>
+            <a href="real-estate-fee.html">중개료·취득세·등기비용</a>
+            <a href="housing-tax-benefit.html">1주택 비과세·생애최초 감면</a>
+            <a href="jeonse-safety.html">전세 안전 체크(HUG 126%)</a>
+            <a href="refinance.html">대환대출 손익분기</a>
+            <a href="prepayment-fee.html">중도상환수수료·갈아타기</a>
+            <a href="mortgage-reverse.html">월 상환액 대출 역산</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">저축·투자</p>
+            <a href="savings.html">예·적금 이자</a>
+            <a href="dividend.html">배당금·ISA 절세</a>
+            <a href="isa-youth.html">ISA·청년저축 만기 비교</a>
+            <a href="pension.html">연금저축·IRP</a>
+            <a href="pension-tax.html">연금 세액공제·수령세율</a>
+            <a href="retirement-pension.html">퇴직연금 DB·DC·IRP</a>
+            <a href="national-pension.html">국민연금 조기·연기</a>
+            <a href="severance.html">퇴직금·실업급여</a>
+            <a href="retire.html">퇴직금·퇴직소득세</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">생활·보험</p>
+            <a href="car.html">자동차세·취득세</a>
+            <a href="car-finance.html">차량 할부·리스·렌트</a>
+            <a href="insurance.html">건강보험료 피부양자</a>
+            <a href="health-ins-dep.html">피부양자 탈락·건보료</a>
+            <a href="four-insurance.html">4대보험료 비교(직장인·개인사업자)</a>
+            <a href="parental-leave.html">육아휴직·부모급여</a>
+            <a href="installment-vs-cash.html">카드 할부 vs 일시불</a>
+            <a href="congrat-money.html">축의금·부의금(경조사비)</a>
+            <a href="median-income.html" aria-current="page">기준 중위소득·복지 자격</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">머니랩</p>
+            <a href="guide.html">실전 금융 가이드</a>
+            <a href="about.html">사이트 소개</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav__primary" href="guide.html">가이드</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="container layout">
+    <div class="main">
+      <div class="page-head">
+        <ol class="breadcrumb">
+          <li><a href="index.html">홈</a></li>
+          <li>기준 중위소득 · 복지 지원금 자격 체크</li>
+        </ol>
+        <h1>기준 중위소득 · 복지 지원금 자격 간편 체크</h1>
+        <p class="page-head__lede">가구원 수와 월 소득인정액을 넣으면 기준 중위소득 대비 비율과 복지 급여 구간을 알려줍니다.</p>
+      </div>
+
+      <section class="section" aria-labelledby="calc-h">
+        <div class="card calc-card">
+          <div class="calc-card__head">
+            <h2 id="calc-h">기준 중위소득 대비 소득인정액 체크</h2>
+            <span style="font-size:.8rem;color:var(--muted)">2027년 고시 시행 2027.1.1. · 보건복지부 고시 제2026-157호 · 2026년 제2025-135호</span>
+          </div>
+
+          <div class="calc-grid">
+            <form id="mi-form" class="calc-form" autocomplete="off" novalidate>
+              <p class="field-group">적용 연도</p>
+              <div class="segmented" role="group" aria-label="적용 연도">
+                <label><input type="radio" id="mi-year-2027" name="mi-year" value="2027" checked><span>2027년 (2027.1.1.~)</span></label>
+                <label><input type="radio" id="mi-year-2026" name="mi-year" value="2026"><span>2026년</span></label>
+              </div>
+              <p class="field__hint">2027년 기준 중위소득은 2027년 1월 1일부터 적용됩니다. 지금 받는 급여·사업은 공고문의 기준 연도를 확인하세요.</p>
+
+              <p class="field-group">우리 가구</p>
+              <div class="field-row">
+                <div class="field">
+                  <label class="field__label" for="mi-household">가구원 수</label>
+                  <div class="inputwrap">
+                    <input id="mi-household" name="mi-household" type="text" inputmode="numeric" value="4">
+                    <span class="unit">명</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="mi-household" data-value="1">1인</button>
+                    <button type="button" class="chip" data-set="mi-household" data-value="2">2인</button>
+                    <button type="button" class="chip" data-set="mi-household" data-value="3">3인</button>
+                    <button type="button" class="chip" data-set="mi-household" data-value="4">4인</button>
+                    <button type="button" class="chip" data-set="mi-household" data-value="5">5인</button>
+                    <button type="button" class="chip" data-set="mi-household" data-value="6">6인</button>
+                  </div>
+                  <p class="field__hint">주민등록표에 함께 올라 있는 세대원 기준. 7인 이상은 7인 기준 + (7인−6인 차액) × 초과 인원으로 계산합니다(최대 10인).</p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="mi-income">월 소득인정액 (가구 합산)</label>
+                  <div class="inputwrap">
+                    <input id="mi-income" name="mi-income" type="text" inputmode="numeric" value="3,000,000">
+                    <span class="unit">원</span>
+                  </div>
+                  <div class="chips">
+                    <button type="button" class="chip" data-set="mi-income" data-value="1000000">100만</button>
+                    <button type="button" class="chip" data-set="mi-income" data-value="2000000">200만</button>
+                    <button type="button" class="chip" data-set="mi-income" data-value="3000000">300만</button>
+                    <button type="button" class="chip" data-set="mi-income" data-value="4000000">400만</button>
+                    <button type="button" class="chip" data-set="mi-income" data-value="5000000">500만</button>
+                    <button type="button" class="chip" data-set="mi-income" data-value="6000000">600만</button>
+                  </div>
+                  <p class="field__hint">소득인정액 = 소득평가액(실제소득 − 가구특성별 지출비용 − 근로소득공제) + 재산의 소득환산액[(재산 − 기본재산액 − 부채) × 소득환산율]. 모르면 월 소득(세전)으로 대략 체크하고, 정확한 금액은 복지로 모의계산·주민센터에서 확인하세요.</p>
+                </div>
+              </div>
+            </form>
+
+            <div class="calc-result" id="result-mi">
+              <p class="result-head"><span>계산 결과</span><span id="out-mi-verdict" class="badge">—</span></p>
+              <p class="hero-number">
+                <span class="hn-label" id="out-mi-hero-label">기준 중위소득 대비 소득인정액 비율</span>
+                <span class="hn-value" id="out-mi-hero" aria-live="polite">—</span>
+                <span class="hn-sub" id="out-mi-hero-sub"></span>
+              </p>
+
+              <div class="stat-grid">
+                <div class="stat stat--accent">
+                  <span class="stat__label">기준 중위소득 (100%)</span>
+                  <span class="stat__value" id="out-mi-base">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">소득인정액 비율</span>
+                  <span class="stat__value" id="out-mi-ratio">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">내 소득인정액</span>
+                  <span class="stat__value" id="out-mi-income">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">전년 대비 인상</span>
+                  <span class="stat__value" id="out-mi-raise">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">생계급여 (32%)</span>
+                  <span class="stat__value" id="out-mi-basic">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">의료급여 (40%)</span>
+                  <span class="stat__value" id="out-mi-medical">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">주거급여 (48%)</span>
+                  <span class="stat__value" id="out-mi-housing">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">교육급여 (50%)</span>
+                  <span class="stat__value" id="out-mi-education">—</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">다음 기준까지</span>
+                  <span class="stat__value" id="out-mi-next">—</span>
+                </div>
+              </div>
+
+              <div id="mi-warning" class="alert" hidden></div>
+              <p class="result-note" id="mi-note"></p>
+            </div>
+          </div>
+        </div>
+
+<div class="card result-tools" id="result-tools">
+          <div class="result-tools__head">
+            <h3 id="result-tools-title">결과 저장·공유</h3>
+            <p>지금 계산한 결과를 이미지나 PDF로 저장하거나 링크로 남겨 두면, 나중에 같은 조건으로 다시 열어 볼 수 있습니다.</p>
+          </div>
+          <div class="result-actions" role="group" aria-label="결과 저장과 공유">
+            <button type="button" class="btn" id="result-save-png">결과 이미지로 저장 (PNG)</button>
+            <button type="button" class="btn btn--ghost" id="result-print">결과 인쇄 · PDF 저장</button>
+            <button type="button" class="btn btn--ghost" id="result-share-link">조건이 담긴 링크 복사</button>
+            <button type="button" class="btn btn--ghost" id="result-copy-text">결과 요약 복사</button>
+          </div>
+          <p class="save-status" id="result-status" role="status" aria-live="polite" hidden></p>
+          <p class="share-url" id="result-share-url" hidden></p>
+          <figure class="card-preview" id="result-card-preview" hidden>
+            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy">
+            <figcaption>계산 결과를 그대로 담은 요약 카드입니다. 휴대폰에서는 이미지를 길게 눌러 사진에 저장할 수 있습니다.</figcaption>
+          </figure>
+        </div>
+
+        <section class="section" aria-labelledby="promo-h" data-promo-topic="life">
+          <div class="card promo">
+            <div class="promo__head">
+              <p class="promo__eyebrow">이 계산 다음에</p>
+              <h2 id="promo-h">복지 신청 준비물, 서류부터 챙겨 두세요</h2>
+              <p class="promo__sub">신청서 작성과 서류 보관에 필요한 파일·문서함과 생활비 절감에 도움 되는 생필품까지 미리 준비해 두면 좋습니다.</p>
+              <p class="promo__picks"><span class="promo__picks-label">이어서 찾는 것</span>문서 정리 파일·보관함 · 생활비 절약 생필품</p>
+            </div>
+            <div class="coupang-banner">
+              <iframe class="coupang-banner__frame"
+                      src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=life&amp;width=680&amp;height=140&amp;tsource="
+                      width="680" height="140" frameborder="0" scrolling="no"
+                      referrerpolicy="unsafe-url" loading="lazy"
+                      title="쿠팡 추천 상품 배너"></iframe>
+            </div>
+            <p class="promo__caption">쿠팡 추천 상품 · 방문자의 관심사에 맞춰 자동으로 바뀝니다.</p>
+            <p class="promo__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+          </div>
+        </section>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">계산 내역</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>입력한 조건 기준 (선정기준액은 기준 중위소득 × 비율, 원 단위 반올림)</caption>
+              <thead>
+                <tr><th scope="col">항목</th><th scope="col">금액 · 값</th><th scope="col">계산 · 기준</th></tr>
+              </thead>
+              <tbody id="mi-calc-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note">소득인정액 비율 = 입력한 월 소득인정액 ÷ 기준 중위소득 × 100. 급여별 선정기준액은 기준 중위소득 × 비율(%)입니다.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">내 가구 급여별 선정기준</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>기초생활보장 급여별 선정기준 — 소득인정액이 이 금액 이하이면 소득 기준 충족</caption>
+              <thead>
+                <tr><th scope="col">급여 · 기준</th><th scope="col">비율</th><th scope="col">선정기준액 (월)</th><th scope="col">내 소득인정액과 차이</th><th scope="col">해당 여부</th></tr>
+              </thead>
+              <tbody id="mi-benefit-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note">생계·의료급여는 부양의무자 기준을 함께 보고, 주거·교육급여는 부양의무자 기준이 없습니다. 차상위계층은 수급자가 아니면서 기준 중위소득 50% 이하인 경우입니다.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">가구원 수별 기준 중위소득 (2026 · 2027년)</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>보건복지부 고시 제2025-135호(2026년) · 제2026-157호(2027년) — 단위: 원/월</caption>
+              <thead>
+                <tr><th scope="col">가구원 수</th><th scope="col">2026년</th><th scope="col">2027년</th><th scope="col">증가액</th><th scope="col">증가율</th></tr>
+              </thead>
+              <tbody id="mi-base-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note">8인 이상 가구는 7인 기준 중위소득 + (7인−6인 차액) × 초과 인원으로 산정합니다(고시 제2조). 입력한 가구원 수 행을 강조했습니다.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">내 가구의 비율별 금액표</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>기준 중위소득 × 비율 — 복지사업 공고에서 자주 쓰는 기준선</caption>
+              <thead>
+                <tr><th scope="col">기준</th><th scope="col">비율</th><th scope="col">월 금액</th><th scope="col">쓰이는 곳</th></tr>
+              </thead>
+              <tbody id="mi-pct-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note">비율은 사업마다 다릅니다. 신청하려는 사업의 공고문에 적힌 기준 연도와 비율을 먼저 확인하세요.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">복지 지원금·제도별 소득 기준</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>내 소득인정액 기준 간이 해당 여부 — 추가 요건(연령·재산·부양의무자 등)은 별도 확인</caption>
+              <thead>
+                <tr><th scope="col">제도</th><th scope="col">소득 기준</th><th scope="col">기준금액 (월)</th><th scope="col">해당 여부</th><th scope="col">안내</th></tr>
+              </thead>
+              <tbody id="mi-programs-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note">청년월세(2027년)와 기초연금(2027년)은 고시·모집공고 전 내용이 포함되어 있습니다. 최종 기준은 사업 공고문을 확인하세요.</p>
+        </div>
+
+        <section class="section" aria-labelledby="reco-h">
+          <div class="card reco" id="reco-list">
+            <div class="reco__head">
+              <h2 id="reco-h">다음에 많이 보는 계산기</h2>
+              <p>기준 중위소득 구간을 확인했다면 근로·자녀장려금, 건강보험료 피부양자, 4대보험료까지 이어서 확인해 보세요.</p>
+            </div>
+            <div class="reco-grid">
+              <a class="reco__card" href="eitc.html">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">근로·자녀장려금 계산기</span>
+                <span class="reco__desc">중위소득과 별개인 가구소득·재산 기준으로 근로장려금·자녀장려금 예상 지급액을 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="insurance.html">
+                <span class="reco__icon" aria-hidden="true">✚</span>
+                <span class="reco__title">건강보험료 피부양자·임의계속가입 계산기</span>
+                <span class="reco__desc">피부양자 자격 요건과 지역가입자 전환 시 건강보험료가 얼마나 오르는지 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="health-ins-dep.html">
+                <span class="reco__icon" aria-hidden="true">✚</span>
+                <span class="reco__title">건보료 피부양자 탈락·지역가입자 전환 계산기</span>
+                <span class="reco__desc">소득·재산 기준으로 피부양자 탈락 여부와 지역가입자 월 보험료를 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="four-insurance.html">
+                <span class="reco__icon" aria-hidden="true">▤</span>
+                <span class="reco__title">4대보험료 비교 계산기</span>
+                <span class="reco__desc">직장인·지역가입자·개인사업자의 4대보험료를 나란히 비교하고 두루누리 감면도 확인합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </section>
+
+<div class="ad-slot ad-slot--banner" aria-label="광고 영역">
+        <!-- AdSense Slot: 계산기 아래 본문 상단 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+        <small>AdSense 승인 후 이 자리에 광고가 표시됩니다</small>
+      </div>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>기준 중위소득 — 복지의 공통 잣대</h2>
+            <p>
+              <strong>기준 중위소득</strong>은 전체 국민 가구의 소득을 순서대로 늘어놓았을 때 한가운데 있는 가구의 소득입니다(국민기초생활 보장법 제2조 제11호).
+              보건복지부 장관이 중앙생활보장위원회 심의를 거쳐 매년 8월 1일까지 다음 연도의 금액을 고시합니다. 2026년 기준 중위소득은
+              가구원 수에 따라 1인 <strong>2,564,238원</strong>에서 6인 <strong>8,555,952원</strong>(7인 9,515,150원)이고(고시 제2025-135호),
+              2027년은 6.70% 오른 1인 <strong>2,736,042원</strong>에서 6인 <strong>9,129,201원</strong>(7인 10,152,665원)입니다(고시 제2026-157호).
+            </p>
+            <p>
+              생계·의료·주거·교육급여를 비롯해 청년월세, 국민취업지원제도, 문화누리카드 등 15개 부처 80여 개 복지사업이
+              <strong>기준 중위소득의 몇 % 이하</strong>라는 방식으로 대상을 정합니다. 그래서 내 가구의 소득인정액이 기준 중위소득의 얼마에 해당하는지
+              알면 어떤 사업의 문을 두드릴 수 있는지 빠르게 가늠할 수 있습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>급여별 선정기준 — 생계 32% · 의료 40% · 주거 48% · 교육 50%</h2>
+            <p>
+              기초생활보장 급여는 가구의 <strong>소득인정액</strong>이 급여별 선정기준 이하일 때 받습니다. 생계급여는 기준 중위소득 <strong>32%</strong>,
+              의료급여 <strong>40%</strong>, 주거급여 <strong>48%</strong>, 교육급여 <strong>50%</strong> 이하입니다. 차상위계층은 수급자가 아니면서
+              소득인정액이 <strong>50%</strong> 이하인 경우로, 차상위 본인부담경감·통신요금 감면·전기요금 할인·문화누리카드 같은 지원을 받을 수 있습니다.
+            </p>
+            <p>
+              2027년 1인 가구 기준으로 생계급여 875,533원, 의료급여 1,094,417원, 주거급여 1,313,300원, 교육급여 1,368,021원이고, 4인 가구는
+              생계급여 2,217,563원, 의료급여 2,771,954원, 주거급여 3,326,345원, 교육급여 3,464,943원입니다. 생계급여는 선정기준액에서 소득인정액을
+              뺀 금액을 지급하므로, 소득인정액이 0원이면 선정기준액 전액이 생계급여가 됩니다.
+            </p>
+            <p>
+              생계·의료급여는 부양의무자 기준(생계·주거를 달리하는 1촌 및 그 배우자의 연 소득 1.3억 원·일반재산 12억 원 초과 시 제외)을 함께 보고,
+              주거·교육급여는 부양의무자 기준이 없습니다. 이 계산기는 소득 기준만 간이로 판정합니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>소득인정액은 월급 그대로가 아닙니다</h2>
+            <p>
+              <strong>소득인정액 = 소득평가액 + 재산의 소득환산액</strong>입니다. 소득평가액은 실제소득에서 가구특성별 지출비용과 근로소득공제를 뺀 금액이고,
+              재산의 소득환산액은 (재산 − 기본재산액 − 부채) × 소득환산율로 계산합니다. 같은 월급이라도 집·보증금·예금·자동차가 있으면 소득인정액이
+              높아져 기준을 넘을 수 있고, 반대로 근로소득공제를 반영하면 월급보다 낮아질 수도 있습니다.
+            </p>
+            <p>
+              이 계산기에는 행복e음·복지로 모의계산에서 확인한 <strong>소득인정액</strong>을 넣는 것이 가장 정확합니다. 모르면 월 소득(세전)을 그대로
+              넣어 대략적인 비율만 확인하고, 실제 신청 전에는 주민센터·복지로에서 정확한 소득인정액을 계산해 보세요.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>중위소득 60%·100% — 청년월세와 국민취업지원제도</h2>
+            <p>
+              기초생활보장 급여 밖에서도 기준 중위소득 비율은 흔히 쓰입니다. 국민취업지원제도 I유형은 중위소득 <strong>60% 이하</strong>를 소득 기준으로
+              삼고, 청년월세 지원은 2026년 <strong>청년가구 60% 이하</strong>(1인 월 1,538,543원)·원가구 100% 이하에서 2027년에는 1인 가구 기준
+              <strong>월 274만 원(중위 100%) 이하</strong>로 완화될 예정입니다(국토교통부 확정 예산 설명, 모집공고 전).
+            </p>
+            <p>
+              근로장려금·자녀장려금은 기준 중위소득 비율이 아니라 가구 합산소득과 재산 기준으로 정하고, 기초연금은 만 65세 이상 중 소득인정액이
+              선정기준액(2026년 단독 월 247만·부부 395.2만 원) 이하인 경우에 지급합니다. 사업마다 기준이 다르므로 해당 사업의 공고문을 함께
+              확인하세요.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>계산 기준과 가정</h2>
+            <ul class="assumptions">
+              <li><strong>2026년 기준 중위소득</strong>: 보건복지부 고시 제2025-135호(2025.8.1. 발령, 2026.1.1. 시행) — 1인 2,564,238 / 2인 4,199,292 / 3인 5,359,036 / 4인 6,494,738 / 5인 7,556,719 / 6인 8,555,952 / 7인 9,515,150원, 8인 이상 1인 증가 시 959,198원.</li>
+              <li><strong>2027년 기준 중위소득</strong>: 보건복지부 고시 제2026-157호(2026.7.29. 발령, 2027.1.1. 시행, 2026년 대비 6.70% 인상) — 1인 2,736,042 / 2인 4,480,645 / 3인 5,718,091 / 4인 6,929,885 / 5인 8,063,019 / 6인 9,129,201 / 7인 10,152,665원, 8인 이상 7인 기준 + (7인−6인 차이 1,023,464원) × 초과 인원.</li>
+              <li><strong>급여별 선정기준</strong>: 생계급여 32% · 의료급여 40% · 주거급여 48% · 교육급여 50% · 차상위계층 50%. 선정기준액 = 기준 중위소득 × 비율, 원 단위 반올림(고시 금액과 일치).</li>
+              <li><strong>소득인정액</strong>: 입력한 금액을 소득인정액으로 그대로 사용합니다. 근로소득공제·가구특성별 지출비용·재산의 소득환산액은 별도로 추정하지 않습니다.</li>
+              <li><strong>청년월세</strong>: 2026년은 청년가구 60%·원가구 100% 기준, 2027년은 1인 가구 기준 월 274만 원(중위 100%) 이하로 완화(국토교통부 확정 예산 설명, 2026.12.3.). 원가구 140%·재산 기준 등 세부는 사업안이며 모집공고 전입니다.</li>
+              <li><strong>기타 제도</strong>: 국민취업지원제도 I유형 60%, 문화누리카드·차상위 50%, 에너지바우처(수급자 중 세대원 특성), 기초연금(2026년 선정기준액 단독 247만·부부 395.2만 원, 2027년 고시 전), 근로·자녀장려금(중위소득 기준 아님)을 참고로 안내합니다.</li>
+              <li><strong>반영하지 않음</strong>: 부양의무자 기준, 재산·자동차 환산, 가구특성별 지출비용, 사업별 추가 요건(연령·취업경험·거주 기간 등), 지자체 자체 기준.</li>
+              <li>이 계산기는 공개된 고시와 안내에 따른 참고용 간이 체크입니다. 실제 수급 여부는 행정복지센터·복지로 신청 후 결정됩니다.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details open>
+              <summary>기준 중위소득이 뭐예요?</summary>
+              <p class="faq-a">기준 중위소득은 전체 국민 가구를 소득 순서대로 줄 세웠을 때 가운데에 있는 가구의 소득으로, 보건복지부 장관이 중앙생활보장위원회 심의를 거쳐 고시합니다(국민기초생활 보장법 제2조 제11호). 생계·의료·주거·교육급여와 청년월세, 국민취업지원제도 등 15개 부처 80여 개 복지사업이 기준 중위소득의 몇 % 이하라는 방식으로 대상을 정합니다.</p>
+            </details>
+            <details>
+              <summary>2026년과 2027년 기준 중위소득은 얼마인가요?</summary>
+              <p class="faq-a">2026년은 4인 가구 월 6,494,738원·1인 가구 월 2,564,238원(보건복지부 고시 제2025-135호), 2027년은 4인 가구 월 6,929,885원·1인 가구 월 2,736,042원(보건복지부 고시 제2026-157호)입니다. 2027년은 2026년보다 6.70% 인상된 금액으로 2027년 1월 1일부터 적용합니다.</p>
+            </details>
+            <details>
+              <summary>생계·의료·주거·교육급여는 각각 몇 % 이하인가요?</summary>
+              <p class="faq-a">생계급여 32%, 의료급여 40%, 주거급여 48%, 교육급여 50% 이하입니다. 차상위계층은 소득인정액이 기준 중위소득 50% 이하이면서 수급자가 아닌 경우입니다. 2027년 1인 가구 기준으로 생계급여 875,533원, 의료급여 1,094,417원, 주거급여 1,313,300원, 교육급여 1,368,021원입니다.</p>
+            </details>
+            <details>
+              <summary>소득인정액은 월급 그대로인가요?</summary>
+              <p class="faq-a">아닙니다. 소득인정액 = 소득평가액 + 재산의 소득환산액입니다. 소득평가액은 실제소득에서 가구특성별 지출비용과 근로소득공제를 뺀 금액이고, 재산의 소득환산액은 (재산 − 기본재산액 − 부채) × 소득환산율로 계산합니다. 그래서 월급이 같아도 집·보증금·예금이 있으면 소득인정액이 높아질 수 있습니다. 정확한 금액은 복지로 모의계산이나 주민센터에서 확인하세요.</p>
+            </details>
+            <details>
+              <summary>중위소득 60%·100% 기준은 어디에 쓰나요?</summary>
+              <p class="faq-a">국민취업지원제도 I유형은 중위 60% 이하, 청년월세 지원은 2026년 청년가구 60% 이하(1인 월 1,538,543원)였다가 2027년에는 1인 가구 기준 월 274만 원(중위 100%) 이하로 완화될 예정입니다. 고용·주거·교육 등 사업마다 기준 비율이 달라 신청하려는 사업 공고문의 기준 연도와 비율을 먼저 확인하세요.</p>
+            </details>
+            <details>
+              <summary>근로장려금도 기준 중위소득으로 정하나요?</summary>
+              <p class="faq-a">아닙니다. 근로장려금·자녀장려금은 기준 중위소득 비율이 아니라 가구 합산소득과 재산 기준으로 정합니다. 소득·재산 요건과 예상 지급액은 근로·자녀장려금 계산기에서 따로 확인하세요.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>이 계산기 소개</h2>
+          <div class="prose">
+            <p>
+              기준 중위소득은 복지사업마다 비율만 달라질 뿐 같은 잣대를 씁니다. 이 계산기는 가구원 수와 월 소득인정액만 넣으면 2026·2027년 기준
+              중위소득 대비 비율, 급여별 선정기준액과의 차이, 생계·의료·주거·교육급여·차상위·청년월세·국민취업지원 등 해당 구간을 한 화면에 정리합니다.
+            </p>
+            <p>
+              근로·자녀장려금은 <a href="eitc.html">근로·자녀장려금 계산기</a>, 건강보험료 피부양자 자격은
+              <a href="insurance.html">건강보험료 피부양자·임의계속가입 계산기</a>와 <a href="health-ins-dep.html">건보료 피부양자 탈락·지역가입자 전환 계산기</a>,
+              직장·지역·개인사업자 보험료 비교는 <a href="four-insurance.html">4대보험료 비교 계산기</a>에서 이어서 확인하세요.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="next-tools">
+          <a href="eitc.html">근로·자녀장려금 계산기 <span>최대 330만 원 →</span></a>
+          <a href="insurance.html">건강보험료 피부양자·임의계속가입 계산기 <span>지역 vs 임의계속 →</span></a>
+          <a href="health-ins-dep.html">건보료 피부양자 탈락·지역가입자 전환 계산기 <span>탈락 판정·월 보험료 →</span></a>
+          <a href="four-insurance.html">4대보험료 비교 계산기 <span>직장인·지역·개인사업자 →</span></a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sidebar">
+<div class="ad-slot ad-slot--sidebar" aria-label="광고 영역">
+        <!-- AdSense Slot: 사이드바 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+        <small>AdSense 승인 후 표시됩니다</small>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3 style="font-size:.95rem;margin-bottom:8px">바로가기</h3>
+        <ul class="assumptions">
+          <li><a href="#calc-h">계산기로 돌아가기</a></li>
+          <li><a href="eitc.html">근로·자녀장려금 계산기</a></li>
+          <li><a href="insurance.html">건강보험료 피부양자·임의계속가입 계산기</a></li>
+          <li><a href="health-ins-dep.html">건보료 피부양자 탈락·지역가입자 전환 계산기</a></li>
+          <li><a href="four-insurance.html">4대보험료 비교 계산기</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer__brand">머니랩 계산기</p>
+      <p class="footer__desc">배당·절세·전월세·퇴직금처럼 숫자로 판단해야 하는 돈 문제를 위한 계산기 모음입니다.</p>
+    </div>
+    <nav class="footer__links" aria-label="바닥글 메뉴">
+      <a href="yearend.html">2026 연말정산 환급 계산기</a>
+      <a href="card-deduction.html">카드 소득공제 최적화 계산기</a>
+      <a href="rent-tax-credit.html">월세 세액공제 계산기</a>
+      <a href="dividend.html">배당·ISA 절세 계산기</a>
+      <a href="salary.html">연봉 실수령액 계산기</a>
+      <a href="salary-raise.html">연봉 인상·성과급 실수령 계산기</a>
+      <a href="freelance.html">프리랜서 원천징수 계산기</a>
+      <a href="income.html">종합소득세 계산기</a>
+      <a href="fin-income-tax.html">금융소득종합과세 계산기</a>
+      <a href="rent.html">전세 vs 월세 계산기</a>
+      <a href="rent-vs-jeonse.html">전세 vs 월세·반전세 손익 비교 계산기</a>
+      <a href="realestate.html">부동산 취득세·중개보수 계산기</a>
+      <a href="housing-loan.html">정책대출 비교 계산기(디딤돌·버팀목)</a>
+      <a href="subscription-score.html">주택청약 가점·특별공급·청약저축 공제 계산기</a>
+      <a href="real-estate-fee.html">부동산 복비·취득세·등기비용 계산기</a>
+      <a href="jeonse-safety.html">전세사기 위험도·보증보험료 체크기</a>
+      <a href="isa-youth.html">ISA·청년도약·청년미래·내일저축 비교 계산기</a>
+      <a href="refinance.html">대환대출 갈아타기 손익분기 계산기</a>
+      <a href="prepayment-fee.html">대출 중도상환수수료·갈아타기 실익 계산기</a>
+      <a href="mortgage-reverse.html">월 상환액 기준 대출 한도 역산기</a>
+      <a href="four-insurance.html">4대보험료 비교 계산기(직장인·개인사업자)</a>
+      <a href="gift.html">증여세·상속세 계산기</a>
+      <a href="gift-tax-plan.html">상속·증여 절세 분할 시뮬레이터</a>
+      <a href="capital.html">양도소득세 계산기</a>
+      <a href="overseas-stock-tax.html">해외주식 양도소득세·손익통산 계산기</a>
+      <a href="housing-tax-benefit.html">1세대 1주택 비과세·생애최초 취득세 감면 판정기</a>
+      <a href="severance.html">퇴직금·실업급여 계산기</a>
+      <a href="retire.html">퇴직금·퇴직소득세 계산기</a>
+      <a href="annual-leave-pay.html">연차수당·미사용 연차 계산기</a>
+      <a href="loan.html">대출 이자 계산기</a>
+      <a href="student-loan.html">학자금대출 상환 계산기</a>
+      <a href="dsr.html">주담대 DSR 한도 계산기</a>
+      <a href="savings.html">예·적금 이자 계산기</a>
+      <a href="pension.html">연금저축·IRP·연말정산 계산기</a>
+      <a href="pension-tax.html">연금저축·IRP 세액공제·수령세율 계산기</a>
+      <a href="retirement-pension.html">퇴직연금 DB형 vs DC형 vs IRP 비교기</a>
+      <a href="national-pension.html">국민연금 예상 수령액 계산기</a>
+      <a href="car.html">자동차세·취득세 계산기</a>
+      <a href="car-finance.html">차량 할부 vs 리스 vs 장기렌트 비교 계산기</a>
+      <a href="insurance.html">건강보험료·피부양자 계산기</a>
+      <a href="health-ins-dep.html">건보료 피부양자 탈락·지역가입자 계산기</a>
+      <a href="parental-leave.html">육아휴직 급여·6+6·부모급여 계산기</a>
+      <a href="installment-vs-cash.html">카드 할부 vs 일시불·리볼빙 비교 계산기</a>
+      <a href="eitc.html">근로·자녀장려금 계산기</a>
+      <a href="sme-tax-reduction.html">중소기업 취업자 소득세 감면 계산기</a>
+      <a href="vat.html">부가가치세 계산기(간이·일반)</a>
+      <a href="congrat-money.html">축의금·부의금 적정액 계산기</a>
+      <a href="median-income.html">기준 중위소득·복지 지원금 자격 체크</a>
+      <a href="guide.html">실전 금융·절세 가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="footer__copy">© 2026 머니랩 계산기</p>
+  </div>
+</footer></footer>
+
+<script src="assets/calc-core.js?v=30"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/card.js?v=4"></script>
+<script src="assets/share.js?v=3"></script>
+<script src="assets/median-income.js?v=1"></script>
+<script>
+(function () {
+  var box = document.querySelector('.coupang-banner');
+  if (!box) return;
+  var frame = box.querySelector('iframe');
+  if (!frame) return;
+  var W = 680, H = 140;
+  function fit() {
+    var avail = box.clientWidth;
+    if (!avail) return;
+    var s = Math.min(1, avail / W);
+    frame.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.ceil(H * s) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+})();
+</script>
+<script src="assets/nav.js"></script>
+</body>
+</html>
