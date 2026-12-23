@@ -1,10 +1,10 @@
 # 머니랩 계산기 (money-calc-site)
 
-연봉 실수령액·배당·절세·전월세·부동산 취득세·중개보수·양도소득세·증여세·상속세·종합소득세(N잡)·퇴직금·퇴직소득세·실업급여·국민연금 조기·연기·부가가치세·근로장려금·자녀장려금·대출·DSR·예적금·연금저축·IRP·정책대출(디딤돌·신생아 특례·보금자리론·버팀목)·부동산 복비·취득세·등기비용·4대보험료 비교·전세사기 위험도·전세보증보험료·ISA 중개형·청년도약·청년미래·내일저축·대환대출 갈아타기·전세 vs 월세·반전세 손익 비교·연봉 인상률·성과급 실수령·카드 소득공제 최적화·주택청약 가점·특별공급·청약저축 소득공제·건보료 피부양자 탈락·금융소득종합과세·육아휴직 급여·6+6 부모육아휴직제·부모급여·카드 할부 vs 일시불·리볼빙 이자 비교·연말정산·연금저축·IRP 세액공제·수령세율·1세대 1주택 양도세 비과세·생애최초 취득세 감면·차량 할부 vs 리스 vs 장기렌트 총비용 비교·중소기업 취업자 소득세 감면·퇴직연금 DB형 vs DC형 vs IRP 비교·상속·증여 절세 분할·해외주식 양도소득세·연말 손익통산·연차수당·미사용 연차 보상금·월세 세액공제·학자금대출 상환·축의금·부의금 경조사비 적정액·기준 중위소득과 복지 지원금 자격·국내주식 양도소득세·증권거래세·배당 실수익·알바 주휴수당·최저시급을 다루는 **정적 금융 계산기 50종** 사이트입니다. 빌드 도구 없이 HTML·CSS·바닐라 JS만으로 동작하므로 어떤 정적 호스팅에도 그대로 올릴 수 있습니다.
+연봉 실수령액·배당·절세·전월세·부동산 취득세·중개보수·양도소득세·증여세·상속세·종합소득세(N잡)·퇴직금·퇴직소득세·실업급여·국민연금 조기·연기·부가가치세·근로장려금·자녀장려금·대출·DSR·예적금·연금저축·IRP·정책대출(디딤돌·신생아 특례·보금자리론·버팀목)·부동산 복비·취득세·등기비용·4대보험료 비교·전세사기 위험도·전세보증보험료·ISA 중개형·청년도약·청년미래·내일저축·대환대출 갈아타기·전세 vs 월세·반전세 손익 비교·연봉 인상률·성과급 실수령·카드 소득공제 최적화·주택청약 가점·특별공급·청약저축 소득공제·건보료 피부양자 탈락·금융소득종합과세·육아휴직 급여·6+6 부모육아휴직제·부모급여·카드 할부 vs 일시불·리볼빙 이자 비교·연말정산·연금저축·IRP 세액공제·수령세율·1세대 1주택 양도세 비과세·생애최초 취득세 감면·차량 할부 vs 리스 vs 장기렌트 총비용 비교·중소기업 취업자 소득세 감면·퇴직연금 DB형 vs DC형 vs IRP 비교·상속·증여 절세 분할·해외주식 양도소득세·연말 손익통산·연차수당·미사용 연차 보상금·월세 세액공제·학자금대출 상환·축의금·부의금 경조사비 적정액·기준 중위소득과 복지 지원금 자격·국내주식 양도소득세·증권거래세·배당 실수익·알바 주휴수당·최저시급·재산세·종합부동산세 보유세·주택임대소득세를 다루는 **정적 금융 계산기 52종** 사이트입니다. 빌드 도구 없이 HTML·CSS·바닐라 JS만으로 동작하므로 어떤 정적 호스팅에도 그대로 올릴 수 있습니다.
 
 | 파일 | 역할 |
 | --- | --- |
-| `index.html` | 허브(홈). 계산기 50종 소개 · 상황별 빠른 필터 |
+| `index.html` | 허브(홈). 계산기 52종 소개 · 상황별 빠른 필터 |
 | `dividend.html` | 배당금·월배당 ETF 복리 & ISA 절세 계산기 (목표 배당금 역산·결과 이미지 저장·배당률/수익률·배당락일·금융소득 기준선 포함) |
 | `salary.html` | 연봉 실수령액 (4대 보험·근로소득세·지방소득세, 부양가족·자녀 수 반영) |
 | `card-deduction.html` | 신용카드·체크카드 연말정산 소득공제 최적화 — 총급여, 신용카드·체크카드·현금영수증·전통시장·대중교통·문화비 사용액, 남은 기간 추가 소비 예정액(총액 또는 월 소비액×개월), 자녀 수(2026년 기본 한도 300·350·400만/250·275·300만), 한계세율 직접 선택. 총급여 25% 최저사용금액과 초과 여부, 신용 15%·체크 30%·전통시장·대중교통 40%·문화비 30% 공제 구조와 기본·추가 한도(300만·200만), 예상 소득공제액·절세액(소득세+지방세), 남은 금액 황금비율(문턱까지 신용 + 나머지 체크) 추천과 전략별 시뮬레이션 비교표 |
@@ -63,8 +63,10 @@
 | `tools/build_calc_modules.py` | `assets/calc/*.js` 재생성·최신 상태 확인(`python3 tools/build_calc_modules.py --check`) |
 | `capital-gains-stock.html` | 국내주식 양도소득세·증권거래세·배당 실수익 계산기 — 시장(코스피·코스닥·코넥스·비상장·국내주식형 ETF·기타 ETF)·대주주 여부·중소기업·1년 미만 보유를 고르고 취득가액·양도가액·필요경비·과표기준가 상승분·연간 배당금 입력. 소득세법 제104조(2026.7.1 시행)·시행령 제157조(2026.12.3 시행) 대주주 기준(종목당 시가총액 50억 원, 코스피 1%·코스닥 2%·코넥스 4%), 양도세 3억 원 이하 20%·초과분 25%(지방소득세 포함 22%·27.5%), 1년 미만 중소기업 외 법인 30%(33%), 비상장 소액주주 10%·20%(11%·22%), 기본공제 250만 원, 증권거래세 2026년 코스피 0.20%(거래세 0.05%+농특세 0.15%)·코스닥 0.20%·코넥스 0.10%·비상장 0.35%·ETF 면제, 국내주식형 ETF 매매차익 비과세·기타 ETF 보유기간과세 15.4%, 배당소득세 15.4%·금융소득 2,000만 원 기준, 같은 차익의 투자 수단별 8종 세후 비교표 |
 | `parttime-weekly.html` | 알바 주휴수당·최저시급·월 실수령 계산기 — 적용 연도(2026년 최저임금 10,320원·2027년 10,700원, 고용노동부 고시 제2025-47호·제2026-60호), 시급·1주 소정근로시간·소정근로일 개근 여부·실수령 기준(근로자 4대보험·근로소득세 / 프리랜서 3.3% / 공제 없음), 주휴시간(주 소정근로시간 ÷ 40 × 8, 최대 8시간)·주휴수당·주급·월 환산 시간(209시간 기준)·월 급여, 주 15시간 미만·결근·최저임금 미달 경고, 근무시간별 주휴수당 표(14~40시간), 연도별 최저임금 표(2024~2027년), 실수령 기준별 비교표 |
+| `holding-tax.html` | 재산세·종합부동산세(보유세) 계산기 — 2026년 재산세 공정시장가액비율(1세대 1주택 공시 3억 이하 43%·6억 이하 44%·초과 45%, 그 외 60%)·특례세율(공시 9억 이하 0.05~0.35%)·표준세율(0.1~0.4%)·도시지역분 0.14%·지방교육세 20%·7월·9월 절반 납부, 2026년 종합부동산세(공정시장가액비율 60%·1주택 12억·그 외 9억 공제·2주택 이하 0.5~2.7%·3주택 이상 0.5~5.0%·고령자+보유기간 세액공제 최대 80%·재산세 공제·농어촌특별세 20%), 2027년 개정(법률 제22153호: 공정시장가액비율 70%·1주택 거주 14억·비거주 12억·그 외 4억+5억×거주 비중·1·2주택 0.5~3.5%·세액공제 80%·연 800만 원 한도), 공시가격별 표·세율표 |
+| `rental-income-tax.html` | 주택임대소득세 계산기 — 1주택 기준시가 12억 이하 비과세, 2주택 월세 전액·기준시가 12억 초과 2채+보증금 12억 초과 간주임대료(2026년 귀속 신설), 3주택 이상 비소형 3채+보증금 3억 초과분, 간주임대료 (보증금−3억)×60%×3.1%, 분리과세 14%(미등록 50%·200만 / 등록 60%·400만)·종합과세(단순 42.6%·기준 20.2%·고가 37.4%/9.5%, 6~45% 누진) 비교, 소형주택 임대사업자 감면(단기 30/20%·장기일반 75/50%)·농어촌특별세 20%, 월세별 분리과세 표 |
 | `assets/ui.js` | 숫자 포맷·입력 바인딩·SVG 차트 |
-| `assets/dividend.js`, `salary.js`, `freelance.js`, `income.js`, `car.js`, `insurance.js`, `retire.js`, `national-pension.js`, `vat.js`, `eitc.js`, `housing-loan.js`, `real-estate-fee.js`, `four-insurance.js`, `jeonse-safety.js`, `isa-youth.js`, `refinance.js`, `rent-vs-jeonse.js`, `salary-raise.js`, `card-deduction.js`, `subscription-score.js`, `rent.js`, `realestate.js`, `gift.js`, `capital.js`, `severance.js`, `loan.js`, `dsr.js`, `savings.js`, `pension.js`, `yearend.js`, `health-ins-dep.js`, `fin-income-tax.js`, `parental-leave.js`, `installment-vs-cash.js`, `pension-tax.js`, `housing-tax-benefit.js`, `car-finance.js`, `sme-tax-reduction.js`, `retirement-pension.js`, `gift-tax-plan.js`, `prepayment-fee.js`, `mortgage-reverse.js`, `overseas-stock-tax.js`, `annual-leave-pay.js`, `rent-tax-credit.js`, `student-loan.js`, `congrat-money.js`, `median-income.js`, `capital-gains-stock.js`, `parttime-weekly.js` | 각 페이지의 화면 연결 (pension.js는 연말정산 카드·월세 탭 포함) |
+| `assets/dividend.js`, `salary.js`, `freelance.js`, `income.js`, `car.js`, `insurance.js`, `retire.js`, `national-pension.js`, `vat.js`, `eitc.js`, `housing-loan.js`, `real-estate-fee.js`, `four-insurance.js`, `jeonse-safety.js`, `isa-youth.js`, `refinance.js`, `rent-vs-jeonse.js`, `salary-raise.js`, `card-deduction.js`, `subscription-score.js`, `rent.js`, `realestate.js`, `gift.js`, `capital.js`, `severance.js`, `loan.js`, `dsr.js`, `savings.js`, `pension.js`, `yearend.js`, `health-ins-dep.js`, `fin-income-tax.js`, `parental-leave.js`, `installment-vs-cash.js`, `pension-tax.js`, `housing-tax-benefit.js`, `car-finance.js`, `sme-tax-reduction.js`, `retirement-pension.js`, `gift-tax-plan.js`, `prepayment-fee.js`, `mortgage-reverse.js`, `overseas-stock-tax.js`, `annual-leave-pay.js`, `rent-tax-credit.js`, `student-loan.js`, `congrat-money.js`, `median-income.js`, `capital-gains-stock.js`, `parttime-weekly.js`, `holding-tax.js`, `rental-income-tax.js` | 각 페이지의 화면 연결 (pension.js는 연말정산 카드·월세 탭 포함) |
 | `assets/nav.js` | 상단 '계산기 전체' 드롭다운(<details>) 바깥 클릭·Esc 닫기 |
 | `assets/retention.js` | 로그인 없는 재방문 — `localStorage`에 최근 본 계산기 6개(최신순·중복 제거)와 즐겨찾기를 저장하고, 계산기 결과 저장 줄에 `☆ 즐겨찾기` 토글을 붙이며, 홈 `#my-strip`(기본 hidden)에 저장된 항목이 있을 때만 스트립을 그립니다. 계산기별 이름은 `<body data-calc-name>` |
 | `assets/card.js` | 계산 결과를 PNG 요약 카드로 그려 저장 (계산기 공통 레이아웃) |
@@ -107,8 +109,8 @@ python3 -m http.server 8000
 - [ ] **광고 슬롯** — `<!-- AdSense Slot: ... -->` 주석 자리의 `.ad-slot` 박스를 `<ins class="adsbygoogle" ...>`로 바꿉니다. 위치: 홈 배너 / 각 계산기 본문 상단 / 데스크톱 사이드바.
 - [x] **ads.txt** — `google.com, pub-2802554156227715, DIRECT, f08c47fec0942fa0` 저장.
 - [ ] `robots.txt`의 `Sitemap:` 주소 확인, 배포 후 Search Console·네이버 서치어드바이저에 `sitemap.xml` 제출.
-- [x] 모바일에서 계산기 50종을 한 번씩 직접 만져 보기 (입력 → 결과 → 차트).
-- [x] **주제별 쿠팡 파트너스 추천 카드** — 계산기 50종의 결과·공유 영역 바로 아래에 주제군(`tax`·`home`·`work`·`invest`·`loan`·`life`)별 문구와 쿠팡 다이나믹 배너(위젯 `1068092` · `AF5533407` · `subId=주제`)를 두고, 배너 아래에 수수료 고지 문구를 함께 표시합니다. `index.html`·`guide.html` 하단에는 공용 배너 1개를 유지합니다.
+- [x] 모바일에서 계산기 52종을 한 번씩 직접 만져 보기 (입력 → 결과 → 차트).
+- [x] **주제별 쿠팡 파트너스 추천 카드** — 계산기 52종의 결과·공유 영역 바로 아래에 주제군(`tax`·`home`·`work`·`invest`·`loan`·`life`)별 문구와 쿠팡 다이나믹 배너(위젯 `1068092` · `AF5533407` · `subId=주제`)를 두고, 배너 아래에 수수료 고지 문구를 함께 표시합니다. `index.html`·`guide.html` 하단에는 공용 배너 1개를 유지합니다.
 - [x] **재방문 · 즐겨찾기** — 로그인 없이 `localStorage`에 최근 본 계산기(최대 6개, 최신순·중복 제거)와 즐겨찾기를 저장합니다. 계산기 결과 저장 줄에 `☆ 즐겨찾기` 토글을 두고, 홈 빠른 바로가기 아래 `#my-strip`은 저장된 항목이 있을 때만 1~2줄 스트립으로 나타납니다(없으면 `hidden` → 첫 방문 높이 0).
 - [x] **결과 아래 1줄 쿠팡 추천** — 각 계산기 결과 카드 바로 아래에 결과 맥락에 맞는 1줄 추천(`link.coupang.com/re/AFFSRP?lptag=AF5533407&pageKey=…`, `rel="sponsored noopener"`)과 쿠팡 파트너스 수수료 고지 문구를 두고, 하단 추천 카드의 제목·설명·소재도 계산기별로 다르게 맞췄습니다.
 
@@ -139,7 +141,7 @@ python3 tests/verify_site.py
 pip install quickjs        # 선택(있으면 JS 실행 검증까지 수행)
 ```
 
-최근 실행 결과: **1,627개 검사 전부 통과**, 단위 테스트 3,511건·공유 단위 테스트 47건 통과.
+최근 실행 결과: **1,684개 검사 전부 통과**, 단위 테스트 3,637건·공유 단위 테스트 47건 통과.
 
 ### 세율·제도가 바뀌면 고칠 곳
 

@@ -13231,9 +13231,571 @@
     };
   }
 
+
+
+  /** 지방세·국세 10원 미만 버림 (국고금 관리법 제47조·지방회계법 제55조) */
+  function floor10(n) {
+    if (!isFinite(n)) return 0;
+    return Math.floor(n / 10 + 1e-9) * 10;
+  }
+
+  /* =========================================================
+     16-a) 재산세 (주택) — 2026년도분 / 2027년
+     ---------------------------------------------------------
+     - 과세표준 = 공시가격 × 공정시장가액비율
+       2026년: 주택 60%, 1세대 1주택은 공시 3억 이하 43%·6억 이하 44%·초과 45%
+       2027년: 현행 법령상 1세대 1주택 특례(2026년도분까지) 종료 → 60%
+     - 세율(지방세법 제111조): 6천만 이하 0.1% ~ 3억 초과 0.4%(누진)
+       1세대 1주택 공시 9억 이하 특례세율(제111조의2): 0.05% ~ 0.35%(0.05%p 인하)
+     - 도시지역분 = 과세표준 × 0.14%, 지방교육세 = 재산세(본세) × 20%
+     - 주택분은 7월 16~31일·9월 16~30일 절반씩. 10원 미만 버림.
+     ========================================================= */
+  var PROPERTY_TAX = {
+    years: {
+      '2026': { label: '2026년', specialAllowed: true,
+        source: '지방세법 제111조·제111조의2, 시행령 제109조(2026.5.29. 개정)' },
+      '2027': { label: '2027년', specialAllowed: false,
+        source: '지방세법 제111조·시행령 제109조 — 1세대 1주택 특례(2026년도분까지) 종료 가정' }
+    },
+    cityRatePct: 0.14,
+    eduRatePct: 20,
+    priceTable: [300000000, 500000000, 600000000, 800000000, 900000000, 1200000000],
+    maxPrice: 10000000000000
+  };
+
+  function propertyTaxStandardOf(base) {
+    if (!(base > 0)) return 0;
+    if (base <= 60000000) return base * 0.001;
+    if (base <= 150000000) return 60000 + (base - 60000000) * 0.0015;
+    if (base <= 300000000) return 195000 + (base - 150000000) * 0.0025;
+    return 570000 + (base - 300000000) * 0.004;
+  }
+
+  function propertyTaxSpecialOf(base) {
+    if (!(base > 0)) return 0;
+    if (base <= 60000000) return base * 0.0005;
+    if (base <= 150000000) return 30000 + (base - 60000000) * 0.001;
+    if (base <= 300000000) return 120000 + (base - 150000000) * 0.002;
+    return 420000 + (base - 300000000) * 0.0035;
+  }
+
+  /** 1세대 1주택이면 공시가격 구간별 공정시장가액비율(43~45%), 아니면 60% */
+  function propertyTaxRatioPct(yearKey, oneHouse, price) {
+    if (String(yearKey) === '2026' && oneHouse) {
+      if (price <= 300000000) return 43;
+      if (price <= 600000000) return 44;
+      return 45;
+    }
+    return 60;
+  }
+
+  function propertyTaxCalc(input) {
+    input = input || {};
+    var year = String(input.year) === '2027' ? '2027' : '2026';
+    var y = PROPERTY_TAX.years[year];
+    var price = toNum(input.price, 0);
+    if (!(price > 0)) return { valid: false, reason: 'price' };
+    if (price > PROPERTY_TAX.maxPrice) price = PROPERTY_TAX.maxPrice;
+    price = floor10(price);
+    var oneHouse = input.oneHouse === true || input.oneHouse === '1' || input.oneHouse === 'y';
+    var city = !(input.city === false || input.city === '0' || input.city === 'n');
+    var ratioPct = propertyTaxRatioPct(year, oneHouse, price);
+    var base = floor10(price * ratioPct / 100);
+    var specialRate = year === '2026' && oneHouse && price <= 900000000;
+    var tax = floor10(specialRate ? propertyTaxSpecialOf(base) : propertyTaxStandardOf(base));
+    var cityTax = city ? floor10(base * PROPERTY_TAX.cityRatePct / 100) : 0;
+    var eduTax = floor10(tax * PROPERTY_TAX.eduRatePct / 100);
+    var total = tax + cityTax + eduTax;
+    var sep = floor10(total / 2);
+    var july = total - sep;
+    var jan = 0;
+
+    var rateLabel = specialRate ? '1세대 1주택 특례세율' : '표준세율';
+    var verdictKey = specialRate ? 'safe' : 'warn';
+    var verdictLabel = specialRate ? '1세대 1주택 특례' : (year === '2026' && oneHouse ? '1세대 1주택 · 일반세율' : '표준세율');
+
+    var warnings = [];
+    if (year === '2027') {
+      warnings.push('2027년 6월 1일 기준 재산세는 현행 법령상 1세대 1주택 공정시장가액비율 인하(43~45%)와 특례세율(0.05%p 인하)의 적용기한(2026년 12월 28일 성립분까지)이 끝나 60%·표준세율로 계산했습니다. 행정안전부 2026년 지방세제 개편안은 특례를 2029년까지 3년 연장하는 내용으로 국회 심의 중이어서 확정 전입니다.');
+    } else if (oneHouse && price > 900000000) {
+      warnings.push('공시가격 9억 원 초과 1세대 1주택은 공정시장가액비율 45%는 적용되지만, 특례세율(0.05%p 인하)은 공시가격 9억 원 이하에만 적용됩니다.');
+    }
+    if (year === '2026' && specialRate) {
+      warnings.push('1세대 1주택 공시가격 9억 원 이하 특례세율(지방세법 제111조의2)과 43~45% 공정시장가액비율(시행령 제109조)은 2026년도분까지 적용됩니다.');
+    }
+    warnings.push('지역자원시설세(소방분, 건축물 0.04~0.12%), 과세표준상한(직전 연도 과세표준 상당액 + 올해 과세표준의 5% 이내), 지자체 조례 감면·세율 가감(±50%), 도시지역분 조례 세율(0.14~0.23%)은 반영하지 않았습니다. 세액은 10원 미만 버림입니다.');
+    if (!city) warnings.push('도시지역분을 제외했습니다. 지자체가 고시한 도시지역 안 주택은 과세표준의 0.14%(조례 0.23% 이내)가 붙습니다.');
+
+    var table = [];
+    for (var i = 0; i < PROPERTY_TAX.priceTable.length; i++) {
+      var p = PROPERTY_TAX.priceTable[i];
+      var rp = propertyTaxRatioPct(year, oneHouse, p);
+      var b = floor10(p * rp / 100);
+      var sp = year === '2026' && oneHouse && p <= 900000000;
+      var t = floor10(sp ? propertyTaxSpecialOf(b) : propertyTaxStandardOf(b));
+      var c = city ? floor10(b * PROPERTY_TAX.cityRatePct / 100) : 0;
+      var e = floor10(t * PROPERTY_TAX.eduRatePct / 100);
+      table.push({ price: p, ratioPct: rp, base: b, tax: t, cityTax: c, eduTax: e, total: t + c + e });
+    }
+
+    return {
+      valid: true,
+      year: year,
+      yearLabel: y.label,
+      source: y.source,
+      price: price,
+      oneHouse: oneHouse,
+      city: city,
+      ratioPct: ratioPct,
+      base: base,
+      specialRate: specialRate,
+      rateLabel: rateLabel,
+      tax: tax,
+      cityTax: cityTax,
+      eduTax: eduTax,
+      total: total,
+      july: july,
+      september: sep,
+      verdictKey: verdictKey,
+      verdictLabel: verdictLabel,
+      priceTable: table,
+      warnings: warnings
+    };
+  }
+
+  /* =========================================================
+     16-b) 종합부동산세 (주택분) — 2026년 현행 / 2027년 개정
+     ---------------------------------------------------------
+     - 2026년(종합부동산세법 법률 제21224호): 공정시장가액비율 60%
+       1세대 1주택 12억 공제, 그 외 개인 9억 공제
+       2주택 이하 0.5~2.7%, 3주택 이상 0.5~5.0%(누진)
+       1세대 1주택 세액공제: 고령자(20/30/40%) + 보유기간(20/40/50%), 합계 80% 한도(금액 한도 없음)
+     - 2027년(법률 제22153호, 2026.12.22. 공포, 2027.1.1. 시행): 공정시장가액비율 70%
+       납세의무 기준 1세대 1주택 공시 14억 초과, 그 외 개인 9억 초과
+       1세대 1주택 공제: 거주 14억·비거주 12억 / 그 외 개인: 4억 + 5억 × 거주주택 가액 비중
+       세율(1·2주택): 0.5/0.7/1.3/1.5/2.0/2.7/3.5%, 3주택 이상은 2026년과 같음
+       1세대 1주택 세액공제: 고령자 + 기간(보유 10/20/25%와 거주 20/40/50% 중 큰 금액), 80%·연 800만 원 한도
+     - 재산세 공제 = 주택분 재산세 × (종부세 과표 × 재산세 공정시장가액비율 × 재산세 표준세율) ÷ (공시가격 전체 × 재산세 표준세율)
+     - 농어촌특별세 = 결정 종부세액 × 20%
+     ========================================================= */
+  var JONGBU_TAX = {
+    years: {
+      '2026': { label: '2026년', ratioPct: 60,
+        source: '종합부동산세법(법률 제21224호)·시행령 제2조의4 (2026년)' },
+      '2027': { label: '2027년', ratioPct: 70,
+        source: '종합부동산세법 일부개정(법률 제22153호, 2026.12.22. 공포, 2027.1.1. 시행)' }
+    },
+    brackets: {
+      two: {
+        '2026': [[300000000, 0.005], [600000000, 0.007], [1200000000, 0.010], [2500000000, 0.013],
+                 [5000000000, 0.015], [9400000000, 0.020], [Infinity, 0.027]],
+        '2027': [[300000000, 0.005], [600000000, 0.007], [1200000000, 0.013], [2500000000, 0.015],
+                 [5000000000, 0.020], [9400000000, 0.027], [Infinity, 0.035]]
+      },
+      three: [[300000000, 0.005], [600000000, 0.007], [1200000000, 0.010], [2500000000, 0.020],
+              [5000000000, 0.030], [9400000000, 0.040], [Infinity, 0.050]]
+    },
+    ageRates: { none: 0, 60: 20, 65: 30, 70: 40 },
+    holdRates2026: { none: 0, y5: 20, y10: 40, y15: 50 },
+    holdRates2027: { none: 0, y5: 10, y10: 20, y15: 25 },
+    liveRates2027: { none: 0, y5: 20, y10: 40, y15: 50 },
+    creditCapPct: 80,
+    creditLimit2027: 8000000,
+    ruralRatePct: 20,
+    priceTable: [1500000000, 2000000000, 3000000000, 5000000000]
+  };
+
+  function jongbuBracketTax(base, yearKey, threePlus) {
+    if (!(base > 0)) return 0;
+    var rates = threePlus ? JONGBU_TAX.brackets.three : JONGBU_TAX.brackets.two[String(yearKey) === '2027' ? '2027' : '2026'];
+    var prev = 0, tax = 0;
+    for (var i = 0; i < rates.length; i++) {
+      if (base <= prev) break;
+      var top = Math.min(base, rates[i][0]);
+      tax += (top - prev) * rates[i][1];
+      prev = rates[i][0];
+      if (base <= rates[i][0]) break;
+    }
+    return tax;
+  }
+
+  function jongbuAgeRatePct(age) {
+    if (age >= 70) return 40;
+    if (age >= 65) return 30;
+    if (age >= 60) return 20;
+    return 0;
+  }
+
+  function jongbuHoldRatePct(years, yearKey) {
+    var r = String(yearKey) === '2027' ? JONGBU_TAX.holdRates2027 : JONGBU_TAX.holdRates2026;
+    if (years >= 15) return r.y15;
+    if (years >= 10) return r.y10;
+    if (years >= 5) return r.y5;
+    return 0;
+  }
+
+  function jongbuLiveRatePct(liveYears) {
+    var r = JONGBU_TAX.liveRates2027;
+    if (liveYears >= 15) return r.y15;
+    if (liveYears >= 10) return r.y10;
+    if (liveYears >= 5) return r.y5;
+    return 0;
+  }
+
+  function jongbuTaxCalc(input) {
+    input = input || {};
+    var year = String(input.year) === '2027' ? '2027' : '2026';
+    var y = JONGBU_TAX.years[year];
+    var price = toNum(input.price, 0);
+    if (!(price > 0)) return { valid: false, reason: 'price' };
+    if (price > 10000000000000) price = 10000000000000;
+    price = floor10(price);
+    var household = input.household === 'two' || input.household === 'three' ? input.household : 'one';
+    var one = household === 'one';
+    var threePlus = household === 'three';
+    var resident = !(input.resident === false || input.resident === '0' || input.resident === 'n');
+    var age = Math.max(0, toNum(input.age, 0));
+    var years = Math.max(0, toNum(input.years, 0));
+    var liveYears = Math.max(0, toNum(input.liveYears, years));
+    var sharePct = Math.min(100, Math.max(0, toNum(input.sharePct, 0)));
+    var actualPropertyTax = nonNeg(input.actualPropertyTax);
+
+    var deduction;
+    if (one) {
+      if (year === '2027') deduction = resident ? 1400000000 : 1200000000;
+      else deduction = 1200000000;
+    } else {
+      if (year === '2027') deduction = floor10(400000000 + 500000000 * sharePct / 100);
+      else deduction = 900000000;
+    }
+    var threshold = 0;
+    if (year === '2027') threshold = one ? 1400000000 : 900000000;
+    var belowThreshold = threshold > 0 && price <= threshold;
+
+    var ratioPct = y.ratioPct;
+    var base = belowThreshold ? 0 : floor10(Math.max(0, price - deduction) * ratioPct / 100);
+    var grossTax = belowThreshold ? 0 : floor10(jongbuBracketTax(base, year, threePlus));
+
+    var propRatioPct = propertyTaxRatioPct(year, one, price);
+    var propBaseWhole = floor10(price * propRatioPct / 100);
+    var propTaxWhole = floor10(propertyTaxStandardOf(propBaseWhole));
+    var propBasePart = floor10(base * propRatioPct / 100);
+    var propTaxPart = floor10(propertyTaxStandardOf(propBasePart));
+    var propertyCredit = 0;
+    if (grossTax > 0) {
+      if (actualPropertyTax > 0 && propTaxWhole > 0) {
+        propertyCredit = floor10(actualPropertyTax * propTaxPart / propTaxWhole);
+      } else {
+        propertyCredit = propTaxPart;
+      }
+      if (propertyCredit > grossTax) propertyCredit = grossTax;
+    }
+    var afterProperty = Math.max(0, grossTax - propertyCredit);
+
+    var ageRatePct = 0, holdRatePct = 0, liveRatePct = 0, periodRatePct = 0, creditRatePct = 0;
+    var taxCredit = 0, creditLimit = year === '2027' ? JONGBU_TAX.creditLimit2027 : 0;
+    if (one && afterProperty > 0) {
+      ageRatePct = jongbuAgeRatePct(age);
+      holdRatePct = jongbuHoldRatePct(years, year);
+      if (year === '2027') {
+        liveRatePct = resident ? jongbuLiveRatePct(liveYears) : 0;
+        periodRatePct = Math.max(holdRatePct, liveRatePct);
+      } else {
+        periodRatePct = holdRatePct;
+      }
+      creditRatePct = Math.min(JONGBU_TAX.creditCapPct, ageRatePct + periodRatePct);
+      taxCredit = floor10(afterProperty * creditRatePct / 100);
+      if (creditLimit > 0 && taxCredit > creditLimit) taxCredit = creditLimit;
+    }
+    var finalTax = Math.max(0, afterProperty - taxCredit);
+    var ruralTax = floor10(finalTax * JONGBU_TAX.ruralRatePct / 100);
+    var total = finalTax + ruralTax;
+
+    var verdictKey = 'safe', verdictLabel = '종부세 0원';
+    if (belowThreshold) verdictLabel = '납세의무 없음 (' + (year === '2027' ? (one ? '14억' : '9억') : '') + ' 이하)';
+    else if (base <= 0) verdictLabel = '공제 이하 · 0원';
+    else if (finalTax <= 0) verdictLabel = '재산세 공제·세액공제로 0원';
+    else { verdictKey = 'warn'; verdictLabel = '종부세 과세'; }
+
+    var warnings = [];
+    if (year === '2027') {
+      warnings.push('2027년 귀속(2027년 6월 1일 과세기준일)은 종합부동산세법 일부개정(법률 제22153호, 2026.12.22. 공포, 2027.1.1. 시행) 기준입니다. 공정시장가액비율 70%는 법정 하한으로 실제 적용률과 부득이한 비거주 기간 인정 특례는 시행령에서 정합니다.');
+      if (one && resident) warnings.push('1세대 1주택 거주자는 기본공제 14억 원, 세액공제는 고령자 공제(60세 20%·65세 30%·70세 40%)와 기간 공제(보유 5년 10%·10년 20%·15년 25%와 거주 5년 20%·10년 40%·15년 50% 중 큰 금액)를 합쳐 최대 80%, 금액 한도 연 800만 원입니다. 기간 공제는 9월 16~30일 신청 방식입니다.');
+      if (one && !resident) warnings.push('1세대 1주택 비거주자는 기본공제 12억 원이지만 납세의무 기준(공시가격 14억 원 초과)에 걸려야 과세됩니다. 기간 공제는 보유 5년 10%·10년 20%·15년 25%(거주공제 없음)입니다.');
+      if (!one) warnings.push('2027년 그 외 개인의 기본공제는 4억 원 + 5억 원 × (거주주택 가액 ÷ 전체 주택 가액)입니다. 입력한 거주주택 가액 비중 ' + sharePct + '%를 적용해 ' + comma(deduction) + '원으로 계산했습니다.');
+    } else {
+      if (one) warnings.push('2026년 1세대 1주택 세액공제는 고령자 공제(60세 20%·65세 30%·70세 40%)와 보유기간 공제(5년 20%·10년 40%·15년 50%)를 합쳐 최대 80%이고 금액 한도는 없습니다.');
+      else if (threePlus) warnings.push('2026년 3주택 이상 보유자는 2주택 이하보다 높은 세율(12억~25억 2.0%, 25억~50억 3.0%, 50억~94억 4.0%, 94억 초과 5.0%)이 적용됩니다.');
+    }
+    warnings.push('재산세 공제액은 종부세 과세표준에 해당하는 재산세 표준세액으로 추정했습니다(실제 주택분 재산세 본세를 넣으면 그 비율로 보정). 세부담상한(전년 대비 150%), 부부 공동명의·지분 과세, 합산배제 임대주택·일시적 2주택·상속주택·지방 저가주택 특례, 세대별 합산 1세대 1주택 판정은 반영하지 않았습니다.');
+    warnings.push('과세기준일은 매년 6월 1일이고, 종합부동산세 납부기간은 12월 1일~15일입니다. 농어촌특별세는 결정 종부세액의 20%입니다.');
+
+    var table = [];
+    if (input._noTable !== true) {
+      for (var i = 0; i < JONGBU_TAX.priceTable.length; i++) {
+        var p = JONGBU_TAX.priceTable[i];
+        var sub = jongbuTaxCalc({ year: year, price: p, household: household, resident: resident, age: 0, years: 0, liveYears: 0, sharePct: sharePct, actualPropertyTax: 0, _noTable: true });
+        table.push({ price: p, base: sub.base, grossTax: sub.grossTax, propertyCredit: sub.propertyCredit, finalTax: sub.finalTax, ruralTax: sub.ruralTax, total: sub.total });
+      }
+    }
+
+    return {
+      valid: true,
+      year: year,
+      yearLabel: y.label,
+      source: y.source,
+      price: price,
+      household: household,
+      householdLabel: one ? '1세대 1주택 (단독명의)' : (household === 'two' ? '그 외 · 2주택 이하' : '3주택 이상'),
+      one: one,
+      threePlus: threePlus,
+      resident: resident,
+      age: age,
+      years: years,
+      liveYears: liveYears,
+      sharePct: sharePct,
+      actualPropertyTax: actualPropertyTax,
+      deduction: deduction,
+      threshold: threshold,
+      belowThreshold: belowThreshold,
+      ratioPct: ratioPct,
+      base: base,
+      grossTax: grossTax,
+      propRatioPct: propRatioPct,
+      propTaxWhole: propTaxWhole,
+      propTaxPart: propTaxPart,
+      propertyCredit: propertyCredit,
+      afterProperty: afterProperty,
+      ageRatePct: ageRatePct,
+      holdRatePct: holdRatePct,
+      liveRatePct: liveRatePct,
+      periodRatePct: periodRatePct,
+      creditRatePct: creditRatePct,
+      creditLimit: creditLimit,
+      taxCredit: taxCredit,
+      finalTax: finalTax,
+      ruralTax: ruralTax,
+      total: total,
+      verdictKey: verdictKey,
+      verdictLabel: verdictLabel,
+      priceTable: table,
+      warnings: warnings
+    };
+  }
+
+  /* =========================================================
+     16-c) 주택임대소득세 — 2026년 귀속(2027년 5월 신고) 기준
+     ---------------------------------------------------------
+     - 1주택: 국내 기준시가 12억 이하 월세·보증금 비과세(국외·12억 초과 월세는 과세)
+     - 2주택: 월세 모두 과세 / 보증금은 기준시가 12억 초과 2채 + 보증금 합계 12억 초과일 때만
+       (2026년 1월 1일 시행 소득세법 제25조 제1항 제2호, 시행령 제53조 제1항)
+     - 3주택 이상: 월세 모두 과세 / 비소형주택 3채 이상 + 보증금 합계 3억 초과분
+       소형주택(40㎡ 이하·기준시가 2억 이하)은 주택 수에서 제외(2009.12.31까지 → 법률 제22151호로 2029.12.31까지 연장)
+     - 간주임대료 = (보증금 − 3억) × 60% × 3.1%(소득세법 시행규칙 제23조 제1항)
+     - 분리과세(총수입 2,000만 이하 선택): 미등록 50%·200만 / 등록 60%·400만(다른 종합소득금액 2,000만 이하),
+       세율 14%, 소형주택 임대사업자 감면(단기 30/20%, 장기 75/50%), 지방소득세 10%, 감면세액의 농특세 20%
+     - 종합과세: 필요경비율(단순 42.6%·기준 20.2%, 국세청 고시 제2026-14호) 합산 6~45% 누진
+     ========================================================= */
+  var RENTAL_TAX = {
+    deemedRatePct: 3.1,
+    deemedFactorPct: 60,
+    deemedDeduction: 300000000,
+    twoHouseDepositLimit: 1200000000,
+    threeHouseDepositLimit: 300000000,
+    separateLimit: 20000000,
+    otherIncomeLimit: 20000000,
+    separateRatePct: 14,
+    localRatePct: 10,
+    ruralRatePct: 20,
+    stdCredit: 70000,
+    expenseRateDefaultPct: 42.6,
+    standardExpensePct: 20.2,
+    reductions: { none: 0, short1: 30, short2: 20, long1: 75, long2: 50 },
+    reductionLabels: { none: '감면 없음', short1: '단기 1호 30%', short2: '단기 2호 이상 20%', long1: '장기일반 1호 75%', long2: '장기일반 2호 이상 50%' },
+    tableRent: [6000000, 12000000, 18000000, 20000000],
+    source: '소득세법 제12조·제14조·제25조·제64조의2, 시행령 제53조·제122조의2·제143조, 시행규칙 제23조·제67조, 국세청 고시 제2026-14호'
+  };
+
+  /** 분리과세 세액: 총수입금액(원), 등록 여부, 다른 종합소득금액, 감면율(%) */
+  function rentalSeparateOf(totalIncome, registered, otherIncome, reductionPct) {
+    var income = Math.max(0, totalIncome);
+    var expRate = registered ? 60 : 50;
+    var expense = Math.round(income * expRate / 100);
+    var extra = otherIncome <= RENTAL_TAX.otherIncomeLimit ? (registered ? 4000000 : 2000000) : 0;
+    var base = floor10(Math.max(0, income - expense - extra));
+    var gross = floor10(base * RENTAL_TAX.separateRatePct / 100);
+    var rp = registered ? Math.max(0, Math.min(100, reductionPct || 0)) : 0;
+    var reduction = floor10(gross * rp / 100);
+    var decided = gross - reduction;
+    var local = floor10(decided * RENTAL_TAX.localRatePct / 100);
+    var rural = floor10(reduction * RENTAL_TAX.ruralRatePct / 100);
+    return {
+      expenseRatePct: expRate, expense: expense, extraDeduction: extra, base: base,
+      grossTax: gross, reductionPct: rp, reductionTax: reduction, decidedTax: decided,
+      localTax: local, ruralTax: rural, total: decided + local + rural
+    };
+  }
+
+  /** 종합과세로 합산했을 때 주택임대소득에 붙는 추가 세액 (다른 소득만 냈을 때와의 차이) */
+  function rentalComprehensiveOf(totalIncome, expenseRatePct, otherIncome, deductions) {
+    var er = Math.min(100, Math.max(0, expenseRatePct));
+    var rentalIncome = floor10(Math.max(0, totalIncome) * (1 - er / 100));
+    var otherBase = floor10(Math.max(0, otherIncome - deductions));
+    var combinedBase = floor10(Math.max(0, otherIncome + rentalIncome - deductions));
+    var combinedRaw = floor10(incomeTaxOf(combinedBase).tax);
+    var otherRaw = floor10(incomeTaxOf(otherBase).tax);
+    var combinedDecided = combinedRaw > 0 ? Math.max(0, combinedRaw - RENTAL_TAX.stdCredit) : 0;
+    var otherDecided = otherRaw > 0 ? Math.max(0, otherRaw - RENTAL_TAX.stdCredit) : 0;
+    var additional = Math.max(0, combinedDecided - otherDecided);
+    var local = floor10(additional * RENTAL_TAX.localRatePct / 100);
+    return {
+      expenseRatePct: er, rentalIncome: rentalIncome, otherBase: otherBase, combinedBase: combinedBase,
+      combinedTax: combinedDecided, otherTax: otherDecided, additionalTax: additional,
+      localTax: local, total: additional + local,
+      combinedTotalTax: combinedDecided + floor10(combinedDecided * RENTAL_TAX.localRatePct / 100),
+      otherTotalTax: otherDecided + floor10(otherDecided * RENTAL_TAX.localRatePct / 100)
+    };
+  }
+
+  function rentalTaxCalc(input) {
+    input = input || {};
+    var housesNum = toNum(input.houses, 2);
+    var houses = housesNum >= 3 ? 3 : (housesNum === 1 ? 1 : 2);
+    var rent = nonNeg(input.rent);
+    var deposit = nonNeg(input.deposit);
+    var otherIncome = nonNeg(input.otherIncome != null ? input.otherIncome : input.other);
+    var deductions = nonNeg(input.deductions);
+    var expenseRatePct = Math.min(100, Math.max(0, toNum(input.expenseRate, RENTAL_TAX.expenseRateDefaultPct)));
+    var over12 = input.over12 === true || input.over12 === '1' || input.over12 === 'y';
+    var highTwo = input.highTwo === true || input.highTwo === '1' || input.highTwo === 'y';
+    var nonSmall = !(input.nonSmall === false || input.nonSmall === '0' || input.nonSmall === 'n');
+    var registered = input.registered === true || input.registered === '1' || input.registered === 'y';
+    var reductionKey = RENTAL_TAX.reductions[input.reduction] != null ? input.reduction : 'none';
+    var reductionPct = registered ? RENTAL_TAX.reductions[reductionKey] : 0;
+
+    var exempt = houses === 1 && !over12;
+    var taxableRent = exempt ? 0 : rent;
+
+    var deemedEligible = false;
+    var deemedBase = 0;
+    if (houses === 2 && highTwo && deposit > RENTAL_TAX.twoHouseDepositLimit) {
+      deemedEligible = true;
+      deemedBase = deposit - RENTAL_TAX.deemedDeduction;
+    } else if (houses === 3 && nonSmall && deposit > RENTAL_TAX.threeHouseDepositLimit) {
+      deemedEligible = true;
+      deemedBase = deposit - RENTAL_TAX.deemedDeduction;
+    }
+    if (deemedBase < 0) deemedBase = 0;
+    var deemedRent = deemedEligible ? won(deemedBase * RENTAL_TAX.deemedFactorPct / 100 * RENTAL_TAX.deemedRatePct / 100) : 0;
+    var totalIncome = taxableRent + deemedRent;
+
+    var separateEligible = totalIncome > 0 && totalIncome <= RENTAL_TAX.separateLimit;
+    var sep = rentalSeparateOf(totalIncome, registered, otherIncome, reductionPct);
+    var comp = rentalComprehensiveOf(totalIncome, expenseRatePct, otherIncome, deductions);
+
+    var choice = 'none';
+    var chosenTotal = 0;
+    var diff = 0;
+    var verdictKey = 'safe';
+    var verdictLabel = '1주택 비과세';
+    if (exempt) {
+      verdictKey = 'safe'; verdictLabel = '1주택 비과세';
+    } else if (totalIncome <= 0) {
+      verdictKey = 'safe'; verdictLabel = '과세대상 없음';
+    } else if (totalIncome > RENTAL_TAX.separateLimit) {
+      choice = 'onlyComprehensive'; chosenTotal = comp.total; diff = 0;
+      verdictKey = 'warn'; verdictLabel = '종합과세 (2,000만 원 초과)';
+    } else if (sep.total < comp.total) {
+      choice = 'separate'; chosenTotal = sep.total; diff = comp.total - sep.total;
+      verdictKey = 'safe'; verdictLabel = '분리과세 유리';
+    } else if (comp.total < sep.total) {
+      choice = 'comprehensive'; chosenTotal = comp.total; diff = sep.total - comp.total;
+      verdictKey = 'warn'; verdictLabel = '종합과세 유리';
+    } else {
+      choice = 'separate'; chosenTotal = sep.total; diff = 0;
+      verdictKey = 'safe'; verdictLabel = '세액 같음';
+    }
+
+    var warnings = [];
+    if (exempt) {
+      warnings.push('1주택(국내, 기준시가 12억 원 이하)의 월세·보증금은 주택임대소득 비과세입니다(소득세법 제12조 제2호 나목). 기준시가는 과세기간 종료일(12월 31일) 기준이고, 국외 주택이나 기준시가 12억 원 초과 주택은 과세됩니다.');
+    } else if (houses === 1 && over12) {
+      warnings.push('1주택이라도 기준시가 12억 원을 초과하거나 국외 주택이면 월세 수입이 과세됩니다. 이때 보증금에 대한 간주임대료는 없습니다.');
+    }
+    if (houses === 2 && highTwo) {
+      warnings.push('2주택 보증금 간주임대료는 2026년 1월 1일 시행 소득세법 개정으로 새로 생겼습니다. 기준시가 12억 원 초과 주택이 2채이고 보증금 합계가 12억 원을 넘으면 과세되며, 과세되면 보증금 합계에서 3억 원을 뺀 금액 × 60% × 3.1%로 계산합니다.');
+    }
+    if (houses === 3) {
+      warnings.push('3주택 이상은 비소형주택이 3채 이상이고 보증금 합계가 3억 원을 초과할 때 초과분에 간주임대료가 붙습니다. 주거전용 40㎡ 이하·기준시가 2억 원 이하 소형주택은 주택 수에서 빠지며, 이 특례는 법률 제22151호(2026.12.22. 공포)로 2029년 12월 31일까지 연장됐습니다(소형주택 월세는 과세).');
+    }
+    if (deemedRent > 0) {
+      warnings.push('간주임대료 = (보증금 합계 − 3억 원) × 60% × 정기예금이자율 3.1%(소득세법 시행규칙 제23조 제1항). 2026년 귀속에 적용할 이자율은 국세청 안내로 다시 확인하세요.');
+    }
+    if (totalIncome > RENTAL_TAX.separateLimit) {
+      warnings.push('주택임대 총수입금액(월세 + 간주임대료)이 연 2,000만 원을 넘으면 14% 분리과세를 고를 수 없어 다른 소득과 합산해 6~45% 종합과세만 가능합니다.');
+    } else if (totalIncome > 0) {
+      warnings.push('주택임대 총수입금액이 연 2,000만 원 이하면 14% 분리과세와 종합과세 중 유리한 쪽을 선택할 수 있습니다(소득세법 제64조의2). 분리과세도 다음 해 5월 종합소득세 신고기간(5월 1~31일)에 신고해야 합니다.');
+    }
+    if (!exempt && totalIncome > 0 && otherIncome > RENTAL_TAX.otherIncomeLimit) {
+      warnings.push('다른 종합소득금액이 연 2,000만 원을 넘어 분리과세 기본 공제(미등록 200만 원·등록 400만 원)를 받을 수 없습니다. 여기서 다른 종합소득금액은 근로소득금액(총급여 − 근로소득공제) 등 주택임대소득을 뺀 종합소득금액입니다.');
+    }
+    if (registered) {
+      warnings.push('등록임대주택(필요경비 60%·공제 400만 원, 세액감면)은 세무서 사업자등록과 지자체 임대사업자등록을 모두 하고 임대보증금·임대료 증가율을 5% 이하로 지켜야 합니다. 감면을 받고 의무임대기간(4년·10년)을 채우지 못하면 감면세액과 이자상당액을 냅니다.');
+    } else if (!exempt && totalIncome > 0) {
+      warnings.push('미등록이면 분리과세 필요경비 50%·공제 200만 원만 적용됩니다. 세무서 사업자등록을 하지 않으면 등록 전날까지의 임대수입 0.2%가 가산세로 붙을 수 있고, 종합과세 종합소득금액은 단순경비율(일반주택 42.6%·고가주택 37.4%)로 추정했습니다.');
+    }
+    warnings.push('계산은 2026년 귀속(2027년 5월 신고) 기준이며, 지방소득세는 소득세의 10%, 소형주택 임대사업자 감면세액의 농어촌특별세는 감면세액의 20%입니다. 장부·증빙에 따른 실제 경비, 건강보험료, 주민세 등은 별도입니다.');
+
+    var sepTable = [];
+    for (var i = 0; i < RENTAL_TAX.tableRent.length; i++) {
+      var rv = RENTAL_TAX.tableRent[i];
+      var u = rentalSeparateOf(rv, false, 0, 0);
+      var r = rentalSeparateOf(rv, true, 0, 0);
+      sepTable.push({
+        rent: rv,
+        unregBase: u.base, unregTax: u.decidedTax, unregLocal: u.localTax, unregTotal: u.total,
+        regBase: r.base, regTax: r.decidedTax, regLocal: r.localTax, regTotal: r.total
+      });
+    }
+
+    return {
+      valid: true,
+      houses: houses,
+      housesLabel: houses === 1 ? '1주택' : (houses === 2 ? '2주택' : '3주택 이상'),
+      rent: rent,
+      taxableRent: taxableRent,
+      deposit: deposit,
+      over12: over12,
+      highTwo: highTwo,
+      nonSmall: nonSmall,
+      registered: registered,
+      otherIncome: otherIncome,
+      deductions: deductions,
+      expenseRatePct: expenseRatePct,
+      reduction: reductionKey,
+      reductionLabel: RENTAL_TAX.reductionLabels[reductionKey],
+      reductionPct: reductionPct,
+      exempt: exempt,
+      deemedEligible: deemedEligible,
+      deemedBase: deemedBase,
+      deemedRent: deemedRent,
+      totalIncome: totalIncome,
+      separateEligible: separateEligible,
+      sep: sep,
+      comp: comp,
+      choice: choice,
+      chosenTotal: chosenTotal,
+      diff: diff,
+      verdictKey: verdictKey,
+      verdictLabel: verdictLabel,
+      sepTable: sepTable,
+      warnings: warnings
+    };
+  }
+
   /* ---------- 내보내기 ---------- */
   var Calc = { 
-    version: '1.19.0',
+    version: '1.20.0',
     // 배당
     ACCOUNTS: ACCOUNTS,
     simulateDividend: simulateDividend,
@@ -13538,6 +14100,18 @@
     PARTTIME: PARTTIME,
     parttimeHolidayHours: parttimeHolidayHours,
     parttimeCalc: parttimeCalc,
+    // 재산세·종합부동산세 보유세 (holding-tax.html)
+    PROPERTY_TAX: PROPERTY_TAX,
+    propertyTaxRatioPct: propertyTaxRatioPct,
+    propertyTaxCalc: propertyTaxCalc,
+    JONGBU_TAX: JONGBU_TAX,
+    jongbuBracketTax: jongbuBracketTax,
+    jongbuTaxCalc: jongbuTaxCalc,
+    // 주택임대소득세 (rental-income-tax.html)
+    RENTAL_TAX: RENTAL_TAX,
+    rentalSeparateOf: rentalSeparateOf,
+    rentalComprehensiveOf: rentalComprehensiveOf,
+    rentalTaxCalc: rentalTaxCalc,
     // 유틸
     floorTo: floorTo
   };
