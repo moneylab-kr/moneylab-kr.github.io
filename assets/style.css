@@ -3200,3 +3200,29 @@ html.xmas-season .xmas-ribbon__santa {
   line-height: 1.55;
 }
 .result-pick + .card { margin-top: 12px; }
+
+/* ==== 17차: 부양가족 인적공제·고향사랑기부제 입력 보조 (xmas 블록 밖) ==== */
+.dc-member {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm, 12px);
+  background: var(--surface-2, #fafbfd);
+  padding: 12px 12px 6px;
+  margin: 0 0 10px;
+}
+.dc-member__title { margin: 0 0 8px; font-size: .86rem; font-weight: 750; color: var(--ink); }
+.dc-member__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+.dc-member__grid .field { margin: 0; }
+.dc-member .checkline { display: block; font-size: .82rem; line-height: 1.55; margin: 2px 0 6px; color: var(--ink-2); }
+#dc-form > .checkline, #hd-form > .checkline { display: block; font-size: .84rem; line-height: 1.6; margin: 8px 0 0; color: var(--ink-2); }
+#dc-member-body .is-muted td { color: var(--muted); }
+@media (max-width: 640px) {
+  .dc-member__grid { grid-template-columns: 1fr; }
+}
+.mystrip__fav { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; }
+.mystrip__x {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; padding: 0; border: 0; border-radius: 999px;
+  background: transparent; color: var(--muted); font-size: 1rem; line-height: 1;
+  cursor: pointer;
+}
+.mystrip__x:hover, .mystrip__x:focus-visible { background: var(--line-soft); color: var(--ink); }

@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>부양가족 인적공제 판정 계산기 2026·2027 — 기본공제·추가공제·자녀세액공제 | 머니랩</title>
+<meta name="description" content="2026·2027년 귀속 부양가족의 출생연도와 소득을 넣으면 기본공제(1명 150만 원) 대상 여부를 판정하고 경로우대·장애인·부녀자·한부모 추가공제, 자녀세액공제·출산·입양 세액공제까지 계산합니다.">
+<link rel="canonical" href="https://moneylab-kr.github.io/dependent-credit.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="머니랩 계산기">
+<meta property="og:title" content="부양가족 인적공제 판정 계산기 2026·2027 — 기본공제·추가공제·자녀세액공제 | 머니랩">
+<meta property="og:description" content="부양가족 인적공제 판정 계산기(2026·2027) — 기본공제 150만 원 요건(나이·소득·동거), 경로우대 100만·장애인 200만·부녀자 50만·한부모 100만, 자녀세액공제 25/55/95만, 2027년 소득요건 300만·750만.">
+<meta property="og:url" content="https://moneylab-kr.github.io/dependent-credit.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="머니랩 계산기 — 돈 문제를 숫자로 결정하는 금융 계산기 54종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="부양가족 인적공제 판정 계산기 2026·2027 — 기본공제·추가공제·자녀세액공제 | 머니랩">
+<meta name="twitter:description" content="부양가족 인적공제 판정 계산기 — 출생연도와 소득으로 기본공제 대상 여부를 판정하고 추가공제·자녀세액공제를 계산합니다(2026·2027년 귀속).">
+<meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"></noscript>
+<link rel="stylesheet" href="assets/style.css?v=41">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "재산세·종합부동산세(보유세) 계산기 2026·2027 (재산세 공정시장가액비율 43~45%·종합부동산세 공제·세율·재산세 공제·농어촌특별세)",
+      "url": "https://moneylab-kr.github.io/holding-tax.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "공시가격과 주택 수를 넣으면 2026·2027년 재산세(본세·도시지역분·지방교육세)와 종합부동산세(공제·세율·재산세 공제·고령자·기간 세액공제)·농어촌특별세를 한 번에 계산합니다."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://moneylab-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "재산세·종합부동산세(보유세) 계산기 2026·2027 (재산세 공정시장가액비율 43~45%·종합부동산세 공제·세율·재산세 공제·농어촌특별세)",
+          "item": "https://moneylab-kr.github.io/holding-tax.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "재산세는 언제 누가 내나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "과세기준일은 매년 6월 1일이고, 그날 현재 주택을 소유한 사람에게 1년치가 부과됩니다(지방세법 제114조). 주택분은 7월 16~31일에 절반, 9월 16~30일에 나머지 절반을 냅니다. 재산세(도시지역분 포함)가 20만 원 이하면 지자체 조례에 따라 7월에 한꺼번에 고지될 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년 1세대 1주택 재산세 특례는 어떻게 적용되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공정시장가액비율이 공시가격 3억 원 이하 43%, 6억 원 이하 44%, 6억 원 초과 45%(9억 원 초과도 45%)로 낮아지고, 공시가격 9억 원 이하이면 세율도 구간별 0.05%p 인하(0.05~0.35%)됩니다. 특례세율은 2026년 12월 28일까지 성립한 납세의무에 적용되고, 43~45% 비율도 2026년도분에만 정해져 있습니다(지방세법 제111조의2, 시행령 제109조)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "종합부동산세는 얼마부터 내나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년은 1세대 1주택 공시가격 합산 12억 원 초과(그 외 개인 9억 원 초과)부터 공정시장가액비율 60%를 곱한 과세표준에 0.5~2.7%(3주택 이상 0.5~5.0%) 누진세율이 적용됩니다. 2027년 개정법(법률 제22153호)은 1세대 1주택 거주 14억 원·비거주 12억 원, 그 외 개인 4억 원 + 5억 원 × 거주주택 가액 비중을 공제하고 공정시장가액비율 70%를 적용합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1세대 1주택 종합부동산세 세액공제는 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년은 고령자 공제(만 60세 20%·65세 30%·70세 40%)와 보유기간 공제(5년 20%·10년 40%·15년 50%)를 합쳐 최대 80%입니다. 2027년부터는 기간 공제가 보유(5년 10%·10년 20%·15년 25%)와 거주(5년 20%·10년 40%·15년 50%) 중 큰 금액으로 바뀌고, 고령자 공제와 합쳐 80% 이내·연 800만 원 한도가 생깁니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "재산세와 종합부동산세를 이중으로 내지 않나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "종합부동산세 산출세액에서 종합부동산세 과세표준에 해당하는 주택분 재산세액을 공제합니다(종합부동산세법 제9조 제3항, 시행령 제4조의3). 이 계산기는 종합부동산세 과표에 재산세 공정시장가액비율과 표준세율을 적용한 금액으로 추정하며, 실제 재산세 본세를 입력하면 그 비율로 보정합니다. 결정세액에는 농어촌특별세 20%가 더해집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "부부 공동명의나 세부담상한도 반영되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 계산기는 개인 단독명의 기준입니다. 부부 공동명의 1주택은 지분(보통 1/2)씩 나눠 각각 '2주택 이하'로 계산해 합산하는 방식으로 확인하세요. 세부담상한(전년 재산세+종부세의 150%), 합산배제 임대주택·일시적 2주택·상속주택 특례, 지자체 조례 감면은 반영하지 않았으므로 실제 고지액은 홈택스·위택스와 고지서로 확인하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "부양가족 인적공제 판정 계산기 2026·2027 (기본공제 150만·경로우대·장애인·부녀자·한부모·자녀세액공제)",
+      "url": "https://moneylab-kr.github.io/dependent-credit.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "부양가족의 출생연도와 소득을 넣으면 기본공제(1명 150만 원) 대상 여부를 판정하고 경로우대·장애인·부녀자·한부모 추가공제, 자녀세액공제·출산·입양 세액공제까지 계산합니다."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://moneylab-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "부양가족 인적공제 판정 계산기 2026·2027 (기본공제 150만·경로우대·장애인·부녀자·한부모·자녀세액공제)",
+          "item": "https://moneylab-kr.github.io/dependent-credit.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "부양가족 인적공제는 누구까지 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "근로자 본인과 배우자, 생계를 같이 하는 직계존속(60세 이상), 직계비속·입양자(20세 이하), 형제자매(20세 이하 또는 60세 이상), 수급자·위탁아동이 기본공제 대상(1명당 연 150만 원)입니다. 장애인은 나이 제한을 받지 않습니다. 배우자·부양가족은 연간 소득금액 합계 100만 원 이하(근로소득만 있으면 총급여 500만 원 이하)여야 하고, 2027년 귀속부터는 소득금액 300만 원·총급여 750만 원 이하로 완화됩니다(소득세법 제50조, 법률 제22151호)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "맞벌이 부부는 자녀를 누가 공제받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "자녀 1명은 부부 중 한 명만 기본공제할 수 있습니다. 자녀세액공제와 출산·입양 세액공제도 기본공제를 받는 쪽에서만 받을 수 있으므로, 소득이 높은 쪽이 공제받을 때 절세 효과가 큽니다. 형제자매가 부모님을 중복 공제하는 것도 불가능하며, 중복으로 올리면 가산세·추징 대상이 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "부모님이 따로 사시면 인적공제를 못 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "직계존속은 주거형편상 따로 살아도 생계를 같이하는 것으로 인정됩니다. 취학·질병의 요양·근무상 또는 사업상의 형편으로 일시 퇴거한 경우도 포함됩니다. 다만 형제자매·수급자·위탁아동은 생계를 같이해야 하며, 동거 여부는 12월 31일 현재 상황을 기준으로 판정합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "부녀자·한부모 추가공제는 얼마이고 요건은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "부녀자 추가공제는 종합소득금액 3,000만 원 이하인 여성으로서 배우자가 있거나, 배우자가 없는 여성 세대주로서 기본공제대상 부양가족이 있으면 연 50만 원입니다. 한부모 추가공제는 배우자가 없는 사람으로서 기본공제대상 직계비속·입양자가 있으면 연 100만 원입니다. 두 공제가 겹치면 한부모 공제만 적용됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 귀속부터 바뀌는 점은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 1월 1일 시행 개정 소득세법(법률 제22151호, 2026.12.22. 공포)으로 기본공제의 배우자·부양가족 소득요건이 소득금액 300만 원(근로소득만 있으면 총급여 750만 원) 이하로 넓어집니다. 반면 출산·입양 세액공제(첫째 30만·둘째 50만·셋째 이상 70만 원)는 2027년 귀속부터 폐지되어 2026년 12월 31일까지 출생·입양 신고한 자녀까지만 받습니다. 자녀세액공제 나이 기준은 2026년 귀속 9세 이상, 2027년 귀속 10세 이상입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "자녀세액공제는 몇 살부터 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기본공제대상 자녀·손자녀 중 2026년 귀속은 9세 이상(2016년 12월 31일 이전 출생), 2027년 귀속은 10세 이상이 대상이며, 2017년생은 아동수당 지급으로 경과규정이 적용되지 않아 13세가 될 때까지 제외됩니다. 공제액은 1명 25만 원, 2명 55만 원, 3명 이상은 55만 원 + 2명을 초과하는 1명당 40만 원입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- 🎄 xmas-season: 2026 연말·크리스마스 시즌 에디션 (2026-12-26까지 노출 / 2026-12-27 00:00 KST 자동 해제) -->
+<script>
+/* 🎄 xmas-season — 시즌 에디션 자동 원복: 2026-12-27 00:00 KST 이후에는 클래스를 붙이지 않습니다. */
+(function () {
+  if (Date.now() < Date.UTC(2026, 11, 26, 15, 0, 0)) {
+    document.documentElement.classList.add("xmas-season");
+  }
+})();
+</script>
+</head>
+<body class="page-calc" data-calc-name="부양가족 인적공제">
+<!-- 🎄 xmas-season: 연말·크리스마스 시즌 리본 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
+<div class="xmas-ribbon" role="note">
+  <p class="container xmas-ribbon__inner">
+    <span class="xmas-ribbon__tag"><svg class="xmas-ribbon__santa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13.4" r="6" fill="#f7c9a3"/><path d="M6.4 12.6c.7 4.7 2.8 7.2 5.6 7.2s4.9-2.5 5.6-7.2c-1.8 1-9.4 1-11.2 0z" fill="#ffffff"/><circle cx="12" cy="13" r="1.7" fill="#ef8f7a"/><circle cx="9.7" cy="11.4" r=".85" fill="#2f2320"/><circle cx="14.3" cy="11.4" r=".85" fill="#2f2320"/><path d="M12 2.4c3.9 0 6.3 2.8 6.7 6.2H5.3C5.7 5.2 8.1 2.4 12 2.4z" fill="#d92b2b"/><rect x="4.6" y="7.9" width="14.8" height="3.2" rx="1.6" fill="#ffffff"/><path d="M18.1 5.9c1.5-1.4 2.6-.5 2.2.8-.4 1.1-1.5 1.6-2.5 1.1" fill="#d92b2b"/><circle cx="21.1" cy="4.6" r="2.3" fill="#ffffff"/></svg>연말·크리스마스 시즌 에디션</span>
+    <span class="xmas-ribbon__sep" aria-hidden="true">·</span>
+    <span class="xmas-ribbon__year">2026년 최저시급 10,320원 · 2027년 10,700원</span>
+  </p>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">₩</span>
+      <span class="brand__text">머니랩<span class="brand__sub">계산기</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav__primary" href="salary.html">연봉 실수령액</a>
+      <a class="nav__primary" href="yearend.html">연말정산</a>
+      <a class="nav__primary" href="loan.html">대출 이자</a>
+      <a class="nav__primary" href="dsr.html">DSR 한도</a>
+      <details class="nav-more">
+        <summary class="nav-more__btn">계산기 전체<svg class="nav-more__caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="nav-more__panel">
+          <div class="nav-more__group">
+            <p class="nav-more__title">소득·세금</p>
+            <a href="salary.html">연봉 실수령액</a>
+            <a href="salary-raise.html">연봉 인상·성과급</a>
+            <a href="annual-leave-pay.html">연차수당·미사용 연차</a>
+            <a href="yearend.html">2026 연말정산 환급</a>
+            <a href="card-deduction.html">카드 소득공제 최적화</a>
+            <a href="rent-tax-credit.html">월세 세액공제</a>
+            <a href="freelance.html">프리랜서 원천징수</a>
+            <a href="income.html">종합소득세(N잡)</a>
+            <a href="fin-income-tax.html">금융소득종합과세</a>
+            <a href="gift.html">증여·상속세</a>
+            <a href="gift-tax-plan.html">상속·증여 절세 분할</a>
+            <a href="capital.html">양도소득세</a>
+            <a href="overseas-stock-tax.html">해외주식 양도세</a>
+            <a href="eitc.html">근로·자녀장려금</a>
+            <a href="sme-tax-reduction.html">중소기업 취업 감면</a>
+            <a href="vat.html">부가가치세(간이·일반)</a>
+            <a href="rental-income-tax.html">주택임대소득세</a>
+            <a href="dependent-credit.html">부양가족 인적공제 판정</a>
+            <a href="hometown-donation.html">고향사랑기부제 세액공제</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">대출·주거</p>
+            <a href="dsr.html">주담대 DSR 한도</a>
+            <a href="loan.html">대출 이자·상환 방식</a>
+            <a href="student-loan.html">학자금대출 상환</a>
+            <a href="rent.html">전세 vs 월세</a>
+            <a href="rent-vs-jeonse.html">전세·반전세 손익 비교</a>
+            <a href="realestate.html">취득세·중개보수</a>
+            <a href="housing-loan.html">정책대출(디딤돌·버팀목)</a>
+            <a href="subscription-score.html">청약 가점·특공 체크</a>
+            <a href="real-estate-fee.html">중개료·취득세·등기비용</a>
+            <a href="housing-tax-benefit.html">1주택 비과세·생애최초 감면</a>
+            <a href="holding-tax.html">재산세·종부세(보유세)</a>
+            <a href="jeonse-safety.html">전세 안전 체크(HUG 126%)</a>
+            <a href="refinance.html">대환대출 손익분기</a>
+            <a href="prepayment-fee.html">중도상환수수료·갈아타기</a>
+            <a href="mortgage-reverse.html">월 상환액 대출 역산</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">저축·투자</p>
+            <a href="savings.html">예·적금 이자</a>
+            <a href="dividend.html">배당금·ISA 절세</a>
+            <a href="isa-youth.html">ISA·청년저축 만기 비교</a>
+            <a href="pension.html">연금저축·IRP</a>
+            <a href="pension-tax.html">연금 세액공제·수령세율</a>
+            <a href="retirement-pension.html">퇴직연금 DB·DC·IRP</a>
+            <a href="national-pension.html">국민연금 조기·연기</a>
+            <a href="severance.html">퇴직금·실업급여</a>
+            <a href="retire.html">퇴직금·퇴직소득세</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">생활·보험</p>
+            <a href="car.html">자동차세·취득세</a>
+            <a href="car-finance.html">차량 할부·리스·렌트</a>
+            <a href="insurance.html">건강보험료 피부양자</a>
+            <a href="health-ins-dep.html">피부양자 탈락·건보료</a>
+            <a href="four-insurance.html">4대보험료 비교(직장인·개인사업자)</a>
+            <a href="parental-leave.html">육아휴직·부모급여</a>
+            <a href="installment-vs-cash.html">카드 할부 vs 일시불</a>
+            <a href="congrat-money.html">축의금·부의금(경조사비)</a>
+            <a href="median-income.html">기준 중위소득·복지 자격</a>
+            <a href="capital-gains-stock.html">국내주식 양도세·거래세</a>
+            <a href="parttime-weekly.html">알바 주휴수당·최저시급</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">머니랩</p>
+            <a href="guide.html">실전 금융 가이드</a>
+            <a href="about.html">사이트 소개</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav__primary" href="guide.html">가이드</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="container layout">
+    <div class="main">
+      <div class="page-head">
+        <ol class="breadcrumb">
+          <li><a href="index.html">홈</a></li>
+          <li>부양가족 인적공제</li>
+        </ol>
+        <h1>부양가족 인적공제 판정 계산기</h1>
+        <p class="page-head__lede">부모·배우자·자녀의 출생연도와 소득을 넣으면 기본공제 대상인지 판정하고, 추가공제와 자녀세액공제까지 계산합니다.</p>
+      </div>
+
+      <section class="section" aria-labelledby="calc-h">
+        <div class="card calc-card">
+          <div class="calc-card__head">
+            <h2 id="calc-h">부양가족 인적공제 판정</h2>
+            <div class="segmented" role="group" aria-label="과세연도">
+              <label><input type="radio" id="dc-year-2026" name="dc-year" value="2026" checked><span>2026년 귀속 (2027년 1~2월 연말정산)</span></label>
+              <label><input type="radio" id="dc-year-2027" name="dc-year" value="2027"><span>2027년 귀속 (2028년 초)</span></label>
+            </div>
+          </div>
+
+          <p class="field__hint" id="dc-year-note">2026년 귀속 기준: 배우자·부양가족 소득금액 1,000,000원 이하(근로소득만 있으면 총급여 5,000,000원 이하), 직계존속 1966.12.31 이전 출생(60세 이상), 직계비속 2006.1.1 이후 출생(20세 이하), 경로우대 1956.12.31 이전 출생(70세 이상).</p>
+
+          <div class="calc-grid" id="dc-grid">
+            <form id="dc-form" class="calc-form" autocomplete="off" novalidate>
+              <p class="field-group">근로자 본인</p>
+              <div class="segmented" role="group" aria-label="성별">
+                <label><input type="radio" id="dc-female-y" name="dc-female" value="y" checked><span>여성</span></label>
+                <label><input type="radio" id="dc-female-n" name="dc-female" value="n"><span>남성</span></label>
+              </div>
+              <div class="segmented" role="group" aria-label="배우자 유무" style="margin-top:8px">
+                <label><input type="radio" id="dc-spouse-y" name="dc-spouse" value="y" checked><span>배우자 있음</span></label>
+                <label><input type="radio" id="dc-spouse-n" name="dc-spouse" value="n"><span>배우자 없음(미혼·사별·이혼)</span></label>
+              </div>
+              <div class="segmented" role="group" aria-label="세대주 여부" style="margin-top:8px">
+                <label><input type="radio" id="dc-head-y" name="dc-head" value="y" checked><span>세대주</span></label>
+                <label><input type="radio" id="dc-head-n" name="dc-head" value="n"><span>세대원</span></label>
+              </div>
+              <p class="field__hint">성별·배우자·세대주는 부녀자 공제(배우자가 있는 여성 또는 배우자 없는 여성 세대주)와 한부모 공제 판정에만 쓰입니다.</p>
+
+              <div class="field" style="margin-top:14px">
+                <label class="field__label" for="dc-gross">본인 총급여 (연봉)</label>
+                <div class="inputwrap">
+                  <input id="dc-gross" name="dc-gross" type="text" inputmode="numeric" value="40,000,000">
+                  <span class="unit">원</span>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip" data-set="dc-gross" data-value="30000000">3,000만</button>
+                  <button type="button" class="chip" data-set="dc-gross" data-value="40000000">4,000만</button>
+                  <button type="button" class="chip" data-set="dc-gross" data-value="50000000">5,000만</button>
+                  <button type="button" class="chip" data-set="dc-gross" data-value="60000000">6,000만</button>
+                  <button type="button" class="chip" data-set="dc-gross" data-value="80000000">8,000만</button>
+                </div>
+                <p class="field__hint">근로소득금액(총급여 − 근로소득공제)이 3,000만 원 이하일 때만 부녀자 추가공제(50만 원)를 받습니다. 총급여 4,000만 원이면 근로소득금액 2,875만 원입니다.</p>
+              </div>
+
+              <div id="dc-bc-wrap">
+                <p class="field-group" style="margin-top:18px">해당 연도 출산·입양 세액공제 (2026년 귀속만)</p>
+                <div class="segmented" role="group" aria-label="출산·입양 세액공제">
+                  <label><input type="radio" id="dc-bc-none" name="dc-bc" value="none" checked><span>없음</span></label>
+                  <label><input type="radio" id="dc-bc-first" name="dc-bc" value="first"><span>첫째 30만 원</span></label>
+                  <label><input type="radio" id="dc-bc-second" name="dc-bc" value="second"><span>둘째 50만 원</span></label>
+                  <label><input type="radio" id="dc-bc-third" name="dc-bc" value="third"><span>셋째 이상 70만 원</span></label>
+                </div>
+                <p class="field__hint">2026년 12월 31일까지 출생하거나 입양 신고한 자녀가 있으면 출산·입양 순서대로 첫째 30만·둘째 50만·셋째 이상 70만 원을 세액에서 뺍니다. 2027년 귀속부터 이 공제는 폐지됩니다(법률 제22151호).</p>
+              </div>
+
+              <p class="field-group" style="margin-top:18px">부양가족 (최대 4명)</p>
+                <div class="dc-member">
+                  <p class="dc-member__title">가족 1</p>
+                  <div class="dc-member__grid">
+                    <div class="field">
+                      <label class="field__label" for="dc-m1-rel">관계</label>
+                      <div class="inputwrap">
+                        <select id="dc-m1-rel" name="dc-m1-rel">
+                      <option value="none">선택 안 함(없음)</option>
+                      <option value="spouse" selected>배우자</option>
+                      <option value="parent">직계존속(부모·조부모)</option>
+                      <option value="child">직계비속·입양자(자녀)</option>
+                      <option value="sibling">형제자매</option>
+                      <option value="other">수급자·위탁아동</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="dc-m1-birth">출생연도</label>
+                      <div class="inputwrap">
+                        <input id="dc-m1-birth" name="dc-m1-birth" type="text" inputmode="numeric" value="1995">
+                        <span class="unit">년</span>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="dc-m1-type">소득 유형</label>
+                      <div class="inputwrap">
+                        <select id="dc-m1-type" name="dc-m1-type">
+                      <option value="none">소득 없음</option>
+                      <option value="work" selected>근로소득만</option>
+                      <option value="other">근로 외 소득</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="dc-m1-income">연간 소득 금액</label>
+                      <div class="inputwrap">
+                        <input id="dc-m1-income" name="dc-m1-income" type="text" inputmode="numeric" value="3,000,000">
+                        <span class="unit">원</span>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="dc-m1-live">동거 여부</label>
+                      <div class="inputwrap">
+                        <select id="dc-m1-live" name="dc-m1-live">
+                          <option value="y" selected>같이 삶</option>
+                          <option value="n">따로 삶</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <span class="field__label">특례 · 중복</span>
+                      <label class="checkline"><input type="checkbox" id="dc-m1-dis" name="dc-m1-dis"> 장애인 (나이 제한 없음)</label>
+                      <label class="checkline"><input type="checkbox" id="dc-m1-dup" name="dc-m1-dup"> 다른 가족이 이미 공제 중</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="dc-member">
+                  <p class="dc-member__title">가족 2</p>
+                  <div class="dc-member__grid">
+                    <div class="field">
+                      <label class="field__label" for="dc-m2-rel">관계</label>
+                      <div class="inputwrap">
+                        <select id="dc-m2-rel" name="dc-m2-rel">
+                      <option value="none">선택 안 함(없음)</option>
+                      <option value="spouse">배우자</option>
+                      <option value="parent" selected>직계존속(부모·조부모)</option>
+                      <option value="child">직계비속·입양자(자녀)</option>
+                      <option value="sibling">형제자매</option>
+                      <option value="other">수급자·위탁아동</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="dc-m2-birth">출생연도</label>
+                      <div class="inputwrap">
+                        <input id="dc-m2-birth" name="dc-m2-birth" type="text" inputmode="numeric" value="1960">
+                        <span class="unit">년</span>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="dc-m2-type">소득 유형</label>
+                      <div class="inputwrap">
+                        <select id="dc-m2-type" name="dc-m2-type">
+                      <option value="none" selected>소득 없음</option>
+                      <option value="work">근로소득만</option>
+                      <option value="other">근로 외 소득</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="dc-m2-income">연간 소득 금액</label>
+                      <div class="inputwrap">
+                        <input id="dc-m2-income" name="dc-m2-income" type="text" inputmode="numeric" value="0">
+                        <span class="unit">원</span>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="dc-m2-live">동거 여부</label>
+                      <div class="inputwrap">
+                        <select id="dc-m2-live" name="dc-m2-live">
+                          <option value="y" selected>같이 삶</option>
+                          <option value="n">따로 삶</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <span class="field__label">특례 · 중복</span>
+                      <label class="checkline"><input type="checkbox" id="dc-m2-dis" name="dc-m2-dis"> 장애인 (나이 제한 없음)</label>
+                      <label class="checkline"><input type="checkbox" id="dc-m2-dup" name="dc-m2-dup"> 다른 가족이 이미 공제 중</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="dc-member">
+                  <p class="dc-member__title">가족 3</p>
+                  <div class="dc-member__grid">
+                    <div class="field">
+                      <label class="field__label" for="dc-m3-rel">관계</label>
+                      <div class="inputwrap">
+                        <select id="dc-m3-rel" name="dc-m3-rel">
+                      <option value="none">선택 안 함(없음)</option>
+                      <option value="spouse">배우자</option>
+                      <option value="parent">직계존속(부모·조부모)</option>
+                      <option value="child" selected>직계비속·입양자(자녀)</option>
+                      <option value="sibling">형제자매</option>
+                      <option value="other">수급자·위탁아동</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="dc-m3-birth">출생연도</label>
+                      <div class="inputwrap">
+                        <input id="dc-m3-birth" name="dc-m3-birth" type="text" inputmode="numeric" value="2020">
+                        <span class="unit">년</span>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="dc-m3-type">소득 유형</label>
+                      <div class="inputwrap">
+                        <select id="dc-m3-type" name="dc-m3-type">
+                      <option value="none" selected>소득 없음</option>
+                      <option value="work">근로소득만</option>
+                      <option value="other">근로 외 소득</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="dc-m3-income">연간 소득 금액</label>
+                      <div class="inputwrap">
+                        <input id="dc-m3-income" name="dc-m3-income" type="text" inputmode="numeric" value="0">
+                        <span class="unit">원</span>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="dc-m3-live">동거 여부</label>
+                      <div class="inputwrap">
+                        <select id="dc-m3-live" name="dc-m3-live">
+                          <option value="y" selected>같이 삶</option>
+                          <option value="n">따로 삶</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <span class="field__label">특례 · 중복</span>
+                      <label class="checkline"><input type="checkbox" id="dc-m3-dis" name="dc-m3-dis"> 장애인 (나이 제한 없음)</label>
+                      <label class="checkline"><input type="checkbox" id="dc-m3-dup" name="dc-m3-dup"> 다른 가족이 이미 공제 중</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="dc-member">
+                  <p class="dc-member__title">가족 4</p>
+                  <div class="dc-member__grid">
+                    <div class="field">
+                      <label class="field__label" for="dc-m4-rel">관계</label>
+                      <div class="inputwrap">
+                        <select id="dc-m4-rel" name="dc-m4-rel">
+                      <option value="none">선택 안 함(없음)</option>
+                      <option value="spouse">배우자</option>
+                      <option value="parent">직계존속(부모·조부모)</option>
+                      <option value="child" selected>직계비속·입양자(자녀)</option>
+                      <option value="sibling">형제자매</option>
+                      <option value="other">수급자·위탁아동</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="dc-m4-birth">출생연도</label>
+                      <div class="inputwrap">
+                        <input id="dc-m4-birth" name="dc-m4-birth" type="text" inputmode="numeric" value="2014">
+                        <span class="unit">년</span>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="dc-m4-type">소득 유형</label>
+                      <div class="inputwrap">
+                        <select id="dc-m4-type" name="dc-m4-type">
+                      <option value="none" selected>소득 없음</option>
+                      <option value="work">근로소득만</option>
+                      <option value="other">근로 외 소득</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="dc-m4-income">연간 소득 금액</label>
+                      <div class="inputwrap">
+                        <input id="dc-m4-income" name="dc-m4-income" type="text" inputmode="numeric" value="0">
+                        <span class="unit">원</span>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="dc-m4-live">동거 여부</label>
+                      <div class="inputwrap">
+                        <select id="dc-m4-live" name="dc-m4-live">
+                          <option value="y" selected>같이 삶</option>
+                          <option value="n">따로 삶</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <span class="field__label">특례 · 중복</span>
+                      <label class="checkline"><input type="checkbox" id="dc-m4-dis" name="dc-m4-dis"> 장애인 (나이 제한 없음)</label>
+                      <label class="checkline"><input type="checkbox" id="dc-m4-dup" name="dc-m4-dup"> 다른 가족이 이미 공제 중</label>
+                    </div>
+                  </div>
+                </div>
+              <p class="field__hint">소득 유형에서 <strong>근로소득만</strong>을 고르면 적은 금액은 총급여로 보고(2026년 500만 원·2027년 750만 원 이하), <strong>근로 외 소득</strong>을 고르면 연간 소득금액 합계로 봅니다(2026년 100만 원·2027년 300만 원 이하). 일용근로소득만 있는 가족은 금액과 관계없이 소득 요건을 충족합니다.</p>
+            </form>
+
+            <div class="calc-result" id="result-dc">
+              <p class="result-head"><span>계산 결과</span><span id="out-dc-verdict" class="badge badge--safe">대상 5명 · 인적공제 8,000,000원</span></p>
+              <p class="hero-number">
+                <span class="hn-label">인적공제 합계 (소득공제)</span>
+                <span class="hn-value" id="out-dc-hero" aria-live="polite">8,000,000원</span>
+                <span class="hn-sub" id="out-dc-hero-sub">2026년 귀속 · 인적공제 대상 5명(본인 포함) · 근로소득금액 28,750,000원</span>
+              </p>
+
+              <div class="stat-grid">
+                <div class="stat stat--accent">
+                  <span class="stat__label">인적공제 합계</span>
+                  <span class="stat__value" id="out-dc-personal">8,000,000원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">본인 기본공제</span>
+                  <span class="stat__value" id="out-dc-self">1,500,000원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">부양가족 기본공제</span>
+                  <span class="stat__value" id="out-dc-basic">6,000,000원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">경로우대·장애인 추가공제</span>
+                  <span class="stat__value" id="out-dc-extra">0원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">부녀자·한부모 추가공제</span>
+                  <span class="stat__value" id="out-dc-own">500,000원 (부녀자 50만 원)</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">근로소득금액 (한도)</span>
+                  <span class="stat__value" id="out-dc-comp">28,750,000원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">자녀세액공제</span>
+                  <span class="stat__value" id="out-dc-child">250,000원 (1명)</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">출산·입양 세액공제</span>
+                  <span class="stat__value" id="out-dc-birth">0원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">세액공제 합계</span>
+                  <span class="stat__value" id="out-dc-taxcredit">250,000원</span>
+                </div>
+              </div>
+
+              <div id="dc-warning" class="alert" hidden></div>
+              <p class="result-note" id="dc-note">2026년 귀속 기준: 배우자·부양가족 소득금액 1,000,000원 이하(근로소득만 있으면 총급여 5,000,000원 이하), 직계존속 1966.12.31 이전 출생(60세 이상), 직계비속 2006.1.1 이후 출생(20세 이하), 경로우대 1956.12.31 이전 출생(70세 이상). 인적공제 합계는 종합소득금액(28,750,000원) 한도로 적용됩니다.</p>
+            </div>
+          </div>
+
+          <h3 style="margin:22px 0 10px">가족별 판정 결과</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>입력한 부양가족의 기본공제 대상 여부와 공제액</caption>
+              <thead>
+                <tr><th scope="col">가족</th><th scope="col">판정</th><th scope="col">기본공제</th><th scope="col">추가공제</th><th scope="col">사유 · 비고</th></tr>
+              </thead>
+              <tbody id="dc-member-body">
+                  <tr><td>배우자 · 1995년생</td><td>대상</td><td>1,500,000원</td><td>—</td><td>—</td></tr>
+                  <tr><td>직계존속 · 1960년생</td><td>대상</td><td>1,500,000원</td><td>—</td><td>—</td></tr>
+                  <tr><td>직계비속·입양자 · 2020년생</td><td>대상</td><td>1,500,000원</td><td>—</td><td>—</td></tr>
+                  <tr><td>직계비속·입양자 · 2014년생</td><td>대상</td><td>1,500,000원</td><td>—</td><td>자녀세액공제 대상</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">판정 시점은 해당 과세기간 종료일(12월 31일) 현재입니다. 과세기간 중 20세가 되는 날이 있으면 20세 이하로 봅니다.</p>
+
+          <h3 style="margin:22px 0 10px">인적공제 절세 효과 (세율 구간별)</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>인적공제 8,000,000원이 과세표준 구간별로 줄여 주는 세금(지방소득세 10% 포함)</caption>
+              <thead>
+                <tr><th scope="col">과세표준 세율 구간</th><th scope="col">줄어드는 소득세</th><th scope="col">지방소득세</th><th scope="col">합계 절세</th></tr>
+              </thead>
+              <tbody id="dc-bracket-body">
+                  <tr><td>6% 구간</td><td>480,000원</td><td>48,000원</td><td class="is-highlight">528,000원</td></tr>
+                  <tr><td>15% 구간</td><td>1,200,000원</td><td>120,000원</td><td class="is-highlight">1,320,000원</td></tr>
+                  <tr><td>24% 구간</td><td>1,920,000원</td><td>192,000원</td><td class="is-highlight">2,112,000원</td></tr>
+                  <tr><td>35% 구간</td><td>2,800,000원</td><td>280,000원</td><td class="is-highlight">3,080,000원</td></tr>
+                  <tr><td>38% 구간</td><td>3,040,000원</td><td>304,000원</td><td class="is-highlight">3,344,000원</td></tr>
+                  <tr><td>40% 구간</td><td>3,200,000원</td><td>320,000원</td><td class="is-highlight">3,520,000원</td></tr>
+                  <tr><td>42% 구간</td><td>3,360,000원</td><td>336,000원</td><td class="is-highlight">3,696,000원</td></tr>
+                  <tr><td>45% 구간</td><td>3,600,000원</td><td>360,000원</td><td class="is-highlight">3,960,000원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">소득공제는 과세표준을 낮춰 소득세를 줄입니다. 세액공제(자녀세액공제·출산·입양 세액공제)는 산출세액에서 직접 빼며, 낼 세금보다 많으면 그만큼만 줄어듭니다.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">인적공제 항목과 공제액 (2026·2027년 귀속)</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>소득세법 제50조·제51조·제59조의2 인적공제·자녀세액공제</caption>
+              <thead>
+                <tr><th scope="col">구분</th><th scope="col">대상</th><th scope="col">공제액</th><th scope="col">판정 기준</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>기본공제</td><td>본인·배우자·부양가족</td><td>1명당 연 150만 원</td><td>나이 요건 + 소득 요건 + 생계를 같이 할 것</td></tr>
+                <tr><td>경로우대 추가공제</td><td>기본공제대상자 중 70세 이상</td><td>1명당 연 100만 원</td><td>2026년 귀속 1956.12.31 이전 출생</td></tr>
+                <tr><td>장애인 추가공제</td><td>기본공제대상자 중 장애인</td><td>1명당 연 200만 원</td><td>나이 제한 없음, 경로우대와 중복 가능</td></tr>
+                <tr><td>부녀자 추가공제</td><td>여성(종합소득금액 3,000만 원 이하)</td><td>연 50만 원</td><td>배우자가 있거나, 배우자 없는 여성 세대주로서 부양가족이 있을 것</td></tr>
+                <tr><td>한부모 추가공제</td><td>배우자가 없는 사람</td><td>연 100만 원</td><td>기본공제대상 직계비속·입양자가 있을 것(부녀자와 중복 배제)</td></tr>
+                <tr><td>자녀세액공제</td><td>기본공제대상 자녀·손자녀 중 9세 이상(2026년 귀속)</td><td>1명 25만·2명 55만·3명 이상 55만+1명당 40만 원</td><td>2017년생은 13세가 될 때까지 제외</td></tr>
+                <tr><td>출산·입양 세액공제</td><td>해당 연도 출생·입양 신고 자녀</td><td>첫째 30만·둘째 50만·셋째 이상 70만 원</td><td>2026년 귀속까지 · 2027년 귀속부터 폐지</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap" style="margin-top:14px">
+            <table>
+              <caption>2026년 귀속(2027년 1~2월 연말정산)과 2027년 귀속(2028년 초) 달라지는 점</caption>
+              <thead>
+                <tr><th scope="col">항목</th><th scope="col">2026년 귀속</th><th scope="col">2027년 귀속</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>배우자·부양가족 소득요건</td><td>소득금액 100만 원 이하 · 총급여 500만 원 이하</td><td>소득금액 300만 원 이하 · 총급여 750만 원 이하 (완화)</td></tr>
+                <tr><td>직계존속(60세 이상)</td><td>1966.12.31 이전 출생</td><td>1967.12.31 이전 출생</td></tr>
+                <tr><td>직계비속·입양자(20세 이하)</td><td>2006.1.1 이후 출생</td><td>2007.1.1 이후 출생</td></tr>
+                <tr><td>경로우대(70세 이상)</td><td>1956.12.31 이전 출생</td><td>1957.12.31 이전 출생</td></tr>
+                <tr><td>자녀세액공제 나이</td><td>9세 이상</td><td>10세 이상</td></tr>
+                <tr><td>출산·입양 세액공제</td><td>첫째 30만·둘째 50만·셋째 이상 70만 원</td><td>폐지(2026.12.31까지 출산·입양 신고분만 종전 적용)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">근거: 소득세법 제50조·제51조·제59조의2, 법률 제21548호(2026.4.21. 자녀세액공제 연령 특례), 법률 제22151호(2026.12.22. 공포, 2027.1.1. 시행), 국세청 2026년 귀속 연말정산 안내.</p>
+        </div>
+
+        <p class="result-pick">
+          <span class="result-pick__lead">연말정산 서류 준비됐다면</span>
+          <a class="result-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0%20%EC%A0%88%EC%84%B8%20%EA%B0%80%EC%9D%B4%EB%93%9C&amp;subId=rc-dependent-credit" target="_blank" rel="sponsored noopener">연말정산 절세 가이드</a>
+          <a class="result-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%A6%9D%EB%B9%99%20%EC%84%9C%EB%A5%98%20%EC%A0%95%EB%A6%AC%20%ED%8C%8C%EC%9D%BC&amp;subId=rc-dependent-credit" target="_blank" rel="sponsored noopener">증빙 서류 정리 파일</a>
+          <span class="result-pick__note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
+        </p>
+
+        <div class="card result-tools" id="result-tools">
+          <div class="result-tools__head">
+            <h3 id="result-tools-title">결과 저장·공유</h3>
+            <p>지금 계산한 결과를 이미지나 PDF로 저장하거나 링크로 남겨 두면, 나중에 같은 조건으로 다시 열어 볼 수 있습니다.</p>
+          </div>
+          <div class="result-actions" role="group" aria-label="결과 저장과 공유">
+            <button type="button" class="btn" id="result-save-png">결과 이미지로 저장 (PNG)</button>
+            <button type="button" class="btn btn--ghost" id="result-print">결과 인쇄 · PDF 저장</button>
+            <button type="button" class="btn btn--ghost" id="result-share-link">조건이 담긴 링크 복사</button>
+            <button type="button" class="btn btn--ghost" id="result-copy-text">결과 요약 복사</button>
+          </div>
+          <p class="save-status" id="result-status" role="status" aria-live="polite" hidden></p>
+          <p class="share-url" id="result-share-url" hidden></p>
+          <figure class="card-preview" id="result-card-preview" hidden>
+            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy" width="1080" height="1120" decoding="async">
+            <figcaption>계산 결과를 그대로 담은 요약 카드입니다. 휴대폰에서는 이미지를 길게 눌러 사진에 저장할 수 있습니다.</figcaption>
+          </figure>
+        </div>
+
+        <section class="section" aria-labelledby="promo-h" data-promo-topic="tax">
+          <div class="card promo">
+            <div class="promo__head">
+              <p class="promo__eyebrow">이 계산 다음에</p>
+              <h2 id="promo-h">부양가족 판정 끝, 연말정산 서류와 절세 가이드 한 번에</h2>
+              <p class="promo__sub">가족별 공제 대상을 확인했다면 증빙 서류를 미리 모아 두고 연말정산 절세 가이드로 남은 공제 항목을 점검하세요.</p>
+              <p class="promo__picks"><span class="promo__picks-label">이어서 찾는 것</span>연말정산 절세 가이드 · 증빙 서류 정리 파일</p>
+            </div>
+            <div class="coupang-banner">
+              <iframe class="coupang-banner__frame"
+                      src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=tax&amp;width=680&amp;height=140&amp;tsource="
+                      width="680" height="140" frameborder="0" scrolling="no"
+                      referrerpolicy="unsafe-url" loading="lazy"
+                      title="쿠팡 추천 상품 배너"></iframe>
+            </div>
+            <p class="promo__caption">쿠팡 추천 상품 · 방문자의 관심사에 맞춰 자동으로 바뀝니다.</p>
+            <p class="promo__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="reco-h">
+          <div class="card reco" id="reco-list">
+            <div class="reco__head">
+              <h2 id="reco-h">다음에 많이 보는 계산기</h2>
+              <p>부양가족 공제를 확인했다면 연말정산 환급액과 카드 소득공제, 고향사랑기부제까지 이어서 확인해 보세요.</p>
+            </div>
+            <div class="reco-grid">
+              <a class="reco__card" href="yearend.html">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">2026 연말정산 환급 계산기</span>
+                <span class="reco__desc">인적공제·세액공제를 넣어 예상 환급액과 추가납부액을 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="card-deduction.html">
+                <span class="reco__icon" aria-hidden="true">카</span>
+                <span class="reco__title">카드 소득공제 최적화 계산기</span>
+                <span class="reco__desc">신용·체크·전통시장·대중교통 사용액의 공제 황금비율을 찾습니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="hometown-donation.html">
+                <span class="reco__icon" aria-hidden="true">心</span>
+                <span class="reco__title">고향사랑기부제 세액공제·답례품 계산기</span>
+                <span class="reco__desc">10만 원 100% 공제와 2027년 권역별 차등 공제율을 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="salary.html">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">연봉 실수령액 계산기</span>
+                <span class="reco__desc">부양가족 수를 바꿔 가며 4대 보험·세금을 뺀 월 실수령액을 봅니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </section>
+
+<div class="ad-slot ad-slot--banner" aria-label="광고 영역">
+        <!-- AdSense Slot: 계산기 아래 본문 상단 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+      </div>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>기본공제 150만 원 — 나이·소득·동거 세 가지 요건</h2>
+            <p>
+              <strong>인적공제</strong>는 근로자 본인과 배우자·부양가족에 대해 1명당 연 150만 원을 소득에서 빼는 <strong>기본공제</strong>와,
+              경로우대·장애인·부녀자·한부모에 대해 더 빼 주는 <strong>추가공제</strong>를 합친 말입니다(소득세법 제50조·제51조).
+              직계존속은 60세 이상, 직계비속·입양자는 20세 이하(20세가 되는 날 포함), 형제자매는 20세 이하 또는 60세 이상이어야 하고 장애인은 나이 제한이 없습니다.
+            </p>
+            <p>
+              소득 요건은 배우자·부양가족의 연간 소득금액 합계 100만 원 이하(근로소득만 있으면 총급여 500만 원 이하)입니다.
+              2027년 귀속부터는 소득금액 300만 원·총급여 750만 원 이하로 완화됩니다(법률 제22151호). 직계존속은 주거형편상 따로 살아도 인정되지만,
+              형제자매·수급자·위탁아동은 생계를 같이해야 합니다. 판정 시점은 12월 31일 현재입니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>추가공제와 자녀세액공제 — 부녀자·한부모는 중복 배제</h2>
+            <p>
+              기본공제대상자 중 70세 이상은 <strong>경로우대 100만 원</strong>, 장애인은 <strong>200만 원</strong>을 추가로 공제하며 두 공제는 함께 받을 수 있습니다.
+              여성은 종합소득금액 3,000만 원 이하이면서 배우자가 있거나 배우자 없는 세대주로서 부양가족이 있으면 <strong>부녀자 50만 원</strong>,
+              배우자가 없고 기본공제대상 자녀·입양자가 있으면 <strong>한부모 100만 원</strong>을 받습니다. 둘이 겹치면 한부모 공제만 적용됩니다.
+            </p>
+            <p>
+              <strong>자녀세액공제</strong>는 기본공제대상 자녀·손자녀 중 9세 이상(2026년 귀속)이 대상으로 1명 25만·2명 55만·3명 이상 55만 원 + 2명을 초과하는 1명당 40만 원입니다.
+              2017년생은 아동수당 지급으로 경과규정이 적용되지 않아 13세가 될 때까지 제외됩니다. 2026년에 아이를 낳거나 입양 신고했다면
+              출산·입양 세액공제(첫째 30만·둘째 50만·셋째 이상 70만 원)를 자녀세액공제에 더해 받습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>2027년 귀속 — 소득요건 300만·750만, 출산·입양 세액공제 폐지</h2>
+            <p>
+              2026년 12월 22일 공포된 소득세법 개정(법률 제22151호, 2027년 1월 1일 시행)으로 배우자·부양가족 기본공제의 소득요건이 소득금액 300만 원·총급여 750만 원 이하로 넓어집니다.
+              반면 출산·입양 세액공제(제59조의2 제3항)는 삭제되어 2027년 귀속부터 적용되지 않습니다. 2026년 12월 31일까지 출생·입양 신고한 자녀는 종전 규정대로 2027년 초 연말정산에서 공제받습니다.
+            </p>
+            <p>
+              이 계산기는 가족별 관계·출생연도·소득 유형·금액·동거 여부를 넣어 기본공제와 추가공제를 판정하고, 세율 구간별 절세 효과까지 보여 줍니다.
+              전체 환급액은 <a href="yearend.html">2026 연말정산 환급 계산기</a>, 카드 공제는 <a href="card-deduction.html">카드 소득공제 최적화 계산기</a>,
+              기부금 세액공제는 <a href="hometown-donation.html">고향사랑기부제 세액공제 계산기</a>에서 이어서 확인하세요.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>계산 기준과 가정</h2>
+            <ul class="assumptions">
+              <li><strong>기본공제</strong>: 소득세법 제50조, 1명당 연 150만 원. 직계존속 60세 이상·직계비속·입양자 20세 이하·형제자매 20세 이하 또는 60세 이상, 장애인은 나이 제한 없음.</li>
+              <li><strong>소득요건</strong>: 2026년 귀속 소득금액 합계 100만 원(근로소득만 있으면 총급여 500만 원) 이하, 2027년 귀속 300만 원(총급여 750만 원) 이하. 일용근로소득만 있으면 금액과 관계없이 충족.</li>
+              <li><strong>추가공제</strong>: 경로우대(70세 이상) 100만 원·장애인 200만 원은 중복 가능, 부녀자 50만 원과 한부모 100만 원은 중복 배제(한부모 우선).</li>
+              <li><strong>부녀자 공제 소득 기준</strong>: 종합소득금액 3,000만 원 이하를 근로소득금액(총급여 − 근로소득공제)으로 추정합니다. 근로 외 소득이 있으면 실제 종합소득금액과 달라질 수 있습니다.</li>
+              <li><strong>자녀세액공제</strong>: 1명 25만·2명 55만·3명 이상 55만 + 1명당 40만 원. 2026년 귀속 9세 이상, 2027년 귀속 10세 이상이나 2017년생은 13세까지 제외되어 2016.12.31 이전 출생자만 대상입니다.</li>
+              <li><strong>출산·입양 세액공제</strong>: 2026년 귀속까지만 첫째 30만·둘째 50만·셋째 이상 70만 원(선택 입력). 2027년 귀속부터 폐지.</li>
+              <li><strong>인적공제 한도</strong>: 인적공제 합계가 종합소득금액을 넘으면 초과분은 공제하지 않습니다(소득세법 제51조 제4항).</li>
+              <li><strong>반영하지 않음</strong>: 근로 외 소득의 상세 계산, 의료비·교육비·기부금 등 다른 소득공제·세액공제, 산출세액 한도, 중복 공제 가산세. 참고용 추정치이며 세무 자문이 아닙니다.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details open>
+              <summary>부양가족 인적공제는 누구까지 받을 수 있나요?</summary>
+              <p class="faq-a">근로자 본인과 배우자, 생계를 같이 하는 직계존속(60세 이상), 직계비속·입양자(20세 이하), 형제자매(20세 이하 또는 60세 이상), 수급자·위탁아동이 기본공제 대상(1명당 연 150만 원)입니다. 장애인은 나이 제한을 받지 않습니다. 배우자·부양가족은 연간 소득금액 합계 100만 원 이하(근로소득만 있으면 총급여 500만 원 이하)여야 하고, 2027년 귀속부터는 소득금액 300만 원·총급여 750만 원 이하로 완화됩니다(소득세법 제50조, 법률 제22151호).</p>
+            </details>
+            <details>
+              <summary>맞벌이 부부는 자녀를 누가 공제받나요?</summary>
+              <p class="faq-a">자녀 1명은 부부 중 한 명만 기본공제할 수 있습니다. 자녀세액공제와 출산·입양 세액공제도 기본공제를 받는 쪽에서만 받을 수 있으므로, 소득이 높은 쪽이 공제받을 때 절세 효과가 큽니다. 형제자매가 부모님을 중복 공제하는 것도 불가능하며, 중복으로 올리면 가산세·추징 대상이 됩니다.</p>
+            </details>
+            <details>
+              <summary>부모님이 따로 사시면 인적공제를 못 받나요?</summary>
+              <p class="faq-a">직계존속은 주거형편상 따로 살아도 생계를 같이하는 것으로 인정됩니다. 취학·질병의 요양·근무상 또는 사업상의 형편으로 일시 퇴거한 경우도 포함됩니다. 다만 형제자매·수급자·위탁아동은 생계를 같이해야 하며, 동거 여부는 12월 31일 현재 상황을 기준으로 판정합니다.</p>
+            </details>
+            <details>
+              <summary>부녀자·한부모 추가공제는 얼마이고 요건은 무엇인가요?</summary>
+              <p class="faq-a">부녀자 추가공제는 종합소득금액 3,000만 원 이하인 여성으로서 배우자가 있거나, 배우자가 없는 여성 세대주로서 기본공제대상 부양가족이 있으면 연 50만 원입니다. 한부모 추가공제는 배우자가 없는 사람으로서 기본공제대상 직계비속·입양자가 있으면 연 100만 원입니다. 두 공제가 겹치면 한부모 공제만 적용됩니다.</p>
+            </details>
+            <details>
+              <summary>2027년 귀속부터 바뀌는 점은 무엇인가요?</summary>
+              <p class="faq-a">2027년 1월 1일 시행 개정 소득세법(법률 제22151호, 2026.12.22. 공포)으로 기본공제의 배우자·부양가족 소득요건이 소득금액 300만 원(근로소득만 있으면 총급여 750만 원) 이하로 넓어집니다. 반면 출산·입양 세액공제(첫째 30만·둘째 50만·셋째 이상 70만 원)는 2027년 귀속부터 폐지되어 2026년 12월 31일까지 출생·입양 신고한 자녀까지만 받습니다. 자녀세액공제 나이 기준은 2026년 귀속 9세 이상, 2027년 귀속 10세 이상입니다.</p>
+            </details>
+            <details>
+              <summary>자녀세액공제는 몇 살부터 얼마인가요?</summary>
+              <p class="faq-a">기본공제대상 자녀·손자녀 중 2026년 귀속은 9세 이상(2016년 12월 31일 이전 출생), 2027년 귀속은 10세 이상이 대상이며, 2017년생은 아동수당 지급으로 경과규정이 적용되지 않아 13세가 될 때까지 제외됩니다. 공제액은 1명 25만 원, 2명 55만 원, 3명 이상은 55만 원 + 2명을 초과하는 1명당 40만 원입니다.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>이 계산기 소개</h2>
+          <div class="prose">
+            <p>
+              연말정산에서 가장 먼저 막히는 곳이 부양가족을 누구까지 올릴 수 있는지입니다. 이 계산기는 가족마다 관계·출생연도·소득 유형·금액·동거 여부를 넣으면
+              기본공제 150만 원 대상인지 결론을 내리고, 경로우대·장애인·부녀자·한부모 추가공제와 자녀세액공제·출산·입양 세액공제를 한 화면에 모아 줍니다.
+              2026년 귀속과 2027년 귀속 기준을 각각 계산해 다음 해 제도 변경까지 미리 확인할 수 있습니다.
+            </p>
+            <p>
+              전체 환급액은 <a href="yearend.html">연말정산 환급 계산기</a>, 카드 사용액 공제는 <a href="card-deduction.html">카드 소득공제 최적화 계산기</a>,
+              기부금 세액공제는 <a href="hometown-donation.html">고향사랑기부제 세액공제·답례품 계산기</a>에서 이어서 확인하세요.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="next-tools">
+          <a href="yearend.html">2026 연말정산 환급 계산기 <span>환급·추가납부 한 번에 →</span></a>
+          <a href="card-deduction.html">카드 소득공제 최적화 계산기 <span>신용·체크 황금비율 →</span></a>
+          <a href="hometown-donation.html">고향사랑기부제 세액공제 계산기 <span>10만 원 100%·권역별 55% →</span></a>
+          <a href="salary.html">연봉 실수령액 계산기 <span>4대 보험·세금 뺀 월급 →</span></a>
+        </div>
+      </section>
+    </div>
+
+<aside class="sidebar">
+<div class="ad-slot ad-slot--sidebar" aria-label="광고 영역">
+        <!-- AdSense Slot: 사이드바 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3 style="font-size:.95rem;margin-bottom:8px">바로가기</h3>
+        <ul class="assumptions">
+          <li><a href="#calc-h">계산기로 돌아가기</a></li>
+          <li><a href="yearend.html">2026 연말정산 환급 계산기</a></li>
+          <li><a href="card-deduction.html">카드 소득공제 최적화 계산기</a></li>
+          <li><a href="hometown-donation.html">고향사랑기부제 세액공제·답례품 계산기</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer__brand">머니랩 계산기</p>
+      <p class="footer__desc">배당·절세·전월세·퇴직금처럼 숫자로 판단해야 하는 돈 문제를 위한 계산기 모음입니다.</p>
+      <p class="footer__sister">함께 쓰는 계산기: <a href="https://today-food-pick.github.io/" target="_blank" rel="noopener">푸드픽 (식비·모임·설 장보기)</a> · <a href="https://airpick-kr.github.io/" target="_blank" rel="noopener">에어픽 (2027 연휴·공항·여행경비)</a></p>
+    </div>
+    <nav class="footer__links" aria-label="바닥글 메뉴">
+      <a href="yearend.html">2026 연말정산 환급 계산기</a>
+      <a href="card-deduction.html">카드 소득공제 최적화 계산기</a>
+      <a href="rent-tax-credit.html">월세 세액공제 계산기</a>
+      <a href="dividend.html">배당·ISA 절세 계산기</a>
+      <a href="salary.html">연봉 실수령액 계산기</a>
+      <a href="salary-raise.html">연봉 인상·성과급 실수령 계산기</a>
+      <a href="freelance.html">프리랜서 원천징수 계산기</a>
+      <a href="income.html">종합소득세 계산기</a>
+      <a href="fin-income-tax.html">금융소득종합과세 계산기</a>
+      <a href="rent.html">전세 vs 월세 계산기</a>
+      <a href="rent-vs-jeonse.html">전세 vs 월세·반전세 손익 비교 계산기</a>
+      <a href="realestate.html">부동산 취득세·중개보수 계산기</a>
+      <a href="housing-loan.html">정책대출 비교 계산기(디딤돌·버팀목)</a>
+      <a href="subscription-score.html">주택청약 가점·특별공급·청약저축 공제 계산기</a>
+      <a href="real-estate-fee.html">부동산 복비·취득세·등기비용 계산기</a>
+      <a href="jeonse-safety.html">전세사기 위험도·보증보험료 체크기</a>
+      <a href="isa-youth.html">ISA·청년도약·청년미래·내일저축 비교 계산기</a>
+      <a href="refinance.html">대환대출 갈아타기 손익분기 계산기</a>
+      <a href="prepayment-fee.html">대출 중도상환수수료·갈아타기 실익 계산기</a>
+      <a href="mortgage-reverse.html">월 상환액 기준 대출 한도 역산기</a>
+      <a href="four-insurance.html">4대보험료 비교 계산기(직장인·개인사업자)</a>
+      <a href="gift.html">증여세·상속세 계산기</a>
+      <a href="gift-tax-plan.html">상속·증여 절세 분할 시뮬레이터</a>
+      <a href="capital.html">양도소득세 계산기</a>
+      <a href="overseas-stock-tax.html">해외주식 양도소득세·손익통산 계산기</a>
+      <a href="housing-tax-benefit.html">1세대 1주택 비과세·생애최초 취득세 감면 판정기</a>
+      <a href="severance.html">퇴직금·실업급여 계산기</a>
+      <a href="retire.html">퇴직금·퇴직소득세 계산기</a>
+      <a href="annual-leave-pay.html">연차수당·미사용 연차 계산기</a>
+      <a href="loan.html">대출 이자 계산기</a>
+      <a href="student-loan.html">학자금대출 상환 계산기</a>
+      <a href="dsr.html">주담대 DSR 한도 계산기</a>
+      <a href="savings.html">예·적금 이자 계산기</a>
+      <a href="pension.html">연금저축·IRP·연말정산 계산기</a>
+      <a href="pension-tax.html">연금저축·IRP 세액공제·수령세율 계산기</a>
+      <a href="retirement-pension.html">퇴직연금 DB형 vs DC형 vs IRP 비교기</a>
+      <a href="national-pension.html">국민연금 예상 수령액 계산기</a>
+      <a href="car.html">자동차세·취득세 계산기</a>
+      <a href="car-finance.html">차량 할부 vs 리스 vs 장기렌트 비교 계산기</a>
+      <a href="insurance.html">건강보험료·피부양자 계산기</a>
+      <a href="health-ins-dep.html">건보료 피부양자 탈락·지역가입자 계산기</a>
+      <a href="parental-leave.html">육아휴직 급여·6+6·부모급여 계산기</a>
+      <a href="installment-vs-cash.html">카드 할부 vs 일시불·리볼빙 비교 계산기</a>
+      <a href="eitc.html">근로·자녀장려금 계산기</a>
+      <a href="sme-tax-reduction.html">중소기업 취업자 소득세 감면 계산기</a>
+      <a href="vat.html">부가가치세 계산기(간이·일반)</a>
+      <a href="congrat-money.html">축의금·부의금 적정액 계산기</a>
+      <a href="median-income.html">기준 중위소득·복지 지원금 자격 체크</a>
+      <a href="capital-gains-stock.html">국내주식 양도소득세·증권거래세 계산기</a>
+      <a href="parttime-weekly.html">알바 주휴수당·최저시급 계산기</a>
+      <a href="holding-tax.html">재산세·종합부동산세(보유세) 계산기</a>
+      <a href="rental-income-tax.html">주택임대소득세 계산기</a>
+      <a href="dependent-credit.html">부양가족 인적공제 판정 계산기</a>
+      <a href="hometown-donation.html">고향사랑기부제 세액공제·답례품 계산기</a>
+      <a href="guide.html">실전 금융·절세 가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="footer__note">
+      본 사이트의 계산 결과는 입력값과 공개된 세율·제도를 바탕으로 한 참고용 추정치이며, 투자·세무·법률 자문이 아닙니다.
+      실제 세액과 수익은 개인 상황과 제도 변경에 따라 달라질 수 있습니다.
+    </p>
+    <p class="footer__copy">© 2026 머니랩 계산기</p>
+  </div>
+</footer>
+
+<script src="assets/calc/base.js?v=1" defer></script>
+<script src="assets/calc/dependent-credit.js?v=1" defer></script>
+<script src="assets/ui.js?v=1" defer></script>
+<script src="assets/card.js?v=4" defer></script>
+<script src="assets/share.js?v=3" defer></script>
+<script src="assets/dependent-credit.js?v=1" defer></script>
+<script>
+(function () {
+  var box = document.querySelector('.coupang-banner');
+  if (!box) return;
+  var frame = box.querySelector('iframe');
+  if (!frame) return;
+  var W = 680, H = 140;
+  function fit() {
+    var avail = box.clientWidth;
+    if (!avail) return;
+    var s = Math.min(1, avail / W);
+    frame.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.ceil(H * s) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+})();
+</script>
+<script src="assets/nav.js?v=1" defer></script>
+<script src="assets/retention.js?v=1" defer></script>
+</body>
+</html>
+
