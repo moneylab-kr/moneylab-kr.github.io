@@ -110,9 +110,9 @@ python3 -m http.server 8000
 - [x] **ads.txt** — `google.com, pub-2802554156227715, DIRECT, f08c47fec0942fa0` 저장.
 - [ ] `robots.txt`의 `Sitemap:` 주소 확인, 배포 후 Search Console·네이버 서치어드바이저에 `sitemap.xml` 제출.
 - [x] 모바일에서 계산기 52종을 한 번씩 직접 만져 보기 (입력 → 결과 → 차트).
-- [x] **주제별 쿠팡 파트너스 추천 카드** — 계산기 52종의 결과·공유 영역 바로 아래에 주제군(`tax`·`home`·`work`·`invest`·`loan`·`life`)별 문구와 쿠팡 다이나믹 배너(위젯 `1068092` · `AF5533407` · `subId=주제`)를 두고, 배너 아래에 수수료 고지 문구를 함께 표시합니다. `index.html`·`guide.html` 하단에는 공용 배너 1개를 유지합니다.
+- [x] **주제별 쿠팡 파트너스 추천 카드** — 계산기 52종의 결과·공유 영역 바로 아래에 주제군(`tax`·`home`·`work`·`invest`·`loan`·`life`)별 문구와 쿠팡 다이나믹 배너(위젯 `1068092` · `AF5533407` · `subId=주제`)를 두고, 배너 아래에 수수료 고지 문구를 함께 표시합니다. `index.html`·`guide.html` 하단에는 공용 배너 1개(`subId=home`·`subId=guide`)를 유지합니다.
 - [x] **재방문 · 즐겨찾기** — 로그인 없이 `localStorage`에 최근 본 계산기(최대 6개, 최신순·중복 제거)와 즐겨찾기를 저장합니다. 계산기 결과 저장 줄에 `☆ 즐겨찾기` 토글을 두고, 홈 빠른 바로가기 아래 `#my-strip`은 저장된 항목이 있을 때만 1~2줄 스트립으로 나타납니다(없으면 `hidden` → 첫 방문 높이 0).
-- [x] **결과 아래 1줄 쿠팡 추천** — 각 계산기 결과 카드 바로 아래에 결과 맥락에 맞는 1줄 추천(`link.coupang.com/re/AFFSRP?lptag=AF5533407&pageKey=…`, `rel="sponsored noopener"`)과 쿠팡 파트너스 수수료 고지 문구를 두고, 하단 추천 카드의 제목·설명·소재도 계산기별로 다르게 맞췄습니다.
+- [x] **결과 아래 1줄 쿠팡 추천** — 각 계산기 결과 카드 바로 아래에 결과 맥락에 맞는 1줄 추천(`link.coupang.com/re/AFFSRP?lptag=AF5533407&pageKey=…&subId=rc-<페이지>`, `rel="sponsored noopener"`)과 쿠팡 파트너스 수수료 고지 문구를 두고, 하단 추천 카드의 제목·설명·소재도 계산기별로 다르게 맞췄습니다. `subId=rc-<페이지>`로 계산기별 클릭·구매를 구분해 봅니다.
 - [x] **자매 사이트 교차 링크(푸드픽·에어픽)** — 모든 HTML 푸터에 `함께 쓰는 계산기: 푸드픽 (식비·모임·설 장보기) · 에어픽 (2027 연휴·공항·여행경비)` 1줄(`target="_blank" rel="noopener"`), 본문 '이 계산기 소개'에 생활·여행 맥락 deep link 6곳 — 기준 중위소득→푸드픽 월 식비 페이스(`monthbudget.html`), 알바 주휴수당→집밥 vs 외식·배달(`homevs.html`), 축의금→회식·술자리 정산(`splitbill.html`), 연말정산→설 상차림 장보기(`seollal.html`), 연차수당→에어픽 2027 연차 조합(`leave-2027.html`), 예·적금→해외여행 예산·환전(`budget.html`). 무료 `*.github.io` 주소만 사용합니다.
 
 ### AdSense 관점에서 갖춘 것

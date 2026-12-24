@@ -668,14 +668,27 @@ html.xmas-season .quickbar__item--all {
     padding-bottom: 1px;
   }
   .season-hub__item { min-height: 30px; padding: .2rem .62rem; font-size: .79rem; }
-  .season-hub__facts { gap: 5px; padding-top: 5px; }
+  .season-hub__facts { flex-direction: column; align-items: stretch; gap: 4px; padding-top: 5px; }
   .season-hub__facts-lead { padding-right: 0; border-right: 0; font-size: .68rem; }
-  .season-hub__factlist { gap: 4px; padding-bottom: 1px; }
-  .season-hub__fact { padding: .22rem .56rem; }
+  /* 5칩 한눈 요약: 모바일에서는 가로 스크롤 대신 2열 그리드로 5개 모두 보이게 */
+  .season-hub__factlist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+  .season-hub__fact { padding: .28rem .52rem; min-width: 0; }
+  .season-hub__fact:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .season-hub__fact-k { font-size: .64rem; }
   .season-hub__fact-v { font-size: .8rem; }
   .season-hub__fact-s { font-size: .62rem; }
   .season-hub + .section { margin-top: 10px; }
+  /* 가로 스크롤 줄은 오른쪽 끝을 부드럽게 페이드해 '더 있음'을 표시 */
+  .quickbar, .season-hub__list, .mystrip__list {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent);
+  }
 }
 
 .page-head { max-width: 860px; margin-bottom: 12px; }
@@ -888,6 +901,10 @@ html.xmas-season .quickbar__item--all {
     font-size: .83rem;
     padding: .45rem .4rem;
     letter-spacing: -0.02em;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+    word-break: keep-all;
   }
 }
 
