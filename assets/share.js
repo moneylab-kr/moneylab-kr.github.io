@@ -242,6 +242,16 @@
     var printBtn = doc.getElementById(ids.print || 'result-print');
     if (printBtn) printBtn.addEventListener('click', function () { Share.print(kit); });
 
+    /* 20차: 인쇄·PDF 리포트를 미리 만들어 둡니다(화면에서는 숨김 · CLS 0).
+       Ctrl+P·브라우저 PDF 저장도 같은 리포트 양식으로 나옵니다. */
+    if (typeof global.setTimeout === 'function') {
+      try {
+        global.setTimeout(function () {
+          try { Share.refreshReport(kit); } catch (e) { /* 무시 */ }
+        }, 0);
+      } catch (e2) { /* 무시 */ }
+    }
+
     return kit;
   };
 
@@ -461,6 +471,73 @@
     }
   }
 
+  /** 출력일 (YYYY년 M월 D일) */
+  function koDate() {
+    var d = new Date();
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  }
+
+  /** 인쇄 리포트에 적는 페이지 주소 — 로컬 미리보기(localhost·127.0.0.1)는 운영 주소로 바꿔 표기 */
+  function reportURL(u) {
+    return String(u == null ? '' : u).replace(/^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//i, LIVE_ORIGIN + '/');
+  }
+
+  /** 도구명: 계산기 제목(#calc-h) → 페이지 h1(— 앞부분) → 문서 title */
+  function toolName() {
+    var doc = global.document;
+    if (doc && typeof doc.getElementById === 'function') {
+      var ch = doc.getElementById('calc-h');
+      if (ch && ch.textContent) return String(ch.textContent).replace(/\s+/g, ' ').trim();
+    }
+    var t = printTitle();
+    var dash = t.indexOf('—');
+    if (dash > 0) t = t.slice(0, dash).trim();
+    return t;
+  }
+
+  function isShown(el) {
+    if (!el) return false;
+    if (el.hidden) return false;
+    if (typeof el.getClientRects === 'function' && el.getClientRects().length === 0) return false;
+    return true;
+  }
+
+  /** 결과 아래 세부 항목 카드(표 포함) 최대 2개 — 입력 폼·광고·추천·결과 도구 제외 */
+  function visibleDetailCards() {
+    var doc = global.document;
+    if (!doc || typeof doc.querySelectorAll !== 'function') return [];
+    var results = doc.querySelectorAll('.calc-result');
+    var anchor = null;
+    for (var r = 0; r < results.length; r++) {
+      if (isShown(results[r])) { anchor = results[r]; break; }
+    }
+    if (!anchor) return [];
+    var sec = null;
+    if (typeof anchor.closest === 'function') {
+      try { sec = anchor.closest('section'); } catch (e) { sec = null; }
+    }
+    var scope = sec || doc;
+    var cards = scope.querySelectorAll('.card');
+    var out = [];
+    for (var i = 0; i < cards.length && out.length < 2; i++) {
+      var c = cards[i];
+      if (c === anchor) continue;
+      if (!isShown(c)) continue;
+      if (c.classList && (c.classList.contains('calc-card') || c.classList.contains('result-tools') ||
+          c.classList.contains('promo') || c.classList.contains('reco'))) continue;
+      if (typeof c.querySelector !== 'function' || !c.querySelector('table')) continue;
+      if (typeof c.closest === 'function') {
+        try {
+          if (c.closest('.promo, .reco, .result-tools, .calc-card__head')) continue;
+          if (sec && c.closest('section') !== sec) continue;
+        } catch (e2) { /* 무시 */ }
+      }
+      if (typeof c.contains === 'function' && c.contains(anchor)) continue;
+      out.push(c);
+    }
+    return out;
+  }
+
   /** 인쇄 전용 시트(화면에서는 CSS로 숨김)를 .main 안에 만듭니다 */
   function buildPrintSheet(kit, text) {
     var doc = global.document;
@@ -468,6 +545,10 @@
     if (kit.printSheet && kit.printSheet.parentNode && typeof kit.printSheet.parentNode.removeChild === 'function') {
       try { kit.printSheet.parentNode.removeChild(kit.printSheet); } catch (e) { /* 무시 */ }
     }
+    /* 인쇄 미리보기(print media)에서 beforeprint 로 다시 만들 때도 결과 카드·표를 찾을 수 있게
+       측정 동안에만 리포트 전용 숨김 클래스를 잠시 벗겨 둡니다. */
+    var rt0 = printRoot();
+    if (rt0 && rt0.classList && rt0.classList.contains('has-report')) rt0.classList.remove('has-report');
     var sheet = doc.createElement('div');
     sheet.id = PRINT_SHEET_ID;
     sheet.className = 'print-sheet';
@@ -480,17 +561,21 @@
       sheet.appendChild(p);
       return p;
     }
+    var url = Share.shareURL(kit);
+    var shownURL = reportURL(url);
+    var tool = toolName();
     var head = row('print-sheet__head', null);
     var label = doc.createElement('span');
     label.className = 'print-sheet__label';
-    label.textContent = '머니랩 계산기 · 계산 결과';
+    label.textContent = '머니랩' + (tool ? ' · ' + tool : ' 계산기');
     var date = doc.createElement('span');
     date.className = 'print-sheet__date';
-    date.textContent = Share.koToday();
+    date.textContent = '출력일 ' + koDate();
     head.appendChild(label);
     head.appendChild(date);
     var title = printTitle();
     if (title) row('print-sheet__title', title);
+    if (shownURL) row('print-sheet__page-url', shownURL);
 
     var cards = visibleResultCards();
     for (var i = 0; i < cards.length; i++) {
@@ -501,18 +586,51 @@
       sheet.appendChild(clone);
     }
 
+    var details = visibleDetailCards();
+    for (var d = 0; d < details.length; d++) {
+      if (typeof details[d].cloneNode !== 'function') continue;
+      var block = details[d].cloneNode(true);
+      stripIds(block);
+      if (block.classList) block.classList.add('print-sheet__block');
+      sheet.appendChild(block);
+    }
+
     row('print-sheet__label print-sheet__label--summary', '계산 요약');
     row('print-sheet__summary', text);
-    row('print-sheet__url', '같은 조건으로 다시 열기: ' + Share.shareURL(kit));
-    row('print-sheet__note', '이 결과는 입력값과 공개된 세율·제도를 바탕으로 한 추정치이며, 실제 세액·수익은 개인 상황과 제도 변경에 따라 달라질 수 있습니다.');
+    row('print-sheet__url', '같은 조건으로 다시 열기: ' + shownURL);
+
+    var foot = doc.createElement('div');
+    foot.className = 'print-sheet__foot';
+    var note = doc.createElement('p');
+    note.className = 'print-sheet__note';
+    note.textContent = '이 리포트는 입력값과 공개된 세율·제도를 바탕으로 한 참고용 추정치이며, 실제 세액·수익은 개인 상황과 제도 변경에 따라 달라질 수 있습니다.';
+    var basis = doc.createElement('p');
+    basis.className = 'print-sheet__basis';
+    basis.textContent = '기준일 ' + koDate() + ' · 머니랩(moneylab-kr.github.io) 금융 계산기';
+    foot.appendChild(note);
+    foot.appendChild(basis);
+    sheet.appendChild(foot);
 
     var host = null;
     if (typeof doc.querySelector === 'function') host = doc.querySelector('.main');
     if (host && typeof host.appendChild === 'function') host.appendChild(sheet);
     else doc.body.appendChild(sheet);
     kit.printSheet = sheet;
+    var rt = printRoot();
+    if (rt && rt.classList) rt.classList.add('has-report');
     return sheet;
   }
+
+  /** 현재 입력값 기준으로 인쇄용 리포트를 다시 만듭니다 (화면 깜빡임 없음) */
+  Share.refreshReport = function (kit) {
+    var target = kit || currentKit;
+    if (!target || typeof target.summary !== 'function') return false;
+    var text = '';
+    try { text = String(target.summary() || ''); } catch (e) { text = ''; }
+    if (!text) return false;
+    buildPrintSheet(target, text);
+    return true;
+  };
 
   /** 인쇄용 화면을 준비만 합니다(window.print 는 부르지 않음). */
   Share.preparePrint = function (kit) {
@@ -550,6 +668,10 @@
 
   if (typeof global.addEventListener === 'function') {
     global.addEventListener('afterprint', endPrint);
+    /* Ctrl+P·브라우저 PDF 저장도 최신 입력값으로 리포트를 다시 만들어 인쇄 */
+    global.addEventListener('beforeprint', function () {
+      try { Share.refreshReport(); } catch (e) { /* 무시 */ }
+    });
   }
 
   /* ---------- 교차 추천 링크 ---------- */

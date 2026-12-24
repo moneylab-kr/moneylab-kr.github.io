@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"></noscript>
-<link rel="stylesheet" href="assets/style.css?v=44">
+<link rel="stylesheet" href="assets/style.css?v=45">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -519,8 +519,9 @@
           </div>
           <div class="result-actions" role="group" aria-label="결과 저장과 공유">
             <button type="button" class="btn" id="result-save-png">결과 이미지로 저장 (PNG)</button>
-            <button type="button" class="btn btn--ghost" id="result-print">결과 인쇄 · PDF 저장</button>
+            <button type="button" class="btn btn--ghost" id="result-print" aria-label="현재 결과를 A4 리포트로 인쇄하거나 PDF로 저장">인쇄·PDF</button>
             <button type="button" class="btn btn--ghost" id="result-share-link">조건이 담긴 링크 복사</button>
+            <button type="button" class="btn btn--ghost btn--qr-share" id="result-qr-share" aria-label="계산 조건이 담긴 QR 코드를 열어 공유">QR · 공유</button>
             <button type="button" class="btn btn--ghost" id="result-copy-text">결과 요약 복사</button>
             <button type="button" class="btn btn--ghost btn--card-share" id="result-share-card" aria-label="정사각형 공유 카드 이미지 저장 (1080×1080)">카드 이미지 저장</button>
             <button type="button" class="btn btn--ghost btn--compare-save" id="result-compare-save" aria-label="현재 결과를 비교함에 저장">비교함에 저장</button>
@@ -927,9 +928,10 @@
 <script src="assets/calc/overseas-stock-tax.js?v=1" defer></script>
 <script src="assets/ui.js?v=1" defer></script>
 <script src="assets/card.js?v=4" defer></script>
-<script src="assets/share.js?v=3" defer></script>
+<script src="assets/share.js?v=4" defer></script>
 <script src="assets/share-card.js?v=1" defer></script>
 <script src="assets/compare-box.js?v=1" defer></script>
+<script src="assets/qr-share.js?v=1" defer></script>
 <script src="assets/overseas-stock-tax.js?v=1" defer></script>
 <script>
 (function () {
