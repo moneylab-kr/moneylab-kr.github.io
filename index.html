@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"></noscript>
-<link rel="stylesheet" href="assets/style.css?v=43">
+<link rel="stylesheet" href="assets/style.css?v=44">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -410,18 +410,29 @@
         <h2 id="tools-h">계산기 54종</h2>
         <p>결과는 이미지(PNG)로 저장하거나, 입력한 조건이 담긴 링크로 공유할 수 있습니다.</p>
       </div>
-      <div class="filter" role="group" aria-label="상황별 계산기 필터">
+      <div class="tool-search" role="search" aria-label="계산기 빠른 검색">
+        <span class="tool-search__icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+        </span>
+        <input type="search" class="tool-search__input" id="tool-search" name="q" placeholder="계산기 검색 — 세금, 월세, 퇴직, 초성 ㅇㅁㅈㅅ" aria-label="계산기 검색 (한글 키워드·초성)" aria-controls="tool-grid" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <button type="button" class="tool-search__clear" id="tool-search-clear" aria-label="검색어 지우기" hidden>×</button>
+      </div>
+      <div class="filter" role="group" aria-label="주제별 계산기 필터">
         <button type="button" class="filter__chip" data-cat="all" aria-pressed="true">전체 <span class="filter__count">54</span></button>
-        <button type="button" class="filter__chip" data-cat="worker" aria-pressed="false">직장인 <span class="filter__count">36</span></button>
-        <button type="button" class="filter__chip" data-cat="freelance" aria-pressed="false">프리랜서·부업 <span class="filter__count">10</span></button>
-        <button type="button" class="filter__chip" data-cat="investor" aria-pressed="false">투자·예금 <span class="filter__count">17</span></button>
-        <button type="button" class="filter__chip" data-cat="housing" aria-pressed="false">주거·대출 <span class="filter__count">16</span></button>
-        <button type="button" class="filter__chip" data-cat="life" aria-pressed="false">생활·보험 <span class="filter__count">21</span></button>
+        <button type="button" class="filter__chip" data-cat="tax" aria-pressed="false">연말·세금 <span class="filter__count">24</span></button>
+        <button type="button" class="filter__chip" data-cat="pay" aria-pressed="false">급여·노무 <span class="filter__count">13</span></button>
+        <button type="button" class="filter__chip" data-cat="loan" aria-pressed="false">대출·부동산 <span class="filter__count">17</span></button>
+        <button type="button" class="filter__chip" data-cat="invest" aria-pressed="false">투자·자산 <span class="filter__count">13</span></button>
+        <button type="button" class="filter__chip" data-cat="life" aria-pressed="false">생활·복지 <span class="filter__count">20</span></button>
       </div>
       <p class="filter__note" id="filter-note" role="status" aria-live="polite">계산기 54종을 모두 보여줍니다.</p>
+      <div class="tool-empty" id="tool-empty" hidden>
+        <p>조건에 맞는 계산기를 찾지 못했습니다. 다른 키워드로 검색하거나 검색을 초기화해 보세요.</p>
+        <button type="button" class="btn btn--ghost" id="tool-search-reset">검색 초기화</button>
+      </div>
 
-      <div class="tool-grid">
-        <a class="tool" href="dividend.html" data-cat="investor">
+      <div class="tool-grid" id="tool-grid">
+        <a class="tool" href="dividend.html" data-cat="invest">
           <span class="tool__icon" aria-hidden="true">₩</span>
           <h3>배당금·ISA 절세 계산기</h3>
           <p>월배당 ETF를 몇 년 굴리면 월 얼마가 들어오는지, 일반계좌·미국 직투·ISA의 세금 차이가 얼마인지 계산합니다. 목표 배당금 역산(월/연)과 결과 이미지 저장, 시가배당률·총수익률, 배당락일·마지막 매수일, 건보료 1,000만·종합과세 2,000만 기준선까지 함께 봅니다.</p>
@@ -432,7 +443,7 @@
           </div>
         </a>
 
-        <a class="tool" href="salary.html" data-cat="worker">
+        <a class="tool" href="salary.html" data-cat="pay tax">
           <span class="tool__icon" aria-hidden="true">₩</span>
           <h3>연봉 실수령액 계산기</h3>
           <p>연봉(또는 월급)과 비과세액, 부양가족 수를 넣으면 4대 보험과 근로소득세·지방소득세를 뺀 월 실수령액을 계산합니다. 항목별 공제 내역과 소득세 계산 과정, 연봉별 실수령액 표까지 함께 봅니다.</p>
@@ -443,7 +454,7 @@
           </div>
         </a>
 
-        <a class="tool" href="salary-raise.html" data-cat="worker">
+        <a class="tool" href="salary-raise.html" data-cat="pay">
           <span class="tool__icon" aria-hidden="true">↑</span>
           <h3>연봉 인상률·성과급 실수령액 계산기</h3>
           <p>현재 연봉과 비과세 식대 포함 여부, 부양가족 수를 넣고 연봉 인상률(%)·희망 이직 연봉·성과급을 고르면 4대 보험과 근로소득세를 뺀 변경 후 월·연 실수령액과 실제 증가액을 비교합니다. 명목 인상액 중 세금·4대보험으로 빠지는 실효 한계공제율과 성과급 원천징수·연말정산 기준 수령액도 보여줍니다.</p>
@@ -454,7 +465,7 @@
           </div>
         </a>
 
-        <a class="tool" href="freelance.html" data-cat="freelance">
+        <a class="tool" href="freelance.html" data-cat="pay tax">
           <span class="tool__icon" aria-hidden="true">3.3</span>
           <h3>프리랜서 원천징수 계산기</h3>
           <p>계약 금액에서 3.3%를 떼고 실제로 얼마가 들어오는지, 반대로 100만 원을 받으려면 얼마를 불러야 하는지 10원 단위까지 맞춰 계산합니다.</p>
@@ -465,7 +476,7 @@
           </div>
         </a>
 
-        <a class="tool" href="rent.html" data-cat="housing">
+        <a class="tool" href="rent.html" data-cat="loan life">
           <span class="tool__icon" aria-hidden="true">⌂</span>
           <h3>전세 vs 월세 계산기</h3>
           <p>보증금의 기회비용, 전세대출 이자, 월세 세액공제까지 넣고 두 조건의 연간 비용을 비교합니다. 전세대출 금리가 몇 %를 넘으면 월세가 유리한지도 알려줍니다.</p>
@@ -476,7 +487,7 @@
           </div>
         </a>
 
-        <a class="tool" href="rent-vs-jeonse.html" data-cat="housing">
+        <a class="tool" href="rent-vs-jeonse.html" data-cat="loan life">
           <span class="tool__icon" aria-hidden="true">⇄</span>
           <h3>전세 vs 월세·반전세 손익 비교 계산기</h3>
           <p>전세 보증금·보유 현금·전세대출 금리·전세보증보험료율과 월세(반전세) 보증금·월세·관리비 차이·보증금 대출 금리, 거주 기간(1년/2년/직접), 월세 세액공제(17%·15%, 연 1,000만 원 한도)를 넣으면 월·거주기간 총 실질 주거비를 비교해 전세 유리·월세 유리·거의 동일을 판정합니다. 전월세 전환율과 법정 전환율(기준금리+2%p)도 함께 계산합니다.</p>
@@ -487,7 +498,7 @@
           </div>
         </a>
 
-        <a class="tool" href="realestate.html" data-cat="housing">
+        <a class="tool" href="realestate.html" data-cat="loan tax">
           <span class="tool__icon" aria-hidden="true">⌂</span>
           <h3>부동산 취득세·중개보수 계산기</h3>
           <p>집을 살 때 내는 취득세·지방교육세·농어촌특별세와 계약할 때 내는 중개보수(복비)를 한 화면에서 계산합니다. 6억·9억 원 구간 세율, 다주택 중과 8%·12%, 생애최초 감면 200만·300만 원, 월세 환산보증금과 부가세까지 반영해 매매가에 이 돈을 더한 총 필요 현금을 보여줍니다.</p>
@@ -498,7 +509,7 @@
           </div>
         </a>
 
-        <a class="tool" href="severance.html" data-cat="worker">
+        <a class="tool" href="severance.html" data-cat="pay">
           <span class="tool__icon" aria-hidden="true">↗</span>
           <h3>퇴직금 실수령액·실업급여 계산기</h3>
           <p>퇴직금에서 퇴직소득세·지방소득세를 떼고 실제로 손에 남는 금액을 계산합니다. 근속연수공제·환산급여공제를 반영하고, 2026년 기준 실업급여(구직급여) 1일 급여와 소정급여일수, 총 예상 수령액까지 함께 봅니다.</p>
@@ -509,7 +520,7 @@
           </div>
         </a>
 
-        <a class="tool" href="retire.html" data-cat="worker life">
+        <a class="tool" href="retire.html" data-cat="pay life">
           <span class="tool__icon" aria-hidden="true">퇴</span>
           <h3>퇴직금·퇴직소득세 &amp; 실업급여 계산기</h3>
           <p>퇴직 전 3개월 임금 총액이나 연봉으로 퇴직금과 퇴직소득세(근속연수공제·환산급여공제)를 계산하고, IRP로 옮겼을 때의 과세이연 절세액을 보여줍니다. 실업급여 탭에서는 이직 사유·가입기간·나이로 2026년 상한 68,100원·하한 66,048원을 적용한 1일 급여와 소정급여일수(120~270일), 월 수령액·총액을 계산합니다.</p>
@@ -520,7 +531,7 @@
           </div>
         </a>
 
-        <a class="tool" href="loan.html" data-cat="housing">
+        <a class="tool" href="loan.html" data-cat="loan">
           <span class="tool__icon" aria-hidden="true">%</span>
           <h3>대출 이자·상환 방식 계산기</h3>
           <p>대출 원금·금리·기간을 넣으면 원리금균등·원금균등·만기일시 세 방식의 월 상환금과 총 이자를 같은 조건에서 비교합니다. 원금균등의 첫 달·마지막 달 상환액, 연도별 잔액 추이, 초기 12개월 상환 스케줄까지 한 화면에 담았습니다.</p>
@@ -531,7 +542,7 @@
           </div>
         </a>
 
-        <a class="tool" href="dsr.html" data-cat="housing worker">
+        <a class="tool" href="dsr.html" data-cat="loan">
           <span class="tool__icon" aria-hidden="true">↗</span>
           <h3>주담대 DSR·스트레스 DSR 한도 계산기</h3>
           <p>세전 연봉과 기존 대출, 예상 금리를 넣으면 2026년 하반기 스트레스 DSR 기준으로 빌릴 수 있는 최대 주담대 금액을 계산합니다. 수도권·지방, 변동·혼합·주기형, 은행 40%·2금융 50%를 반영하고 금리 변동 시 한도 차이까지 비교합니다.</p>
@@ -543,7 +554,7 @@
         </a>
 
 
-        <a class="tool" href="savings.html" data-cat="investor freelance">
+        <a class="tool" href="savings.html" data-cat="invest">
           <span class="tool__icon" aria-hidden="true">₩</span>
           <h3>예·적금 이자 계산기</h3>
           <p>정기예금과 정기적금을 단리·월복리로 각각 계산해 세전 이자, 이자소득세, 세후 만기 수령액을 보여줍니다. 일반과세 15.4%·세금우대 9.5%·비과세 0%·농특세 1.4%를 같은 이자에서 비교하고, 실질 연이율과 월별·연차별 잔액 추이까지 함께 봅니다.</p>
@@ -554,7 +565,7 @@
           </div>
         </a>
 
-        <a class="tool" href="pension.html" data-cat="worker investor">
+        <a class="tool" href="pension.html" data-cat="tax invest">
           <span class="tool__icon" aria-hidden="true">↺</span>
           <!-- 🎄 xmas-season: 연말정산 시즌 배지 (2026-12-26까지) -->
           <span class="tool__spark" aria-hidden="true">연말정산</span>
@@ -567,7 +578,7 @@
           </div>
         </a>
 
-        <a class="tool" href="national-pension.html" data-cat="investor worker">
+        <a class="tool" href="national-pension.html" data-cat="invest life">
           <span class="tool__icon" aria-hidden="true">연</span>
           <h3>국민연금 조기·연기 수령 계산기</h3>
           <p>월평균 소득·가입기간·출생연도로 2026년 A값 3,193,511원과 비례상수 1.29(소득대체율 43%)를 반영한 예상 월 연금액을 계산합니다. 조기수령(최대 5년, 연 6% 감액)과 연기수령(최대 5년, 연 7.2% 증액) 11가지 시기의 월액·누적 수령액·손익분기 나이를 비교표와 차트로 보여줍니다.</p>
@@ -578,7 +589,7 @@
           </div>
         </a>
 
-        <a class="tool" href="yearend.html" data-cat="worker">
+        <a class="tool" href="yearend.html" data-cat="tax">
           <span class="tool__icon" aria-hidden="true">₩</span>
           <!-- 🎄 xmas-season: 연말정산 시즌 배지 (2026-12-26까지) -->
           <span class="tool__spark" aria-hidden="true">13월의 월급</span>
@@ -591,7 +602,7 @@
           </div>
         </a>
 
-        <a class="tool" href="card-deduction.html" data-cat="worker life">
+        <a class="tool" href="card-deduction.html" data-cat="tax life">
           <span class="tool__icon" aria-hidden="true">%</span>
           <h3>신용카드·체크카드 소득공제 최적화 계산기</h3>
           <p>총급여와 지금까지 쓴 신용카드·체크카드·현금영수증·전통시장·대중교통·문화비 사용액, 남은 기간 추가 소비 예정액을 넣으면 총급여 25% 최저사용금액 문턱과 공제율(신용 15%·체크 30%·전통시장·대중교통 40%), 기본·추가 한도를 반영한 예상 소득공제액과 절세액을 계산합니다. 남은 금액을 신용카드와 체크카드 중 어디에 쓸지 황금비율로 추천하고 시뮬레이션 비교표로 보여줍니다.</p>
@@ -602,7 +613,7 @@
           </div>
         </a>
 
-        <a class="tool" href="gift.html" data-cat="investor">
+        <a class="tool" href="gift.html" data-cat="tax invest">
           <span class="tool__icon" aria-hidden="true">₩</span>
           <h3>증여세·상속세 계산기</h3>
           <p>증여재산공제(배우자 6억·성인 자녀 5천만·미성년 2천만)와 혼인·출산 공제 1억 원, 10년 이내 기증여 합산, 세대생략 할증 30%·40%를 반영해 증여세를 계산합니다. 상속세는 일괄공제 5억과 기초공제 2억+인적공제 중 유리한 쪽, 배우자 상속공제 5~30억, 금융재산 상속공제를 적용하고 누진세율 10~50%와 신고세액공제 3%까지 보여줍니다.</p>
@@ -613,7 +624,7 @@
           </div>
         </a>
 
-        <a class="tool" href="capital.html" data-cat="housing investor">
+        <a class="tool" href="capital.html" data-cat="tax loan">
           <span class="tool__icon" aria-hidden="true">₩</span>
           <h3>양도소득세 계산기 (주택·분양권)</h3>
           <p>취득가액·양도가액·필요경비와 보유·거주 기간, 주택 수, 조정대상지역 여부를 넣으면 1세대 1주택 비과세(2년 보유·2년 거주·양도가액 12억 원 이하)와 12억 원 초과 고가주택 안분계산, 장기보유특별공제(보유·거주 각 연 4%, 최대 80%), 다주택 중과(2026년 5월 10일 이후 +20%p·+30%p), 단기양도 70%·60%, 기본세율 6~45%와 지방소득세 10%를 반영해 세후 양도차익을 보여줍니다.</p>
@@ -624,7 +635,7 @@
           </div>
         </a>
 
-        <a class="tool" href="income.html" data-cat="worker freelance">
+        <a class="tool" href="income.html" data-cat="tax pay">
           <span class="tool__icon" aria-hidden="true">5월</span>
           <h3>종합소득세 계산기 (직장인 N잡·부업)</h3>
           <p>연봉(근로소득)과 부업 사업소득(3.3%), 강연료 같은 기타소득, 이자·배당을 합쳐 5월에 더 낼지 돌려받을지 계산합니다. 업종별 단순경비율(인적용역 4,000만 원 초과분 별도 적용), 기타소득 300만 원·금융소득 2,000만 원 기준선, 근로소득세액공제 안분, 표준세액공제 7만·13만 원, 지방소득세 10%까지 반영합니다.</p>
@@ -635,7 +646,7 @@
           </div>
         </a>
 
-        <a class="tool" href="fin-income-tax.html" data-cat="worker investor">
+        <a class="tool" href="fin-income-tax.html" data-cat="tax invest">
           <span class="tool__icon" aria-hidden="true">%</span>
           <h3>금융소득종합과세 계산기 (연 2,000만 원 초과)</h3>
           <p>이자·배당소득(세전)이 연 2,000만 원을 넘을 때 15.4% 원천징수로 끝났을 때와 비교해 5월에 더 낼지 돌려받을지 계산합니다. 다른 종합소득(연봉 자동 과세표준 추정 또는 사업·연금 과세표준), 국내 법인 배당 배당가산(Gross-up 10%)과 배당세액공제, 제62조 비교과세, 적용 누진세율 구간 변화, 실효세율, 건보료 피부양자 탈락 경고까지 반영합니다.</p>
@@ -646,7 +657,7 @@
           </div>
         </a>
 
-        <a class="tool" href="car.html" data-cat="life worker">
+        <a class="tool" href="car.html" data-cat="life tax">
           <span class="tool__icon" aria-hidden="true">차</span>
           <h3>자동차세 연납·취득세 계산기</h3>
           <p>배기량·차령을 넣으면 비영업용 승용차 자동차세(80·140·200원/cc, 차령 경감 최대 50%)와 지방교육세 30%, 2026·2027년 1·3·6·9월 연납 공제(1월 약 4.58%)를 계산합니다. 전기차 연 13만 원, 차량 취득세 7%(경차 4%·75만 원, 전기차 140만 원, 다자녀 140만·70만 원)와 서울·경기 공채 매입·할인까지 반영합니다.</p>
@@ -657,7 +668,7 @@
           </div>
         </a>
 
-        <a class="tool" href="insurance.html" data-cat="life worker freelance">
+        <a class="tool" href="insurance.html" data-cat="life">
           <span class="tool__icon" aria-hidden="true">보</span>
           <h3>건강보험료 피부양자·임의계속가입 계산기</h3>
           <p>소득·재산을 넣으면 피부양자 자격(합산소득 2,000만 원, 사업소득 500만 원, 재산세 과표 5.4억 원, 형제자매 1.8억 원)을 판정합니다. 퇴직 후에는 지역가입자 보험료(소득월액 7.19% + 재산 60등급 점수×211.5원)와 임의계속가입(평균 보수월액×7.19%×50%, 최대 36개월)을 비교합니다.</p>
@@ -669,7 +680,7 @@
         </a>
 
 
-        <a class="tool" href="health-ins-dep.html" data-cat="life worker freelance">
+        <a class="tool" href="health-ins-dep.html" data-cat="life">
           <span class="tool__icon" aria-hidden="true">탈</span>
           <h3>건보료 피부양자 탈락·지역가입자 전환 계산기</h3>
           <p>연간 합산소득(이자·배당·사업·근로·공적연금)과 재산세 과세표준을 넣으면 피부양자 유지 가능 여부(합산소득 2,000만 원, 사업소득 500만 원, 재산 5.4억·9억 원)를 판정하고, 탈락 시 지역가입자로 전환됐을 때의 예상 월 건강보험료·장기요양보험료(2026년 7.19%·점수당 211.5원, 재산 기본공제 1억 원·부채 공제 최대 5,000만 원)와 연간 부담액, ISA·연금저축·배우자 분산 팁을 보여줍니다.</p>
@@ -680,7 +691,7 @@
           </div>
         </a>
 
-        <a class="tool" href="vat.html" data-cat="freelance life">
+        <a class="tool" href="vat.html" data-cat="tax pay">
           <span class="tool__icon" aria-hidden="true">부</span>
           <h3>부가가치세 계산기 (일반·간이)</h3>
           <p>연간 매출액과 매입액, 업종을 넣으면 2026년 기준 일반과세자(매출세액 10% − 매입세액 10%)와 간이과세자(공급대가 × 업종별 부가가치율 15~40% × 10% − 매입공제 0.5%)의 납부세액을 나란히 비교합니다. 공급가액/부가세 포함 금액 분리(÷1.1), 납부의무 면제 4,800만 원 미만, 간이과세 기준 1억 400만 원 미만, 신용카드 매출 세액공제 1.3%, 7월 25일·1월 25일 신고 일정까지 담았습니다.</p>
@@ -691,7 +702,7 @@
           </div>
         </a>
 
-        <a class="tool" href="eitc.html" data-cat="worker life freelance">
+        <a class="tool" href="eitc.html" data-cat="life tax">
           <span class="tool__icon" aria-hidden="true">장</span>
           <h3>근로장려금·자녀장려금 모의계산기</h3>
           <p>가구 유형(단독·홑벌이·맞벌이)과 부부 합산 총소득, 재산, 부양자녀 수를 넣으면 2026년 신청(2025년 귀속) 기준 근로장려금(최대 165·285·330만 원)과 자녀장려금(자녀 1인당 최대 100만 원) 예상 지급액을 점증·평탄·점감 구간별로 계산합니다. 총소득 요건 2,200·3,200·4,400만 원, 재산 2.4억 원 미만(1.7억 원 이상 50% 감액), 반기·정기 신청 일정까지 반영합니다.</p>
@@ -702,7 +713,7 @@
           </div>
         </a>
 
-        <a class="tool" href="housing-loan.html" data-cat="housing worker">
+        <a class="tool" href="housing-loan.html" data-cat="loan">
           <span class="tool__icon" aria-hidden="true">↗</span>
           <h3>정책대출 비교 계산기 (디딤돌·신생아 특례·보금자리론·버팀목)</h3>
           <p>부부합산 소득·순자산·집값을 넣으면 2027년 기준 내집마련 디딤돌, 신생아 특례 디딤돌, 보금자리론(아낌e), 버팀목·신생아 특례 버팀목의 자격과 예상 한도, 우대금리 반영 금리, 원리금균등·원금균등·체증식 월 상환액을 나란히 비교합니다. 2027년 1월부터 오르는 순자산 기준(구입 5.39억·전월세 3.74억 원)을 반영했습니다.</p>
@@ -713,7 +724,7 @@
           </div>
         </a>
 
-        <a class="tool" href="subscription-score.html" data-cat="housing life">
+        <a class="tool" href="subscription-score.html" data-cat="loan life">
           <span class="tool__icon" aria-hidden="true">⌂</span>
           <h3>주택청약 가점·특별공급·청약저축 공제 계산기</h3>
           <p>무주택기간(32점)·부양가족 수(35점)·청약통장 가입기간(17점)으로 청약 가점 84점 만점을 계산하고, 생애최초·신혼부부·신생아 특별공급 해당 가능성과 서울·수도권·지방 2026년 당첨 커트라인 참고 가이드를 보여줍니다. 총급여·월 납입액으로 청약저축 연말정산 소득공제(연 300만 원 한도 40%, 월 인정한도 25만 원)와 예상 절세액도 계산합니다.</p>
@@ -724,7 +735,7 @@
           </div>
         </a>
 
-        <a class="tool" href="real-estate-fee.html" data-cat="housing life">
+        <a class="tool" href="real-estate-fee.html" data-cat="loan">
           <span class="tool__icon" aria-hidden="true">⌂</span>
           <h3>부동산 중개수수료·취득세·등기비용 통합 계산기</h3>
           <p>매매·분양권·전세·월세와 주택·오피스텔·상가, 지역·보유 주택 수·전용면적을 골라 법정 상한 중개보수(복비+부가세), 취득세·지방교육세·농어촌특별세, 국민주택채권 할인·인지세·법무사 등기 참고 비용을 합산합니다. 월세 보증금+월세×100(5천만 원 미만 ×70) 환산과 2026년 8월 시행 오피스텔 중개보수 상한까지 반영합니다.</p>
@@ -736,7 +747,7 @@
         </a>
 
 
-        <a class="tool" href="four-insurance.html" data-cat="worker freelance life">
+        <a class="tool" href="four-insurance.html" data-cat="pay life">
           <span class="tool__icon" aria-hidden="true">4</span>
           <h3>4대보험료 비교 계산기 (직장인·지역가입자·개인사업자)</h3>
           <p>월 보수액(또는 연간 사업소득)과 비과세 식대, 업종 산재보험료율을 넣으면 2026·2027년 요율로 직장인 근로자·사업주 부담, 회사 포함 총액, 지역가입자, 개인사업자(직원 유무)의 국민연금·건강보험·장기요양·고용보험·산재보험료를 월·연으로 비교합니다. 국민연금 9.5%→2027년 10% 인상, 장기요양 13.14%→13.90%, 고용보험 1.8%(인상안 2.0%)와 두루누리 80% 지원까지 반영합니다.</p>
@@ -747,7 +758,7 @@
           </div>
         </a>
 
-        <a class="tool" href="jeonse-safety.html" data-cat="housing life">
+        <a class="tool" href="jeonse-safety.html" data-cat="loan life">
           <span class="tool__icon" aria-hidden="true">⌂</span>
           <h3>전세사기 위험도·전세보증보험료 셀프 체크기 (HUG·HF·SGI)</h3>
           <p>시세·공시가격·전세보증금·선순위 근저당과 임대인 체납·신탁·위반건축물·확정일자·전입신고 체크리스트를 넣으면 전세가율, HUG 공시가 126%·90% 한도 충족 여부, 위험도 등급(안전·주의·위험), 사회배려·전자계약 할인을 반영한 HUG·HF·SGI 예상 보증료율과 보증료를 바로 계산합니다.</p>
@@ -758,7 +769,7 @@
           </div>
         </a>
 
-        <a class="tool" href="isa-youth.html" data-cat="investor worker">
+        <a class="tool" href="isa-youth.html" data-cat="invest">
           <span class="tool__icon" aria-hidden="true">ISA</span>
           <h3>ISA·청년도약·청년미래·내일저축 만기 수령액 비교 계산기</h3>
           <p>월 납입액·기간(3년/5년)·연 수익률과 가입 유형을 넣으면 ISA 중개형(일반형 비과세 200만·서민·농어민형 400만), 청년도약계좌(소득구간별 정부기여금·비과세), 청년미래적금(일반형 6%·우대형 12%), 청년내일저축계좌(월 30만 원 정부지원), 일반 과세 예적금(15.4%)의 만기 원금·세전 수익·세금·정부기여금·최종 실수령액·실질 연환산 수익률을 나란히 비교합니다.</p>
@@ -769,7 +780,7 @@
           </div>
         </a>
 
-        <a class="tool" href="refinance.html" data-cat="housing worker">
+        <a class="tool" href="refinance.html" data-cat="loan">
           <span class="tool__icon" aria-hidden="true">↔</span>
           <h3>대환대출 갈아타기 손익분기 계산기</h3>
           <p>기존 대출 잔액·금리·남은 기간·상환 방식(원리금균등·원금균등·만기일시)과 중도상환수수료율(잔여기간 비례·면제), 갈아탈 새 금리, 인지세 차주 50%(5천만 원 초과 구간별), 설정·말소 부대비용을 넣으면 월 상환액 차이, 총 잔여 이자 절감액, 초기 갈아타기 비용, 손익분기 회수 개월, 갈아타기 유리·불리 판정을 바로 계산합니다.</p>
@@ -780,7 +791,7 @@
           </div>
         </a>
 
-        <a class="tool" href="parental-leave.html" data-cat="life worker">
+        <a class="tool" href="parental-leave.html" data-cat="life pay">
           <span class="tool__icon" aria-hidden="true">육</span>
           <h3>육아휴직 급여·6+6 부모육아휴직제·부모급여 계산기</h3>
           <p>월 통상임금과 육아휴직 기간, 배우자 사용 개월을 넣으면 2026년 기준 일반 육아휴직 급여(1~3개월 상한 250만·4~6개월 200만·7개월 이후 80% 160만, 하한 70만 원)와 6+6 부모육아휴직제(250~450만 원 단계 상향)의 월별 수령액을 나란히 비교합니다. 기존 월 실수령액 대비 소득 대체율, 부모급여(0세 월 100만·1세 월 50만 원)를 합산한 가구 현금흐름, 사후지급금 폐지(전액 매월 지급)까지 반영합니다.</p>
@@ -791,7 +802,7 @@
           </div>
         </a>
 
-        <a class="tool" href="installment-vs-cash.html" data-cat="life worker">
+        <a class="tool" href="installment-vs-cash.html" data-cat="life">
           <span class="tool__icon" aria-hidden="true">할</span>
           <h3>카드 할부 vs 일시불·리볼빙 이자 비교기</h3>
           <p>결제 금액·할부 개월 수(2~24개월)·카드 할부 연 이자율(무이자 0%·유이자 10~19.9%)·파킹통장 기회비용(기본 3.0%)·일시불 할인을 넣으면 월 납부액과 총 할부 이자, 일시불 대비 순손익을 계산합니다. “무이자 할부는 파킹 이자만큼 이득, 유이자는 일시불이 유리”를 숫자로 보여주고 리볼빙(연 17%대)·현금서비스·카드론 1년 이자 위험과 비교합니다.</p>
@@ -802,7 +813,7 @@
           </div>
         </a>
 
-        <a class="tool" href="pension-tax.html" data-cat="worker investor">
+        <a class="tool" href="pension-tax.html" data-cat="tax invest">
           <span class="tool__icon" aria-hidden="true">연</span>
           <h3>연금저축·IRP 세액공제·수령세율 계산기</h3>
           <p>총급여 5,500만 원 이하 16.5%·초과 13.2%(지방소득세 포함)로 연말정산 환급 예상액을 계산합니다. 연금저축 600만·IRP 합산 900만 원 한도, 55세 이후 연금수령 시 연금소득세(5.5%·4.4%·3.3%, 연 1,500만 원 분리과세 한도), 중도해지 기타소득세(16.5%)를 비교합니다.</p>
@@ -813,7 +824,7 @@
           </div>
         </a>
 
-        <a class="tool" href="housing-tax-benefit.html" data-cat="housing investor">
+        <a class="tool" href="housing-tax-benefit.html" data-cat="tax loan">
           <span class="tool__icon" aria-hidden="true">집</span>
           <h3>1세대 1주택 양도세 비과세·생애최초 취득세 감면 판정기</h3>
           <p>보유 2년·조정대상지역 거주 2년 요건과 일시적 2주택 3년 내 처분, 12억 원 초과 고가주택 초과분 안분 비과세를 판정합니다. 생애최초 주택 구입 취득세 200만 원 한도 감면 요건(12억 이하·본인·배우자 무주택·거주 목적·3년 내 처분 제한)도 한 번에 확인합니다.</p>
@@ -824,7 +835,7 @@
           </div>
         </a>
 
-        <a class="tool" href="car-finance.html" data-cat="life worker">
+        <a class="tool" href="car-finance.html" data-cat="life">
           <span class="tool__icon" aria-hidden="true">차</span>
           <h3>차량 할부 vs 리스 vs 장기렌트 총비용 비교기</h3>
           <p>차량가·선수금·보증금·이용기간(36/48/60개월)·할부금리·리스·장기렌트 월 납입금·보험료·자동차세·잔존가치·개인/사업자를 넣으면 총 지출, 만기 자산가치를 뺀 순비용, 월 실질 부담액을 세 가지 방식 나란히 비교합니다. 사업자 업무용 승용차 감가상각 800만 원·관련비용 1,500만 원·부가세 불공제 참고까지.</p>
@@ -835,7 +846,7 @@
           </div>
         </a>
 
-        <a class="tool" href="sme-tax-reduction.html" data-cat="worker">
+        <a class="tool" href="sme-tax-reduction.html" data-cat="tax pay">
           <span class="tool__icon" aria-hidden="true">감</span>
           <h3>중소기업 취업자 소득세 감면 계산기</h3>
           <p>총급여와 근로계약 체결일 나이·병역 복무기간(최대 6년 차감)을 넣으면 청년(만 15~34세, 5년 90%)과 60세 이상·장애인 등·경력단절 근로자(3년 70%)의 산출세액 기준 연간·총 감면 예상액(과세기간별 200만 원 한도)을 계산합니다. 근로소득세액공제 재계산을 반영한 실제 절감액과 경정청구 환급 예상액도 보여줍니다.</p>
@@ -846,7 +857,7 @@
           </div>
         </a>
 
-        <a class="tool" href="retirement-pension.html" data-cat="worker investor">
+        <a class="tool" href="retirement-pension.html" data-cat="pay invest">
           <span class="tool__icon" aria-hidden="true">↺</span>
           <h3>퇴직연금 DB형 vs DC형 vs IRP 비교 계산기</h3>
           <p>현재 연봉(월급)·근속 예정 연수·임금상승률·DC형 운용수익률을 넣으면 DB형·DC형 퇴직금과 손익분기 수익률을 비교합니다. 근속연수공제·환산급여공제 퇴직소득세, 연금 수령 시 30~50% 감면, IRP 추가납입 세액공제까지 한 화면에서 계산합니다.</p>
@@ -857,7 +868,7 @@
           </div>
         </a>
 
-        <a class="tool" href="gift-tax-plan.html" data-cat="investor life">
+        <a class="tool" href="gift-tax-plan.html" data-cat="tax invest">
           <span class="tool__icon" aria-hidden="true">분</span>
           <h3>상속·증여 절세 분할 시뮬레이터</h3>
           <p>총 이전 재산과 수증자 구성(배우자 6억·성인 자녀 5천만·미성년 자녀 2천만·사위·며느리 1천만, 혼인·출산 공제 1억)을 넣으면 한 번에 증여, 10년 단위 분할 증여, 사전증여+상속 혼합의 세금과 절세액을 비교하고 최적 사전증여 비율을 찾아 줍니다.</p>
@@ -868,7 +879,7 @@
           </div>
         </a>
 
-        <a class="tool" href="prepayment-fee.html" data-cat="housing worker">
+        <a class="tool" href="prepayment-fee.html" data-cat="loan">
           <span class="tool__icon" aria-hidden="true">↺</span>
           <h3>대출 중도상환수수료 · 갈아타기 실익 계산기</h3>
           <p>대출 잔액·경과 기간·수수료율·면제 한도(연 10%)를 넣으면 실제 내는 중도상환수수료를 3년 일할로 계산합니다. 갈아탈 금리나 조기상환 금액까지 넣으면 남은 기간 아끼는 이자, 순이익, 손익분기 개월 수를 바로 보여줍니다.</p>
@@ -879,7 +890,7 @@
           </div>
         </a>
 
-        <a class="tool" href="mortgage-reverse.html" data-cat="housing worker">
+        <a class="tool" href="mortgage-reverse.html" data-cat="loan">
           <span class="tool__icon" aria-hidden="true">↺</span>
           <h3>월 상환액 기준 대출 한도 역산기</h3>
           <p>매달 갚을 수 있는 금액과 금리·기간·상환 방식(원리금균등·원금균등)을 넣으면 빌릴 수 있는 최대 대출 원금과 총이자, DSR 40%·50% 기준 필요 연봉과 안전 권장 연봉(DSR 30% 이내), 스트레스 DSR 기준 필요 연봉까지 거꾸로 계산합니다.</p>
@@ -890,7 +901,7 @@
           </div>
         </a>
 
-        <a class="tool" href="overseas-stock-tax.html" data-cat="investor worker">
+        <a class="tool" href="overseas-stock-tax.html" data-cat="tax invest">
           <span class="tool__icon" aria-hidden="true">$</span>
           <h3>해외주식 양도소득세 · 연말 손익통산 절세 계산기</h3>
           <p>종목별 실현 수익·손실과 보유 평가손익을 넣으면 기본공제 250만 원과 22%(소득세 20%+지방소득세 2%) 기준 양도소득세를 계산합니다. 보유 손실 종목을 일부 매도해 손익통산했을 때의 절감 세액과, 세금 0원(공제 한도)에 맞추는 매도 비율·매도 금액까지 역산합니다.</p>
@@ -901,7 +912,7 @@
           </div>
         </a>
 
-        <a class="tool" href="annual-leave-pay.html" data-cat="worker">
+        <a class="tool" href="annual-leave-pay.html" data-cat="pay">
           <span class="tool__icon" aria-hidden="true">✓</span>
           <h3>연차수당 · 미사용 연차 보상금 계산기</h3>
           <p>입사일과 기준일을 넣으면 근로기준법 제60조에 따라 발생 연차 일수(1년 미만 월 1일 최대 11일, 1년 이상 15일+근속 가산 최대 25일)를 자동 산정하고, 월 통상임금·일급으로 1일 통상임금을 구해 미사용 연차 일수만큼의 연차수당을 계산합니다.</p>
@@ -912,7 +923,7 @@
           </div>
         </a>
 
-        <a class="tool" href="rent-tax-credit.html" data-cat="worker housing">
+        <a class="tool" href="rent-tax-credit.html" data-cat="tax loan">
           <span class="tool__icon" aria-hidden="true">⌂</span>
           <h3>월세 세액공제 · 예상 환급액 계산기</h3>
           <p>총급여·종합소득금액·월세를 넣으면 2026년 귀속 월세 세액공제율(총급여 5,500만 원 이하 17%, 8,000만 원 이하 15%, 연 1,000만 원 한도)과 예상 환급액을 계산합니다. 무주택 세대주·세대원·전입신고·대상 주택 요건을 체크하고 전세대출 이자 소득공제와 비교하며 2027년 한도 1,400만 원·청년 17% 개정도 안내합니다.</p>
@@ -923,7 +934,7 @@
           </div>
         </a>
 
-        <a class="tool" href="student-loan.html" data-cat="worker life">
+        <a class="tool" href="student-loan.html" data-cat="life loan">
           <span class="tool__icon" aria-hidden="true">✎</span>
           <h3>학자금대출 상환 계산기</h3>
           <p>취업 후 상환 학자금대출(ICL)은 2027년 상환기준소득 3,240만 원(소득금액 환산 2,229만 원)과 2026년 3,037만 원을 비교해 의무상환액·월 원천공제액을 계산합니다. 일반 상환은 연 1.7% 고정금리와 거치·상환기간, 원리금균등·원금균등에 따른 월 상환액·총이자를 계산합니다.</p>
@@ -945,7 +956,7 @@
           </div>
         </a>
 
-        <a class="tool" href="median-income.html" data-cat="life worker">
+        <a class="tool" href="median-income.html" data-cat="life">
           <span class="tool__icon" aria-hidden="true">복</span>
           <h3>기준 중위소득·복지 지원금 자격 간편 체크</h3>
           <p>가구원 수와 월 소득인정액을 넣으면 2026·2027년 기준 중위소득(보건복지부 고시) 대비 비율을 계산하고 생계급여 32%·의료급여 40%·주거급여 48%·교육급여 50%·차상위·청년월세·국민취업지원 등 해당 구간을 안내합니다.</p>
@@ -956,7 +967,7 @@
           </div>
         </a>
 
-        <a class="tool" href="capital-gains-stock.html" data-cat="investor worker">
+        <a class="tool" href="capital-gains-stock.html" data-cat="tax invest">
           <span class="tool__icon" aria-hidden="true">주</span>
           <h3>국내주식 양도소득세·증권거래세 계산기</h3>
           <p>코스피·코스닥·코넥스·비상장·ETF와 대주주·중소기업·보유기간을 고르고 취득가액·양도가액을 넣으면 양도소득세·지방소득세·증권거래세(코스피·코스닥 0.20%)와 배당소득세 15.4%를 계산해 세후 수익을 비교합니다.</p>
@@ -967,7 +978,7 @@
           </div>
         </a>
 
-        <a class="tool" href="parttime-weekly.html" data-cat="worker freelance life">
+        <a class="tool" href="parttime-weekly.html" data-cat="pay">
           <span class="tool__icon" aria-hidden="true">알</span>
           <h3>주휴수당·알바 최저시급 계산기</h3>
           <p>시급과 1주 소정근로시간·개근 여부를 넣으면 주휴시간(주 소정근로시간 ÷ 40 × 8)과 주휴수당, 월 환산 급여와 4대보험·3.3% 공제 후 실수령액을 계산합니다. 2026·2027년 최저임금(10,320원·10,700원) 미달 경고와 주 15시간 기준 안내까지.</p>
@@ -978,7 +989,7 @@
           </div>
         </a>
 
-        <a class="tool" href="holding-tax.html" data-cat="housing investor">
+        <a class="tool" href="holding-tax.html" data-cat="tax loan">
           <span class="tool__icon" aria-hidden="true">집</span>
           <h3>재산세·종합부동산세 보유세 계산기</h3>
           <p>공시가격과 주택 수를 넣으면 2026·2027년 재산세(공정시장가액비율 43~45%·특례세율, 도시지역분·지방교육세, 7월·9월 납부)와 종합부동산세(12억·14억 공제, 공정시장가액비율 60%→70%, 재산세 공제, 고령자·기간 세액공제, 농어촌특별세)를 계산합니다.</p>
@@ -989,7 +1000,7 @@
           </div>
         </a>
 
-        <a class="tool" href="rental-income-tax.html" data-cat="worker freelance investor">
+        <a class="tool" href="rental-income-tax.html" data-cat="tax invest">
           <span class="tool__icon" aria-hidden="true">月</span>
           <h3>주택임대소득세 계산기</h3>
           <p>보유 주택 수와 월세·보증금을 넣으면 1주택 비과세(기준시가 12억), 2·3주택 간주임대료(보증금 3억 초과×60%×3.1%), 14% 분리과세(50%·200만/60%·400만)와 종합과세 중 유리한 쪽, 소형주택 감면을 계산합니다.</p>
@@ -1000,7 +1011,7 @@
           </div>
         </a>
 
-        <a class="tool" href="dependent-credit.html" data-cat="worker life">
+        <a class="tool" href="dependent-credit.html" data-cat="tax life">
           <span class="tool__icon" aria-hidden="true">家</span>
           <h3>부양가족 인적공제 판정 계산기</h3>
           <p>부모·배우자·자녀의 출생연도와 소득을 넣으면 기본공제(1명 150만 원) 대상인지 판정하고, 경로우대·장애인·부녀자·한부모 추가공제와 자녀세액공제·출산·입양 세액공제를 계산합니다. 2027년 귀속 소득요건 완화(총급여 750만 원)와 출산·입양 세액공제 폐지도 반영합니다.</p>
@@ -1011,7 +1022,7 @@
           </div>
         </a>
 
-        <a class="tool" href="hometown-donation.html" data-cat="life investor">
+        <a class="tool" href="hometown-donation.html" data-cat="tax life">
           <span class="tool__icon" aria-hidden="true">心</span>
           <h3>고향사랑기부제 세액공제·답례품 계산기</h3>
           <p>기부금을 넣으면 10만 원 이하 100%, 10만~20만 원 44%, 20만 원 초과 16.5% 세액공제와 답례품 30% 한도를 계산합니다. 2027년부터는 기부 지역 권역(3권역 55%·4권역 27.5%)에 따른 차등 공제율과 특별재난지역 33%를 반영합니다.</p>
@@ -1241,51 +1252,7 @@
   </div>
 </footer>
 
-<script>
-(function () {
-  var chips = document.querySelectorAll('.filter__chip');
-  var tools = document.querySelectorAll('.tool-grid .tool');
-  var note = document.getElementById('filter-note');
-  if (!chips.length || !tools.length) return;
-
-  var LABELS = { all: '전체', worker: '직장인', freelance: '프리랜서·부업', investor: '투자·예금', housing: '주거·대출', life: '생활·보험' };
-  var HINTS = {
-    worker: '연봉 실수령액·부양가족 인적공제·고향사랑기부제·주휴수당·알바 최저시급·국내주식 양도세·증권거래세·연봉 인상·성과급 실수령·연차수당·미사용 연차·월세 세액공제·학자금대출 상환·기준 중위소득·복지 자격·카드 소득공제 최적화·4대보험료 비교·ISA·청년저축 만기 비교·대환대출 손익분기·중도상환수수료·월 상환액 대출 한도 역산·해외주식 양도세·퇴직금·퇴직연금 DB형 vs DC형 vs IRP·연말정산 환급·연금저축(IRP)·연금저축·IRP 세액공제·수령세율·주담대 DSR·종합소득세(N잡)·금융소득종합과세·자동차세·차량 할부 vs 리스 vs 장기렌트·중소기업 취업자 소득세 감면·건강보험료·피부양자 탈락·육아휴직 급여·카드 할부 vs 일시불·근로장려금',
-    freelance: '프리랜서 원천징수·알바 주휴수당·주택임대소득세·4대보험료 비교·종합소득세(N잡)·건강보험료·피부양자 탈락·예·적금·부가가치세·근로장려금',
-    investor: '배당·ISA, 고향사랑기부제 세액공제, 국내주식 양도소득세·증권거래세, 해외주식 양도소득세·연말 손익통산, ISA·청년저축 만기 비교, 예·적금, 연금저축·IRP, 연금저축·IRP 세액공제·수령세율, 퇴직연금 DB형 vs DC형 vs IRP, 증여세·상속세, 상속·증여 절세 분할, 양도소득세, 1세대 1주택 양도세 비과세·생애최초 취득세 감면, 재산세·종합부동산세 보유세, 주택임대소득세, 금융소득종합과세',
-    housing: '월세 세액공제, 재산세·종합부동산세 보유세, 대환대출 갈아타기 손익분기, 중도상환수수료·갈아타기 실익, 월 상환액 기준 대출 한도 역산, 정책대출(디딤돌·버팀목), 주택청약 가점·특별공급·청약저축 공제, 전세 안전 체크·보증보험료, 복비·취득세·등기비용, 전세 vs 월세·반전세 손익 비교, 취득세·복비, 양도소득세, 1세대 1주택 양도세 비과세·생애최초 취득세 감면, 대출 이자, 주담대 DSR 한도',
-    life: '부양가족 인적공제, 고향사랑기부제, 월세 세액공제, 학자금대출 상환, 주휴수당·알바 최저시급, 축의금·부의금 적정액, 기준 중위소득·복지 자격, 카드 소득공제 최적화, 주택청약 가점·청약저축 공제, 4대보험료 비교, 전세 안전 체크·보증보험료, 자동차세 연납·취득세, 차량 할부 vs 리스 vs 장기렌트, 상속·증여 절세 분할, 건강보험료 피부양자·임의계속가입, 피부양자 탈락·지역가입자 전환 보험료, 육아휴직 급여·6+6 부모육아휴직제·부모급여, 카드 할부 vs 일시불·리볼빙 이자, 부가가치세, 근로장려금'
-  };
-
-  function apply(cat) {
-    var shown = 0;
-    for (var i = 0; i < tools.length; i++) {
-      var tool = tools[i];
-      var cats = (tool.getAttribute('data-cat') || '').split(/\s+/);
-      var on = cat === 'all' || cats.indexOf(cat) >= 0;
-      tool.hidden = !on;
-      if (on) shown++;
-    }
-    for (var c = 0; c < chips.length; c++) {
-      var chip = chips[c];
-      chip.setAttribute('aria-pressed', chip.getAttribute('data-cat') === cat ? 'true' : 'false');
-    }
-    if (note) {
-      note.textContent = cat === 'all'
-        ? '계산기 54종을 모두 보여줍니다.'
-        : (LABELS[cat] || cat) + '에 맞는 계산기 ' + shown + '개' + (HINTS[cat] ? ' — ' + HINTS[cat] : '') + '만 보여줍니다.';
-    }
-  }
-
-  for (var k = 0; k < chips.length; k++) {
-    chips[k].addEventListener('click', function () {
-      apply(this.getAttribute('data-cat') || 'all');
-    });
-  }
-
-  apply('all');
-})();
-</script>
+<script src="assets/home-search.js?v=1" defer></script>
 <script>
 (function () {
   var box = document.querySelector('.coupang-banner');
@@ -1305,6 +1272,7 @@
   window.addEventListener('load', fit);
 })();
 </script>
+<script src="assets/compare-box.js?v=1" defer></script>
 <script src="assets/nav.js?v=1" defer></script>
 </body>
 </html>
