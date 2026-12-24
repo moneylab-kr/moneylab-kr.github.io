@@ -3226,3 +3226,5 @@ html.xmas-season .xmas-ribbon__santa {
   cursor: pointer;
 }
 .mystrip__x:hover, .mystrip__x:focus-visible { background: var(--line-soft); color: var(--ink); }
+#dc-year-note { margin: 6px 0 4px; }
+#dc-form > .field-group:first-child { margin-top: 14px; }
