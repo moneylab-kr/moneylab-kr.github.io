@@ -2205,6 +2205,24 @@ details.data-table summary::marker { color: var(--faint); }
 
 .footer__desc { margin: 0; color: var(--muted); font-size: .85rem; max-width: 44ch; line-height: 1.65; }
 
+.footer__sister {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+.footer__sister a {
+  color: var(--ink-2);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 2px;
+}
+
+.footer__sister a:hover { color: var(--primary-dark); text-decoration-color: currentColor; }
+
 .footer__links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2484,12 +2502,17 @@ details.data-table summary::marker { color: var(--faint); }
   .reco-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* 연말정산 카드 시즌 배지(.tool__spark) 기본 숨김 — xmas-season 블록 밖에 둡니다.
+   블록을 먼저 지우거나 index.html의 배지 마크업이 남아도 배지가 노출되지 않습니다. */
+.tool__spark { display: none; }
+
 /* =========================================================
    🎄 xmas-season — 2026 연말·크리스마스 시즌 에디션 (2026-12-26 한정)
    화끈한 크림슨·골드 불꽃 포인트. 본문·숫자 영역은 건드리지 않습니다.
    · 노출 조건: <html class="xmas-season"> 일 때만 (각 페이지 head의 시즌 스크립트가 부여)
    · 자동 원복: 2026-12-27 00:00 KST 이후에는 스크립트가 클래스를 붙이지 않아 아래 규칙 전체가 무효
    · 완전 원복(12/27): 이 블록 + 각 HTML의 .xmas-* 마크업·시즌 스크립트를 지우면 끝
+     (기본 숨김 .tool__spark는 블록 밖. index.html의 시즌 배지 마크업 2곳도 함께 삭제)
    · 성능: 애니메이션은 transform·opacity만(합성 레이어), JS·캔버스 없음, prefers-reduced-motion 존중
    ========================================================= */
 html.xmas-season {
@@ -2697,9 +2720,6 @@ html.xmas-season .section-title h2::before,
 html.xmas-season .calc-card__head h2::before {
   background: linear-gradient(180deg, #dc2626 0%, #ea580c 58%, #f59e0b 100%);
 }
-
-/* 연말정산 카드 시즌 배지 — 시즌 밖(12/27 이후)에는 완전히 숨김 */
-.tool__spark { display: none; }
 
 html.xmas-season .tool__spark {
   display: inline-block;
