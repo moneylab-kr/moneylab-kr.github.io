@@ -940,6 +940,10 @@ html.xmas-season .quickbar__item--all {
 .field-group--muted { color: var(--ink-2); }
 .field-group--muted::before { background: var(--line-strong); }
 
+/* .field-group 자체 margin:0 이 폼 리듬(.calc-form > * + *)의 20px을 덮지 않도록: 앞 요소 뒤 그룹 제목은 20px */
+.calc-form > * + .field-group { margin-top: 20px; }
+.calc-form > [id^="panel-"] > * + .field-group { margin-top: 20px; }
+
 .field { min-width: 0; }
 
 .field__label {
