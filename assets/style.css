@@ -6,6 +6,21 @@
    ========================================================= */
 
 /* ---------- 토큰 ---------- */
+/* ---------- 웹폰트 폴백 메트릭 보정 (18차) ----------
+   Pretendard 로딩 전 시스템 한글 폰트로 먼저 그려도 줄바꿈·줄높이가 크게 바뀌지 않도록
+   폴백 @font-face 의 폭(size-adjust)·어센트·디센트를 Pretendard 수치에 맞춥니다.
+   local() 은 이 기기에 설치된 폰트만 쓰므로 새 네트워크 요청은 없습니다. */
+@font-face {
+  font-family: "Pretendard Fallback";
+  font-style: normal;
+  font-weight: 45 920;
+  src: local("Noto Sans CJK KR"), local("Noto Sans KR");
+  size-adjust: 98%;
+  ascent-override: 95%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
 :root {
   color-scheme: light;
 
@@ -57,7 +72,7 @@
   --shadow-sm: 0 1px 2px rgba(16, 24, 40, .04), 0 1px 3px rgba(16, 24, 40, .05);
   --shadow-md: 0 1px 2px rgba(16, 24, 40, .04), 0 10px 22px -12px rgba(16, 24, 40, .18);
   --shadow-lg: 0 2px 4px rgba(16, 24, 40, .04), 0 20px 40px -20px rgba(16, 24, 40, .22);
-  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+  --font: "Pretendard Variable", Pretendard, "Pretendard Fallback", -apple-system, BlinkMacSystemFont,
           "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
   --wrap: 1120px;
 }
@@ -424,7 +439,7 @@ hr {
 .hero h1 { margin-bottom: .24em; font-size: clamp(1.5rem, 2.7vw, 1.9rem); }
 
 .hero p.lede {
-  max-width: 64ch;
+  max-width: 39em; /* 64ch @ Pretendard — ch 는 폰트마다 달라 폰트 스왑 시 폭이 흔들리므로 em 고정 */
   font-size: .97rem;
   line-height: 1.55;
   color: var(--ink-2);
@@ -1738,7 +1753,7 @@ details.data-table summary::marker { color: var(--faint); }
 
 /* ---------- 본문 콘텐츠 ---------- */
 .prose {
-  max-width: 72ch;
+  max-width: 44em; /* 72ch @ Pretendard — 폰트 스왑 시 폭 고정 */
   color: var(--ink-2);
   font-size: .97rem;
   line-height: 1.82;
@@ -2224,7 +2239,7 @@ details.data-table summary::marker { color: var(--faint); }
   letter-spacing: -0.03em;
 }
 
-.footer__desc { margin: 0; color: var(--muted); font-size: .85rem; max-width: 44ch; line-height: 1.65; }
+.footer__desc { margin: 0; color: var(--muted); font-size: .85rem; max-width: 27em; /* 44ch @ Pretendard */ line-height: 1.65; }
 
 .footer__sister {
   margin: 10px 0 0;
@@ -3228,3 +3243,17 @@ html.xmas-season .xmas-ribbon__santa {
 .mystrip__x:hover, .mystrip__x:focus-visible { background: var(--line-soft); color: var(--ink); }
 #dc-year-note { margin: 6px 0 4px; }
 #dc-form > .field-group:first-child { margin-top: 14px; }
+
+/* ==== 18차: 결과 공유 카드(1080×1080) 버튼·토스트 (xmas 블록 밖) ==== */
+.result-tools .btn.btn--card-share, .btn--card-share { min-height: 38px; padding: .42rem .95rem; font-size: .8rem; }
+.ml-toast {
+  position: fixed; left: 50%; bottom: 26px; z-index: 90;
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+  max-width: min(92vw, 420px); padding: 11px 16px; border-radius: 999px;
+  background: var(--ink); color: #fff; font-size: .84rem; font-weight: 650; line-height: 1.45;
+  text-align: center; box-shadow: 0 10px 26px -10px rgba(16, 24, 40, .45);
+  transition: opacity .18s ease, transform .18s ease;
+}
+.ml-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+.ml-toast.is-bad { background: var(--warn); }
+@media (prefers-reduced-motion: reduce) { .ml-toast { transition: none; } }
