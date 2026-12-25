@@ -762,8 +762,31 @@
     state.url = url;
   }
 
+  /** 키보드 포커스 트랩 — 모달 안 버튼 사이에서만 Tab 이 돕니다 */
+  function trapFocus(ev) {
+    var items = [];
+    var cand = [state.closeBtn, state.copyBtn, state.saveBtn, state.nativeBtn];
+    for (var i = 0; i < cand.length; i++) {
+      var el = cand[i];
+      if (!el || el.hidden || el.disabled) continue;
+      items.push(el);
+    }
+    if (!items.length) return;
+    var d = doc();
+    var active = d ? d.activeElement : null;
+    var idx = -1;
+    for (var j = 0; j < items.length; j++) if (items[j] === active) idx = j;
+    var first = items[0], last = items[items.length - 1];
+    if (ev && ev.shiftKey) {
+      if (idx <= 0) { if (typeof ev.preventDefault === 'function') ev.preventDefault(); try { last.focus(); } catch (e) { /* 무시 */ } }
+    } else if (idx === -1 || idx === items.length - 1) {
+      if (typeof ev.preventDefault === 'function') ev.preventDefault();
+      try { first.focus(); } catch (e2) { /* 무시 */ }
+    }
+  }
+
   /** 모달 열기 — 현재 계산 조건 URL 로 QR 생성 */
-  M.open = function () {
+  M.open = function (trigger) {
     var d = doc();
     if (!d) return false;
     if (!ensureModal()) return false;
@@ -771,7 +794,7 @@
     if (!url) { toast('공유할 링크를 만들지 못했습니다.', true); return false; }
     var spec = Q.encode(url);
     render(spec, url);
-    state.lastFocus = d.activeElement || null;
+    state.lastFocus = (trigger && typeof trigger.focus === 'function') ? trigger : (d.activeElement || null);
     state.overlay.hidden = false;
     if (d.body && d.body.classList) d.body.classList.add('qr-open');
     if (state.closeBtn && typeof state.closeBtn.focus === 'function') {
@@ -804,15 +827,18 @@
     if (!btn.__qrBound && typeof btn.addEventListener === 'function') {
       btn.addEventListener('click', function (ev) {
         if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
-        M.open();
+        M.open(btn);
       });
       btn.__qrBound = true;
     }
     if (typeof d.addEventListener === 'function' && !M.__keyBound) {
       d.addEventListener('keydown', function (ev) {
-        if (M.isOpen() && ev && (ev.key === 'Escape' || ev.key === 'Esc')) {
+        if (!M.isOpen() || !ev) return;
+        if (ev.key === 'Escape' || ev.key === 'Esc') {
           if (typeof ev.preventDefault === 'function') ev.preventDefault();
           M.close();
+        } else if (ev.key === 'Tab') {
+          trapFocus(ev);
         }
       });
       M.__keyBound = true;

@@ -443,11 +443,51 @@
 
     if (typeof d.addEventListener === 'function') {
       d.addEventListener('keydown', function (ev) {
-        if (state.open && ev && (ev.key === 'Escape' || ev.key === 'Esc')) closeDrawer();
+        if (!state.open || !ev) return;
+        if (ev.key === 'Escape' || ev.key === 'Esc') closeDrawer();
+        else if (ev.key === 'Tab') trapFocus(ev);
       });
     }
 
     refs = { overlay: overlay, drawer: drawer, note: note, cmp: cmp, listBox: listBox, clearBtn: clearBtn, closeBtn: close };
+  }
+
+  /* 키보드 포커스 트랩 — 드로어 안 조작 요소 사이에서만 Tab 이 돕니다 */
+  function drawerFocusables() {
+    var out = [];
+    if (!refs) return out;
+    function push(el) {
+      if (!el || el.hidden || el.disabled) return;
+      if (out.indexOf && out.indexOf(el) >= 0) return;
+      if (typeof el.getClientRects === 'function' && el.getClientRects().length === 0) return;
+      out.push(el);
+    }
+    push(refs.closeBtn);
+    var nodes = (refs.drawer && typeof refs.drawer.querySelectorAll === 'function') ? refs.drawer.querySelectorAll('button, a[href], [tabindex]') : [];
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el === refs.closeBtn || el === refs.clearBtn) continue;
+      if (el.getAttribute && el.getAttribute('tabindex') === '-1') continue;
+      push(el);
+    }
+    push(refs.clearBtn);
+    return out;
+  }
+
+  function trapFocus(ev) {
+    var items = drawerFocusables();
+    if (!items.length) return;
+    var d = doc();
+    var active = d ? d.activeElement : null;
+    var idx = -1;
+    for (var i = 0; i < items.length; i++) if (items[i] === active) idx = i;
+    var first = items[0], last = items[items.length - 1];
+    if (ev && ev.shiftKey) {
+      if (idx <= 0) { if (typeof ev.preventDefault === 'function') ev.preventDefault(); try { last.focus(); } catch (e) { /* 무시 */ } }
+    } else if (idx === -1 || idx === items.length - 1) {
+      if (typeof ev.preventDefault === 'function') ev.preventDefault();
+      try { first.focus(); } catch (e2) { /* 무시 */ }
+    }
   }
 
   function setNote(msg) {

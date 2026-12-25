@@ -28,7 +28,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORE = os.path.join(ROOT, "assets", "calc-core.js")
 OUT_DIR = os.path.join(ROOT, "assets", "calc")
-SHARED_SCRIPTS = {"ui", "card", "share", "share-card", "compare-box", "nav", "calc-core", "retention"}
+SHARED_SCRIPTS = {"ui", "card", "share", "share-card", "compare-box", "qr-share", "nav", "calc-core", "retention"}
 MIN_PAGES = 8  # 이 수 이상의 페이지가 쓰면 공통(base) 모듈로 (나머지는 페이지별 모듈에 포함)
 
 
