@@ -28,6 +28,8 @@
       children: val('ye-children'),
       paid: val('ye-paid'),
       ins: val('ye-insurance'),
+      paidAuto: checked('ye-paid-auto') ? '1' : '0',
+      insAuto: checked('ye-ins-auto') ? '1' : '0',
       credit: val('ye-credit'),
       debit: val('ye-debit'),
       market: val('ye-market'),
@@ -85,9 +87,11 @@
       applied = true;
     }
 
-    /* 링크에 담긴 기납부세액·4대보험료가 있으면 자동 추정을 끕니다. */
-    if (q.paid != null && $('ye-paid-auto')) $('ye-paid-auto').checked = false;
-    if (q.ins != null && $('ye-ins-auto')) $('ye-ins-auto').checked = false;
+    /* 자동 추정 스위치를 링크에 함께 담는다(22차) — 없으면 기존 링크 호환: 값이 있을 때만 자동 추정을 끕니다. */
+    if (q.paidAuto === '0' || q.paidAuto === '1') { if ($('ye-paid-auto')) $('ye-paid-auto').checked = q.paidAuto === '1'; }
+    else if (q.paid != null && $('ye-paid-auto')) $('ye-paid-auto').checked = false;
+    if (q.insAuto === '0' || q.insAuto === '1') { if ($('ye-ins-auto')) $('ye-ins-auto').checked = q.insAuto === '1'; }
+    else if (q.ins != null && $('ye-ins-auto')) $('ye-ins-auto').checked = false;
 
     return applied;
   }

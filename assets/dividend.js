@@ -57,7 +57,7 @@
       dps: val('dps'),
       pay: selVal('pay-count', '4'),
       market: selVal('yield-market', 'domestic'),
-      now: val('stock-current-price'),
+      now: ($('stock-current-price') && String($('stock-current-price').value || '').trim() === '') ? '' : val('stock-current-price'),
       record: $('record-date') ? String($('record-date').value || '') : '',
       exdateMarket: selVal('exdate-market', 'kr')
     };

@@ -73,7 +73,9 @@
     'holding-tax.html': '재산세 종부세 종합부동산세 보유세',
     'rental-income-tax.html': '임대소득세 주택임대 월세 소득세',
     'dependent-credit.html': '부양가족 인적공제 자녀 공제 기본공제 양육',
-    'hometown-donation.html': '고향사랑기부 고향사랑 기부금 답례품'
+    'hometown-donation.html': '고향사랑기부 고향사랑 기부금 답례품',
+    'medical-education-credit.html': '의료비 교육비 세액공제 연말정산 난임 미숙아 산후조리원 안경 학원비 학자금대출 3%',
+    'basic-pension.html': '기초연금 노인 연금 소득인정액 선정기준액 부부감액 복지 65세'
   };
 
   /* ---------- 한글 초성 ---------- */

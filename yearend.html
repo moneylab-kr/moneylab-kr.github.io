@@ -25,9 +25,11 @@
 <meta name="twitter:description" content="총급여와 기납부세액, 카드·연금계좌·월세·의료비·교육비·기부금을 넣으면 2026년 귀속·2027년 연말정산 예상 환급액 또는 추가납부액을 계산합니다. 13월의 월급을 미리 확인하세요.">
 <meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%23d92626"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="assets/pretendard.css?v=1">
-<link rel="stylesheet" href="assets/style.css?v=46">
+<link rel="stylesheet" href="assets/style.css?v=47">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -186,6 +188,7 @@
             <a href="rental-income-tax.html">주택임대소득세</a>
             <a href="dependent-credit.html">부양가족 인적공제 판정</a>
             <a href="hometown-donation.html">고향사랑기부제 세액공제</a>
+            <a href="medical-education-credit.html">의료비·교육비 세액공제</a>
           </div>
           <div class="nav-more__group">
             <p class="nav-more__title">대출·주거</p>
@@ -230,6 +233,7 @@
             <a href="median-income.html">기준 중위소득·복지 자격</a>
             <a href="capital-gains-stock.html">국내주식 양도세·거래세</a>
             <a href="parttime-weekly.html">알바 주휴수당·최저시급</a>
+            <a href="basic-pension.html">기초연금 수급 자격</a>
           </div>
           <div class="nav-more__group">
             <p class="nav-more__title">머니랩</p>
@@ -628,10 +632,10 @@
             <p>지금 입력한 금액을 그대로 넘겨 이어서 계산할 수 있습니다. 카드를 누르면 조건이 채워진 채로 열립니다.</p>
           </div>
           <div class="reco-grid">
-            <a class="reco__card" href="salary.html" data-map="mode=~annual,amount=salary">
+            <a class="reco__card" href="medical-education-credit.html">
               <span class="reco__icon" aria-hidden="true">₩</span>
-              <span class="reco__title">연봉 실수령액 계산기</span>
-              <span class="reco__desc">같은 총급여에서 4대 보험과 세금을 뺀 월 실수령액과 원천징수 구조를 함께 보여줍니다.</span>
+              <span class="reco__title">연말정산 의료비·교육비 세액공제 계산기</span>
+              <span class="reco__desc">병원비·학원비를 넣으면 총급여 3% 문턱과 의료비·교육비 세액공제를 계산합니다.</span>
               <span class="reco__more">이어서 계산 →</span>
             </a>
             <a class="reco__card" href="rent-tax-credit.html" data-map="salary=salary">
@@ -883,6 +887,8 @@
       <a href="rental-income-tax.html">주택임대소득세 계산기</a>
       <a href="dependent-credit.html">부양가족 인적공제 판정 계산기</a>
       <a href="hometown-donation.html">고향사랑기부제 세액공제·답례품 계산기</a>
+      <a href="medical-education-credit.html">연말정산 의료비·교육비 세액공제 계산기</a>
+      <a href="basic-pension.html">기초연금 수급 자격·예상 연금액 계산기</a>
       <a href="dividend.html">배당·ISA 절세 계산기</a>
       <a href="salary.html">연봉 실수령액 계산기</a>
       <a href="salary-raise.html">연봉 인상·성과급 실수령 계산기</a>
@@ -955,5 +961,15 @@
 </script>
 <script src="assets/nav.js?v=1" defer></script>
 <script src="assets/retention.js?v=1" defer></script>
+<script>
+/* PWA: 서비스워커 등록 — 네트워크 우선(HTML) / 정적 자산 캐시 · 화면·localStorage 무영향 */
+(function () {
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function () {
+      try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
+    });
+  }
+})();
+</script>
 </body>
 </html>

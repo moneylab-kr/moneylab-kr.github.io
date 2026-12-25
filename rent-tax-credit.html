@@ -24,9 +24,11 @@
 <meta name="twitter:description" content="월세 세액공제 계산기 — 총급여 5,500만 원 이하 17%·8,000만 원 이하 15%, 연 1,000만 원 한도, 무주택 세대주·전입신고 요건 체크, 전세대출 이자 소득공제 비교, 2027년 한도 1,400만 원 (2026·2027).">
 <meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="assets/pretendard.css?v=1">
-<link rel="stylesheet" href="assets/style.css?v=46">
+<link rel="stylesheet" href="assets/style.css?v=47">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -176,6 +178,7 @@
             <a href="rental-income-tax.html">주택임대소득세</a>
             <a href="dependent-credit.html">부양가족 인적공제 판정</a>
             <a href="hometown-donation.html">고향사랑기부제 세액공제</a>
+            <a href="medical-education-credit.html">의료비·교육비 세액공제</a>
           </div>
           <div class="nav-more__group">
             <p class="nav-more__title">대출·주거</p>
@@ -220,6 +223,7 @@
             <a href="median-income.html">기준 중위소득·복지 자격</a>
             <a href="capital-gains-stock.html">국내주식 양도세·거래세</a>
             <a href="parttime-weekly.html">알바 주휴수당·최저시급</a>
+            <a href="basic-pension.html">기초연금 수급 자격</a>
           </div>
           <div class="nav-more__group">
             <p class="nav-more__title">머니랩</p>
@@ -865,6 +869,8 @@
       <a href="rental-income-tax.html">주택임대소득세 계산기</a>
       <a href="dependent-credit.html">부양가족 인적공제 판정 계산기</a>
       <a href="hometown-donation.html">고향사랑기부제 세액공제·답례품 계산기</a>
+      <a href="medical-education-credit.html">연말정산 의료비·교육비 세액공제 계산기</a>
+      <a href="basic-pension.html">기초연금 수급 자격·예상 연금액 계산기</a>
       <a href="guide.html">실전 금융·절세 가이드</a>
       <a href="about.html">사이트 소개</a>
       <a href="privacy.html">개인정보처리방침</a>
@@ -907,5 +913,15 @@
 </script>
 <script src="assets/nav.js?v=1" defer></script>
 <script src="assets/retention.js?v=1" defer></script>
+<script>
+/* PWA: 서비스워커 등록 — 네트워크 우선(HTML) / 정적 자산 캐시 · 화면·localStorage 무영향 */
+(function () {
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function () {
+      try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
+    });
+  }
+})();
+</script>
 </body>
 </html>

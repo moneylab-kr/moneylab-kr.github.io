@@ -14095,9 +14095,258 @@
     };
   }
 
+  /* =========================================================
+     연말정산 의료비·교육비 세액공제 (medical-education-credit.html)
+     - 소득세법 제59조의4 제2항(의료비)·제3항(교육비), 같은 법 시행령 제118조의5·제118조의6
+       (소득세법 시행 2026.7.1. 법률 제21221호, 시행령 시행 2026.12.3. 대통령령 제36878호)
+     - 의료비: 총급여의 3% 초과분. 일반 15%(연 700만 원 한도), 본인·6세 이하·65세 이상·장애인·중증질환자 15%(한도 없음),
+       미숙아·선천성이상아 20%, 난임시술비 30%(모두 한도 없음). 3% 문턱은 일반 → 본인 등 → 미숙아 → 난임 순서로 차감.
+       시력보정용 안경·콘택트렌즈 1명당 연 50만 원, 산후조리원 출산 1회당 200만 원(15%, 일반 의료비에 합산).
+       실손보험금·본인부담상한제 환급금 등 보전받은 금액은 차감.
+     - 교육비: 15%. 본인 한도 없음(대학원·직업능력개발훈련·학자금대출 원리금 포함), 취학 전·초중고 1명당 300만 원,
+       대학생 1명당 900만 원, 장애인 특수교육비 한도 없음. 자녀 대학원·직계존속 일반교육비는 제외.
+     - 2026.1.1. 지출분부터 교육비 부양가족 소득요건 폐지, 초등 2학년 이하(9세 미만) 예체능 학원·체육시설 공제.
+     - 2027.1.1. 지급분부터(법률 제22151호, 2026.12.22. 공포) 취학 전 아동 학원비는 예능 교습 학원만 인정.
+     ========================================================= */
+  var MED_ED_CREDIT = {
+    medicalGeneralCap: 7000000,
+    medicalRatePct: 15,
+    prematureRatePct: 20,
+    infertilityRatePct: 30,
+    glassesCapPerPerson: 500000,
+    postpartumCapPerBirth: 2000000,
+    eduRatePct: 15,
+    eduMinorCapPerPerson: 3000000,
+    eduCollegeCapPerPerson: 9000000
+  };
+
+  function medicalEducationMedicalOf(input) {
+    var salary = Math.max(0, toNum(input.salary, 0));
+    var threshold = Math.floor(salary * 3 / 100);
+    var general = Math.max(0, toNum(input.medicalGeneral, 0));
+    var glassesAmt = Math.max(0, toNum(input.glasses, 0));
+    var glassesPeople = Math.max(0, Math.floor(toNum(input.glassesPeople, 1)));
+    var glassesCap = glassesPeople * MED_ED_CREDIT.glassesCapPerPerson;
+    var glassesUsed = Math.min(glassesAmt, glassesCap);
+    var postpartumAmt = Math.max(0, toNum(input.postpartum, 0));
+    var births = Math.max(0, Math.floor(toNum(input.births, 1)));
+    var postpartumCap = births * MED_ED_CREDIT.postpartumCapPerBirth;
+    var postpartumUsed = Math.min(postpartumAmt, postpartumCap);
+    var reimbursed = Math.max(0, toNum(input.reimbursed, 0));
+    var self = Math.max(0, toNum(input.medicalSelf, 0));
+    var premature = Math.max(0, toNum(input.premature, 0));
+    var infertility = Math.max(0, toNum(input.infertility, 0));
+    var generalPoolRaw = general + glassesUsed + postpartumUsed;
+    var generalPool = Math.max(0, generalPoolRaw - reimbursed);
+    var reimbursedOver = reimbursed > generalPoolRaw;
+    var remaining = threshold;
+    var generalAfter = Math.max(0, generalPool - remaining);
+    remaining = Math.max(0, remaining - generalPool);
+    var selfAfter = Math.max(0, self - remaining);
+    remaining = Math.max(0, remaining - self);
+    var prematureAfter = Math.max(0, premature - remaining);
+    remaining = Math.max(0, remaining - premature);
+    var infertilityAfter = Math.max(0, infertility - remaining);
+    remaining = Math.max(0, remaining - infertility);
+    var generalTaxable = Math.min(generalAfter, MED_ED_CREDIT.medicalGeneralCap);
+    var generalCapped = generalAfter > MED_ED_CREDIT.medicalGeneralCap;
+    var creditGeneral = Math.round(generalTaxable * MED_ED_CREDIT.medicalRatePct / 100);
+    var creditSelf = Math.round(selfAfter * MED_ED_CREDIT.medicalRatePct / 100);
+    var creditPremature = Math.round(prematureAfter * MED_ED_CREDIT.prematureRatePct / 100);
+    var creditInfertility = Math.round(infertilityAfter * MED_ED_CREDIT.infertilityRatePct / 100);
+    return {
+      salary: salary, threshold: threshold, thresholdLeft: remaining,
+      general: general,
+      glassesAmt: glassesAmt, glassesPeople: glassesPeople, glassesCap: glassesCap, glassesUsed: glassesUsed, glassesOver: glassesAmt > glassesCap,
+      postpartumAmt: postpartumAmt, births: births, postpartumCap: postpartumCap, postpartumUsed: postpartumUsed, postpartumOver: postpartumAmt > postpartumCap,
+      reimbursed: reimbursed, reimbursedOver: reimbursedOver,
+      self: self, premature: premature, infertility: infertility,
+      generalPool: generalPool, generalAfter: generalAfter, selfAfter: selfAfter, prematureAfter: prematureAfter, infertilityAfter: infertilityAfter,
+      generalTaxable: generalTaxable, generalCapped: generalCapped,
+      creditGeneral: creditGeneral, creditSelf: creditSelf, creditPremature: creditPremature, creditInfertility: creditInfertility,
+      totalTaxable: generalTaxable + selfAfter + prematureAfter + infertilityAfter,
+      credit: creditGeneral + creditSelf + creditPremature + creditInfertility
+    };
+  }
+
+  function medicalEducationEduOf(input) {
+    var self = Math.max(0, toNum(input.eduSelf, 0));
+    var minor = Math.max(0, toNum(input.eduMinor, 0));
+    var minorCount = Math.max(0, Math.floor(toNum(input.eduMinorCount, 1)));
+    var minorCap = minorCount * MED_ED_CREDIT.eduMinorCapPerPerson;
+    var minorUsed = Math.min(minor, minorCap);
+    var college = Math.max(0, toNum(input.eduCollege, 0));
+    var collegeCount = Math.max(0, Math.floor(toNum(input.eduCollegeCount, 1)));
+    var collegeCap = collegeCount * MED_ED_CREDIT.eduCollegeCapPerPerson;
+    var collegeUsed = Math.min(college, collegeCap);
+    var special = Math.max(0, toNum(input.eduSpecial, 0));
+    var taxable = self + minorUsed + collegeUsed + special;
+    var credit = Math.round(taxable * MED_ED_CREDIT.eduRatePct / 100);
+    return {
+      self: self, minor: minor, minorCount: minorCount, minorCap: minorCap, minorUsed: minorUsed, minorOver: minor > minorCap,
+      college: college, collegeCount: collegeCount, collegeCap: collegeCap, collegeUsed: collegeUsed, collegeOver: college > collegeCap,
+      special: special, taxable: taxable, credit: credit
+    };
+  }
+
+  function medicalEducationCreditCalc(input) {
+    input = input || {};
+    var yearKey = String(input.year) === '2027' ? '2027' : '2026';
+    var med = medicalEducationMedicalOf(input);
+    var edu = medicalEducationEduOf(input);
+    var total = med.credit + edu.credit;
+    var anyInput = med.general > 0 || med.glassesAmt > 0 || med.postpartumAmt > 0 || med.self > 0 || med.premature > 0 || med.infertility > 0 ||
+      edu.self > 0 || edu.minor > 0 || edu.college > 0 || edu.special > 0;
+    var warnings = [];
+    if (med.generalCapped) warnings.push('일반 부양가족 의료비는 연 700만 원까지만 공제 대상입니다(본인·6세 이하·65세 이상·장애인·중증질환자는 한도 없음).');
+    if (med.glassesOver) warnings.push('시력보정용 안경·콘택트렌즈는 기본공제대상자 1명당 연 50만 원까지만 인정됩니다.');
+    if (med.postpartumOver) warnings.push('산후조리원 비용은 출산 1회당 200만 원까지만 인정됩니다.');
+    if (med.reimbursed > 0) warnings.push('실손보험금·본인부담상한제 환급금은 실제 부담액이 아니어서 의료비에서 차감합니다(일반 의료비에서 먼저 차감).');
+    if (med.reimbursedOver) warnings.push('보전받은 금액이 일반 의료비(안경·산후조리원 포함)를 넘어 초과분은 반영하지 않았습니다.');
+    if (edu.minorOver) warnings.push('취학 전·초중고 자녀 교육비는 1명당 연 300만 원까지만 공제 대상입니다.');
+    if (edu.collegeOver) warnings.push('대학생 자녀 교육비는 1명당 연 900만 원까지만 공제 대상입니다(대학원생 자녀 교육비는 공제 대상 아님).');
+    if (med.salary > 0 && med.thresholdLeft > 0 && anyInput) warnings.push('의료비 합계가 총급여 3% 문턱(' + comma(med.threshold) + '원)에 못 미쳐 남은 ' + comma(med.thresholdLeft) + '원은 공제되지 않습니다.');
+    if (yearKey === '2027') warnings.push('2027년 귀속부터 취학 전 아동 학원비는 예능을 교습하는 학원만 교육비 세액공제 대상입니다(소득세법 제59조의4 제3항, 법률 제22151호, 2027.1.1. 시행).');
+    return {
+      valid: med.salary > 0,
+      year: yearKey,
+      yearLabel: yearKey === '2027' ? '2027년 귀속 (2028년 연말정산)' : '2026년 귀속 (2027년 연말정산)',
+      salary: med.salary,
+      medical: med,
+      education: edu,
+      total: total,
+      hasAny: anyInput,
+      verdictKey: total > 0 ? 'safe' : 'warn',
+      verdictLabel: '세액공제 합계 ' + comma(total) + '원',
+      warnings: warnings
+    };
+  }
+
+  /* =========================================================
+     기초연금 수급 자격·예상 연금액 (basic-pension.html)
+     - 기초연금법 제5조·시행령, 보건복지부고시 제2026-156호(시행 2026.7.30.)
+     - 2026년: 기준연금액 월 349,700원(단독 최대), 선정기준액 단독 247만·부부 395.2만 원,
+       부부감액 각 20%(부부 합계 559,520원), 최저연금액 기준연금액의 10%(34,970원)
+     - 소득인정액 = 월 소득평가액 + 재산의 월 소득환산액
+       근로소득 (월 근로소득 − 116만 원) × 70% + 기타소득(사업·재산·공적이전·무료임차 등)
+       재산: [(일반재산 − 기본재산액) + (금융재산 − 2,000만 원) − 부채] × 4% ÷ 12
+       기본재산액 대도시 1억 3,500만·중소도시 8,500만·농어촌 7,250만 원
+       고급자동차(4,000만 원 이상)·회원권은 월 100% 환산
+     - 2027년: 1~3월 기준연금액 34만 9,700원 동결(2027년 예산), 4월부터 소득 3구간 차등 지급 개정안
+       (하위 0~30% 38만·30~45% 약 35만 9,000·45~70% 34만 9,700원, 부부감액 하위 45% 이하 각 10%)
+       기초연금법 개정안은 2026.12.21. 법제사법위원회 통과·본회의 전, 2027년 선정기준액·기준연금액 고시는 12.31 예정
+     - 국민연금 급여 연계감액·소득역전방지 감액·최저연금액은 별도 제도라 계산에 반영하지 않음
+     ========================================================= */
+  var BASIC_PENSION = {
+    baseAmount: 349700,
+    minRatePct: 10,
+    coupleReducePct: 20,
+    standard: { single: 2470000, couple: 3952000 },
+    baseProperty: { metro: 135000000, city: 85000000, rural: 72500000 },
+    regionLabels: { metro: '대도시', city: '중소도시', rural: '농어촌' },
+    financeDeduct: 20000000,
+    propertyRatePct: 4,
+    workDeduct: 1160000,
+    workRatePct: 70,
+    carThreshold: 40000000,
+    next2027: {
+      tiers: [
+        { max: 550000, amount: 380000, label: '하위 0~30%' },
+        { max: 1090000, amount: 359000, label: '하위 30~45%' },
+        { max: Infinity, amount: 349700, label: '하위 45~70%' }
+      ],
+      coupleReduceLowPct: 10,
+      coupleReduceHighPct: 20
+    }
+  };
+
+  function basicPensionCalc(input) {
+    input = input || {};
+    var yearKey = String(input.year) === '2027' ? '2027' : '2026';
+    var couple = input.household === 'couple';
+    var region = (input.region === 'city' || input.region === 'rural') ? input.region : 'metro';
+    var work = Math.max(0, toNum(input.workIncome, 0));
+    var other = Math.max(0, toNum(input.otherIncome, 0));
+    var property = Math.max(0, toNum(input.property, 0));
+    var finance = Math.max(0, toNum(input.finance, 0));
+    var debt = Math.max(0, toNum(input.debt, 0));
+    var car = Math.max(0, toNum(input.luxuryCar, 0));
+    var warnings = [];
+    if (car > 0 && car < BASIC_PENSION.carThreshold) {
+      warnings.push('4,000만 원 미만 차량은 고급자동차가 아니라 일반재산(연 4% 환산)에 합산합니다.');
+      property += car;
+      car = 0;
+    }
+    var workBase = Math.max(0, work - BASIC_PENSION.workDeduct);
+    var workEval = Math.round(workBase * BASIC_PENSION.workRatePct / 100);
+    var incomeEval = workEval + other;
+    var baseProperty = BASIC_PENSION.baseProperty[region];
+    var netGeneral = Math.max(0, property - baseProperty);
+    var netFinance = Math.max(0, finance - BASIC_PENSION.financeDeduct);
+    var netAsset = Math.max(0, netGeneral + netFinance - debt);
+    var assetMonthly = Math.round(netAsset * BASIC_PENSION.propertyRatePct / 100 / 12);
+    var carMonthly = car > 0 ? Math.round(car / 12) : 0;
+    var assetEval = assetMonthly + carMonthly;
+    var recognized = incomeEval + assetEval;
+    var standard = couple ? BASIC_PENSION.standard.couple : BASIC_PENSION.standard.single;
+    var eligible = recognized <= standard;
+    var margin = standard - recognized;
+    var baseAmount = BASIC_PENSION.baseAmount;
+    var tierKey = '2026';
+    var tierLabel = '2026년 기준 (전 구간 동일)';
+    var coupleReducePct = couple ? BASIC_PENSION.coupleReducePct : 0;
+    var janMar = yearKey === '2027';
+    if (yearKey === '2027') {
+      var tiers = BASIC_PENSION.next2027.tiers;
+      var picked = tiers[tiers.length - 1];
+      for (var i = 0; i < tiers.length; i++) {
+        if (recognized <= tiers[i].max) { picked = tiers[i]; break; }
+      }
+      baseAmount = picked.amount;
+      tierKey = picked.label;
+      tierLabel = '2027년 4월~ 개정안 · ' + picked.label;
+      if (couple) coupleReducePct = recognized <= 1090000 ? BASIC_PENSION.next2027.coupleReduceLowPct : BASIC_PENSION.next2027.coupleReduceHighPct;
+    }
+    var perPerson = Math.round(baseAmount * (100 - coupleReducePct) / 100);
+    var household = perPerson * (couple ? 2 : 1);
+    var annual = household * 12;
+    var minAmount = Math.round(baseAmount * BASIC_PENSION.minRatePct / 100);
+    var janMarAmount = BASIC_PENSION.baseAmount;
+    if (yearKey === '2027') {
+      warnings.push('2027년 1~3월은 기준연금액이 2026년과 같은 월 34만 9,700원으로 동결됩니다(2027년 예산 확정). 4월부터의 구간별 차등 금액은 기초연금법 개정안 기준입니다.');
+      warnings.push('2027년 4월 차등 지급(38만·약 35만 9,000·34만 9,700원)과 부부감액 10% 축소는 2026.12.21. 법제사법위원회를 통과한 개정안(본회의 전) 기준이며, 구간 경계(월 소득인정액 약 55만·109만 원)는 정부 설명 기준 대략값입니다.');
+      warnings.push('2027년 선정기준액은 12월 31일까지 고시 예정이라 판정에는 2026년 값(단독 247만·부부 395.2만 원)을 그대로 썼습니다. 고시가 나오면 달라질 수 있습니다.');
+    }
+    if (!eligible) warnings.push('소득인정액이 선정기준액을 ' + comma(-margin) + '원 넘어 기초연금 수급 대상이 아닙니다(만 65세 이상 기준).');
+    else if (margin < 50000 && margin >= 0) warnings.push('소득인정액이 선정기준액에 가까워 소득역전방지 감액으로 실제 지급액이 줄 수 있습니다(이 계산기는 별도 감액 미반영).');
+    if (other > 0) warnings.push('기타소득에는 국민연금 등 공적연금 월 수령액이 포함됩니다. 국민연금 급여 수준에 따른 연계감액은 이 계산기에 반영하지 않았습니다.');
+    if (car > 0) warnings.push('4,000만 원 이상 고급자동차·회원권은 기본재산 공제 없이 월 100%(연 가액 ÷ 12)로 환산합니다. 10년 이상 차량·생업용 차량은 일반재산과 같이 연 4%로 환산됩니다.');
+    var verdictLabel = eligible ? ('수급 가능 · ' + (couple ? '부부 합계 ' : '월 ') + comma(household) + '원') : '선정기준액 초과';
+    return {
+      valid: true,
+      year: yearKey,
+      yearLabel: yearKey === '2027' ? '2027년' : '2026년',
+      couple: couple,
+      householdLabel: couple ? '부부가구' : '단독가구',
+      region: region,
+      regionLabel: BASIC_PENSION.regionLabels[region],
+      work: work, workDeduct: BASIC_PENSION.workDeduct, workEval: workEval,
+      other: other, incomeEval: incomeEval,
+      property: property, baseProperty: baseProperty, netGeneral: netGeneral,
+      finance: finance, financeDeduct: BASIC_PENSION.financeDeduct, netFinance: netFinance,
+      debt: debt, netAsset: netAsset, assetMonthly: assetMonthly,
+      car: car, carMonthly: carMonthly, assetEval: assetEval,
+      recognized: recognized, standard: standard, eligible: eligible, margin: margin,
+      baseAmount: baseAmount, tierKey: tierKey, tierLabel: tierLabel,
+      janMarAmount: janMarAmount, janMar: janMar,
+      coupleReducePct: coupleReducePct, perPerson: perPerson, household: household, annual: annual, minAmount: minAmount,
+      verdictKey: eligible ? 'safe' : 'over', verdictLabel: verdictLabel, warnings: warnings
+    };
+  }
+
   /* ---------- 내보내기 ---------- */
   var Calc = { 
-    version: '1.20.0',
+    version: '1.21.0',
     // 배당
     ACCOUNTS: ACCOUNTS,
     simulateDividend: simulateDividend,
@@ -14421,6 +14670,14 @@
     HOMETOWN_DONATION: HOMETOWN_DONATION,
     hometownCreditOf: hometownCreditOf,
     hometownDonationCalc: hometownDonationCalc,
+    // 연말정산 의료비·교육비 세액공제 (medical-education-credit.html)
+    MED_ED_CREDIT: MED_ED_CREDIT,
+    medicalEducationMedicalOf: medicalEducationMedicalOf,
+    medicalEducationEduOf: medicalEducationEduOf,
+    medicalEducationCreditCalc: medicalEducationCreditCalc,
+    // 기초연금 수급 자격·예상 연금액 (basic-pension.html)
+    BASIC_PENSION: BASIC_PENSION,
+    basicPensionCalc: basicPensionCalc,
     // 유틸
     floorTo: floorTo
   };

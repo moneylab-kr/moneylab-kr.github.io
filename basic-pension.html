@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>기초연금 수급 자격·예상 연금액 계산기 2026·2027 — 소득인정액·하후 차등</title>
+<meta name="description" content="근로소득·재산·금융재산을 넣으면 기초연금 소득인정액과 선정기준액(2026년 단독 247만·부부 395.2만 원) 대비 수급 가능 여부, 월 예상 기초연금(34만 9,700원·2027년 4월 차등 개정안)을 계산합니다.">
+<link rel="canonical" href="https://moneylab-kr.github.io/basic-pension.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="머니랩 계산기">
+<meta property="og:title" content="기초연금 수급 자격·예상 연금액 계산기 2026·2027 — 소득인정액·하후 차등">
+<meta property="og:description" content="2026·2027년 기초연금 수급 자격 계산기 — 소득인정액(근로소득 116만 공제·재산 4% 환산), 선정기준액 단독 247만·부부 395.2만, 기준연금액 34만 9,700원과 2027년 하후 차등 38만 원.">
+<meta property="og:url" content="https://moneylab-kr.github.io/basic-pension.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="머니랩 계산기 — 돈 문제를 숫자로 결정하는 금융 계산기 54종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="기초연금 수급 자격·예상 연금액 계산기 2026·2027 — 소득인정액·하후 차등">
+<meta name="twitter:description" content="2026·2027년 기초연금 수급 자격 계산기 — 소득인정액(근로소득 116만 공제·재산 4% 환산), 선정기준액 단독 247만·부부 395.2만, 기준연금액 34만 9,700원과 2027년 하후 차등 38만 원.">
+<meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="assets/pretendard.css?v=1">
+<link rel="stylesheet" href="assets/style.css?v=47">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "기초연금 수급 자격·예상 연금액 계산기 2026·2027 (소득인정액·선정기준액·하후 차등)",
+      "url": "https://moneylab-kr.github.io/basic-pension.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "근로소득·재산·금융재산을 넣으면 기초연금 소득인정액과 선정기준액 대비 수급 가능 여부, 월 예상 기초연금을 계산합니다."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://moneylab-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "기초연금 수급 자격",
+          "item": "https://moneylab-kr.github.io/basic-pension.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "기초연금은 누가 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "만 65세 이상이면서 가구의 월 소득인정액이 선정기준액 이하인 분이 받습니다. 2026년 선정기준액은 단독가구 월 247만 원, 부부가구 월 395만 2,000원이고(보건복지부고시 제2026-156호), 2027년 선정기준액은 12월 31일까지 고시될 예정입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "소득인정액은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "소득인정액 = 월 소득평가액 + 재산의 월 소득환산액입니다. 근로소득은 (월 근로소득 − 116만 원) × 70%로 평가하고 여기에 사업·재산·공적연금 등 기타소득을 더합니다. 재산은 [(일반재산 − 기본재산액) + (금융재산 − 2,000만 원) − 부채] × 4% ÷ 12로 월 소득으로 환산하며, 기본재산액은 대도시 1억 3,500만 원, 중소도시 8,500만 원, 농어촌 7,250만 원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년 기초연금은 월 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 기준연금액은 월 34만 9,700원(단독 최대)입니다. 부부가 모두 받으면 각각 20%씩 감액되어 부부 합계 월 55만 9,520원이고, 최저연금액은 기준연금액의 10%인 34,970원입니다. 국민연금 급여 수준에 따른 연계감액과 소득역전방지 감액은 별도로 적용됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 기초연금은 어떻게 바뀌나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 1~3월은 기준연금액이 2026년과 같은 월 34만 9,700원으로 동결됩니다. 4월부터는 소득 수준에 따라 하위 0~30% 월 38만 원, 30~45% 약 35만 9,000원, 45~70% 월 34만 9,700원으로 차등 지급하는 기초연금법 개정안이 추진 중이며, 2026년 12월 21일 법제사법위원회를 통과해 본회의 의결을 기다리고 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "부부가 함께 받으면 감액이 줄어드나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "현행은 부부가 모두 받으면 각자 20%씩 감액합니다. 개정안이 시행되면 소득 하위 45% 이하 부부는 감액률이 각 10%로 낮아져 하위 0~30% 구간의 부부 합계는 월 68만 4,000원(38만 원 × 2 × 90%)이 됩니다. 직역연금 수급자와 배우자도 하위 45% 이내면 2027년 7월부터 받을 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "국민연금을 받으면 기초연금이 깎이나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "국민연금 등 공적연금은 기타소득으로 소득인정액에 합산되고, 국민연금 급여 수준에 따라 연계감액이 적용될 수 있습니다. 이 계산기는 소득인정액과 부부감액만 반영하고 연계감액·소득역전방지 감액은 계산하지 않으므로, 정확한 지급액은 국민연금공단 모의계산이나 주민센터에서 확인하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- 🎄 xmas-season: 2026 연말·크리스마스 시즌 에디션 (2026-12-26까지 노출 / 2026-12-27 00:00 KST 자동 해제) -->
+<script>
+/* 🎄 xmas-season — 시즌 에디션 자동 원복: 2026-12-27 00:00 KST 이후에는 클래스를 붙이지 않습니다. */
+(function () {
+  if (Date.now() < Date.UTC(2026, 11, 26, 15, 0, 0)) {
+    document.documentElement.classList.add("xmas-season");
+  }
+})();
+</script>
+</head>
+<body class="page-calc" data-calc-name="기초연금">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<!-- 🎄 xmas-season: 연말·크리스마스 시즌 리본 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
+<div class="xmas-ribbon" role="note">
+  <p class="container xmas-ribbon__inner">
+    <span class="xmas-ribbon__tag"><svg class="xmas-ribbon__santa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13.4" r="6" fill="#f7c9a3"/><path d="M6.4 12.6c.7 4.7 2.8 7.2 5.6 7.2s4.9-2.5 5.6-7.2c-1.8 1-9.4 1-11.2 0z" fill="#ffffff"/><circle cx="12" cy="13" r="1.7" fill="#ef8f7a"/><circle cx="9.7" cy="11.4" r=".85" fill="#2f2320"/><circle cx="14.3" cy="11.4" r=".85" fill="#2f2320"/><path d="M12 2.4c3.9 0 6.3 2.8 6.7 6.2H5.3C5.7 5.2 8.1 2.4 12 2.4z" fill="#d92b2b"/><rect x="4.6" y="7.9" width="14.8" height="3.2" rx="1.6" fill="#ffffff"/><path d="M18.1 5.9c1.5-1.4 2.6-.5 2.2.8-.4 1.1-1.5 1.6-2.5 1.1" fill="#d92b2b"/><circle cx="21.1" cy="4.6" r="2.3" fill="#ffffff"/></svg>연말·크리스마스 시즌 에디션</span>
+    <span class="xmas-ribbon__sep" aria-hidden="true">·</span>
+    <span class="xmas-ribbon__year">2026년 최저시급 10,320원 · 2027년 10,700원</span>
+  </p>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">₩</span>
+      <span class="brand__text">머니랩<span class="brand__sub">계산기</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav__primary" href="salary.html">연봉 실수령액</a>
+      <a class="nav__primary" href="yearend.html">연말정산</a>
+      <a class="nav__primary" href="loan.html">대출 이자</a>
+      <a class="nav__primary" href="dsr.html">DSR 한도</a>
+      <details class="nav-more">
+        <summary class="nav-more__btn">계산기 전체<svg class="nav-more__caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="nav-more__panel">
+          <div class="nav-more__group">
+            <p class="nav-more__title">소득·세금</p>
+            <a href="salary.html">연봉 실수령액</a>
+            <a href="salary-raise.html">연봉 인상·성과급</a>
+            <a href="annual-leave-pay.html">연차수당·미사용 연차</a>
+            <a href="yearend.html">2026 연말정산 환급</a>
+            <a href="card-deduction.html">카드 소득공제 최적화</a>
+            <a href="rent-tax-credit.html">월세 세액공제</a>
+            <a href="freelance.html">프리랜서 원천징수</a>
+            <a href="income.html">종합소득세(N잡)</a>
+            <a href="fin-income-tax.html">금융소득종합과세</a>
+            <a href="gift.html">증여·상속세</a>
+            <a href="gift-tax-plan.html">상속·증여 절세 분할</a>
+            <a href="capital.html">양도소득세</a>
+            <a href="overseas-stock-tax.html">해외주식 양도세</a>
+            <a href="eitc.html">근로·자녀장려금</a>
+            <a href="sme-tax-reduction.html">중소기업 취업 감면</a>
+            <a href="vat.html">부가가치세(간이·일반)</a>
+            <a href="rental-income-tax.html">주택임대소득세</a>
+            <a href="dependent-credit.html">부양가족 인적공제 판정</a>
+            <a href="hometown-donation.html">고향사랑기부제 세액공제</a>
+            <a href="medical-education-credit.html">의료비·교육비 세액공제</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">대출·주거</p>
+            <a href="dsr.html">주담대 DSR 한도</a>
+            <a href="loan.html">대출 이자·상환 방식</a>
+            <a href="student-loan.html">학자금대출 상환</a>
+            <a href="rent.html">전세 vs 월세</a>
+            <a href="rent-vs-jeonse.html">전세·반전세 손익 비교</a>
+            <a href="realestate.html">취득세·중개보수</a>
+            <a href="housing-loan.html">정책대출(디딤돌·버팀목)</a>
+            <a href="subscription-score.html">청약 가점·특공 체크</a>
+            <a href="real-estate-fee.html">중개료·취득세·등기비용</a>
+            <a href="housing-tax-benefit.html">1주택 비과세·생애최초 감면</a>
+            <a href="holding-tax.html">재산세·종부세(보유세)</a>
+            <a href="jeonse-safety.html">전세 안전 체크(HUG 126%)</a>
+            <a href="refinance.html">대환대출 손익분기</a>
+            <a href="prepayment-fee.html">중도상환수수료·갈아타기</a>
+            <a href="mortgage-reverse.html">월 상환액 대출 역산</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">저축·투자</p>
+            <a href="savings.html">예·적금 이자</a>
+            <a href="dividend.html">배당금·ISA 절세</a>
+            <a href="isa-youth.html">ISA·청년저축 만기 비교</a>
+            <a href="pension.html">연금저축·IRP</a>
+            <a href="pension-tax.html">연금 세액공제·수령세율</a>
+            <a href="retirement-pension.html">퇴직연금 DB·DC·IRP</a>
+            <a href="national-pension.html">국민연금 조기·연기</a>
+            <a href="severance.html">퇴직금·실업급여</a>
+            <a href="retire.html">퇴직금·퇴직소득세</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">생활·보험</p>
+            <a href="car.html">자동차세·취득세</a>
+            <a href="car-finance.html">차량 할부·리스·렌트</a>
+            <a href="insurance.html">건강보험료 피부양자</a>
+            <a href="health-ins-dep.html">피부양자 탈락·건보료</a>
+            <a href="four-insurance.html">4대보험료 비교(직장인·개인사업자)</a>
+            <a href="parental-leave.html">육아휴직·부모급여</a>
+            <a href="installment-vs-cash.html">카드 할부 vs 일시불</a>
+            <a href="congrat-money.html">축의금·부의금(경조사비)</a>
+            <a href="median-income.html">기준 중위소득·복지 자격</a>
+            <a href="capital-gains-stock.html">국내주식 양도세·거래세</a>
+            <a href="parttime-weekly.html">알바 주휴수당·최저시급</a>
+            <a href="basic-pension.html">기초연금 수급 자격</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">머니랩</p>
+            <a href="guide.html">실전 금융 가이드</a>
+            <a href="about.html">사이트 소개</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav__primary" href="guide.html">가이드</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="container layout">
+    <div class="main">
+
+      <div class="page-head">
+        <ol class="breadcrumb">
+          <li><a href="index.html">홈</a></li>
+          <li>기초연금 수급 자격</li>
+        </ol>
+        <h1>기초연금 수급 자격·예상 연금액 계산기</h1>
+        <p class="page-head__lede">근로소득·재산·금융재산을 넣으면 소득인정액과 월 예상 기초연금을 계산합니다.</p>
+      </div>
+
+      <section class="section" aria-labelledby="calc-h">
+        <div class="card calc-card">
+          <div class="calc-card__head">
+            <h2 id="calc-h">기초연금 소득인정액·예상 연금액 계산</h2>
+            <div class="segmented" role="group" aria-label="기준 연도">
+              <label><input type="radio" id="bp-year-2026" name="bp-year" value="2026" checked><span>2026년 (현행 고시)</span></label>
+              <label><input type="radio" id="bp-year-2027" name="bp-year" value="2027"><span>2027년 (1~3월 동결 · 4월~ 개정안)</span></label>
+            </div>
+          </div>
+
+          <div class="calc-grid" id="bp-grid">
+            <form id="bp-form" class="calc-form" autocomplete="off" novalidate>
+              <p class="field-group">가구 형태</p>
+              <div class="segmented" role="group" aria-label="가구 형태">
+                <label><input type="radio" id="bp-house-single" name="bp-house" value="single" checked><span>단독가구</span></label>
+                <label><input type="radio" id="bp-house-couple" name="bp-house" value="couple"><span>부부가구 (부부 모두 수급)</span></label>
+              </div>
+
+              <p class="field-group" style="margin-top:14px">거주 지역 (기본재산액 공제)</p>
+              <div class="segmented" role="group" aria-label="거주 지역">
+                <label><input type="radio" id="bp-region-metro" name="bp-region" value="metro" checked><span>대도시 (1억 3,500만)</span></label>
+                <label><input type="radio" id="bp-region-city" name="bp-region" value="city"><span>중소도시 (8,500만)</span></label>
+                <label><input type="radio" id="bp-region-rural" name="bp-region" value="rural"><span>농어촌 (7,250만)</span></label>
+              </div>
+
+              <div class="field" style="margin-top:14px">
+                <label class="field__label" for="bp-work">월 근로소득 (세전, 본인·배우자 합산)</label>
+                <div class="inputwrap">
+                  <input id="bp-work" name="bp-work" type="text" inputmode="numeric" value="0">
+                  <span class="unit">원</span>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip" data-set="bp-work" data-value="0">0</button>
+                  <button type="button" class="chip" data-set="bp-work" data-value="1000000">100만</button>
+                  <button type="button" class="chip" data-set="bp-work" data-value="2000000">200만</button>
+                  <button type="button" class="chip" data-set="bp-work" data-value="3000000">300만</button>
+                </div>
+                <p class="field__hint">(월 근로소득 − 116만 원) × 70%로 평가합니다. 일용근로·공공일자리·자활근로소득은 제외입니다.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="bp-other">월 기타소득 (사업·재산·국민연금 등 공적연금)</label>
+                <div class="inputwrap">
+                  <input id="bp-other" name="bp-other" type="text" inputmode="numeric" value="0">
+                  <span class="unit">원</span>
+                </div>
+                <p class="field__hint">국민연금·직역연금 등 공적이전소득, 사업소득, 임대·이자 등 재산소득, 무료임차소득을 월 합계로 넣습니다.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="bp-property">일반재산 (주택·토지·건축물 시가표준액)</label>
+                <div class="inputwrap">
+                  <input id="bp-property" name="bp-property" type="text" inputmode="numeric" value="0">
+                  <span class="unit">원</span>
+                </div>
+                <p class="field__hint">지역별 기본재산액(대도시 1억 3,500만·중소도시 8,500만·농어촌 7,250만 원)을 뺀 금액을 연 4%로 월 환산합니다.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="bp-finance">금융재산 (예금·주식·펀드 등)</label>
+                <div class="inputwrap">
+                  <input id="bp-finance" name="bp-finance" type="text" inputmode="numeric" value="0">
+                  <span class="unit">원</span>
+                </div>
+                <p class="field__hint">2,000만 원을 공제한 뒤 일반재산과 합쳐 연 4%로 환산합니다.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="bp-debt">부채 (임대보증금·대출 등)</label>
+                <div class="inputwrap">
+                  <input id="bp-debt" name="bp-debt" type="text" inputmode="numeric" value="0">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="bp-car">고급자동차·회원권 시가표준액 (4,000만 원 이상)</label>
+                <div class="inputwrap">
+                  <input id="bp-car" name="bp-car" type="text" inputmode="numeric" value="0">
+                  <span class="unit">원</span>
+                </div>
+                <p class="field__hint">4,000만 원 이상 승용차·회원권은 기본재산 공제 없이 월 100%(가액 ÷ 12)로 환산합니다. 4,000만 원 미만 차량은 일반재산으로 합산합니다.</p>
+              </div>
+            </form>
+
+            <div class="calc-result" id="result-bp">
+              <p class="result-head"><span>계산 결과</span><span id="out-bp-verdict" class="badge badge--safe">수급 가능 · 월 349,700원</span></p>
+              <p class="hero-number">
+                <span class="hn-label" id="out-bp-hero-label">월 예상 기초연금</span>
+                <span class="hn-value" id="out-bp-hero" aria-live="polite">349,700원</span>
+                <span class="hn-sub" id="out-bp-hero-sub">2026년 · 단독가구 · 대도시 · 2026년 기준 (전 구간 동일)</span>
+              </p>
+
+              <div class="stat-grid">
+                <div class="stat stat--accent">
+                  <span class="stat__label">월 소득평가액</span>
+                  <span class="stat__value" id="out-bp-income">0원</span>
+                </div>
+                <div class="stat stat--accent">
+                  <span class="stat__label">재산의 월 소득환산액</span>
+                  <span class="stat__value" id="out-bp-asset">0원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">월 소득인정액</span>
+                  <span class="stat__value" id="out-bp-recognized">0원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">선정기준액</span>
+                  <span class="stat__value" id="out-bp-standard">2,470,000원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">선정기준액 대비</span>
+                  <span class="stat__value" id="out-bp-margin">여유 2,470,000원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">기준연금액 (월)</span>
+                  <span class="stat__value" id="out-bp-base">349,700원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">부부감액</span>
+                  <span class="stat__value" id="out-bp-couple">해당 없음</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">연간 환산</span>
+                  <span class="stat__value" id="out-bp-annual">4,196,400원</span>
+                </div>
+              </div>
+
+              <div id="bp-warning" class="alert" hidden></div>
+              <p class="result-note" id="bp-note">2026년 기준 · 만 65세 이상 · 소득인정액 = 월 소득평가액 + 재산의 월 소득환산액 · 근거: 기초연금법 제5조, 보건복지부고시 제2026-156호.</p>
+            </div>
+          </div>
+
+          <h3 style="margin:22px 0 10px">소득인정액 산정 내역</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>월 소득인정액 = 월 소득평가액 + 재산의 월 소득환산액 (2026년 기준)</caption>
+              <thead>
+                <tr><th scope="col">항목</th><th scope="col">계산 방법</th><th scope="col">금액 (월)</th></tr>
+              </thead>
+              <tbody id="bp-calc-body">
+                <tr><td>월 소득평가액</td><td>근로 0원 + 기타 0원</td><td>0원</td></tr>
+                <tr><td>일반재산</td><td>0원 − 기본재산액 135,000,000원 = 0원</td><td>—</td></tr>
+                <tr><td>금융재산</td><td>0원 − 공제 20,000,000원 = 0원</td><td>—</td></tr>
+                <tr><td>재산의 월 소득환산액</td><td>(0원 + 0원 − 부채 0원) × 4% ÷ 12</td><td>0원</td></tr>
+                <tr class="is-highlight"><td>월 소득인정액</td><td>소득평가액 + 재산의 월 소득환산액</td><td>0원</td></tr>
+                <tr><td>선정기준액 (단독가구)</td><td>보건복지부고시 제2026-156호</td><td>2,470,000원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">근로소득은 (월 근로소득 − 116만 원) × 70%, 재산은 [(일반재산 − 기본재산액) + (금융재산 − 2,000만 원) − 부채] × 4% ÷ 12로 월 환산합니다. 고급자동차(4,000만 원 이상)·회원권은 월 100%로 환산합니다.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">2026년 기초연금 선정기준액·기준연금액</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>보건복지부고시 제2026-156호 · 2026년 기준</caption>
+              <thead>
+                <tr><th scope="col">구분</th><th scope="col">단독가구</th><th scope="col">부부가구</th><th scope="col">비고</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>선정기준액 (월 소득인정액 상한)</td><td>247만 원</td><td>395만 2,000원</td><td>부부는 단독의 160%</td></tr>
+                <tr><td>기준연금액 (월 최대)</td><td>349,700원</td><td>합계 559,520원</td><td>부부는 각 20% 감액(1인 279,760원)</td></tr>
+                <tr><td>최저연금액</td><td>34,970원</td><td>—</td><td>기준연금액의 10%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="margin:22px 0 10px">2027년 기초연금 — 1~3월 동결, 4월~ 소득 3구간 차등(개정안)</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>2027년 예산 확정 + 기초연금법 개정안(2026.12.21. 법제사법위원회 통과, 본회의 전) 기준 — 확정 전 계획입니다</caption>
+              <thead>
+                <tr><th scope="col">구분</th><th scope="col">2026년 · 2027년 1~3월</th><th scope="col">2027년 4월~ (개정안)</th><th scope="col">부부감액 (4월~)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>소득 하위 0~30%</td><td>349,700원</td><td>월 최대 380,000원</td><td>각 10% (부부 합계 684,000원)</td></tr>
+                <tr><td>소득 하위 30~45%</td><td>349,700원</td><td>약 359,000원</td><td>각 10%</td></tr>
+                <tr><td>소득 하위 45~70%</td><td>349,700원</td><td>349,700원 (동결)</td><td>각 20%</td></tr>
+                <tr><td>1~3월 물가 인상분 소급</td><td>하위 45% 이하 월 9,090원(3개월 27,270원)</td><td>—</td><td>—</td></tr>
+                <tr><td>직역연금 수급자·배우자</td><td>지급 제외</td><td>하위 45% 이내 2027년 7월부터</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">2027년 1~3월 기준연금액은 2027년 예산에서 349,700원 동결로 확정됐습니다. 4월부터의 구간별 금액과 부부감액 10%는 기초연금법 개정안(복지위·법사위 통과, 본회의 전)과 2027년 고시를 전제로 한 계획이며, 구간 경계(월 소득인정액 약 55만·109만 원)는 정부 설명 기준 대략값입니다. 선정기준액 고시는 12월 31일까지 예정입니다.</p>
+
+          <h3 style="margin:22px 0 10px">소득인정액 계산 예시 (2026년 기준)</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>단독가구·대도시 기준, 국민연금 등 기타소득 없음</caption>
+              <thead>
+                <tr><th scope="col">월 근로소득</th><th scope="col">일반재산</th><th scope="col">금융재산</th><th scope="col">월 소득인정액</th><th scope="col">선정기준액(247만 원) 대비</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>0원</td><td>1억 5,000만 원</td><td>0원</td><td>50,000원</td><td>수급 가능</td></tr>
+                <tr><td>100만 원</td><td>0원</td><td>0원</td><td>0원</td><td>수급 가능</td></tr>
+                <tr><td>200만 원</td><td>0원</td><td>0원</td><td>588,000원</td><td>수급 가능</td></tr>
+                <tr><td>200만 원</td><td>2억 원</td><td>3,000만 원</td><td>888,000원</td><td>수급 가능</td></tr>
+                <tr><td>300만 원</td><td>3억 원</td><td>5,000만 원</td><td>1,838,000원</td><td>수급 가능</td></tr>
+                <tr><td>400만 원</td><td>5억 원</td><td>1억 원</td><td>2,828,000원</td><td>선정기준액 초과</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">예: 월 근로소득 200만 원·일반재산 2억 원·금융재산 3,000만 원이면 소득평가액 588,000원 + 재산 환산 300,000원 = 888,000원입니다.</p>
+        </div>
+
+        <p class="result-pick">
+          <span class="result-pick__lead">부모님께 챙겨 드린다면</span>
+          <a class="result-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EA%B1%B4%EA%B0%95%EA%B8%B0%EB%8A%A5%EC%8B%9D%ED%92%88&amp;subId=rc-basic-pension" target="_blank" rel="sponsored noopener">건강기능식품</a>
+          <a class="result-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%8B%9C%EB%8B%88%EC%96%B4%20%EC%83%9D%ED%99%9C%EC%9A%A9%ED%92%88&amp;subId=rc-basic-pension" target="_blank" rel="sponsored noopener">시니어 생활용품</a>
+          <span class="result-pick__note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
+        </p>
+
+        <div class="card result-tools" id="result-tools">
+          <div class="result-tools__head">
+            <h3 id="result-tools-title">결과 저장·공유</h3>
+            <p>지금 계산한 결과를 이미지나 PDF로 저장하거나 링크로 남겨 두면, 나중에 같은 조건으로 다시 열어 볼 수 있습니다. 마음에 드는 결과는 비교함에 저장해 같은 계산기의 다른 조건과 나란히 비교해 볼 수 있습니다.</p>
+          </div>
+          <div class="result-actions" role="group" aria-label="결과 저장과 공유">
+            <button type="button" class="btn" id="result-save-png">결과 이미지로 저장 (PNG)</button>
+            <button type="button" class="btn btn--ghost" id="result-print" aria-label="현재 결과를 A4 리포트로 인쇄하거나 PDF로 저장">인쇄·PDF</button>
+            <button type="button" class="btn btn--ghost" id="result-share-link">조건이 담긴 링크 복사</button>
+            <button type="button" class="btn btn--ghost btn--qr-share" id="result-qr-share" aria-label="계산 조건이 담긴 QR 코드를 열어 공유">QR · 공유</button>
+            <button type="button" class="btn btn--ghost" id="result-copy-text">결과 요약 복사</button>
+            <button type="button" class="btn btn--ghost btn--card-share" id="result-share-card" aria-label="정사각형 공유 카드 이미지 저장 (1080×1080)">카드 이미지 저장</button>
+            <button type="button" class="btn btn--ghost btn--compare-save" id="result-compare-save" aria-label="현재 결과를 비교함에 저장">비교함에 저장</button>
+          </div>
+          <p class="save-status" id="result-status" role="status" aria-live="polite" hidden></p>
+          <p class="share-url" id="result-share-url" hidden></p>
+          <figure class="card-preview" id="result-card-preview" hidden>
+            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy" width="1080" height="1120" decoding="async">
+            <figcaption>계산 결과를 그대로 담은 요약 카드입니다. 휴대폰에서는 이미지를 길게 눌러 사진에 저장할 수 있습니다.</figcaption>
+          </figure>
+        </div>
+
+        <section class="section" aria-labelledby="promo-h" data-promo-topic="life">
+          <div class="card promo">
+            <div class="promo__head">
+              <p class="promo__eyebrow">이 계산 다음에</p>
+              <h2 id="promo-h">부모님 수급 자격 확인했다면, 생활 선물 한 번에</h2>
+              <p class="promo__sub">기초연금 수급 여부를 확인했다면 기준 중위소득으로 다른 복지 급여 자격도 함께 살펴보세요. 부모님께 드릴 건강·생활 용품도 비교해 보세요.</p>
+              <p class="promo__picks"><span class="promo__picks-label">이어서 찾는 것</span>건강기능식품 · 시니어 생활용품</p>
+            </div>
+            <div class="coupang-banner">
+              <iframe class="coupang-banner__frame"
+                      src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=life&amp;width=680&amp;height=140&amp;tsource="
+                      width="680" height="140" frameborder="0" scrolling="no"
+                      referrerpolicy="unsafe-url" loading="lazy"
+                      title="쿠팡 추천 상품 배너"></iframe>
+            </div>
+            <p class="promo__caption">쿠팡 추천 상품 · 방문자의 관심사에 맞춰 자동으로 바뀝니다.</p>
+            <p class="promo__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="reco-h">
+          <div class="card reco" id="reco-list">
+            <div class="reco__head">
+              <h2 id="reco-h">다음에 많이 보는 계산기</h2>
+              <p>기초연금 수급 여부를 확인했다면 기준 중위소득과 근로장려금, 국민연금 수령액까지 이어서 확인해 보세요.</p>
+            </div>
+            <div class="reco-grid">
+              <a class="reco__card" href="median-income.html">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">기준 중위소득·복지 지원금 자격 체크</span>
+                <span class="reco__desc">생계·의료·주거·교육 급여와 청년월세 기준을 한 번에 확인합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="eitc.html">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">근로장려금·자녀장려금 모의계산기</span>
+                <span class="reco__desc">가구 유형·소득·재산으로 예상 장려금을 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="national-pension.html">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">국민연금 예상 수령액 계산기</span>
+                <span class="reco__desc">조기·연기 수령 손익분기와 예상 연금액을 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="insurance.html">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">건강보험료 피부양자 계산기</span>
+                <span class="reco__desc">피부양자 자격과 지역가입자 전환 보험료를 비교합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </section>
+
+<div class="ad-slot ad-slot--banner" aria-label="광고 영역">
+        <!-- AdSense Slot: 계산기 아래 본문 상단 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+      </div>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>소득인정액 — 소득이 적어도 집이 있으면 달라진다</h2>
+            <p>
+              <strong>기초연금</strong>은 만 65세 이상 노인 중 소득 하위 70% 수준(2026년 선정기준액 단독 월 247만 원·부부 월 395만 2,000원)에 드는 분에게
+              매월 지급하는 공적연금입니다. 받을 수 있는지는 소득과 재산을 합쳐 월 단위로 환산한 <strong>소득인정액</strong>으로 판단합니다.
+              소득인정액 = 월 소득평가액 + 재산의 월 소득환산액입니다.
+            </p>
+            <p>
+              월 소득평가액은 근로소득에서 월 116만 원을 뺀 금액의 70%에 사업·재산·공적연금·무료임차 등 기타소득을 더합니다.
+              재산의 월 소득환산액은 일반재산에서 기본재산액(대도시 1억 3,500만·중소도시 8,500만·농어촌 7,250만 원)을 빼고,
+              금융재산에서 2,000만 원을 뺀 뒤 부채를 차감하고 연 4%를 곱해 12개월로 나눕니다. 4,000만 원 이상 고급자동차와 회원권은
+              기본재산 공제 없이 월 100%로 환산합니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>2027년 기초연금 — 1~3월 34만 9,700원, 4월부터 38만 원(개정안)</h2>
+            <p>
+              2027년 1~3월 기준연금액은 2027년 예산에서 2026년과 같은 월 34만 9,700원으로 동결됐습니다. 대신 소득 하위 45% 이하 어르신에게는
+              월 9,090원(3개월 27,270원)의 물가 인상분을 나중에 소급 지급할 예정입니다. 4월부터는 소득 3구간으로 나눠 하위 0~30% 월 38만 원,
+              30~45% 약 35만 9,000원, 45~70% 월 34만 9,700원으로 차등 지급하는 기초연금법 개정안이 추진 중입니다.
+            </p>
+            <p>
+              개정안은 2026년 12월 7일 국회 보건복지위원회, 12월 21일 법제사법위원회를 통과해 본회의 의결을 앞두고 있습니다. 부부감액도
+              하위 45% 이하 부부는 각 10%로 낮아져 하위 0~30% 부부 합계는 월 68만 4,000원이 됩니다. 2027년 선정기준액과 기준연금액 고시는
+              12월 31일까지 예정이라 이 계산기의 2027년 판정은 2026년 선정기준액을 기준으로 한 참고값입니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>신청과 확인 — 만 65세 생일 1개월 전부터</h2>
+            <p>
+              기초연금은 만 65세가 되는 생일 1개월 전부터 주민센터 또는 국민연금공단 지사에서 신청할 수 있고, 매월 25일에 지급됩니다.
+              소득역전방지 감액(소득인정액과 기초연금액 합계가 선정기준액을 넘으면 넘는 만큼 감액)과 국민연금 급여 수준에 따른 연계감액은
+              이 계산기에 반영하지 않았으므로, 정확한 예상 금액은 국민연금공단 모의계산이나 주민센터에서 확인하세요.
+            </p>
+            <p>
+              다른 복지 급여 자격은 <a href="median-income.html">기준 중위소득·복지 지원금 자격 체크</a>, 노후 연금 설계는
+              <a href="national-pension.html">국민연금 예상 수령액 계산기</a>, 근로장려금은 <a href="eitc.html">근로·자녀장려금 모의계산기</a>에서 이어서 확인하세요.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>계산 기준과 가정</h2>
+            <ul class="assumptions">
+              <li><strong>선정기준액</strong>: 2026년 단독 월 247만·부부 월 395만 2,000원(보건복지부고시 제2026-156호). 2027년 고시 전이라 2027년 판정에도 2026년 값을 적용했습니다.</li>
+              <li><strong>기준연금액</strong>: 2026년 월 349,700원, 부부감액 각 20%(부부 합계 559,520원). 2027년 1~3월 동결, 4월~ 구간별 금액은 기초연금법 개정안(본회의 전) 기준입니다.</li>
+              <li><strong>근로소득</strong>: (월 근로소득 − 116만 원) × 70%. 일용근로·공공일자리·자활근로소득은 제외이며, 반영하지 않았습니다.</li>
+              <li><strong>재산</strong>: 일반재산 − 기본재산액(대도시 1억 3,500만·중소도시 8,500만·농어촌 7,250만) + 금융재산 − 2,000만 원 − 부채, 연 4% ÷ 12. 고급자동차(4,000만 원 이상)·회원권은 월 100% 환산.</li>
+              <li><strong>반영하지 않음</strong>: 국민연금 연계감액, 소득역전방지 감액, 최저연금액(기준연금액의 10%, 34,970원), 직역연금 수급자 특례, 1~3월 소급분, 2027년 4월 이후 선정기준액 변동.</li>
+              <li>참고용 추정치이며 행정기관의 결정을 대신하지 않습니다. 실제 수급 여부와 금액은 국민연금공단·주민센터 확인이 기준입니다.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details open>
+              <summary>기초연금은 누가 받을 수 있나요?</summary>
+              <p class="faq-a">만 65세 이상이면서 가구의 월 소득인정액이 선정기준액 이하인 분이 받습니다. 2026년 선정기준액은 단독가구 월 247만 원, 부부가구 월 395만 2,000원이고(보건복지부고시 제2026-156호), 2027년 선정기준액은 12월 31일까지 고시될 예정입니다.</p>
+            </details>
+            <details>
+              <summary>소득인정액은 어떻게 계산하나요?</summary>
+              <p class="faq-a">소득인정액 = 월 소득평가액 + 재산의 월 소득환산액입니다. 근로소득은 (월 근로소득 − 116만 원) × 70%로 평가하고 여기에 사업·재산·공적연금 등 기타소득을 더합니다. 재산은 [(일반재산 − 기본재산액) + (금융재산 − 2,000만 원) − 부채] × 4% ÷ 12로 월 소득으로 환산하며, 기본재산액은 대도시 1억 3,500만 원, 중소도시 8,500만 원, 농어촌 7,250만 원입니다.</p>
+            </details>
+            <details>
+              <summary>2026년 기초연금은 월 얼마인가요?</summary>
+              <p class="faq-a">2026년 기준연금액은 월 34만 9,700원(단독 최대)입니다. 부부가 모두 받으면 각각 20%씩 감액되어 부부 합계 월 55만 9,520원이고, 최저연금액은 기준연금액의 10%인 34,970원입니다. 국민연금 급여 수준에 따른 연계감액과 소득역전방지 감액은 별도로 적용됩니다.</p>
+            </details>
+            <details>
+              <summary>2027년 기초연금은 어떻게 바뀌나요?</summary>
+              <p class="faq-a">2027년 1~3월은 기준연금액이 2026년과 같은 월 34만 9,700원으로 동결됩니다. 4월부터는 소득 수준에 따라 하위 0~30% 월 38만 원, 30~45% 약 35만 9,000원, 45~70% 월 34만 9,700원으로 차등 지급하는 기초연금법 개정안이 추진 중이며, 2026년 12월 21일 법제사법위원회를 통과해 본회의 의결을 기다리고 있습니다.</p>
+            </details>
+            <details>
+              <summary>부부가 함께 받으면 감액이 줄어드나요?</summary>
+              <p class="faq-a">현행은 부부가 모두 받으면 각자 20%씩 감액합니다. 개정안이 시행되면 소득 하위 45% 이하 부부는 감액률이 각 10%로 낮아져 하위 0~30% 구간의 부부 합계는 월 68만 4,000원(38만 원 × 2 × 90%)이 됩니다. 직역연금 수급자와 배우자도 하위 45% 이내면 2027년 7월부터 받을 수 있습니다.</p>
+            </details>
+            <details>
+              <summary>국민연금을 받으면 기초연금이 깎이나요?</summary>
+              <p class="faq-a">국민연금 등 공적연금은 기타소득으로 소득인정액에 합산되고, 국민연금 급여 수준에 따라 연계감액이 적용될 수 있습니다. 이 계산기는 소득인정액과 부부감액만 반영하고 연계감액·소득역전방지 감액은 계산하지 않으므로, 정확한 지급액은 국민연금공단 모의계산이나 주민센터에서 확인하세요.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>이 계산기 소개</h2>
+          <div class="prose">
+            <p>
+              기초연금은 소득이 적어도 재산이 있으면 소득인정액이 올라가 수급에서 밀릴 수 있어 직접 판단하기 어렵습니다. 이 계산기는 근로소득·기타소득·일반재산·금융재산·부채를 넣으면
+              월 소득인정액과 선정기준액을 비교해 수급 가능 여부를 알려 주고, 2026년 기준연금액과 2027년 1~3월 동결·4월 개정안 금액을 함께 보여 줍니다.
+            </p>
+            <p>
+              기준 중위소득·복지 급여는 <a href="median-income.html">기준 중위소득·복지 지원금 자격 체크</a>, 국민연금은 <a href="national-pension.html">국민연금 예상 수령액 계산기</a>,
+              건강보험료는 <a href="insurance.html">건강보험료 피부양자 계산기</a>에서 이어서 확인하세요.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="next-tools">
+          <a href="median-income.html">기준 중위소득·복지 지원금 자격 체크 <span>생계·의료·주거·교육 급여 →</span></a>
+          <a href="eitc.html">근로·자녀장려금 모의계산기 <span>단독·홑벌이·맞벌이 →</span></a>
+          <a href="national-pension.html">국민연금 예상 수령액 계산기 <span>조기·연기 손익분기 →</span></a>
+          <a href="insurance.html">건강보험료 피부양자 계산기 <span>임의계속가입 비교 →</span></a>
+        </div>
+      </section>
+    </div>
+
+<aside class="sidebar">
+<div class="ad-slot ad-slot--sidebar" aria-label="광고 영역">
+        <!-- AdSense Slot: 사이드바 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3 style="font-size:.95rem;margin-bottom:8px">바로가기</h3>
+        <ul class="assumptions">
+          <li><a href="#calc-h">계산기로 돌아가기</a></li>
+          <li><a href="median-income.html">기준 중위소득·복지 지원금 자격 체크</a></li>
+          <li><a href="eitc.html">근로·장려금 모의계산기</a></li>
+          <li><a href="national-pension.html">국민연금 예상 수령액 계산기</a></li>
+          <li><a href="insurance.html">건강보험료 피부양자 계산기</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer__brand">머니랩 계산기</p>
+      <p class="footer__desc">배당·절세·전월세·퇴직금처럼 숫자로 판단해야 하는 돈 문제를 위한 계산기 모음입니다.</p>
+      <p class="footer__sister">함께 쓰는 계산기: <a href="https://today-food-pick.github.io/" target="_blank" rel="noopener">푸드픽 (식비·모임·설 장보기)</a> · <a href="https://airpick-kr.github.io/" target="_blank" rel="noopener">에어픽 (2027 연휴·공항·여행경비)</a></p>
+    </div>
+    <nav class="footer__links" aria-label="바닥글 메뉴">
+      <a href="yearend.html">2026 연말정산 환급 계산기</a>
+      <a href="card-deduction.html">카드 소득공제 최적화 계산기</a>
+      <a href="rent-tax-credit.html">월세 세액공제 계산기</a>
+      <a href="dividend.html">배당·ISA 절세 계산기</a>
+      <a href="salary.html">연봉 실수령액 계산기</a>
+      <a href="salary-raise.html">연봉 인상·성과급 실수령 계산기</a>
+      <a href="freelance.html">프리랜서 원천징수 계산기</a>
+      <a href="income.html">종합소득세 계산기</a>
+      <a href="fin-income-tax.html">금융소득종합과세 계산기</a>
+      <a href="rent.html">전세 vs 월세 계산기</a>
+      <a href="rent-vs-jeonse.html">전세 vs 월세·반전세 손익 비교 계산기</a>
+      <a href="realestate.html">부동산 취득세·중개보수 계산기</a>
+      <a href="housing-loan.html">정책대출 비교 계산기(디딤돌·버팀목)</a>
+      <a href="subscription-score.html">주택청약 가점·특별공급·청약저축 공제 계산기</a>
+      <a href="real-estate-fee.html">부동산 복비·취득세·등기비용 계산기</a>
+      <a href="jeonse-safety.html">전세사기 위험도·보증보험료 체크기</a>
+      <a href="isa-youth.html">ISA·청년도약·청년미래·내일저축 비교 계산기</a>
+      <a href="refinance.html">대환대출 갈아타기 손익분기 계산기</a>
+      <a href="prepayment-fee.html">대출 중도상환수수료·갈아타기 실익 계산기</a>
+      <a href="mortgage-reverse.html">월 상환액 기준 대출 한도 역산기</a>
+      <a href="four-insurance.html">4대보험료 비교 계산기(직장인·개인사업자)</a>
+      <a href="gift.html">증여세·상속세 계산기</a>
+      <a href="gift-tax-plan.html">상속·증여 절세 분할 시뮬레이터</a>
+      <a href="capital.html">양도소득세 계산기</a>
+      <a href="overseas-stock-tax.html">해외주식 양도소득세·손익통산 계산기</a>
+      <a href="housing-tax-benefit.html">1세대 1주택 비과세·생애최초 취득세 감면 판정기</a>
+      <a href="severance.html">퇴직금·실업급여 계산기</a>
+      <a href="retire.html">퇴직금·퇴직소득세 계산기</a>
+      <a href="annual-leave-pay.html">연차수당·미사용 연차 계산기</a>
+      <a href="loan.html">대출 이자 계산기</a>
+      <a href="student-loan.html">학자금대출 상환 계산기</a>
+      <a href="dsr.html">주담대 DSR 한도 계산기</a>
+      <a href="savings.html">예·적금 이자 계산기</a>
+      <a href="pension.html">연금저축·IRP·연말정산 계산기</a>
+      <a href="pension-tax.html">연금저축·IRP 세액공제·수령세율 계산기</a>
+      <a href="retirement-pension.html">퇴직연금 DB형 vs DC형 vs IRP 비교기</a>
+      <a href="national-pension.html">국민연금 예상 수령액 계산기</a>
+      <a href="car.html">자동차세·취득세 계산기</a>
+      <a href="car-finance.html">차량 할부 vs 리스 vs 장기렌트 비교 계산기</a>
+      <a href="insurance.html">건강보험료·피부양자 계산기</a>
+      <a href="health-ins-dep.html">건보료 피부양자 탈락·지역가입자 계산기</a>
+      <a href="parental-leave.html">육아휴직 급여·6+6·부모급여 계산기</a>
+      <a href="installment-vs-cash.html">카드 할부 vs 일시불·리볼빙 비교 계산기</a>
+      <a href="eitc.html">근로·자녀장려금 계산기</a>
+      <a href="sme-tax-reduction.html">중소기업 취업자 소득세 감면 계산기</a>
+      <a href="vat.html">부가가치세 계산기(간이·일반)</a>
+      <a href="congrat-money.html">축의금·부의금 적정액 계산기</a>
+      <a href="median-income.html">기준 중위소득·복지 지원금 자격 체크</a>
+      <a href="capital-gains-stock.html">국내주식 양도소득세·증권거래세 계산기</a>
+      <a href="parttime-weekly.html">알바 주휴수당·최저시급 계산기</a>
+      <a href="holding-tax.html">재산세·종합부동산세(보유세) 계산기</a>
+      <a href="rental-income-tax.html">주택임대소득세 계산기</a>
+      <a href="dependent-credit.html">부양가족 인적공제 판정 계산기</a>
+      <a href="hometown-donation.html">고향사랑기부제 세액공제·답례품 계산기</a>
+      <a href="medical-education-credit.html">연말정산 의료비·교육비 세액공제 계산기</a>
+      <a href="basic-pension.html">기초연금 수급 자격·예상 연금액 계산기</a>
+      <a href="guide.html">실전 금융·절세 가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="footer__note">
+      본 사이트의 계산 결과는 입력값과 공개된 세율·제도를 바탕으로 한 참고용 추정치이며, 투자·세무·법률 자문이 아닙니다.
+      실제 세액과 수익은 개인 상황과 제도 변경에 따라 달라질 수 있습니다.
+    </p>
+    <p class="footer__copy">© 2026 머니랩 계산기</p>
+  </div>
+</footer>
+
+<script src="assets/calc/base.js?v=1" defer></script>
+<script src="assets/calc/basic-pension.js?v=1" defer></script>
+<script src="assets/ui.js?v=1" defer></script>
+<script src="assets/card.js?v=4" defer></script>
+<script src="assets/share.js?v=4" defer></script>
+<script src="assets/share-card.js?v=1" defer></script>
+<script src="assets/compare-box.js?v=1" defer></script>
+<script src="assets/qr-share.js?v=1" defer></script>
+<script src="assets/basic-pension.js?v=1" defer></script>
+<script>
+(function () {
+  var box = document.querySelector('.coupang-banner');
+  if (!box) return;
+  var frame = box.querySelector('iframe');
+  if (!frame) return;
+  var W = 680, H = 140;
+  function fit() {
+    var avail = box.clientWidth;
+    if (!avail) return;
+    var s = Math.min(1, avail / W);
+    frame.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.ceil(H * s) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+})();
+</script>
+<script src="assets/nav.js?v=1" defer></script>
+<script src="assets/retention.js?v=1" defer></script>
+<script>
+/* PWA: 서비스워커 등록 — 네트워크 우선(HTML) / 정적 자산 캐시 · 화면·localStorage 무영향 */
+(function () {
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function () {
+      try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>
+
