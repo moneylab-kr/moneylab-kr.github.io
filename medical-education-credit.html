@@ -3,7 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<script>
+/* 머니랩 테마·글자 크기 즉시 적용 (23차) — 저장값 또는 기기 설정을 첫 페인트 전에 반영해 깜빡임을 막습니다. 저장 키: theme, fontScale */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem("theme");
+    var f = localStorage.getItem("fontScale");
+    var dark = t === "dark" || ((!t || t === "system") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    d.setAttribute("data-theme", dark ? "dark" : "light");
+    d.setAttribute("data-theme-pref", (t === "light" || t === "dark") ? t : "system");
+    d.setAttribute("data-font-scale", (f === "large" || f === "xlarge") ? f : "normal");
+  } catch (e) {
+    d.setAttribute("data-theme", "light");
+    d.setAttribute("data-theme-pref", "system");
+    d.setAttribute("data-font-scale", "normal");
+  }
+})();
+</script>
 <title>연말정산 의료비·교육비 세액공제 계산기 2026·2027 — 3% 문턱·난임 30%·학원비</title>
 <meta name="description" content="2026·2027년 연말정산 의료비·교육비 세액공제 계산기 — 총급여 3% 초과분, 일반 15%·700만 한도, 미숙아 20%·난임 30%, 안경 50만, 교육비 15%(자녀 300·900만)를 계산합니다.">
 <link rel="canonical" href="https://moneylab-kr.github.io/medical-education-credit.html">
@@ -28,7 +46,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="assets/pretendard.css?v=1">
-<link rel="stylesheet" href="assets/style.css?v=47">
+<link rel="stylesheet" href="assets/style.css?v=48">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
 
 <script type="application/ld+json">
@@ -234,6 +252,16 @@
       </details>
       <a class="nav__primary" href="guide.html">가이드</a>
     </nav>
+    <div class="header-tools" role="group" aria-label="화면 설정">
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="화면 테마: 기기 설정 (누르면 라이트)" aria-pressed="false" title="화면 테마: 기기 설정 → 라이트">
+        <svg class="theme-btn__ico theme-btn__ico--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8 8.4 8.4 0 1 0 20.2 14.6Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="theme-btn__ico theme-btn__ico--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <svg class="theme-btn__ico theme-btn__ico--auto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 3.8a8.2 8.2 0 0 0 0 16.4Z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="font-btn" id="font-toggle" aria-label="글자 크기: 보통 (누르면 크게)" aria-pressed="false" title="글자 크기: 보통 → 크게">
+        <span class="font-btn__g" aria-hidden="true">가</span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -448,6 +476,13 @@
             </div>
           </div>
 
+        <p class="result-pick">
+          <span class="result-pick__lead">영수증 챙겼다면 함께 준비</span>
+          <a class="result-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EA%B0%80%EC%A0%95%EC%9A%A9%20%ED%98%88%EC%95%95%EA%B3%84&amp;subId=rc-medical-education-credit" target="_blank" rel="sponsored noopener">가정용 혈압계·체온계</a>
+          <a class="result-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%95%88%EA%B2%BD%20%ED%85%8C&amp;subId=rc-medical-education-credit" target="_blank" rel="sponsored noopener">안경 테·렌즈 케어</a>
+          <span class="result-pick__note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
+        </p>
+
           <h3 style="margin:22px 0 10px">의료비 구분별 세액공제</h3>
           <div class="table-wrap">
             <table>
@@ -522,12 +557,6 @@
           </div>
         </div>
 
-        <p class="result-pick">
-          <span class="result-pick__lead">영수증 챙겼다면 함께 준비</span>
-          <a class="result-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%95%88%EA%B2%BD%20%ED%85%8C&amp;subId=rc-medical-education-credit" target="_blank" rel="sponsored noopener">안경 테·렌즈 케어</a>
-          <a class="result-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%ED%95%99%EC%8A%B5%20%EC%A4%80%EB%B9%84%EB%AC%BC%20%EB%AC%B8%EA%B5%AC&amp;subId=rc-medical-education-credit" target="_blank" rel="sponsored noopener">학습 준비물·문구</a>
-          <span class="result-pick__note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
-        </p>
 
         <div class="card result-tools" id="result-tools">
           <div class="result-tools__head">
@@ -557,7 +586,7 @@
               <p class="promo__eyebrow">이 계산 다음에</p>
               <h2 id="promo-h">병원비·학원비 영수증 챙겼다면, 연말정산 준비물 한 번에</h2>
               <p class="promo__sub">의료비·교육비 공제를 확인했다면 남은 공제 항목을 연말정산 환급 계산기에서 합쳐 보세요. 간소화 자료에 빠지는 안경·학원비 영수증도 잊지 마세요.</p>
-              <p class="promo__picks"><span class="promo__picks-label">이어서 찾는 것</span>안경 테·렌즈 케어 · 학습 준비물·문구</p>
+              <p class="promo__picks"><span class="promo__picks-label">이어서 찾는 것</span>가정용 혈압계·체온계 · 안경 테·렌즈 케어</p>
             </div>
             <div class="coupang-banner">
               <iframe class="coupang-banner__frame"
@@ -880,6 +909,7 @@
   }
 })();
 </script>
+<script src="assets/theme.js?v=1" defer></script>
 </body>
 </html>
 

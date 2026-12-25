@@ -3,7 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<script>
+/* 머니랩 테마·글자 크기 즉시 적용 (23차) — 저장값 또는 기기 설정을 첫 페인트 전에 반영해 깜빡임을 막습니다. 저장 키: theme, fontScale */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem("theme");
+    var f = localStorage.getItem("fontScale");
+    var dark = t === "dark" || ((!t || t === "system") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    d.setAttribute("data-theme", dark ? "dark" : "light");
+    d.setAttribute("data-theme-pref", (t === "light" || t === "dark") ? t : "system");
+    d.setAttribute("data-font-scale", (f === "large" || f === "xlarge") ? f : "normal");
+  } catch (e) {
+    d.setAttribute("data-theme", "light");
+    d.setAttribute("data-theme-pref", "system");
+    d.setAttribute("data-font-scale", "normal");
+  }
+})();
+</script>
 <title>실전 금융·절세 가이드 2026·2027 | 배당세·4대 보험·3.3%·전월세·퇴직금·대출 | 머니랩</title>
 <meta name="description" content="2026·2027년 배당세 15.4%·ISA, 4대 보험, 프리랜서 3.3%→2.2%, 전월세, 퇴직금·실업급여, 대출·DSR, 양도세·증여세, 연금저축·IRP, 해외·국내주식 양도세, 연차수당, 월세 세액공제, 주휴수당·최저시급, 축의금, 기준 중위소득까지 정리한 실전 가이드.">
 <link rel="canonical" href="https://moneylab-kr.github.io/guide.html">
@@ -28,7 +46,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="assets/pretendard.css?v=1">
-<link rel="stylesheet" href="assets/style.css?v=47">
+<link rel="stylesheet" href="assets/style.css?v=48">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -436,6 +454,16 @@
       </details>
       <a class="nav__primary" href="guide.html" aria-current="page">가이드</a>
     </nav>
+    <div class="header-tools" role="group" aria-label="화면 설정">
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="화면 테마: 기기 설정 (누르면 라이트)" aria-pressed="false" title="화면 테마: 기기 설정 → 라이트">
+        <svg class="theme-btn__ico theme-btn__ico--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8 8.4 8.4 0 1 0 20.2 14.6Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="theme-btn__ico theme-btn__ico--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <svg class="theme-btn__ico theme-btn__ico--auto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 3.8a8.2 8.2 0 0 0 0 16.4Z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="font-btn" id="font-toggle" aria-label="글자 크기: 보통 (누르면 크게)" aria-pressed="false" title="글자 크기: 보통 → 크게">
+        <span class="font-btn__g" aria-hidden="true">가</span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -3991,5 +4019,6 @@
   }
 })();
 </script>
+<script src="assets/theme.js?v=1" defer></script>
 </body>
 </html>

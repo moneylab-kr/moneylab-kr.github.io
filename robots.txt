@@ -6,3 +6,4 @@ Disallow: /tests/
 Disallow: /README.md
 
 Sitemap: https://moneylab-kr.github.io/sitemap.xml
+# LLM·AI 검색용 구조화 안내 문서: https://moneylab-kr.github.io/llms.txt

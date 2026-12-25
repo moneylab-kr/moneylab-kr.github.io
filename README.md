@@ -144,14 +144,22 @@ python3 tests/verify_site.py
 pip install quickjs        # 선택(있으면 JS 실행 검증까지 수행)
 ```
 
-최근 실행 결과: **1,885개 검사 전부 통과**(실패 0), 단위 테스트 3,732건·공유 47건·공유 카드 43건·비교함 73건·QR 62건·홈 검색 40건 통과. (22차: 신규 2종 — 연말정산 의료비·교육비 세액공제 / 기초연금 수급 자격·예상 연금액 + PWA manifest·서비스워커·오프라인 페이지 + 공유/QR 복원 전수 113건·56종 Playwright 검증)
+최근 실행 결과: **1,896개 검사 전부 통과**(실패 0), 단위 테스트 3,732건·공유 47건·공유 카드 43건·비교함 73건·QR 62건·홈 검색 40건 통과. (23차: 다크모드 + 글자 크게 보기(112%/125%) + `llms.txt`·robots.txt 정비 + 신규 2종 쿠팡 동선 보강 + 내부 링크 보강 · 로컬 Playwright 305회 로드 가로 넘침 0·콘솔 오류 0·CLS ≤0.0014, 다크 WCAG AA 대비 자동 검사, QR 다크 픽셀·디코드, 다크 인쇄 PDF 흑백 확인)
 
 ### PWA · 오프라인 (22차)
 
 - `manifest.webmanifest` — name `머니랩`, short_name `머니랩`, `start_url: ./`, `display: standalone`, `theme_color #2563eb`, `background_color #ffffff`, 아이콘 `assets/icon-192.png`·`assets/icon-512.png`·`assets/icon-maskable-512.png`(maskable).
-- `sw.js` — HTML 문서 이동은 **network-first**(배포 즉시 새 버전), 같은 출처 정적 자산(`/assets/*`)은 **cache-first + 백그라운드 갱신**, `CACHE_VERSION`(`v47-2026-12-25`)으로 캐시 이름을 관리하고 `activate`에서 구버전 `moneylab-*` 캐시를 지웁니다. **외부 출처(애드센스·쿠팡 배너·jsdelivr 등) 요청은 가로채지 않으며 캐시하지 않습니다.** 오프라인에서 처음 여는 페이지는 `offline.html`로 안내합니다.
+- `sw.js` — HTML 문서 이동은 **network-first**(배포 즉시 새 버전), 같은 출처 정적 자산(`/assets/*`)은 **cache-first + 백그라운드 갱신**, `CACHE_VERSION`(`v48-2026-12-25`)으로 캐시 이름을 관리하고 `activate`에서 구버전 `moneylab-*` 캐시를 지웁니다. **외부 출처(애드센스·쿠팡 배너·jsdelivr 등) 요청은 가로채지 않으며 캐시하지 않습니다.** 오프라인에서 처음 여는 페이지는 `offline.html`로 안내합니다.
 - 전 HTML `<head>`에 `<link rel="manifest">`·`apple-touch-icon`·`theme-color`, `</body>` 앞에 안전한 SW 등록 스크립트(load 이후·실패 무시·localhost/https만).
 - 캐시 버전을 올릴 때는 `assets/style.css?v=`·`STYLE_VERSION`과 함께 `sw.js`의 `CACHE_VERSION`도 갱신하세요.
+
+### 테마 · 글자 크기 · LLM 안내 (23차)
+
+- **깜빡임 없는 적용**: 모든 HTML `<head>`의 인라인 스니펫이 `localStorage`의 `theme`(`light`/`dark`/`system`, 기본 `system` = 기기 `prefers-color-scheme`)와 `fontScale`(`normal`/`large`/`xlarge`)을 첫 페인트 전에 `<html data-theme>`·`data-theme-pref`·`data-font-scale`로 반영합니다.
+- **헤더 토글**: `.header-tools`의 `#theme-toggle`(달/해/자동 아이콘, system→light→dark 순환)과 `#font-toggle`(`가`, normal→large→xlarge 순환). 클릭·저장·`aria-pressed`·OS 다크 변경 추적은 `assets/theme.js?v=1`이 맡습니다.
+- **CSS**: `assets/style.css` 맨 끝 23차 블록에 다크 토큰(페이지별 강조색 포함)·하드코딩 표면 보정·차트/스와치 색·글자 크기(`html[data-font-scale]`, `body { font-size:1rem }`)·인쇄 흰 바탕/흑백 고대비 규칙이 있습니다. **QR(`.qr-box`)은 다크에서도 항상 흰 배경 + 검정 모듈**을 유지합니다.
+- **LLM·검색**: 루트 `llms.txt`(llmstxt.org 형식, 계산기 56종 URL+한 줄 설명·핵심 기준·출처/면책), `robots.txt`에 `llms.txt` 위치 주석(크롤러 차단 규칙 없음). `tests/verify_site.py`가 56개 URL 포함·실존 파일을 검사합니다.
+- **xmas 원복과 무관**: 23차 CSS는 모두 xmas 블록 밖(파일 끝)에 있습니다. `html[data-theme="dark"].xmas-season ...` 보정 규칙 몇 줄은 xmas 장식이 남아 있는 동안에만 적용되고, 원복 후에도 무해합니다.
 
 ### 세율·제도가 바뀌면 고칠 곳
 

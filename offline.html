@@ -3,7 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<script>
+/* 머니랩 테마·글자 크기 즉시 적용 (23차) — 저장값 또는 기기 설정을 첫 페인트 전에 반영해 깜빡임을 막습니다. 저장 키: theme, fontScale */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem("theme");
+    var f = localStorage.getItem("fontScale");
+    var dark = t === "dark" || ((!t || t === "system") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    d.setAttribute("data-theme", dark ? "dark" : "light");
+    d.setAttribute("data-theme-pref", (t === "light" || t === "dark") ? t : "system");
+    d.setAttribute("data-font-scale", (f === "large" || f === "xlarge") ? f : "normal");
+  } catch (e) {
+    d.setAttribute("data-theme", "light");
+    d.setAttribute("data-theme-pref", "system");
+    d.setAttribute("data-font-scale", "normal");
+  }
+})();
+</script>
 <title>오프라인 | 머니랩 계산기</title>
 <meta name="description" content="인터넷 연결이 없을 때 표시되는 머니랩 계산기 오프라인 안내 페이지입니다. 연결을 확인하고 다시 시도해 주세요.">
 <meta name="robots" content="noindex,follow">
@@ -12,16 +30,19 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
 <style>
-  :root { --accent: #2563eb; --ink: #111827; --muted: #4b5563; --line: #e5e7eb; --bg: #f8fafc; }
+  :root { --accent: #2563eb; --accent-solid: #2563eb; --ink: #111827; --muted: #4b5563; --line: #e5e7eb; --bg: #f8fafc; --surface: #ffffff; }
+  html[data-theme="dark"] { color-scheme: dark; --accent: #7cb3ff; --accent-solid: #1d4ed8; --ink: #eef2f7; --muted: #a6b1c2; --line: #2a3544; --bg: #0f141b; --surface: #161d27; }
+  html[data-font-scale="large"] { font-size: 112%; }
+  html[data-font-scale="xlarge"] { font-size: 125%; }
   * { box-sizing: border-box; }
   body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--bg); color: var(--ink); font-family: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; line-height: 1.65; }
-  main { width: 100%; max-width: 460px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px 24px; text-align: center; box-shadow: 0 6px 24px rgba(17, 24, 39, .06); }
-  .mark { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 14px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 700; }
+  main { width: 100%; max-width: 460px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px 24px; text-align: center; box-shadow: 0 6px 24px rgba(17, 24, 39, .06); }
+  .mark { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 14px; background: var(--accent-solid); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 700; }
   h1 { margin: 0 0 8px; font-size: 1.35rem; letter-spacing: -.01em; }
   p { margin: 0 0 12px; color: var(--muted); font-size: .95rem; }
   .actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 18px 0 10px; }
-  button, a.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; font-size: .95rem; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid var(--accent); background: var(--accent); color: #fff; }
-  a.btn--ghost { background: #fff; color: var(--accent); }
+  button, a.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; font-size: .95rem; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid var(--accent-solid); background: var(--accent-solid); color: #fff; }
+  a.btn--ghost { background: var(--surface); color: var(--accent); border-color: var(--accent); }
   .note { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
   .links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 8px; font-size: .85rem; }
   .links a { color: var(--accent); }
