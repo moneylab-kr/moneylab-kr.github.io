@@ -3490,3 +3490,9 @@ html[data-theme="dark"] .result-pick { border-top-color: var(--accent-line); }
   .table-wrap--cookies th:nth-child(2), .table-wrap--cookies td:nth-child(2) { width: 31%; word-break: keep-all; overflow-wrap: break-word; }
   .table-wrap--cookies th:nth-child(3), .table-wrap--cookies td:nth-child(3) { width: 48%; }
 }
+
+/* 25차: 큰 글자(125%)에서 privacy 쿠키 표 '목적' 열이 좁아지지 않게 설정 주체 열을 줄임 */
+@media (max-width: 640px) {
+  html[data-font-scale="xlarge"] .table-wrap--cookies th:nth-child(2), html[data-font-scale="xlarge"] .table-wrap--cookies td:nth-child(2) { width: 27%; overflow-wrap: anywhere; }
+  html[data-font-scale="xlarge"] .table-wrap--cookies th:nth-child(3), html[data-font-scale="xlarge"] .table-wrap--cookies td:nth-child(3) { width: 53%; }
+}
