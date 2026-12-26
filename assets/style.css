@@ -3483,3 +3483,10 @@ html[data-theme="dark"] .result-pick { border-top-color: var(--accent-line); }
   .next-tools a { flex-wrap: wrap; }
   .next-tools a span { white-space: normal; }
 }
+
+/* 25차: privacy 쿠키 표(3열) 큰 글자에서 '설정 주체' 열이 한 글자씩 좁아지지 않게 열 폭 지정 */
+@media (max-width: 640px) {
+  .table-wrap--cookies th:first-child, .table-wrap--cookies td:first-child { width: 21%; }
+  .table-wrap--cookies th:nth-child(2), .table-wrap--cookies td:nth-child(2) { width: 31%; word-break: keep-all; overflow-wrap: break-word; }
+  .table-wrap--cookies th:nth-child(3), .table-wrap--cookies td:nth-child(3) { width: 48%; }
+}
