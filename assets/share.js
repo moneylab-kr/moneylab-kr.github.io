@@ -63,6 +63,23 @@
     return out;
   };
 
+  /**
+   * 24차 '이어하기' 링크: ?s=<공유 조건 문자열>을 펼쳐 일반 파라미터와 합칩니다.
+   * 예) ?s=mode%3Dannual%26amount%3D50000000 -> {mode:'annual', amount:'50000000'}
+   * s 가 없으면 들어온 값을 그대로 돌려줍니다.
+   */
+  Share.expandQuery = function (params) {
+    var out = {};
+    var k;
+    for (k in params) if (Object.prototype.hasOwnProperty.call(params, k)) out[k] = params[k];
+    if (typeof out.s === 'string' && out.s) {
+      var inner = Share.parseQuery(out.s.charAt(0) === '?' ? out.s : '?' + out.s);
+      for (k in inner) if (Object.prototype.hasOwnProperty.call(inner, k)) out[k] = inner[k];
+    }
+    delete out.s;
+    return out;
+  };
+
   /** 기존 쿼리·해시를 걷어내고 새 조건을 붙인 URL */
   Share.buildURL = function (base, params) {
     var url = String(base == null ? '' : base);
@@ -219,13 +236,15 @@
       if (el.style) el.style.color = bad ? 'var(--warn, #b45309)' : '';
     };
 
-    /* 1) 공유 링크로 들어왔으면 입력값 복원 */
-    var params = Share.parseQuery(global.location && global.location.search);
+    /* 1) 공유 링크·이어하기(?s=)로 들어왔으면 입력값 복원 */
+    var rawQuery = Share.parseQuery(global.location && global.location.search);
+    var viaResume = typeof rawQuery.s === 'string' && rawQuery.s !== '';
+    var params = Share.expandQuery(rawQuery);
     if (Object.keys(params).length) {
       var applied = false;
       try { applied = kit.apply(params) === true; } catch (e) { applied = false; }
       kit.restored = applied;
-      if (applied) kit.say('공유 링크의 조건을 불러왔습니다. 아래 결과가 그 조건으로 계산된 값입니다.');
+      if (applied) kit.say(viaResume ? '마지막에 계산한 조건을 불러왔습니다. 이어서 계산해 보세요.' : '공유 링크의 조건을 불러왔습니다. 아래 결과가 그 조건으로 계산된 값입니다.');
       else kit.say('링크에 담긴 조건을 읽지 못해 기본값으로 계산했습니다.', true);
     }
 

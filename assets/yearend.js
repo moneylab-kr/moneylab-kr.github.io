@@ -439,10 +439,11 @@
         }
       });
 
-      /* 추적 파라미터(utm 등)만 달린 링크로 들어온 경우 복원 실패 안내를 띄우지 않습니다. */
+      /* 추적 파라미터(utm 등)만 달린 링크로 들어온 경우 복원 실패 안내를 띄우지 않습니다.
+         24차: 이어하기 묶음 파라미터(?s=)도 조건으로 인정합니다. */
       var query = SHARE.parseQuery((typeof location !== 'undefined' && location.search) || '');
       var keys = Object.keys(contextParams());
-      var known = keys.some(function (k) { return query[k] != null; });
+      var known = (typeof query.s === 'string' && query.s !== '') || keys.some(function (k) { return query[k] != null; });
       if (!known && Object.keys(query).length) {
         var st = $('result-status');
         if (st) { st.hidden = true; st.textContent = ''; }
