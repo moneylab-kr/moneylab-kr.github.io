@@ -3468,3 +3468,18 @@ html[data-theme="dark"] .result-pick { border-top-color: var(--accent-line); }
   html[data-theme="dark"] body { background: #ffffff !important; color: #111111 !important; }
   html[data-theme="dark"] .header-tools { display: none !important; }
 }
+
+/* ==== 25차: .prose 본문 긴 토큰 줄바꿈(privacy 390px 가로 넘침 수정) + privacy 표 좁은 화면 줄바꿈 ==== */
+.prose p, .prose li, .prose h2, .prose h3, .prose .callout { overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .table-wrap--wrap th, .table-wrap--wrap td { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; text-align: left; }
+  .table-wrap--wrap th:first-child, .table-wrap--wrap td:first-child { width: 24%; white-space: nowrap; }
+  .table-wrap--wrap table { font-size: .86rem; }
+}
+
+/* 25차: 390px·125% 큰 글자에서 다음 도구 링크(.next-tools) 넘침 방지 */
+@media (max-width: 640px) {
+  .next-tools a { flex-wrap: wrap; }
+  .next-tools a span { white-space: normal; }
+}

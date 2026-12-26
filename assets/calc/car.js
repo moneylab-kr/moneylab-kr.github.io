@@ -134,7 +134,7 @@ compactLimit: 750000,
 compactUntilYear: 2027,
 evLimit: 1400000,
 evUntilYear: 2026,
-evReformLimit: 700000,       // 2027년 정부 개편안(국회 계류) — 70만 원
+evReformLimit: 900000,       // 2027년 지방세특례제한법 개정안(행안위·법사위 2026.12.21 통과, 본회의 대기) — 2027년 90만 원
 hydrogenLimit: 1400000,
 hydrogenUntilYear: 2027,
 multiChild3Limit: 1400000,
@@ -166,8 +166,8 @@ if (year <= T.evUntilYear) {
 candidates.push({ key: 'ev', label: '전기차 감면(140만 원 한도)', amount: Math.min(grossTax, T.evLimit),
 note: '2026.12.31까지 취득분(인도일·잔금일 중 빠른 날)' });
 } else if (input.evReform) {
-candidates.push({ key: 'evReform', label: '전기차 개편안(70만 원 한도)', amount: Math.min(grossTax, T.evReformLimit),
-note: '2026.8.26 정부 개편안 기준 · 국회 계류 중(미확정)' });
+candidates.push({ key: 'evReform', label: '전기차 개정안(90만 원 한도)', amount: Math.min(grossTax, T.evReformLimit),
+note: '2026.12.21 행안위·법사위 통과 · 12.29 본회의 예정(미확정)' });
 }
 }
 if (typeKey === 'hydrogen' && year <= T.hydrogenUntilYear) {
@@ -231,10 +231,10 @@ if (typeKey === 'ev' && year === 2026) {
 warnings.push('전기차 취득세 140만 원 감면은 2026년 12월 31일까지 취득분에만 적용됩니다. 2027년 1월 1일 이후 인도·잔금이면 감면이 빠집니다.');
 }
 if (typeKey === 'ev' && year === 2027 && !input.evReform) {
-warnings.push('2027년 취득분은 현행 지방세특례제한법상 전기차 취득세 감면이 종료됩니다. 정부 개편안(70만 원·2029년까지 연장)은 2026년 12월 18일 기준 국회에 계류 중이라 확정되지 않았습니다.');
+warnings.push('2027년 취득분은 현행 지방세특례제한법상 전기차 취득세 감면이 2026년 12월 31일로 종료됩니다. 국회 행안위·법사위를 통과한 개정안(2027년 90만 원, 2028~2029년 70만 원)은 2026년 12월 29일 본회의 예정이라 확정되지 않았습니다.');
 }
 if (typeKey === 'ev' && year === 2027 && input.evReform) {
-warnings.push('2027년 전기차 70만 원 감면은 2026.8.26 정부 개편안을 가정한 값이며, 아직 국회를 통과하지 않았습니다.');
+warnings.push('2027년 전기차 90만 원 감면은 2026.12.21 행안위·법사위를 통과한 개정안을 가정한 값이며, 12.29 본회의 전이라 아직 확정되지 않았습니다.');
 }
 if (typeKey === 'ice' && candidates.length === 0) {
 warnings.push('하이브리드 취득세 감면(40만 원)은 2024.12.31에 종료되어 2026~2027년 취득분에는 감면이 없습니다.');

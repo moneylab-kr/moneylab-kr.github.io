@@ -30,7 +30,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="머니랩 계산기">
 <meta property="og:title" content="부가가치세 계산기 2026·2027 — 일반과세자 vs 간이과세자 비교 | 머니랩">
-<meta property="og:description" content="2026·2027년 부가가치세법 기준으로 일반과세자와 간이과세자의 납부세액을 비교합니다. 업종별 부가가치율 15~40%, 납부면제 4,800만 원, 간이과세 기준 1억 400만 원, 2027년 카드매출 세액공제 1% 변경까지.">
+<meta property="og:description" content="2026·2027년 부가가치세법 기준으로 일반과세자와 간이과세자의 납부세액을 비교합니다. 업종별 부가가치율 15~40%, 납부면제 4,800만 원, 간이과세 기준 1억 400만 원, 카드매출 세액공제 1.3% 우대(2027년 말까지)까지.">
 <meta property="og:url" content="https://moneylab-kr.github.io/vat.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
@@ -39,14 +39,14 @@
 <meta property="og:image:alt" content="머니랩 계산기 — 돈 문제를 숫자로 결정하는 금융 계산기 54종">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="부가가치세 계산기 2026·2027 — 일반과세자 vs 간이과세자 비교 | 머니랩">
-<meta name="twitter:description" content="2026·2027년 부가가치세법 기준으로 일반과세자와 간이과세자의 납부세액을 비교합니다. 업종별 부가가치율 15~40%, 납부면제 4,800만 원, 간이과세 기준 1억 400만 원, 2027년 카드매출 세액공제 1% 변경까지.">
+<meta name="twitter:description" content="2026·2027년 부가가치세법 기준으로 일반과세자와 간이과세자의 납부세액을 비교합니다. 업종별 부가가치율 15~40%, 납부면제 4,800만 원, 간이과세 기준 1억 400만 원, 카드매출 세액공제 1.3% 우대(2027년 말까지)까지.">
 <meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">부</text></svg>'>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="assets/pretendard.css?v=1">
-<link rel="stylesheet" href="assets/style.css?v=50">
+<link rel="stylesheet" href="assets/style.css?v=51">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -123,7 +123,7 @@
           "name": "신용카드 매출 세액공제는 얼마인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "주로 소비자에게 재화·용역을 공급하는 사업자와 영수증 발급 간이과세자가 신용카드매출전표·현금영수증을 발급하면 발급금액의 1.3%(2026년 12월 31일까지, 2027년부터 1%)를 납부세액에서 공제합니다(부가가치세법 제46조). 연 한도는 1,000만 원(2027년부터 500만 원)이고 납부세액을 넘는 부분은 공제하지 않습니다."
+            "text": "주로 소비자에게 재화·용역을 공급하는 사업자와 영수증 발급 간이과세자가 신용카드매출전표·현금영수증을 발급하면 발급금액의 1.3%(부가가치세법 개정 법률 제22149호로 2027년 12월 31일까지 연장)를 납부세액에서 공제합니다(부가가치세법 제46조). 연 한도는 1,000만 원(2027년 12월 31일까지)이고, 2028년 1월 1일부터는 1%·연 500만 원으로 내려갑니다. 납부세액을 넘는 부분은 공제하지 않습니다."
           }
         },
         {
@@ -341,7 +341,7 @@
                     <input id="vat-card" name="vat-card" type="text" inputmode="numeric" value="0">
                     <span class="unit">원</span>
                   </div>
-                  <p class="field__hint">카드·현금영수증으로 받은 매출의 부가세 포함 금액입니다. 대상 사업자이면 1.3%(2026년까지, 연 1,000만 원 한도)를 세액공제합니다.</p>
+                  <p class="field__hint">카드·현금영수증으로 받은 매출의 부가세 포함 금액입니다. 대상 사업자이면 1.3%(2027년 12월 31일까지, 연 1,000만 원 한도)를 세액공제합니다.</p>
                 </div>
               </div>
 
@@ -479,7 +479,7 @@
               <tbody id="vat-breakdown-body"></tbody>
             </table>
           </div>
-          <p class="result-note" style="margin-top:10px">2026년 부가가치세법·시행령 기준이며, 신용카드·현금영수증 매출 세액공제는 2026년까지 1.3%(연 1,000만 원 한도)입니다. 전자신고 세액공제(5,000원)와 전자세금계산서 발급세액공제, 가산세는 반영하지 않았습니다.</p>
+          <p class="result-note" style="margin-top:10px">2026년 부가가치세법·시행령 기준이며, 신용카드·현금영수증 매출 세액공제는 2027년 12월 31일까지 1.3%(연 1,000만 원 한도)입니다. 전자신고 세액공제(5,000원)와 전자세금계산서 발급세액공제, 가산세는 반영하지 않았습니다.</p>
         </div>
 
         <section class="section" aria-labelledby="reco-h">
@@ -640,8 +640,8 @@
             <p class="table-note">근거: 부가가치세법 제48조·제49조·제66조·제67조. 개인 일반과세자의 4월·10월 예정고지는 직전 납부세액의 50%(1,000원 미만 절사)이고, 징수할 세액이 50만 원 미만이면 고지되지 않습니다.</p>
             <div class="callout">
               <span class="callout__title">2026년 2기 확정신고는 2027년 1월 25일</span>
-              2026년 7월 1일~12월 31일 거래분은 2027년 1월 25일(월)까지 신고·납부합니다. 신용카드·현금영수증 매출 세액공제는 2026년까지 1.3%(연 1,000만 원 한도)이고
-              2027년 1월 1일부터는 1%(연 500만 원 한도)로 낮아집니다.
+              2026년 7월 1일~12월 31일 거래분은 2027년 1월 25일(월)까지 신고·납부합니다. 신용카드·현금영수증 매출 세액공제 우대(1.3%·연 1,000만 원 한도)는 부가가치세법 개정(법률 제22149호, 2026.12.22 공포)으로
+              2027년 12월 31일까지 1년 연장됐습니다. 2028년 1월 1일부터는 1%·연 500만 원 한도로 낮아집니다.
             </div>
           </div>
         </div>
@@ -654,7 +654,7 @@
             <ul>
               <li><strong>부가가치세율</strong> 10% (부가가치세법 제30조). 공급가액 = 공급대가 ÷ 1.1(원 단위 반올림), 부가가치세 = 공급대가 − 공급가액.</li>
               <li><strong>일반과세자</strong> 납부세액 = 매출세액(공급가액 × 10%) − 매입세액(세금계산서 수취 공급가액 × 10%) − 신용카드·현금영수증 매출 세액공제. 매입세액이 크면 환급세액으로 표시합니다.</li>
-              <li><strong>신용카드·현금영수증 세액공제</strong> 발급금액 × 1.3%(2026년 12월 31일까지, 연 1,000만 원 한도), 납부세액 한도(부가가치세법 제46조). 2027년부터 1%·연 500만 원.</li>
+              <li><strong>신용카드·현금영수증 세액공제</strong> 발급금액 × 1.3%(2027년 12월 31일까지, 연 1,000만 원 한도), 납부세액 한도(부가가치세법 제46조). 2028년 1월 1일부터 1%·연 500만 원.</li>
               <li><strong>간이과세 기준</strong> 직전 연도 공급대가 1억 400만 원 미만(부동산임대업·과세유흥장소 4,800만 원 미만, 시행령 제109조). 업종·복식부기 여부 등 배제 사유는 판정하지 않습니다.</li>
               <li><strong>간이과세 납부세액</strong> = 공급대가 × 업종별 부가가치율(15·20·25·30·40%, 시행령 제111조 제2항) × 10% − 매입세금계산서 등 수취분 공급대가 × 0.5%(법 제63조 제3항) − 영수증 발급 간이과세자의 카드 세액공제. 공제 초과분은 환급하지 않습니다(제63조 제6항).</li>
               <li><strong>납부의무 면제</strong> 해당 과세기간 공급대가 4,800만 원 미만(법 제69조). 신고 의무는 남고, 신규·휴업·폐업 사업자는 12개월로 환산해 판단합니다.</li>
@@ -687,7 +687,7 @@
             </details>
             <details>
               <summary>신용카드 매출 세액공제는 얼마인가요?</summary>
-              <p class="faq-a">주로 소비자에게 재화·용역을 공급하는 사업자와 영수증 발급 간이과세자가 신용카드매출전표·현금영수증을 발급하면 발급금액의 1.3%(2026년 12월 31일까지, 2027년부터 1%)를 납부세액에서 공제합니다(부가가치세법 제46조). 연 한도는 1,000만 원(2027년부터 500만 원)이고 납부세액을 넘는 부분은 공제하지 않습니다.</p>
+              <p class="faq-a">주로 소비자에게 재화·용역을 공급하는 사업자와 영수증 발급 간이과세자가 신용카드매출전표·현금영수증을 발급하면 발급금액의 1.3%(부가가치세법 개정 법률 제22149호로 2027년 12월 31일까지 연장)를 납부세액에서 공제합니다(부가가치세법 제46조). 연 한도는 1,000만 원(2027년 12월 31일까지)이고, 2028년 1월 1일부터는 1%·연 500만 원으로 내려갑니다. 납부세액을 넘는 부분은 공제하지 않습니다.</p>
             </details>
             <details>
               <summary>부가가치세 신고는 언제 하나요?</summary>
@@ -825,14 +825,14 @@
 </footer>
 
 <script src="assets/calc/base.js?v=1" defer></script>
-<script src="assets/calc/vat.js?v=1" defer></script>
+<script src="assets/calc/vat.js?v=2" defer></script>
 <script src="assets/ui.js?v=1" defer></script>
 <script src="assets/card.js?v=4" defer></script>
 <script src="assets/share.js?v=5" defer></script>
 <script src="assets/share-card.js?v=1" defer></script>
 <script src="assets/compare-box.js?v=1" defer></script>
 <script src="assets/qr-share.js?v=1" defer></script>
-<script src="assets/vat.js?v=2" defer></script>
+<script src="assets/vat.js?v=3" defer></script>
 <script src="assets/result-reco.js?v=1" defer></script>
 <script>
 (function () {
