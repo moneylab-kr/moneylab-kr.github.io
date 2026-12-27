@@ -3502,3 +3502,12 @@ html[data-theme="dark"] .result-pick { border-top-color: var(--accent-line); }
 @media (max-width: 640px) {
   .table-wrap th.is-num, .table-wrap td.is-num { white-space: nowrap; }
 }
+
+/* ==== 27차: 결과 지표 홀수 마지막 칸 전체 폭 + 390px 프리셋 칩 줄바꿈 정리 ====
+   - .stat-grid 가 2열일 때 홀수 개의 마지막 지표(예: 목표 대비·예상 증여세)는 한 줄 전체를 쓰는 하이라이트 바로
+   - ≤420px: 프리셋 칩 간격·좌우 여백을 살짝 줄이고 남는 폭은 칩이 나눠 채워(최소 높이 40px 유지) 마지막 줄에 혼자 남는 칩을 없앰 */
+.stat-grid > .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 420px) {
+  .chips { gap: 5px; }
+  .chips .chip { flex: 1 1 auto; padding: .34rem .52rem; font-size: .79rem; }
+}
