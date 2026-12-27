@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+/* 머니랩 테마·글자 크기 즉시 적용 (23차) — 저장값 또는 기기 설정을 첫 페인트 전에 반영해 깜빡임을 막습니다. 저장 키: theme, fontScale */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem("theme");
+    var f = localStorage.getItem("fontScale");
+    var dark = t === "dark" || ((!t || t === "system") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    d.setAttribute("data-theme", dark ? "dark" : "light");
+    d.setAttribute("data-theme-pref", (t === "light" || t === "dark") ? t : "system");
+    d.setAttribute("data-font-scale", (f === "large" || f === "xlarge") ? f : "normal");
+  } catch (e) {
+    d.setAttribute("data-theme", "light");
+    d.setAttribute("data-theme-pref", "system");
+    d.setAttribute("data-font-scale", "normal");
+  }
+})();
+</script>
+<title>비상금 계산기 2026·2027 — 권장 비상금·생활비 버팀목·버티는 개월</title>
+<meta name="description" content="2026·2027년 비상금·생활비 버팀목 계산기. 월 필수생활비와 소득 유형으로 3·6·9·12개월 권장 비상금을 구하고, 소득 중단 시 버티는 개월과 CMA·파킹통장 이자(세후)를 계산합니다.">
+<link rel="canonical" href="https://moneylab-kr.github.io/emergency-fund.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="머니랩 계산기">
+<meta property="og:title" content="비상금 계산기 2026·2027 — 권장 비상금·생활비 버팀목·버티는 개월">
+<meta property="og:description" content="2026·2027년 비상금 계산기 — 월 필수생활비 × 소득 유형별 3·6·9·12개월 권장 비상금, 소득 중단 시 버티는 개월, 일반과세 15.4%·비과세 이자 비교.">
+<meta property="og:url" content="https://moneylab-kr.github.io/emergency-fund.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="머니랩 계산기 — 돈 문제를 숫자로 결정하는 금융 계산기 60종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="비상금 계산기 2026·2027 — 권장 비상금·생활비 버팀목·버티는 개월">
+<meta name="twitter:description" content="2026·2027년 비상금 계산기 — 월 필수생활비 × 소득 유형별 3·6·9·12개월 권장 비상금, 소득 중단 시 버티는 개월, 일반과세 15.4%·비과세 이자 비교.">
+<meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="assets/pretendard.css?v=1">
+<link rel="stylesheet" href="assets/style.css?v=57">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "비상금·생활비 버팀목 계산기 2026·2027 (권장 비상금·버티는 개월·이자 비교)",
+      "url": "https://moneylab-kr.github.io/emergency-fund.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "월 필수생활비 5항목과 소득 유형·부양가족 수로 3·6·9·12개월 권장 비상금을 계산하고, 소득이 끊겼을 때 현재 비상금으로 버티는 개월, 월 저축 여력으로 목표까지 걸리는 기간, CMA·파킹통장 이자(일반과세 15.4%·비과세)와 2027 최저임금 10,700원 시간 환산을 보여 줍니다."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://moneylab-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "비상금·생활비 버팀목",
+          "item": "https://moneylab-kr.github.io/emergency-fund.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "비상금은 몇 개월 치가 적당한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "소득이 끊겨도 줄일 수 없는 월 필수생활비의 몇 달 치를 모아 두는지가 기준입니다. 이 계산기는 소득 유형에 따라 맞벌이 3개월, 외벌이·안정 6개월, 프리랜서·변동소득 9개월, 자영업·사업소득 12개월을 기본으로 잡고, 부양가족 1명당 1개월을 더합니다(최대 +3개월). 예를 들어 월 필수생활비 1,200,000원·외벌이·안정이면 6개월 치 7,200,000원, 부양가족 2명을 더하면 8개월 치 9,600,000원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월 필수생활비에는 무엇을 넣어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주거비(월세·관리비), 식비·생필품, 교통·통신, 보험·의료·교육, 대출·카드 상환 5가지로 나눠 넣습니다. 소득이 끊겨도 당장 줄이기 어려운 최소 지출만 넣고, 외식·배달·커피·구독·여행·경조사비는 빼세요. 대출·카드 상환은 매달 빠져나가는 상환액을 넣고, 원금을 일부러 더 갚는 금액은 넣지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "비상금은 어디에 보관하는 게 좋나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "언제든 찾을 수 있는 CMA(RP형)·파킹통장·정기예금처럼 원금 손실이 없는 곳이 원칙입니다. 이자에는 일반과세로 이자소득세 14% + 지방소득세 1.4% = 15.4%가 붙습니다. 증권사 CMA는 예금자보호 대상이 아니고, 은행·저축은행의 예·적금·파킹통장은 2025년 9월 1일부터 금융기관별 1인당 원금과 이자를 합쳐 1억 원까지 예금자보호됩니다. 65세 이상 기초연금 수급자·장애인 등은 비과세종합저축(1인 5,000만 원 한도)으로 이자 전액을 비과세로 받을 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "소득이 끊기면 현재 비상금으로 얼마나 버틸 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "버티는 개월은 현재 비상금 ÷ 월 필수생활비입니다. 기본값처럼 현재 비상금 3,000,000원, 월 필수생활비 1,200,000원이면 2.5개월을 버팁니다. 지출을 10% 줄이면 2.8개월, 20% 줄이면 3.1개월로 늘고, 권장 비상금 7,200,000원을 채우면 6개월이 됩니다. 실업급여(구직급여)와 배우자 소득은 이 계산에 넣지 않았으니 따로 더해 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월 저축 여력이 적으면 권장 비상금까지 얼마나 걸리나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "부족액을 매달 초 저축액으로 채우고 연 수익률만큼 월복리로 굴렸을 때 걸리는 개월을 계산합니다. 기본값(부족액 4,200,000원·연 3.0%)에서 월 300,000원이면 14개월, 월 200,000원이면 20개월, 월 500,000원이면 9개월, 월 1,000,000원이면 5개월입니다. 가장 먼저 3개월 치(3,600,000원)를 채우고 6개월 치로 늘리는 순서가 부담이 적습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이자에 붙는 세금 15.4%와 비과세는 얼마나 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "권장 비상금 7,200,000원을 연 3.0%에 넣으면 세전 이자는 연 216,000원입니다. 일반과세 15.4%면 세금 33,264원을 떼고 세후 182,736원(월 15,228원)이 남고, 비과세면 216,000원(월 18,000원) 전액을 받습니다. 차이는 연 33,264원입니다. 이자소득세는 소득세법 제129조, 지방소득세는 지방세법 제103조의13에 따릅니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="page-calc" data-calc-name="비상금·생활비 버팀목">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">₩</span>
+      <span class="brand__text">머니랩<span class="brand__sub">계산기</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav__primary" href="salary.html">연봉 실수령액</a>
+      <a class="nav__primary" href="yearend.html">연말정산</a>
+      <a class="nav__primary" href="loan.html">대출 이자</a>
+      <a class="nav__primary" href="dsr.html">DSR 한도</a>
+      <details class="nav-more">
+        <summary class="nav-more__btn">계산기 전체<svg class="nav-more__caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="nav-more__panel">
+          <div class="nav-more__group">
+            <p class="nav-more__title">소득·세금</p>
+            <a href="salary.html">연봉 실수령액</a>
+            <a href="salary-raise.html">연봉 인상·성과급</a>
+            <a href="annual-leave-pay.html">연차수당·미사용 연차</a>
+            <a href="yearend.html">2026 연말정산 환급</a>
+            <a href="card-deduction.html">카드 소득공제 최적화</a>
+            <a href="rent-tax-credit.html">월세 세액공제</a>
+            <a href="freelance.html">프리랜서 원천징수</a>
+            <a href="income.html">종합소득세(N잡)</a>
+            <a href="fin-income-tax.html">금융소득종합과세</a>
+            <a href="gift.html">증여·상속세</a>
+            <a href="gift-tax-plan.html">상속·증여 절세 분할</a>
+            <a href="capital.html">양도소득세</a>
+            <a href="overseas-stock-tax.html">해외주식 양도세</a>
+            <a href="eitc.html">근로·자녀장려금</a>
+            <a href="sme-tax-reduction.html">중소기업 취업 감면</a>
+            <a href="vat.html">부가가치세(간이·일반)</a>
+            <a href="rental-income-tax.html">주택임대소득세</a>
+            <a href="dependent-credit.html">부양가족 인적공제 판정</a>
+            <a href="hometown-donation.html">고향사랑기부제 세액공제</a>
+            <a href="medical-education-credit.html">의료비·교육비 세액공제</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">대출·주거</p>
+            <a href="dsr.html">주담대 DSR 한도</a>
+            <a href="loan.html">대출 이자·상환 방식</a>
+            <a href="student-loan.html">학자금대출 상환</a>
+            <a href="rent.html">전세 vs 월세</a>
+            <a href="rent-vs-jeonse.html">전세·반전세 손익 비교</a>
+            <a href="realestate.html">취득세·중개보수</a>
+            <a href="housing-loan.html">정책대출(디딤돌·버팀목)</a>
+            <a href="subscription-score.html">청약 가점·특공 체크</a>
+            <a href="real-estate-fee.html">중개료·취득세·등기비용</a>
+            <a href="housing-tax-benefit.html">1주택 비과세·생애최초 감면</a>
+            <a href="holding-tax.html">재산세·종부세(보유세)</a>
+            <a href="jeonse-safety.html">전세 안전 체크(HUG 126%)</a>
+            <a href="refinance.html">대환대출 손익분기</a>
+            <a href="prepayment-fee.html">중도상환수수료·갈아타기</a>
+            <a href="mortgage-reverse.html">월 상환액 대출 역산</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">저축·투자</p>
+            <a href="savings.html">예·적금 이자</a>
+            <a href="savings-goal.html">목돈 목표 적금</a>
+            <a href="fixed-cost-saving.html">고정비·구독료 절감</a>
+            <a href="emergency-fund.html">비상금·생활비 버팀목</a>
+            <a href="dividend.html">배당금·ISA 절세</a>
+            <a href="isa-youth.html">ISA·청년저축 만기 비교</a>
+            <a href="pension.html">연금저축·IRP</a>
+            <a href="pension-tax.html">연금 세액공제·수령세율</a>
+            <a href="retirement-pension.html">퇴직연금 DB·DC·IRP</a>
+            <a href="national-pension.html">국민연금 조기·연기</a>
+            <a href="severance.html">퇴직금·실업급여</a>
+            <a href="retire.html">퇴직금·퇴직소득세</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">생활·보험</p>
+            <a href="car.html">자동차세·취득세</a>
+            <a href="car-finance.html">차량 할부·리스·렌트</a>
+            <a href="insurance.html">건강보험료 피부양자</a>
+            <a href="health-ins-dep.html">피부양자 탈락·건보료</a>
+            <a href="four-insurance.html">4대보험료 비교(직장인·개인사업자)</a>
+            <a href="parental-leave.html">육아휴직·부모급여</a>
+            <a href="installment-vs-cash.html">카드 할부 vs 일시불</a>
+            <a href="congrat-money.html">축의금·부의금(경조사비)</a>
+            <a href="seollal-allowance.html">설 세뱃돈·용돈</a>
+            <a href="median-income.html">기준 중위소득·복지 자격</a>
+            <a href="capital-gains-stock.html">국내주식 양도세·거래세</a>
+            <a href="parttime-weekly.html">알바 주휴수당·최저시급</a>
+            <a href="basic-pension.html">기초연금 수급 자격</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">머니랩</p>
+            <a href="guide.html">실전 금융 가이드</a>
+            <a href="about.html">사이트 소개</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav__primary" href="guide.html">가이드</a>
+    </nav>
+    <div class="header-tools" role="group" aria-label="화면 설정">
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="화면 테마: 기기 설정 (누르면 라이트)" aria-pressed="false" title="화면 테마: 기기 설정 → 라이트">
+        <svg class="theme-btn__ico theme-btn__ico--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8 8.4 8.4 0 1 0 20.2 14.6Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="theme-btn__ico theme-btn__ico--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <svg class="theme-btn__ico theme-btn__ico--auto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 3.8a8.2 8.2 0 0 0 0 16.4Z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="font-btn" id="font-toggle" aria-label="글자 크기: 보통 (누르면 크게)" aria-pressed="false" title="글자 크기: 보통 → 크게">
+        <span class="font-btn__g" aria-hidden="true">가</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="container layout">
+    <div class="main">
+      <div class="page-head">
+        <ol class="breadcrumb">
+          <li><a href="index.html">홈</a></li>
+          <li>비상금·생활비 버팀목</li>
+        </ol>
+        <h1>비상금·생활비 버팀목 계산기</h1>
+        <p class="page-head__lede">월 필수생활비와 소득 유형으로 권장 비상금(3·6·9·12개월)을 정하고, 소득이 끊기면 버티는 개월과 이자까지 한 번에 봅니다.</p>
+      </div>
+
+      <section class="section" aria-labelledby="calc-h">
+        <div class="card calc-card">
+          <div class="calc-card__head">
+            <h2 id="calc-h">비상금·생활비 버팀목 계산</h2>
+            <span style="font-size:.8rem;color:var(--muted)">권장 비상금 · 버티는 개월 · 이자 비교</span>
+          </div>
+
+          <div class="calc-grid">
+            <form id="ef-form" class="calc-form" autocomplete="off" novalidate>
+              <p class="field-group">프리셋으로 한 번에 채우기</p>
+              <div class="chips" role="group" aria-label="가구 프리셋">
+                <button type="button" class="chip" id="ef-preset-single" data-preset="single">1인 자취 (외벌이·안정)</button>
+                <button type="button" class="chip" id="ef-preset-dual" data-preset="dual">맞벌이 신혼 (2인)</button>
+                <button type="button" class="chip" id="ef-preset-family" data-preset="family">외벌이 4인 가구</button>
+                <button type="button" class="chip" id="ef-preset-freelance" data-preset="freelance">프리랜서·1인 (변동소득)</button>
+              </div>
+              <p class="field__hint">누르면 아래 생활비 5항목·소득 유형·부양가족·현재 비상금·월 저축 여력이 한 번에 바뀝니다. 이후 직접 고쳐도 됩니다.</p>
+
+              <div class="field" style="margin-top:18px">
+                <label class="field__label" for="ef-housing">주거비 — 월세·관리비</label>
+                <div class="inputwrap">
+                  <input id="ef-housing" name="ef-housing" type="text" inputmode="numeric" value="500,000">
+                  <span class="unit">원</span>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip" data-set="ef-housing" data-value="0">0</button>
+                  <button type="button" class="chip" data-set="ef-housing" data-value="300000">30만</button>
+                  <button type="button" class="chip" data-set="ef-housing" data-value="500000">50만</button>
+                  <button type="button" class="chip" data-set="ef-housing" data-value="700000">70만</button>
+                  <button type="button" class="chip" data-set="ef-housing" data-value="1000000">100만</button>
+                </div>
+                <p class="field__hint">월세·관리비·전세대출 이자처럼 매달 나가는 주거 비용. 전세 원금 반환은 비상금 계산에서 빼고 잡습니다.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="ef-food">식비·생필품</label>
+                <div class="inputwrap">
+                  <input id="ef-food" name="ef-food" type="text" inputmode="numeric" value="350,000">
+                  <span class="unit">원</span>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip" data-set="ef-food" data-value="0">0</button>
+                  <button type="button" class="chip" data-set="ef-food" data-value="250000">25만</button>
+                  <button type="button" class="chip" data-set="ef-food" data-value="350000">35만</button>
+                  <button type="button" class="chip" data-set="ef-food" data-value="500000">50만</button>
+                  <button type="button" class="chip" data-set="ef-food" data-value="700000">70만</button>
+                </div>
+                <p class="field__hint">집밥·장보기·생필품처럼 줄이기 어려운 최소 식비. 외식·배달·커피는 빼고 넣습니다.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="ef-transit">교통·통신</label>
+                <div class="inputwrap">
+                  <input id="ef-transit" name="ef-transit" type="text" inputmode="numeric" value="150,000">
+                  <span class="unit">원</span>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip" data-set="ef-transit" data-value="0">0</button>
+                  <button type="button" class="chip" data-set="ef-transit" data-value="100000">10만</button>
+                  <button type="button" class="chip" data-set="ef-transit" data-value="150000">15만</button>
+                  <button type="button" class="chip" data-set="ef-transit" data-value="250000">25만</button>
+                  <button type="button" class="chip" data-set="ef-transit" data-value="350000">35만</button>
+                </div>
+                <p class="field__hint">출퇴근 교통비·기름값·휴대폰·인터넷 요금.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="ef-care">보험·의료·교육</label>
+                <div class="inputwrap">
+                  <input id="ef-care" name="ef-care" type="text" inputmode="numeric" value="100,000">
+                  <span class="unit">원</span>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip" data-set="ef-care" data-value="0">0</button>
+                  <button type="button" class="chip" data-set="ef-care" data-value="100000">10만</button>
+                  <button type="button" class="chip" data-set="ef-care" data-value="200000">20만</button>
+                  <button type="button" class="chip" data-set="ef-care" data-value="300000">30만</button>
+                  <button type="button" class="chip" data-set="ef-care" data-value="500000">50만</button>
+                </div>
+                <p class="field__hint">건강보험료·실손보험료·병원비·자녀 학원비·등하원 비용.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="ef-debt">대출·카드 상환</label>
+                <div class="inputwrap">
+                  <input id="ef-debt" name="ef-debt" type="text" inputmode="numeric" value="100,000">
+                  <span class="unit">원</span>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip" data-set="ef-debt" data-value="0">0</button>
+                  <button type="button" class="chip" data-set="ef-debt" data-value="100000">10만</button>
+                  <button type="button" class="chip" data-set="ef-debt" data-value="300000">30만</button>
+                  <button type="button" class="chip" data-set="ef-debt" data-value="500000">50만</button>
+                  <button type="button" class="chip" data-set="ef-debt" data-value="800000">80만</button>
+                </div>
+                <p class="field__hint">신용대출·자동차 할부·카드 할부의 매달 상환액. 일부러 더 갚는 금액은 뺍니다.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="ef-income">소득 유형</label>
+                <div class="inputwrap inputwrap--plain">
+                  <select id="ef-income" name="ef-income">
+                    <option value="dual">맞벌이 (두 사람 소득) — 3개월</option>
+                    <option value="single" selected>외벌이·안정 (월급 고정) — 6개월</option>
+                    <option value="variable">프리랜서·변동소득 (3.3% 등) — 9개월</option>
+                    <option value="business">자영업·사업소득 — 12개월</option>
+                  </select>
+                </div>
+                <p class="field__hint">소득이 끊길 위험이 클수록 더 길게 잡습니다. 선택한 유형이 권장 개월 수의 기본값이 됩니다.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="ef-dependents">부양가족 수 (배우자·자녀·부모 등)</label>
+                <div class="inputwrap">
+                  <input id="ef-dependents" name="ef-dependents" type="text" inputmode="numeric" value="0">
+                  <span class="unit">명</span>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip" data-set="ef-dependents" data-value="0">0</button>
+                  <button type="button" class="chip" data-set="ef-dependents" data-value="1">1</button>
+                  <button type="button" class="chip" data-set="ef-dependents" data-value="2">2</button>
+                  <button type="button" class="chip" data-set="ef-dependents" data-value="3">3</button>
+                </div>
+                <p class="field__hint">1명당 권장 개월을 1개월씩 더합니다(최대 +3개월). 부양가족이 많을수록 지출이 줄지 않기 때문입니다.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="ef-current">현재 모아 둔 비상금</label>
+                <div class="inputwrap">
+                  <input id="ef-current" name="ef-current" type="text" inputmode="numeric" value="3,000,000">
+                  <span class="unit">원</span>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip" data-set="ef-current" data-value="0">0</button>
+                  <button type="button" class="chip" data-set="ef-current" data-value="1000000">100만</button>
+                  <button type="button" class="chip" data-set="ef-current" data-value="3000000">300만</button>
+                  <button type="button" class="chip" data-set="ef-current" data-value="5000000">500만</button>
+                  <button type="button" class="chip" data-set="ef-current" data-value="10000000">1,000만</button>
+                </div>
+                <p class="field__hint">CMA·파킹통장·예금 등 언제든 쓸 수 있는 돈. 청약·연금·투자 자산은 빼고 잡습니다.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="ef-save">월 저축 여력 — 비상금으로 넣는 금액</label>
+                <div class="inputwrap">
+                  <input id="ef-save" name="ef-save" type="text" inputmode="numeric" value="300,000">
+                  <span class="unit">원</span>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip" data-set="ef-save" data-value="0">0</button>
+                  <button type="button" class="chip" data-set="ef-save" data-value="200000">20만</button>
+                  <button type="button" class="chip" data-set="ef-save" data-value="300000">30만</button>
+                  <button type="button" class="chip" data-set="ef-save" data-value="500000">50만</button>
+                  <button type="button" class="chip" data-set="ef-save" data-value="1000000">100만</button>
+                </div>
+                <p class="field__hint">매월 초에 비상금 계좌로 넣을 수 있는 금액. 0으로 두면 남은 기간은 계산하지 않습니다.</p>
+              </div>
+
+              <div class="field" style="margin-top:18px">
+                <label class="field__label" for="ef-rate">예치 연 수익률</label>
+                <div class="inputwrap">
+                  <input id="ef-rate" name="ef-rate" type="text" inputmode="decimal" value="3">
+                  <span class="unit">%</span>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip" data-set="ef-rate" data-value="2">2%</button>
+                  <button type="button" class="chip" data-set="ef-rate" data-value="2.5">2.5%</button>
+                  <button type="button" class="chip" data-set="ef-rate" data-value="3">3%</button>
+                  <button type="button" class="chip" data-set="ef-rate" data-value="3.5">3.5%</button>
+                  <button type="button" class="chip" data-set="ef-rate" data-value="4">4%</button>
+                </div>
+                <p class="field__hint">CMA·파킹통장·정기예금의 실제 금리를 넣으세요. 금리는 상품마다 달라지므로 가입 화면의 금리를 확인합니다.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="ef-tax">이자 과세 방식</label>
+                <div class="inputwrap inputwrap--plain">
+                  <select id="ef-tax" name="ef-tax">
+                    <option value="general" selected>일반과세 — 15.4%</option>
+                    <option value="exempt">비과세 — 0% (비과세종합저축 등)</option>
+                  </select>
+                </div>
+                <p class="field__hint">일반과세는 이자소득세 14% + 지방소득세 1.4%입니다. 비과세종합저축은 65세 이상 기초연금 수급자·장애인 등이 1인 5,000만 원까지 가입할 수 있습니다(조세특례제한법 제88조의2).</p>
+              </div>
+
+              <div class="alert alert--info" style="margin-top:18px">
+                권장 비상금 = 월 필수생활비 × 권장 개월(소득 유형 3·6·9·12개월 + 부양가족 1명당 +1개월, 최대 +3개월). 버팀 기간 = 현재 비상금 ÷ 월 필수생활비. 목표까지 개월은 매월 초 저축액을 넣고 연 수익률만큼 월복리로 굴려 계산하며, 이자에는 과세 방식을 적용합니다.
+              </div>
+            </form>
+
+            <div class="calc-result" id="result-ef">
+              <p class="result-head"><span>계산 결과</span><span id="out-ef-verdict" class="badge badge--warn">권장의 41.7% · 4,200,000원 부족</span></p>
+              <p class="hero-number">
+                <span class="hn-label" id="out-ef-hero-label">권장 비상금</span>
+                <span class="hn-value" id="out-ef-hero" aria-live="polite">7,200,000원</span>
+                <span class="hn-sub" id="out-ef-hero-sub">월 필수생활비 1,200,000원 × 6개월 (외벌이·안정 6개월 + 부양가족 0개월)</span>
+              </p>
+
+              <div class="stat-grid">
+                <div class="stat">
+                  <span class="stat__label">월 필수생활비</span>
+                  <span class="stat__value" id="out-ef-monthly">1,200,000원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">권장 개월</span>
+                  <span class="stat__value" id="out-ef-months">6개월</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">현재 비상금</span>
+                  <span class="stat__value" id="out-ef-current">3,000,000원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">부족액 (권장 − 현재)</span>
+                  <span class="stat__value" id="out-ef-shortfall">4,200,000원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">현재 버팀 기간 (소득 중단 시)</span>
+                  <span class="stat__value" id="out-ef-runway">2.5개월</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">목표까지 (월 300,000원 저축)</span>
+                  <span class="stat__value" id="out-ef-until">14개월</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">현재 비상금 월 이자 (세후)</span>
+                  <span class="stat__value" id="out-ef-cur-interest">6,345원</span>
+                </div>
+                <div class="stat stat--accent">
+                  <span class="stat__label">권장 비상금 월 이자 (세후)</span>
+                  <span class="stat__value" id="out-ef-target-interest">15,228원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">2027 최저임금 환산 (권장 비상금)</span>
+                  <span class="stat__value" id="out-ef-hours">672.9시간</span>
+                </div>
+              </div>
+
+              <div id="ef-warning" class="alert" hidden></div>
+              <p class="result-note" id="out-ef-note">월 필수생활비 1,200,000원 × 6개월 = 권장 비상금 7,200,000원 · 현재 권장의 41.7% · 연 3% · 일반과세 15.4% · 2027 최저시급 10,700원(고용노동부 고시 제2026-60호) · 근거: 소득세법 제129조(이자소득세 14%), 지방세법 제103조의13, 조세특례제한법 제88조의2(비과세종합저축), 예금자보호법(1인 1억 원) · 참고용 추정치입니다.</p>
+            </div>
+          </div>
+
+        <p class="result-pick">
+          <span class="result-pick__lead">비상금 통장 만들기 전에 가계부부터</span>
+          <a class="result-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=2027%20%EA%B0%80%EA%B3%84%EB%B6%80&amp;subId=rc-emergency-fund-mid" target="_blank" rel="noopener sponsored nofollow">2027 가계부</a>
+          <a class="result-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%83%9D%ED%99%9C%EB%B9%84%20%EC%A0%88%EC%95%BD%20%EC%83%9D%ED%95%84%ED%92%88&amp;subId=rc-emergency-fund-mid" target="_blank" rel="noopener sponsored nofollow">생활비 절약 생필품</a>
+          <span class="result-pick__note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
+        </p>
+
+          <h3 style="margin:22px 0 10px">목표 개월별 권장 비상금 — 3·6·9·12·15개월</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>현재 입력 기준 — 권장 개월(강조)과 기간별 목표 비상금, 월 저축 여력으로 도달까지 걸리는 기간, 목표 달성 시 월 이자(세후)</caption>
+              <thead>
+                <tr><th scope="col">기간</th><th scope="col" class="is-num">목표 비상금</th><th scope="col" class="is-num">현재 대비 부족액</th><th scope="col" class="is-num">저축 여력으로 도달</th><th scope="col" class="is-num">달성 시 월 이자</th></tr>
+              </thead>
+              <tbody id="ef-target-body">
+                <tr><td>3개월</td><td class="is-num">3,600,000원</td><td class="is-num">600,000원</td><td class="is-num">2개월</td><td class="is-num">7,614원</td></tr>
+                <tr class="is-highlight"><td>6개월</td><td class="is-num">7,200,000원</td><td class="is-num">4,200,000원</td><td class="is-num">14개월</td><td class="is-num">15,228원</td></tr>
+                <tr><td>9개월</td><td class="is-num">10,800,000원</td><td class="is-num">7,800,000원</td><td class="is-num">25개월</td><td class="is-num">22,842원</td></tr>
+                <tr><td>12개월</td><td class="is-num">14,400,000원</td><td class="is-num">11,400,000원</td><td class="is-num">36개월</td><td class="is-num">30,456원</td></tr>
+                <tr><td>15개월</td><td class="is-num">18,000,000원</td><td class="is-num">15,000,000원</td><td class="is-num">47개월</td><td class="is-num">38,070원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">권장 비상금은 소득 유형별 기본 개월(맞벌이 3·외벌이 안정 6·프리랜서 변동 9·자영업 12)에 부양가족 1명당 1개월(최대 +3개월)을 더한 금액입니다. 도달 개월은 매월 초 저축액을 넣고 연 수익률만큼 월복리로 굴린 값이며, 달성 시 월 이자는 세후 기준입니다.</p>
+
+          <h3 style="margin:22px 0 10px">소득이 끊기면 버티는 기간 — 현재 비상금 기준</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>현재 비상금을 월 지출로 나눈 버팀 개월 (지출 10%·20% 절감, 권장 비상금을 채웠을 때 비교)</caption>
+              <thead>
+                <tr><th scope="col">상황</th><th scope="col" class="is-num">월 지출</th><th scope="col" class="is-num">버티는 개월</th></tr>
+              </thead>
+              <tbody id="ef-runway-body">
+                <tr><td>지금 소득이 끊기면 (현재 비상금)</td><td class="is-num">1,200,000원</td><td class="is-num">2.5개월</td></tr>
+                <tr><td>지출 10% 줄이면</td><td class="is-num">1,080,000원</td><td class="is-num">2.8개월</td></tr>
+                <tr><td>지출 20% 줄이면</td><td class="is-num">960,000원</td><td class="is-num">3.1개월</td></tr>
+                <tr class="is-highlight"><td>권장 비상금을 채우면</td><td class="is-num">1,200,000원</td><td class="is-num">6개월</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">버티는 개월 = 현재 비상금 ÷ 월 지출입니다. 실업급여(구직급여)와 배우자·가족 소득, 예금 이자는 버팀 개월에 넣지 않았습니다. 지출을 10%·20% 줄이면 같은 비상금으로 더 오래 버틸 수 있습니다.</p>
+
+          <h3 style="margin:22px 0 10px">예치 금리별 이자 — 현재 비상금 기준</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>현재 비상금을 연 수익률별로 예치했을 때의 월·연 이자 — 일반과세 15.4%와 비과세 0%의 연 세후 비교</caption>
+              <thead>
+                <tr><th scope="col">금리</th><th scope="col" class="is-num">월 이자 (세전)</th><th scope="col" class="is-num">일반과세 세후</th><th scope="col" class="is-num">비과세</th></tr>
+              </thead>
+              <tbody id="ef-rate-body">
+                <tr><td>2%</td><td class="is-num">5,000원</td><td class="is-num">50,760원</td><td class="is-num">60,000원</td></tr>
+                <tr><td>2.5%</td><td class="is-num">6,250원</td><td class="is-num">63,450원</td><td class="is-num">75,000원</td></tr>
+                <tr class="is-highlight"><td>3%</td><td class="is-num">7,500원</td><td class="is-num">76,140원</td><td class="is-num">90,000원</td></tr>
+                <tr><td>3.5%</td><td class="is-num">8,750원</td><td class="is-num">88,830원</td><td class="is-num">105,000원</td></tr>
+                <tr><td>4%</td><td class="is-num">10,000원</td><td class="is-num">101,520원</td><td class="is-num">120,000원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">일반과세는 이자소득세 14% + 지방소득세 1.4% = 15.4%를 떼고, 비과세종합저축(65세 이상 기초연금 수급자·장애인 등, 1인 5,000만 원 한도 — 조세특례제한법 제88조의2)은 이자 전액이 비과세입니다. 금리는 상품마다 달라지므로 가입 화면에서 확인하세요.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">월 필수생활비별 권장 비상금 — 3·6·9·12개월</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>월 필수생활비별 목표 비상금 (원, 부양가족 가산 전 기본 개월 기준)</caption>
+              <thead>
+                <tr><th scope="col">월 필수생활비</th><th scope="col" class="is-num">3개월</th><th scope="col" class="is-num">6개월</th><th scope="col" class="is-num">9개월</th><th scope="col" class="is-num">12개월</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1,500,000원</td><td class="is-num">4,500,000원</td><td class="is-num">9,000,000원</td><td class="is-num">13,500,000원</td><td class="is-num">18,000,000원</td></tr>
+                <tr><td>2,000,000원</td><td class="is-num">6,000,000원</td><td class="is-num">12,000,000원</td><td class="is-num">18,000,000원</td><td class="is-num">24,000,000원</td></tr>
+                <tr><td>2,500,000원</td><td class="is-num">7,500,000원</td><td class="is-num">15,000,000원</td><td class="is-num">22,500,000원</td><td class="is-num">30,000,000원</td></tr>
+                <tr><td>3,000,000원</td><td class="is-num">9,000,000원</td><td class="is-num">18,000,000원</td><td class="is-num">27,000,000원</td><td class="is-num">36,000,000원</td></tr>
+                <tr><td>3,500,000원</td><td class="is-num">10,500,000원</td><td class="is-num">21,000,000원</td><td class="is-num">31,500,000원</td><td class="is-num">42,000,000원</td></tr>
+                <tr><td>4,000,000원</td><td class="is-num">12,000,000원</td><td class="is-num">24,000,000원</td><td class="is-num">36,000,000원</td><td class="is-num">48,000,000원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">맞벌이는 3개월, 외벌이·안정은 6개월, 프리랜서·변동소득은 9개월, 자영업·사업소득은 12개월이 기본입니다. 부양가족이 있으면 1명당 +1개월(최대 +3개월)을 더하세요.</p>
+
+          <h3 style="margin:22px 0 10px">프리셋별 권장 비상금과 부족액</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>프리셋 4종 — 연 3.0% · 일반과세 15.4% 기준</caption>
+              <thead>
+                <tr><th scope="col" style="min-width:92px">프리셋</th><th scope="col" class="is-num">권장 비상금</th><th scope="col" class="is-num">부족액</th><th scope="col" class="is-num">월 생활비</th><th scope="col" class="is-num">권장</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1인 자취 (외벌이·안정)</td><td class="is-num">7,200,000원</td><td class="is-num">4,200,000원</td><td class="is-num">1,200,000원</td><td class="is-num">6개월</td></tr>
+                <tr><td>맞벌이 신혼 (2인)</td><td class="is-num">7,500,000원</td><td class="is-num">2,500,000원</td><td class="is-num">2,500,000원</td><td class="is-num">3개월</td></tr>
+                <tr><td>외벌이 4인 가구</td><td class="is-num">24,000,000원</td><td class="is-num">18,000,000원</td><td class="is-num">3,000,000원</td><td class="is-num">8개월</td></tr>
+                <tr><td>프리랜서·1인 (변동소득)</td><td class="is-num">13,500,000원</td><td class="is-num">11,500,000원</td><td class="is-num">1,500,000원</td><td class="is-num">9개월</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">프리셋은 가구 구성에 흔한 지출을 채워 둔 값입니다. 실제 월세·보험료·학원비로 바꿔 넣으면 내 상황에 맞는 권장 비상금이 나옵니다.</p>
+        </div>
+
+        <div class="card result-tools" id="result-tools">
+          <div class="result-tools__head">
+            <h3 id="result-tools-title">결과 저장·공유</h3>
+            <p>지금 계산한 결과를 이미지나 PDF로 저장하거나 링크로 남겨 두면, 나중에 같은 조건으로 다시 열어 볼 수 있습니다. 마음에 드는 결과는 비교함에 저장해 같은 계산기의 다른 조건과 나란히 비교해 볼 수 있습니다.</p>
+          </div>
+          <div class="result-actions" role="group" aria-label="결과 저장과 공유">
+            <button type="button" class="btn" id="result-save-png">결과 이미지로 저장 (PNG)</button>
+            <button type="button" class="btn btn--ghost" id="result-print" aria-label="현재 결과를 A4 리포트로 인쇄하거나 PDF로 저장">인쇄·PDF</button>
+            <button type="button" class="btn btn--ghost" id="result-share-link">조건이 담긴 링크 복사</button>
+            <button type="button" class="btn btn--ghost btn--qr-share" id="result-qr-share" aria-label="계산 조건이 담긴 QR 코드를 열어 공유">QR · 공유</button>
+            <button type="button" class="btn btn--ghost" id="result-copy-text">결과 요약 복사</button>
+            <button type="button" class="btn btn--ghost btn--card-share" id="result-share-card" aria-label="정사각형 공유 카드 이미지 저장 (1080×1080)">카드 이미지 저장</button>
+            <button type="button" class="btn btn--ghost btn--compare-save" id="result-compare-save" aria-label="현재 결과를 비교함에 저장">비교함에 저장</button>
+          </div>
+          <p class="save-status" id="result-status" role="status" aria-live="polite" hidden></p>
+          <p class="share-url" id="result-share-url" hidden></p>
+          <figure class="card-preview" id="result-card-preview" hidden>
+            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy" width="1080" height="1120" decoding="async">
+            <figcaption>계산 결과를 그대로 담은 요약 카드입니다. 휴대폰에서는 이미지를 길게 눌러 사진에 저장할 수 있습니다.</figcaption>
+          </figure>
+        </div>
+
+        <section class="section" aria-labelledby="promo-h" data-promo-topic="life">
+          <div class="card promo">
+            <div class="promo__head">
+              <p class="promo__eyebrow">이 계산 다음에</p>
+              <h2 id="promo-h">비상금 모으는 동안 매달 지출은 가계부로</h2>
+              <p class="promo__sub">권장 비상금을 정했다면 2027 가계부로 매달 고정비와 저축을 함께 기록하고, 생활비 절약 생필품으로 반복 지출을 줄여 보세요.</p>
+              <p class="promo__picks"><span class="promo__picks-label">이어서 찾는 것</span>2027 가계부 · 생활비 절약 생필품</p>
+            </div>
+            <div class="coupang-banner">
+              <iframe class="coupang-banner__frame"
+                      src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=life&amp;width=680&amp;height=140&amp;tsource="
+                      width="680" height="140" frameborder="0" scrolling="no"
+                      referrerpolicy="unsafe-url" loading="lazy"
+                      title="쿠팡 추천 상품 배너"></iframe>
+            </div>
+            <p class="promo__caption">쿠팡 추천 상품 · 방문자의 관심사에 맞춰 자동으로 바뀝니다.</p>
+            <p class="promo__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="reco-h">
+          <div class="card reco" id="reco-list">
+            <div class="reco__head">
+              <h2 id="reco-h">다음에 많이 보는 계산기</h2>
+              <p>권장 비상금을 정했다면 목표 적금과 예·적금 이자, 고정비 절감, 퇴직·실업급여까지 이어서 확인해 보세요.</p>
+            </div>
+            <div class="reco-grid">
+              <a class="reco__card" href="savings-goal.html">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">목돈 목표 적금 달성 계산기</span>
+                <span class="reco__desc">목표 금액과 기간·수익률로 매달 넣어야 할 적금액을 역산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="savings.html">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">예·적금 이자 계산기</span>
+                <span class="reco__desc">정기예금·적금의 단리·월복리와 세후 만기 수령액을 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="fixed-cost-saving.html">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">구독료·고정비 절감 복리 계산기</span>
+                <span class="reco__desc">OTT·커피·배달·통신비 절감액을 적립했을 때의 세후 금액을 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="retire.html">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">퇴직금·퇴직소득세 &amp; 실업급여 계산기</span>
+                <span class="reco__desc">소득이 끊겼을 때 받는 퇴직금·실업급여 예상액을 확인합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </section>
+
+<div class="ad-slot ad-slot--banner" aria-label="광고 영역">
+        <!-- AdSense Slot: 계산기 아래 본문 상단 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+      </div>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>비상금은 "몇 달 치"로 정합니다 — 소득이 끊겨도 줄지 않는 지출 기준</h2>
+            <p>
+              비상금은 투자금과 다릅니다. 실직·질병·갑작스러운 수리처럼 <strong>소득이 끊기거나 돈이 한꺼번에 나갈 때</strong> 빚을 내지 않고 버티게 해 주는 돈입니다.
+              그래서 크기는 재산이 아니라 <strong>매달 꼭 나가는 필수 생활비</strong>에서 출발합니다.
+              이 계산기는 주거비·식비·생필품·교통·통신·보험·의료·교육·대출·카드 상환을 월 필수생활비로 합치고,
+              소득 유형에 따라 맞벌이 3개월·외벌이 안정 6개월·프리랜서 변동 9개월·자영업 12개월을 기본으로 잡습니다.
+            </p>
+            <p>
+              기본값(월 필수생활비 1,200,000원·외벌이·안정 6개월)이면 권장 비상금은 <strong>7,200,000원</strong>입니다.
+              현재 3,000,000원을 모아 뒀다면 권장의 41.7%로 4,200,000원이 부족하고, 소득이 바로 끊기면 2.5개월을 버틸 수 있습니다.
+              부족액을 월 300,000원씩 채우면 연 3.0% 월복리 가정에서 14개월이 걸립니다.
+              2027년 최저시급 10,700원으로 환산하면 7,200,000원은 672.9시간어치 일한 돈입니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>소득이 끊기면 버티는 기간 — 비상금 ÷ 월 필수생활비</h2>
+            <p>
+              버팀 기간은 현재 비상금을 월 필수생활비로 나눈 값입니다. 3,000,000원 ÷ 1,200,000원 = 2.5개월입니다.
+              같은 돈이라도 지출을 10% 줄이면 1,080,000원으로 2.8개월, 20% 줄이면 960,000원으로 3.1개월로 늘어납니다.
+              권장 비상금 7,200,000원을 채우면 6개월을 버틸 수 있습니다.
+            </p>
+            <p>
+              실업급여(구직급여)와 배우자 소득은 이 계산에 넣지 않았습니다. 퇴직금·실업급여 예상액은
+              <a href="retire.html">퇴직금·퇴직소득세 &amp; 실업급여 계산기</a>에서 따로 계산해 비상금과 합쳐 보세요.
+              실업급여는 이직 전 18개월 중 180일 이상 일한 경우 등 수급 요건이 있어 모든 퇴직이 대상이 아닙니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>비상금은 어디에 둘까 — CMA·파킹통장·예금 이자와 세금</h2>
+            <p>
+              비상금은 수익률보다 <strong>언제든 찾을 수 있는지</strong>가 먼저입니다. CMA(RP형)·파킹통장·정기예금처럼 원금 손실이 없는 곳에 두고,
+              금리는 가입 화면에 적힌 실제 금리를 넣어 비교하세요. 이자에는 일반과세로 소득세 14% + 지방소득세 1.4% = 15.4%가 붙습니다.
+              권장 비상금 7,200,000원을 연 3.0%에 두면 세전 연 이자 216,000원, 세금 33,264원을 뺀 세후 182,736원(월 15,228원)이 남습니다.
+            </p>
+            <p>
+              예금자보호 한도는 2025년 9월 1일부터 금융기관별 1인당 원금과 이자를 합쳐 1억 원입니다(예금자보호법).
+              다만 증권사 CMA는 예금자보호 대상이 아니고, 65세 이상 기초연금 수급자·장애인 등은 비과세종합저축(1인 5,000만 원 한도)으로 이자 전액을 비과세로 받을 수 있습니다.
+              같은 연 3.0%에서 비과세면 연 216,000원 전액(월 18,000원)을 받아 일반과세보다 연 33,264원이 더 남습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>계산 기준과 가정</h2>
+            <ul class="assumptions">
+              <li><strong>월 필수생활비</strong>: 주거비(월세·관리비)·식비·생필품·교통·통신·보험·의료·교육·대출·카드 상환 5항목의 월 지출 합. 소득이 끊겨도 줄이기 어려운 최소 지출만 넣고, 외식·배달·커피·구독·여행·경조사비는 뺍니다.</li>
+              <li><strong>권장 개월</strong>: 맞벌이 3개월, 외벌이·안정 6개월, 프리랜서·변동소득 9개월, 자영업·사업소득 12개월 + 부양가족 1명당 1개월(최대 +3개월).</li>
+              <li><strong>권장 비상금</strong> = 월 필수생활비 × 권장 개월.</li>
+              <li><strong>버팀 기간</strong> = 현재 비상금 ÷ 월 필수생활비(지출 10%·20% 절감 시 월 지출을 그만큼 줄여 같은 방식으로 계산).</li>
+              <li><strong>목표까지 개월</strong>: 현재 비상금에 매월 초 월 저축 여력을 넣고 연 수익률 ÷ 12로 월복리로 굴려 권장 비상금에 처음 닿는 달. 월 저축 여력이 0원이면 계산하지 않습니다.</li>
+              <li><strong>이자·과세</strong>: 일반과세 15.4%(소득세 14% + 지방소득세 1.4%), 비과세 0%(비과세종합저축 — 65세 이상 기초연금 수급자·장애인 등, 1인 5,000만 원 한도). 이자 세금은 연 이자 기준으로 floor(연 이자 × 세율)로 계산하고 월 이자는 12로 나눈 값입니다.</li>
+              <li><strong>예금자보호</strong>: 금융기관별 1인당 원금+이자 합계 1억 원(2025.9.1 시행). 증권사 CMA는 예금자보호 대상이 아닙니다.</li>
+              <li><strong>최저임금 환산</strong>: 2027년 최저시급 10,700원(고용노동부 고시 제2026-60호)으로 권장 비상금을 나눈 시간입니다. 주휴수당을 포함한 실질 시급 12,840원은 반영하지 않았습니다.</li>
+              <li><strong>반영하지 않음</strong>: 실업급여(구직급여)·배우자·가족 소득, 물가상승, 금리 변동, CMA·파킹통장의 금리 우대·변동 조건, 중도 인출·해지 수수료, 세법 개정.</li>
+              <li>참고용 추정치이며 투자·세무·법률 자문이 아닙니다. 실제 금리·예금자보호·과세는 가입한 금융회사 상품설명서와 국세청 안내로 확인하세요.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details open>
+              <summary>비상금은 몇 개월 치가 적당한가요?</summary>
+              <p class="faq-a">소득이 끊겨도 줄일 수 없는 월 필수생활비의 몇 달 치를 모아 두는지가 기준입니다. 이 계산기는 소득 유형에 따라 맞벌이 3개월, 외벌이·안정 6개월, 프리랜서·변동소득 9개월, 자영업·사업소득 12개월을 기본으로 잡고, 부양가족 1명당 1개월을 더합니다(최대 +3개월). 예를 들어 월 필수생활비 1,200,000원·외벌이·안정이면 6개월 치 7,200,000원, 부양가족 2명을 더하면 8개월 치 9,600,000원입니다.</p>
+            </details>
+            <details>
+              <summary>월 필수생활비에는 무엇을 넣어야 하나요?</summary>
+              <p class="faq-a">주거비(월세·관리비), 식비·생필품, 교통·통신, 보험·의료·교육, 대출·카드 상환 5가지로 나눠 넣습니다. 소득이 끊겨도 당장 줄이기 어려운 최소 지출만 넣고, 외식·배달·커피·구독·여행·경조사비는 빼세요. 대출·카드 상환은 매달 빠져나가는 상환액을 넣고, 원금을 일부러 더 갚는 금액은 넣지 않습니다.</p>
+            </details>
+            <details>
+              <summary>비상금은 어디에 보관하는 게 좋나요?</summary>
+              <p class="faq-a">언제든 찾을 수 있는 CMA(RP형)·파킹통장·정기예금처럼 원금 손실이 없는 곳이 원칙입니다. 이자에는 일반과세로 이자소득세 14% + 지방소득세 1.4% = 15.4%가 붙습니다. 증권사 CMA는 예금자보호 대상이 아니고, 은행·저축은행의 예·적금·파킹통장은 2025년 9월 1일부터 금융기관별 1인당 원금과 이자를 합쳐 1억 원까지 예금자보호됩니다. 65세 이상 기초연금 수급자·장애인 등은 비과세종합저축(1인 5,000만 원 한도)으로 이자 전액을 비과세로 받을 수 있습니다.</p>
+            </details>
+            <details>
+              <summary>소득이 끊기면 현재 비상금으로 얼마나 버틸 수 있나요?</summary>
+              <p class="faq-a">버티는 개월은 현재 비상금 ÷ 월 필수생활비입니다. 기본값처럼 현재 비상금 3,000,000원, 월 필수생활비 1,200,000원이면 2.5개월을 버팁니다. 지출을 10% 줄이면 2.8개월, 20% 줄이면 3.1개월로 늘고, 권장 비상금 7,200,000원을 채우면 6개월이 됩니다. 실업급여(구직급여)와 배우자 소득은 이 계산에 넣지 않았으니 따로 더해 보세요.</p>
+            </details>
+            <details>
+              <summary>월 저축 여력이 적으면 권장 비상금까지 얼마나 걸리나요?</summary>
+              <p class="faq-a">부족액을 매달 초 저축액으로 채우고 연 수익률만큼 월복리로 굴렸을 때 걸리는 개월을 계산합니다. 기본값(부족액 4,200,000원·연 3.0%)에서 월 300,000원이면 14개월, 월 200,000원이면 20개월, 월 500,000원이면 9개월, 월 1,000,000원이면 5개월입니다. 가장 먼저 3개월 치(3,600,000원)를 채우고 6개월 치로 늘리는 순서가 부담이 적습니다.</p>
+            </details>
+            <details>
+              <summary>이자에 붙는 세금 15.4%와 비과세는 얼마나 다른가요?</summary>
+              <p class="faq-a">권장 비상금 7,200,000원을 연 3.0%에 넣으면 세전 이자는 연 216,000원입니다. 일반과세 15.4%면 세금 33,264원을 떼고 세후 182,736원(월 15,228원)이 남고, 비과세면 216,000원(월 18,000원) 전액을 받습니다. 차이는 연 33,264원입니다. 이자소득세는 소득세법 제129조, 지방소득세는 지방세법 제103조의13에 따릅니다.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>이 계산기 소개</h2>
+          <div class="prose">
+            <p>
+              비상금·생활비 버팀목 계산기는 월 필수생활비와 소득 유형·부양가족 수를 넣으면 3·6·9·12개월 권장 비상금을 바로 계산하고,
+              현재 비상금으로 소득이 끊겼을 때 버티는 개월, 월 저축 여력으로 목표까지 걸리는 기간, CMA·파킹통장 이자(일반과세 15.4%·비과세)를 함께 보여 줍니다.
+              프리셋 4종(1인 자취·맞벌이 신혼·외벌이 4인 가구·프리랜서)으로 처음에도 바로 써 볼 수 있습니다.
+            </p>
+            <p>
+              권장 비상금을 채웠다면 목표 금액에서 매달 납입액을 거꾸로 푸는 <a href="savings-goal.html">목돈 목표 적금 달성 계산기</a>,
+              예·적금 단리·월복리 세후 만기액은 <a href="savings.html">예·적금 이자 계산기</a>,
+              지출을 줄여 비상금을 더 빨리 모으는 방법은 <a href="fixed-cost-saving.html">구독료·고정비 절감 복리 계산기</a>,
+              소득이 끊겼을 때 받는 퇴직금·실업급여는 <a href="retire.html">퇴직금·퇴직소득세 &amp; 실업급여 계산기</a>에서 이어서 확인하세요.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="next-tools">
+          <a href="savings-goal.html">목돈 목표 적금 달성 계산기 <span>매달 납입액 역산 →</span></a>
+          <a href="savings.html">예·적금 이자 계산기 <span>단리·월복리 세후 만기액 →</span></a>
+          <a href="fixed-cost-saving.html">구독료·고정비 절감 복리 계산기 <span>지출 줄여 비상금 채우기 →</span></a>
+          <a href="retire.html">퇴직금·퇴직소득세 &amp; 실업급여 계산기 <span>소득 중단 대비 →</span></a>
+        </div>
+      </section>
+    </div>
+
+<aside class="sidebar">
+<div class="ad-slot ad-slot--sidebar" aria-label="광고 영역">
+        <!-- AdSense Slot: 사이드바 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3 style="font-size:.95rem;margin-bottom:8px">바로가기</h3>
+        <ul class="assumptions">
+          <li><a href="#calc-h">계산기로 돌아가기</a></li>
+          <li><a href="savings-goal.html">목돈 목표 적금 달성 계산기</a></li>
+          <li><a href="savings.html">예·적금 이자 계산기</a></li>
+          <li><a href="fixed-cost-saving.html">구독료·고정비 절감 복리 계산기</a></li>
+          <li><a href="retire.html">퇴직금·퇴직소득세 &amp; 실업급여 계산기</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer__brand">머니랩 계산기</p>
+      <p class="footer__desc">배당·절세·전월세·퇴직금처럼 숫자로 판단해야 하는 돈 문제를 위한 계산기 모음입니다.</p>
+      <p class="footer__sister">함께 쓰는 계산기: <a href="https://today-food-pick.github.io/" target="_blank" rel="noopener">푸드픽 (식비·모임·설 장보기)</a> · <a href="https://airpick-kr.github.io/" target="_blank" rel="noopener">에어픽 (2027 연휴·공항·여행경비)</a></p>
+    </div>
+    <nav class="footer__links" aria-label="바닥글 메뉴">
+      <a href="yearend.html">2026 연말정산 환급 계산기</a>
+      <a href="card-deduction.html">카드 소득공제 최적화 계산기</a>
+      <a href="rent-tax-credit.html">월세 세액공제 계산기</a>
+      <a href="dividend.html">배당·ISA 절세 계산기</a>
+      <a href="salary.html">연봉 실수령액 계산기</a>
+      <a href="salary-raise.html">연봉 인상·성과급 실수령 계산기</a>
+      <a href="freelance.html">프리랜서 원천징수 계산기</a>
+      <a href="income.html">종합소득세 계산기</a>
+      <a href="fin-income-tax.html">금융소득종합과세 계산기</a>
+      <a href="rent.html">전세 vs 월세 계산기</a>
+      <a href="rent-vs-jeonse.html">전세 vs 월세·반전세 손익 비교 계산기</a>
+      <a href="realestate.html">부동산 취득세·중개보수 계산기</a>
+      <a href="housing-loan.html">정책대출 비교 계산기(디딤돌·버팀목)</a>
+      <a href="subscription-score.html">주택청약 가점·특별공급·청약저축 공제 계산기</a>
+      <a href="real-estate-fee.html">부동산 복비·취득세·등기비용 계산기</a>
+      <a href="jeonse-safety.html">전세사기 위험도·보증보험료 체크기</a>
+      <a href="isa-youth.html">ISA·청년도약·청년미래·내일저축 비교 계산기</a>
+      <a href="refinance.html">대환대출 갈아타기 손익분기 계산기</a>
+      <a href="prepayment-fee.html">대출 중도상환수수료·갈아타기 실익 계산기</a>
+      <a href="mortgage-reverse.html">월 상환액 기준 대출 한도 역산기</a>
+      <a href="four-insurance.html">4대보험료 비교 계산기(직장인·개인사업자)</a>
+      <a href="gift.html">증여세·상속세 계산기</a>
+      <a href="gift-tax-plan.html">상속·증여 절세 분할 시뮬레이터</a>
+      <a href="capital.html">양도소득세 계산기</a>
+      <a href="overseas-stock-tax.html">해외주식 양도소득세·손익통산 계산기</a>
+      <a href="housing-tax-benefit.html">1세대 1주택 비과세·생애최초 취득세 감면 판정기</a>
+      <a href="severance.html">퇴직금·실업급여 계산기</a>
+      <a href="retire.html">퇴직금·퇴직소득세 계산기</a>
+      <a href="annual-leave-pay.html">연차수당·미사용 연차 계산기</a>
+      <a href="loan.html">대출 이자 계산기</a>
+      <a href="student-loan.html">학자금대출 상환 계산기</a>
+      <a href="dsr.html">주담대 DSR 한도 계산기</a>
+      <a href="savings.html">예·적금 이자 계산기</a>
+      <a href="pension.html">연금저축·IRP·연말정산 계산기</a>
+      <a href="pension-tax.html">연금저축·IRP 세액공제·수령세율 계산기</a>
+      <a href="retirement-pension.html">퇴직연금 DB형 vs DC형 vs IRP 비교기</a>
+      <a href="national-pension.html">국민연금 예상 수령액 계산기</a>
+      <a href="car.html">자동차세·취득세 계산기</a>
+      <a href="car-finance.html">차량 할부 vs 리스 vs 장기렌트 비교 계산기</a>
+      <a href="insurance.html">건강보험료·피부양자 계산기</a>
+      <a href="health-ins-dep.html">건보료 피부양자 탈락·지역가입자 계산기</a>
+      <a href="parental-leave.html">육아휴직 급여·6+6·부모급여 계산기</a>
+      <a href="installment-vs-cash.html">카드 할부 vs 일시불·리볼빙 비교 계산기</a>
+      <a href="eitc.html">근로·자녀장려금 계산기</a>
+      <a href="sme-tax-reduction.html">중소기업 취업자 소득세 감면 계산기</a>
+      <a href="vat.html">부가가치세 계산기(간이·일반)</a>
+      <a href="congrat-money.html">축의금·부의금 적정액 계산기</a>
+      <a href="median-income.html">기준 중위소득·복지 지원금 자격 체크</a>
+      <a href="capital-gains-stock.html">국내주식 양도소득세·증권거래세 계산기</a>
+      <a href="parttime-weekly.html">알바 주휴수당·최저시급 계산기</a>
+      <a href="holding-tax.html">재산세·종합부동산세(보유세) 계산기</a>
+      <a href="rental-income-tax.html">주택임대소득세 계산기</a>
+      <a href="dependent-credit.html">부양가족 인적공제 판정 계산기</a>
+      <a href="hometown-donation.html">고향사랑기부제 세액공제·답례품 계산기</a>
+      <a href="medical-education-credit.html">연말정산 의료비·교육비 세액공제 계산기</a>
+      <a href="basic-pension.html">기초연금 수급 자격·예상 연금액 계산기</a>
+      <a href="savings-goal.html">목돈 목표 적금 달성 계산기</a>
+      <a href="seollal-allowance.html">설 세뱃돈·용돈 예산 계산기</a>
+      <a href="fixed-cost-saving.html">구독료·고정비 절감 복리 계산기</a>
+      <a href="emergency-fund.html">비상금·생활비 버팀목 계산기</a>
+      <a href="guide.html">실전 금융·절세 가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="footer__note">
+      본 사이트의 계산 결과는 입력값과 공개된 세율·제도를 바탕으로 한 참고용 추정치이며, 투자·세무·법률 자문이 아닙니다.
+      실제 세액과 수익은 개인 상황과 제도 변경에 따라 달라질 수 있습니다.
+    </p>
+    <p class="footer__copy">© 2026 머니랩 계산기</p>
+  </div>
+</footer>
+
+<script src="assets/calc/base.js?v=1" defer></script>
+<script src="assets/calc/emergency-fund.js?v=1" defer></script>
+<script src="assets/ui.js?v=1" defer></script>
+<script src="assets/card.js?v=4" defer></script>
+<script src="assets/share.js?v=5" defer></script>
+<script src="assets/share-card.js?v=1" defer></script>
+<script src="assets/compare-box.js?v=1" defer></script>
+<script src="assets/qr-share.js?v=1" defer></script>
+<script src="assets/emergency-fund.js?v=1" defer></script>
+<script src="assets/result-reco.js?v=1" defer></script>
+<script>
+(function () {
+  var box = document.querySelector('.coupang-banner');
+  if (!box) return;
+  var frame = box.querySelector('iframe');
+  if (!frame) return;
+  var W = 680, H = 140;
+  function fit() {
+    var avail = box.clientWidth;
+    if (!avail) return;
+    var s = Math.min(1, avail / W);
+    frame.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.ceil(H * s) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+})();
+</script>
+<script src="assets/nav.js?v=1" defer></script>
+<script src="assets/retention.js?v=2" defer></script>
+<script>
+/* PWA: 서비스워커 등록 — 네트워크 우선(HTML) / 정적 자산 캐시 · 화면·localStorage 무영향 */
+(function () {
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function () {
+      try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
+    });
+  }
+})();
+</script>
+<script src="assets/theme.js?v=1" defer></script>
+</body>
+</html>
+
