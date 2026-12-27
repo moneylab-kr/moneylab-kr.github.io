@@ -14345,9 +14345,280 @@
     };
   }
 
+  /* =========================================================
+     목돈 목표 적금 달성 (savings-goal.html) — 26차
+     ---------------------------------------------------------
+     - 월납 적금: 매월 초 납입, 만기 일시 지급 (savings.html 과 같은 관례)
+       · 월납 단리: 이자 = 월 납입액 × i × n(n+1) ÷ 2 + 이미 모은 돈 × 연이율 × (n ÷ 12)
+       · 월복리  : 만기 = 월 납입액 × ((1+i)^n − 1) ÷ i × (1+i) + 이미 모은 돈 × (1+i)^n
+       (i = 연 수익률 ÷ 12, n = 개월)
+     - 과세: 일반과세 15.4%(소득세 14% + 지방소득세 1.4%),
+       ISA 일반형 = 계좌 누적 순이익 200만 원까지 비과세·초과분 9.9%,
+       ISA 서민형·농어민형 = 400만 원까지 비과세·초과분 9.9%(조세특례제한법 제91조의18),
+       비과세 0%
+     - 목표 금액은 세후 기준으로 두고, 필요한 월 납입액을 닫힌 식으로 푼 뒤
+       1원 단위로 올리고 실제 세후 잔액이 목표 이상인지 확인해 보정한다.
+     ========================================================= */
+  var SAVINGS_GOAL = {
+    maxYears: 50,
+    maxRatePct: 20,
+    taxKeys: ['general', 'isa200', 'isa400', 'exempt'],
+    tax: {
+      general: { key: 'general', label: '일반과세 15.4%', shortLabel: '일반과세', ratePct: 15.4, isaExempt: 0, note: '이자소득세 14% + 지방소득세 1.4%' },
+      isa200: { key: 'isa200', label: 'ISA 일반형 (200만 원 비과세 후 9.9%)', shortLabel: 'ISA 일반형', ratePct: 9.9, isaExempt: 2000000, note: '계좌 누적 순이익 200만 원까지 비과세, 초과분 9.9% 분리과세' },
+      isa400: { key: 'isa400', label: 'ISA 서민·농어민형 (400만 원 비과세 후 9.9%)', shortLabel: 'ISA 서민형', ratePct: 9.9, isaExempt: 4000000, note: '계좌 누적 순이익 400만 원까지 비과세, 초과분 9.9% 분리과세' },
+      exempt: { key: 'exempt', label: '비과세 0%', shortLabel: '비과세', ratePct: 0, isaExempt: 0, note: '이자 전액 비과세(비과세종합저축 등)' }
+    }
+  };
+
+  function savingsGoalTaxOf(key) {
+    return SAVINGS_GOAL.tax[key] || SAVINGS_GOAL.tax.general;
+  }
+
+  /** 이자(원) 세금 — ISA 는 비과세 한도(계좌 누적)를 넘는 이자에만 9.9% 분리과세 */
+  function savingsGoalTaxAmount(interest, taxKey) {
+    var t = savingsGoalTaxOf(taxKey);
+    var taxable = Math.max(0, nonNeg(interest) - t.isaExempt);
+    if (taxable <= 0 || t.ratePct <= 0) return 0;
+    return Math.floor(taxable * t.ratePct / 100);
+  }
+
+  /** 월납 적금 계수: A = 이미 모은 돈 1원의 만기 가치, B = 매월 1원(매월 초)의 만기 가치 (세전) */
+  function savingsGoalFactors(months, ratePct, method) {
+    var n = Math.max(1, Math.round(nonNeg(months)));
+    var r = Math.max(0, toNum(ratePct, 0));
+    var i = r / 12 / 100;
+    var A, B;
+    if (method === 'simple') {
+      A = 1 + (r / 100) * (n / 12);
+      B = n + i * n * (n + 1) / 2;
+    } else if (i === 0) {
+      A = 1;
+      B = n;
+    } else {
+      var pow = Math.pow(1 + i, n);
+      A = pow;
+      B = (pow - 1) / i * (1 + i);
+    }
+    return { n: n, i: i, A: A, B: B };
+  }
+
+  /** 주어진 월 납입액(monthly)의 세전·세후 만기 금액 */
+  function savingsGoalPlan(current, years, ratePct, method, taxKey, monthly) {
+    var f = savingsGoalFactors(years * 12, ratePct, method);
+    var pmt = Math.max(0, Math.round(nonNeg(monthly)));
+    var cur = Math.max(0, won(nonNeg(current)));
+    var gross = Math.round(cur * f.A + pmt * f.B);
+    var principal = Math.round(cur + pmt * f.n);
+    var interest = Math.max(0, gross - principal);
+    var tax = savingsGoalTaxAmount(interest, taxKey);
+    return {
+      monthly: pmt, gross: gross, principal: principal, interest: interest, tax: tax,
+      netInterest: interest - tax, net: gross - tax,
+      currentFuture: Math.round(cur * f.A),
+      currentInterest: Math.max(0, Math.round(cur * f.A) - cur),
+      depositInterest: Math.max(0, interest - Math.max(0, Math.round(cur * f.A) - cur))
+    };
+  }
+
+  function savingsGoalCalc(input) {
+    input = input || {};
+    var target = Math.max(0, won(nonNeg(input.target)));
+    var current = Math.max(0, won(nonNeg(input.current)));
+    var years = Math.round(toNum(input.years, 0));
+    if (years < 1) years = 1;
+    if (years > SAVINGS_GOAL.maxYears) years = SAVINGS_GOAL.maxYears;
+    var months = years * 12;
+    var ratePct = Math.max(0, Math.min(toNum(input.ratePct, 0), SAVINGS_GOAL.maxRatePct));
+    var method = input.method === 'simple' ? 'simple' : 'compound';
+    var methodLabel = method === 'simple' ? '월납 단리' : '월복리';
+    var taxKey = SAVINGS_GOAL.tax[input.taxKey] ? input.taxKey : 'general';
+    var t = savingsGoalTaxOf(taxKey);
+    var f = savingsGoalFactors(months, ratePct, method);
+
+    function planWith(tk, m) { return savingsGoalPlan(current, years, ratePct, method, tk, m); }
+
+    function requiredFor(tk) {
+      if (target <= 0) return 0;
+      if (planWith(tk, 0).net >= target) return 0;
+      var tt = savingsGoalTaxOf(tk);
+      var pmt;
+      if (tt.ratePct <= 0) {
+        pmt = (target - current * f.A) / f.B;
+      } else if (tt.key === 'general') {
+        var tr = tt.ratePct / 100;
+        pmt = (target - current * f.A + tr * current * (f.A - 1)) / (f.B - tr * (f.B - f.n));
+      } else {
+        var tr2 = tt.ratePct / 100, K = tt.isaExempt || 0;
+        var pmt0 = Math.max(0, (target - current * f.A) / f.B);
+        var interest0 = current * (f.A - 1) + pmt0 * (f.B - f.n);
+        if (interest0 <= K) pmt = pmt0;
+        else pmt = (target - (1 - tr2) * current * f.A - tr2 * current - tr2 * K) / ((1 - tr2) * f.B + tr2 * f.n);
+      }
+      if (!isFinite(pmt) || pmt < 0) pmt = 0;
+      var m = Math.ceil(pmt - 1e-7);
+      var guard = 0;
+      while (planWith(tk, m).net < target && guard < 1000) { m += 1; guard++; }
+      return m;
+    }
+
+    var monthly = requiredFor(taxKey);
+    var plan = planWith(taxKey, monthly);
+    var compare = [];
+    var generalMonthly = 0;
+    var currentCompare = null;
+    for (var k = 0; k < SAVINGS_GOAL.taxKeys.length; k++) {
+      var tk = SAVINGS_GOAL.taxKeys[k];
+      var tt = savingsGoalTaxOf(tk);
+      var tm = requiredFor(tk);
+      if (tk === 'general') generalMonthly = tm;
+      var row = {
+        key: tk, label: tt.shortLabel, fullLabel: tt.label, ratePct: tt.ratePct, isaExempt: tt.isaExempt,
+        monthly: tm, plan: planWith(tk, tm)
+      };
+      compare.push(row);
+      if (tk === taxKey) currentCompare = row;
+    }
+    for (k = 0; k < compare.length; k++) {
+      compare[k].diffVsGeneral = generalMonthly - compare[k].monthly;
+      compare[k].totalDiff = compare[k].diffVsGeneral * months;
+    }
+
+    var warnings = [];
+    if (target <= 0) warnings.push('목표 금액을 1원 이상 입력하면 매달 넣어야 할 금액이 계산됩니다.');
+    if (target > 0 && current > 0 && planWith(taxKey, 0).net >= target) warnings.push('이미 모은 돈만 굴려도 목표 금액에 도달합니다. 매달 추가 납입은 필요 없습니다.');
+    if (target > 0 && ratePct === 0) warnings.push('연 수익률이 0%면 이자 없이 원금만 모읍니다.');
+    if (ratePct > 10) warnings.push('연 10%가 넘는 수익률은 예·적금 금리보다 훨씬 높습니다. ETF·주식 기대수익률로 넣었다면 원금 손실 가능성도 함께 보세요.');
+    if (taxKey === 'isa200' || taxKey === 'isa400') {
+      warnings.push('ISA는 계좌 누적 순이익 ' + comma(t.isaExempt) + '원까지 비과세, 초과분 9.9% 분리과세로 단순 적용했습니다(조세특례제한법 제91조의18). 계약기간 3년 이상·1명당 1계좌, 연 2,000만 원·총 1억 원 납입 한도가 있습니다.');
+    }
+    if (method === 'simple' && years >= 10) warnings.push('장기간 단리는 복리 효과가 빠져 월복리와 차이가 크게 벌어집니다. 상품의 이자 계산 방식(단리·월복리)을 확인하세요.');
+    if (monthly >= 10000000) warnings.push('월 납입액이 1,000만 원을 넘습니다. 목표 금액·기간·수익률을 다시 확인하세요.');
+
+    var already = target > 0 && monthly === 0;
+    var verdictKey = target <= 0 ? 'warn' : 'safe';
+    var verdictLabel = target <= 0 ? '목표 금액을 입력하세요' : (already ? '추가 납입 없이 달성' : ('매달 ' + comma(monthly) + '원'));
+
+    return {
+      valid: target > 0,
+      target: target, current: current, years: years, months: months, ratePct: ratePct,
+      method: method, methodLabel: methodLabel,
+      taxKey: taxKey, taxLabel: t.label, taxShort: t.shortLabel, taxRatePct: t.ratePct, isaExempt: t.isaExempt,
+      monthly: monthly, already: already,
+      gross: plan.gross, principal: plan.principal, interest: plan.interest, tax: plan.tax,
+      netInterest: plan.netInterest, net: plan.net, gap: plan.net - target,
+      currentFuture: plan.currentFuture, currentInterest: plan.currentInterest, depositInterest: plan.depositInterest,
+      compare: compare, generalMonthly: generalMonthly, currentCompare: currentCompare,
+      verdictKey: verdictKey, verdictLabel: verdictLabel, warnings: warnings
+    };
+  }
+
+  /* =========================================================
+     설 세뱃돈·용돈 예산·증여세 한도 (seollal-allowance.html) — 26차
+     ---------------------------------------------------------
+     - 2027년 설날 2월 7일(일), 설 연휴 2월 6일(토)~2월 8일(월), 대체공휴일 2월 9일(화)
+       (우주항공청 2027년도 월력요항, 2026.6.29.)
+     - 증여재산공제(상속세 및 증여세법 제53조, 10년 합산): 직계존속 → 미성년 자녀 2,000만 원,
+       직계존속 → 성년 자녀 5,000만 원, 배우자 6억 원, 기타 친족(4촌 이내 혈족·3촌 이내 인척) 1,000만 원
+     - 합산(제47조②): 증여일 전 10년 이내 동일인(직계존속은 배우자 포함)에게서 받은 증여재산가액 합계가
+       1,000만 원 이상이면 이번 증여와 합산. 1,000만 원 미만이면 합산하지 않는다.
+     - 세율(제56조 → 제26조): 1억 이하 10%, 5억 이하 20%(-1,000만), 10억 이하 30%(-6,000만),
+       30억 이하 40%(-1.6억), 초과 50%(-4.6억). 과세표준 50만 원 미만은 과세하지 않음(제55조②).
+     - 신고기한: 증여일이 속하는 달의 말일부터 3개월(제68조). 기한 내 신고 시 신고세액공제 3%(제69조②).
+     - 세뱃돈·용돈은 사회통념상 인정되는 범위에서 실제로 쓰면 비과세(제46조 제5호, 국세청 안내).
+     - 이전 증여분 기납부세액 공제(제58조)는 반영하지 않는다(증여세·상속세 계산기에서 정밀 계산).
+     ========================================================= */
+  var SEOLLAL_ALLOWANCE = {
+    seollalDate: '2027-02-07',
+    holidayRange: '2027-02-06~2027-02-09',
+    limits: { minor: 20000000, adult: 50000000 },
+    priorAddMin: 10000000,
+    minTaxable: 500000,
+    filingCreditRatePct: 3
+  };
+
+  function seollalAllowanceCalc(input) {
+    input = input || {};
+    var childAmt = Math.max(0, won(nonNeg(input.childAmt)));
+    var childCount = Math.max(0, Math.floor(toNum(input.childCount, 0)));
+    var nephewAmt = Math.max(0, won(nonNeg(input.nephewAmt)));
+    var nephewCount = Math.max(0, Math.floor(toNum(input.nephewCount, 0)));
+    var elderAmt = Math.max(0, won(nonNeg(input.elderAmt)));
+    var elderCount = Math.max(0, Math.floor(toNum(input.elderCount, 0)));
+    var otherAmt = Math.max(0, won(nonNeg(input.otherAmt)));
+    var foodCost = Math.max(0, won(nonNeg(input.foodCost)));
+    var giftCost = Math.max(0, won(nonNeg(input.giftCost)));
+    var receiveAmt = Math.max(0, won(nonNeg(input.receiveAmt)));
+    var minor = input.minor !== 'adult';
+    var giftThis = Math.max(0, won(nonNeg(input.giftThis)));
+    var giftPrior = Math.max(0, won(nonNeg(input.giftPrior)));
+
+    var childTotal = childAmt * childCount;
+    var nephewTotal = nephewAmt * nephewCount;
+    var elderTotal = elderAmt * elderCount;
+    var giveTotal = childTotal + nephewTotal + elderTotal + otherAmt;
+    var careCost = foodCost + giftCost;
+    var eventTotal = giveTotal + careCost;
+    var netCost = eventTotal - receiveAmt;
+    var headcount = childCount + nephewCount + elderCount;
+    var avgPerPerson = headcount > 0 ? Math.round(giveTotal / headcount) : 0;
+
+    var limit = minor ? SEOLLAL_ALLOWANCE.limits.minor : SEOLLAL_ALLOWANCE.limits.adult;
+    var priorIncluded = giftPrior >= SEOLLAL_ALLOWANCE.priorAddMin ? giftPrior : 0;
+    var priorExcluded = giftPrior > 0 && giftPrior < SEOLLAL_ALLOWANCE.priorAddMin;
+    var aggregate = giftThis + priorIncluded;
+    var remaining = Math.max(0, limit - aggregate);
+    var over = Math.max(0, aggregate - limit);
+    var bt = bracketTaxOf(over);
+    var computedTax = bt.tax;
+    var filingCredit = computedTax > 0 ? Math.round(computedTax * SEOLLAL_ALLOWANCE.filingCreditRatePct / 100) : 0;
+    var payable = computedTax - filingCredit;
+    var tenYearProjected = priorIncluded + giftThis * 10;
+    var withinTenYear = tenYearProjected <= limit;
+
+    var warnings = [];
+    warnings.push('세뱃돈·용돈은 사회통념상 인정되는 범위에서 실제로 쓰면 증여세 비과세입니다(상증법 제46조 제5호, 국세청 안내). 받은 돈을 모아 예금·주식·부동산 매입자금으로 쓰면 증여로 판단될 수 있습니다.');
+    warnings.push(minor
+      ? '미성년 자녀가 직계존속(부모·조부모)에게 받는 증여는 10년 합산 2,000만 원까지 공제됩니다(상증법 제53조).'
+      : '성인 자녀가 직계존속에게 받는 증여는 10년 합산 5,000만 원까지 공제됩니다(상증법 제53조).');
+    if (priorExcluded) warnings.push('최근 10년 증여재산 합계 ' + comma(giftPrior) + '원은 1,000만 원 미만이라 이번 증여와 합산하지 않았습니다(상증법 제47조 제2항).');
+    if (priorIncluded > 0) warnings.push('최근 10년 증여재산 합계 ' + comma(priorIncluded) + '원이 1,000만 원 이상이라 이번 증여와 합산했습니다(상증법 제47조 제2항).');
+    if (giftThis > 0 && over === 0) warnings.push('이번 설에 받은 ' + comma(giftThis) + '원은 공제 한도 안이라 증여세가 0원입니다. 남은 공제 한도는 ' + comma(remaining) + '원입니다.');
+    if (giftThis > 0 && over === 0) {
+      if (!withinTenYear) warnings.push('이번 금액(' + comma(giftThis) + '원)을 매년 받으면 10년 합산이 ' + comma(tenYearProjected) + '원이 되어 한도 ' + comma(limit) + '원을 넘습니다.');
+      else warnings.push('이번 금액(' + comma(giftThis) + '원)을 10년 내내 받아도 10년 합산 ' + comma(tenYearProjected) + '원으로 한도 ' + comma(limit) + '원 이내입니다.');
+    }
+    if (over > 0) warnings.push('증여재산공제 한도(' + comma(limit) + '원)를 ' + comma(over) + '원 초과했습니다. 예상 증여세는 ' + comma(payable) + '원(산출세액 ' + comma(computedTax) + '원 − 신고세액공제 3% ' + comma(filingCredit) + '원)이며, 이전 증여분 기납부세액은 빼지 않았습니다.');
+    if (over > 0 && bt.belowMin) warnings.push('과세표준이 50만 원 미만이라 증여세를 부과하지 않습니다(상증법 제55조 제2항).');
+    if (over > 0) warnings.push('신고·납부 기한은 증여받은 날이 속하는 달의 말일부터 3개월입니다(상증법 제68조). 기한을 넘기면 무신고가산세·납부지연가산세가 붙을 수 있습니다.');
+    if (eventTotal === 0) warnings.push('금액을 입력하면 설 예산과 증여세 한도를 계산합니다.');
+    if (netCost < 0) warnings.push('받는 세뱃돈이 지출보다 ' + comma(-netCost) + '원 많습니다(순수입).');
+
+    var verdictKey = over > 0 ? 'over' : 'safe';
+    var verdictLabel = over > 0 ? ('한도 초과 · 증여세 ' + comma(payable) + '원') : ('공제 한도 여유 ' + comma(remaining) + '원');
+
+    return {
+      valid: true,
+      seollalDate: SEOLLAL_ALLOWANCE.seollalDate, holidayRange: SEOLLAL_ALLOWANCE.holidayRange,
+      childAmt: childAmt, childCount: childCount, childTotal: childTotal,
+      nephewAmt: nephewAmt, nephewCount: nephewCount, nephewTotal: nephewTotal,
+      elderAmt: elderAmt, elderCount: elderCount, elderTotal: elderTotal,
+      otherAmt: otherAmt, giveTotal: giveTotal,
+      foodCost: foodCost, giftCost: giftCost, careCost: careCost,
+      eventTotal: eventTotal, receiveAmt: receiveAmt, netCost: netCost,
+      headcount: headcount, avgPerPerson: avgPerPerson,
+      minor: minor, limit: limit, giftThis: giftThis, giftPrior: giftPrior,
+      priorIncluded: priorIncluded, priorExcluded: priorExcluded,
+      aggregate: aggregate, remaining: remaining, over: over,
+      taxBase: over, bracket: bt, computedTax: computedTax, filingCredit: filingCredit, payable: payable,
+      tenYearProjected: tenYearProjected, withinTenYear: withinTenYear,
+      verdictKey: verdictKey, verdictLabel: verdictLabel, warnings: warnings
+    };
+  }
+
   /* ---------- 내보내기 ---------- */
   var Calc = { 
-    version: '1.21.0',
+    version: '1.22.0',
     // 배당
     ACCOUNTS: ACCOUNTS,
     simulateDividend: simulateDividend,
@@ -14679,6 +14950,16 @@
     // 기초연금 수급 자격·예상 연금액 (basic-pension.html)
     BASIC_PENSION: BASIC_PENSION,
     basicPensionCalc: basicPensionCalc,
+    // 목돈 목표 적금 달성 (savings-goal.html) — 26차
+    SAVINGS_GOAL: SAVINGS_GOAL,
+    savingsGoalTaxOf: savingsGoalTaxOf,
+    savingsGoalTaxAmount: savingsGoalTaxAmount,
+    savingsGoalFactors: savingsGoalFactors,
+    savingsGoalPlan: savingsGoalPlan,
+    savingsGoalCalc: savingsGoalCalc,
+    // 설 세뱃돈·용돈 예산·증여세 한도 (seollal-allowance.html) — 26차
+    SEOLLAL_ALLOWANCE: SEOLLAL_ALLOWANCE,
+    seollalAllowanceCalc: seollalAllowanceCalc,
     // 유틸
     floorTo: floorTo
   };

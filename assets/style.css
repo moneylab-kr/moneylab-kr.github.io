@@ -3496,3 +3496,9 @@ html[data-theme="dark"] .result-pick { border-top-color: var(--accent-line); }
   html[data-font-scale="xlarge"] .table-wrap--cookies th:nth-child(2), html[data-font-scale="xlarge"] .table-wrap--cookies td:nth-child(2) { width: 27%; overflow-wrap: anywhere; }
   html[data-font-scale="xlarge"] .table-wrap--cookies th:nth-child(3), html[data-font-scale="xlarge"] .table-wrap--cookies td:nth-child(3) { width: 53%; }
 }
+
+/* ==== 26차: 목돈 목표·설 세뱃돈 계산기 — 표 숫자 열 우측 정렬·자릿수 고정 ==== */
+.table-wrap th.is-num, .table-wrap td.is-num { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .table-wrap th.is-num, .table-wrap td.is-num { white-space: nowrap; }
+}

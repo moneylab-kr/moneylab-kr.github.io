@@ -75,7 +75,9 @@
     'dependent-credit.html': '부양가족 인적공제 자녀 공제 기본공제 양육',
     'hometown-donation.html': '고향사랑기부 고향사랑 기부금 답례품',
     'medical-education-credit.html': '의료비 교육비 세액공제 연말정산 난임 미숙아 산후조리원 안경 학원비 학자금대출 3%',
-    'basic-pension.html': '기초연금 노인 연금 소득인정액 선정기준액 부부감액 복지 65세'
+    'basic-pension.html': '기초연금 노인 연금 소득인정액 선정기준액 부부감액 복지 65세',
+    'savings-goal.html': '목돈 목표 적금 목표금액 매달 납입액 역산 단리 월복리 ISA 비과세 분리과세 저축',
+    'seollal-allowance.html': '설 세뱃돈 세뱃돈 용돈 명절 설날 증여세 미성년 증여재산공제 2000만 예산'
   };
 
   /* ---------- 한글 초성 ---------- */
