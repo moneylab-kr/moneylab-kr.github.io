@@ -280,6 +280,10 @@
       ['dcc', function (h) { return h.n('out-fx-dcc-loss') >= 50000; }, 'DCC 손실 5만 원 넘으면 결제 전 현지통화로', [['여행 준비물', '여행 준비물'], ['여행용 파우치', '여행용 파우치']]],
       ['big', function (h) { return h.n('out-fx-base') >= 1000000; }, '100만 원 넘으면 수수료 차이도 수만 원, 결제 수단부터', [['여행용 파우치', '여행용 파우치'], ['상비약 파우치', '상비약 파우치']]]
     ] },
+    "electricity-bill": { d: 'mid', a: [
+      ['jump', function (h) { var t = h.t('out-eb-verdict'); return t.indexOf('점프') >= 0 || t.indexOf('슈퍼유저') >= 0; }, '다음 누진 구간 넘기 전에 절전부터', [['절전 멀티탭', '절전 멀티탭'], ['전기요금 절약용품', '전기요금 절약용품']]],
+      ['heat', function (h) { return h.v('eb-season') === 'winter' && h.n('out-eb-appliance-cost') >= 20000; }, '겨울 난방 가전 오래 쓸수록 보온용품부터', [['전기장판', '전기장판'], ['온풍기', '온풍기']]]
+    ] },
     "holiday-pay": { d: 'mid', a: [
       ['small', function (h) { return h.v('hp-size') === 'small'; }, '5인 미만이면 근로계약·취업규칙부터 확인', [['근로기준법 입문서', '근로기준법 입문서'], ['2027 가계부', '2027 가계부']]],
       ['over', function (h) { return h.n('hp-hours') > 8; }, '8시간 넘는 공휴일 근무는 초과 가산 200%까지', [['초과근무 간식', '초과근무 간식'], ['보온 도시락', '보온 도시락']]]
