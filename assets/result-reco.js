@@ -284,6 +284,10 @@
       ['jump', function (h) { var t = h.t('out-eb-verdict'); return t.indexOf('점프') >= 0 || t.indexOf('슈퍼유저') >= 0; }, '다음 누진 구간 넘기 전에 절전부터', [['절전 멀티탭', '절전 멀티탭'], ['전기요금 절약용품', '전기요금 절약용품']]],
       ['heat', function (h) { return h.v('eb-season') === 'winter' && h.n('out-eb-appliance-cost') >= 20000; }, '겨울 난방 가전 오래 쓸수록 보온용품부터', [['전기장판', '전기장판'], ['온풍기', '온풍기']]]
     ] },
+    "ev-vs-gas": { d: 'mid', a: [
+      ['short', function (h) { var t = h.t('out-ev-verdict'); return t.indexOf('즉시') >= 0 || (t.indexOf('손익분기') >= 0 && h.n('out-ev-breakeven') > 0 && h.n('out-ev-breakeven') <= 5); }, '손익분기 5년 안이면 충전·차량용품부터', [['전기차 충전케이블', '전기차 충전케이블'], ['차량용품', '차량용품']]],
+      ['long', function (h) { return h.n('out-ev-breakeven') > 10 || h.t('out-ev-verdict').indexOf('없음') >= 0; }, '10년 넘으면 중고차 시세·유지비부터', [['차량용품', '차량용품'], ['중고차 시세표', '중고차 시세표']]]
+    ] },
     "holiday-pay": { d: 'mid', a: [
       ['small', function (h) { return h.v('hp-size') === 'small'; }, '5인 미만이면 근로계약·취업규칙부터 확인', [['근로기준법 입문서', '근로기준법 입문서'], ['2027 가계부', '2027 가계부']]],
       ['over', function (h) { return h.n('hp-hours') > 8; }, '8시간 넘는 공휴일 근무는 초과 가산 200%까지', [['초과근무 간식', '초과근무 간식'], ['보온 도시락', '보온 도시락']]]
