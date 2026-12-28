@@ -288,6 +288,11 @@
       ['short', function (h) { var t = h.t('out-ev-verdict'); return t.indexOf('즉시') >= 0 || (t.indexOf('손익분기') >= 0 && h.n('out-ev-breakeven') > 0 && h.n('out-ev-breakeven') <= 5); }, '손익분기 5년 안이면 충전·차량용품부터', [['전기차 충전케이블', '전기차 충전케이블'], ['차량용품', '차량용품']]],
       ['long', function (h) { return h.n('out-ev-breakeven') > 10 || h.t('out-ev-verdict').indexOf('없음') >= 0; }, '10년 넘으면 중고차 시세·유지비부터', [['차량용품', '차량용품'], ['중고차 시세표', '중고차 시세표']]]
     ] },
+    "crypto-tax": { d: 'mid', a: [
+      ['pre', function (h) { return h.t('out-ct-verdict').indexOf('과세 없음') >= 0; }, '2029년 시행 전, 거래 기록부터 남겨두기', [['거래 기록장', '거래 기록장'], ['문서 정리 파일', '문서 정리 파일']]],
+      ['loss', function (h) { return h.t('out-ct-verdict').indexOf('결손금') >= 0; }, '손실 난 해에도 신고해야 3년 이월공제', [['절세 입문서', '절세 입문서'], ['증빙 서류 정리 파일', '증빙 서류 정리 파일']]],
+      ['tax', function (h) { return h.n('out-ct-total') >= 10000000; }, '세금 1,000만 넘으면 이월결손금·시가 의제부터', [['절세 입문서', '절세 입문서'], ['주식 세금 입문서', '주식 세금 입문서']]]
+    ] },
     "holiday-pay": { d: 'mid', a: [
       ['small', function (h) { return h.v('hp-size') === 'small'; }, '5인 미만이면 근로계약·취업규칙부터 확인', [['근로기준법 입문서', '근로기준법 입문서'], ['2027 가계부', '2027 가계부']]],
       ['over', function (h) { return h.n('hp-hours') > 8; }, '8시간 넘는 공휴일 근무는 초과 가산 200%까지', [['초과근무 간식', '초과근무 간식'], ['보온 도시락', '보온 도시락']]]
