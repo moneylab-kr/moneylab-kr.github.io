@@ -194,7 +194,7 @@
       ' · 공휴일 ' + hoursText(r.hours) + ' 근무 · ' + (r.isFive ? '상시 5인 이상' : '상시 5인 미만') +
       ' · 1일 소정 ' + r.dailyHours + '시간';
     lastSummary =
-      '[머니랩 공휴일·휴일근로수당]\n' +
+      '[세후지갑 공휴일·휴일근로수당]\n' +
       '조건: ' + cond + '\n' +
       '· 통상시급: ' + wonText(r.hourly) + '\n' +
       '· 유급휴일수당(100%): ' + wonText(r.holidayPaid) + '\n' +

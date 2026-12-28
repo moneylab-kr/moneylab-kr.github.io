@@ -147,7 +147,7 @@
       (r.financeIncome > 0 ? ' · 금융 ' + wonText(r.financeIncome) : '') +
       ' · 부양가족 ' + r.dependents + '명';
     lastSummary =
-      '[머니랩 종합소득세 계산기]' + '\n' +
+      '[세후지갑 종합소득세 계산기]' + '\n' +
       '조건: ' + cond + '\n' +
       '· 종합소득금액: ' + wonText(r.totalIncome) + '\n' +
       '· 소득공제: ' + wonText(r.deductionTotal) + '\n' +

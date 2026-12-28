@@ -364,7 +364,7 @@
       var jc = j.yearLabel + ' 공시 ' + wonText(j.price) + ' · ' + j.householdLabel + (j.one ? (j.resident ? ' 거주' : ' 비거주') : '') +
         ' · ' + j.age + '세 · 보유 ' + j.years + '년';
       lastSummary =
-        '[머니랩 종합부동산세]\n' +
+        '[세후지갑 종합부동산세]\n' +
         '조건: ' + jc + '\n' +
         '· 기본공제: ' + wonText(j.deduction) + '\n' +
         '· 과세표준: ' + wonText(j.base) + '\n' +
@@ -398,7 +398,7 @@
     if (!p || !p.valid) { lastSummary = ''; lastCard = null; return; }
     var pc = p.yearLabel + ' 공시 ' + wonText(p.price) + ' · ' + (p.oneHouse ? '1세대 1주택' : '일반') + (p.city ? ' · 도시지역분 포함' : ' · 도시지역분 제외');
     lastSummary =
-      '[머니랩 재산세 (주택)]\n' +
+      '[세후지갑 재산세 (주택)]\n' +
       '조건: ' + pc + '\n' +
       '· 공정시장가액비율: ' + p.ratioPct + '%\n' +
       '· 과세표준: ' + wonText(p.base) + '\n' +

@@ -259,7 +259,7 @@
       (r.mode === 'salary' ? '연봉 ' + wonText(r.salaryGross) : (r.mode === 'direct' ? '과세표준 ' + wonText(r.otherTaxBase) : '없음')) +
       ' · 배당가산 ' + (r.grossUp ? '적용' : '미적용');
     lastSummary =
-      '[머니랩 금융소득종합과세 계산]\n' +
+      '[세후지갑 금융소득종합과세 계산]\n' +
       '조건: ' + cond + '\n' +
       '· 판정: ' + r.verdict + ' (금융소득 ' + wonText(r.actualFin) + (r.aggregated ? ', 기준 ' + wonText(r.overThreshold) + ' 초과' : ', 기준 ' + wonText(r.remainingToThreshold) + ' 여유') + ')\n' +
       '· ' + r.bracketNote + '\n' +

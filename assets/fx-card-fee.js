@@ -260,7 +260,7 @@
       ' · ' + r.brandLabel + ' ' + pctText(r.brandPct) + '% + 해외서비스 ' + pctText(r.servicePct) +
       '% · DCC ' + pctText(r.dccPct) + '% · 은행 우대 ' + r.bankPrefPct + '%';
     lastSummary =
-      '[머니랩 해외결제·환전·DCC 수수료 비교]\n' +
+      '[세후지갑 해외결제·환전·DCC 수수료 비교]\n' +
       '조건: ' + cond + '\n' +
       '· 기준 환산액: ' + wonText(r.baseKrw) + ' (' + r.unitLabel + ' ' + rateText(r.rate) + ')\n' +
       '· 트래블카드: ' + wonText(r.byKey.travel.total) + ' (수수료 ' + wonText(r.byKey.travel.fee) + ', ' + pctText(r.byKey.travel.effectivePct) + ')\n' +

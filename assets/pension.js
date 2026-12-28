@@ -381,7 +381,7 @@
         ' · ' + plan.age + '→' + plan.retireAge + '세 · 연 ' + UI.pct(plan.ratePct, 2) + ' · ' + plan.payoutYears + '년 수령';
 
       lastSummary =
-        '[머니랩 연금저축·IRP 계산기]\n' +
+        '[세후지갑 연금저축·IRP 계산기]\n' +
         '조건: ' + cond + '\n' +
         '· 올해 세액공제 환급액: ' + UI.won(plan.creditTotal) + '원\n' +
         '· 공제 대상 납입액: ' + UI.won(plan.eligible) + '원 (공제율 ' + UI.pct(plan.creditRatePct, 1) + ')\n' +

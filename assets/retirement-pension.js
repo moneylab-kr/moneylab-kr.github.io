@@ -252,7 +252,7 @@
       ' · 운용 ' + pctText(r.returnPct) + ' · 연금 ' + r.payoutAge + '세 시작 ' + r.payoutYears + '년차 (' + r.reductionPct + '% 감면)' +
       ' · IRP 추가납입 연 ' + wonText(r.irp.extra);
     lastSummary =
-      '[머니랩 퇴직연금 DB형 vs DC형 비교]\n' +
+      '[세후지갑 퇴직연금 DB형 vs DC형 비교]\n' +
       '조건: ' + cond + '\n' +
       '· DB형 예상 퇴직금: ' + wonText(r.db.lump) + ' (퇴직 직전 월급 ' + wonText(r.db.finalMonthly) + ' × ' + r.years + '년)\n' +
       '· DC형 예상 퇴직금: ' + wonText(r.dc.lump) + ' (납입 원금 ' + wonText(r.dc.principal) + ' + 운용수익 ' + wonText(r.dc.gain) + ')\n' +

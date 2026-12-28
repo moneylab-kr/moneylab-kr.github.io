@@ -1,5 +1,5 @@
 /* =========================================================
-   머니랩 계산기 — 결과 공유 카드 이미지 (1080×1080 PNG)
+   세후지갑 계산기 — 결과 공유 카드 이미지 (1080×1080 PNG)
    ---------------------------------------------------------
    순수 Canvas API 만으로 그립니다. 외부 서버 전송·외부 CDN 이미지·원격 폰트 요청 없음
    (도형·텍스트·인라인 벡터만 사용 → 캔버스 오염(tainted canvas) 없음).
@@ -139,7 +139,7 @@
     canvas.height = H;
 
     var innerW = W - PAD * 2;
-    var title = str(spec.title) || '머니랩 계산 결과';
+    var title = str(spec.title) || '세후지갑 계산 결과';
     var subtitle = str(spec.subtitle);
     var headline = spec.headline || {};
     var rowsAll = spec.rows || [];
@@ -174,7 +174,7 @@
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = INK;
     ctx.font = font(31, 800);
-    ctx.fillText('머니랩', PAD + logoSize + 18, y + 36);
+    ctx.fillText('세후지갑', PAD + logoSize + 18, y + 36);
 
     ctx.textAlign = 'right';
     ctx.fillStyle = PRIMARY_DARK;
@@ -404,7 +404,7 @@
           if (!blob) { download(); return; }
           var file = null;
           try { file = new global.File([blob], name, { type: 'image/png' }); } catch (e) { file = null; }
-          var shareData = { files: file ? [file] : undefined, title: opts.title || '머니랩 계산 결과', text: opts.text || '' };
+          var shareData = { files: file ? [file] : undefined, title: opts.title || '세후지갑 계산 결과', text: opts.text || '' };
           var shareable = false;
           try { shareable = file && nav.canShare({ files: [file] }); } catch (e) { shareable = false; }
           if (!shareable || typeof nav.share !== 'function') { download(); return; }
@@ -503,11 +503,11 @@
     } catch (e) { /* 미리보기는 실패해도 저장은 계속 */ }
 
     var filename = SC.filename(kit.page);
-    var titleText = str(full.title) + ' — 머니랩';
+    var titleText = str(full.title) + ' — 세후지갑';
     var result = SC.save(canvas, {
       filename: filename,
       title: titleText,
-      text: (full.headline && full.headline.label ? full.headline.label + ' ' : '') + str((full.headline || {}).value) + ' · 머니랩',
+      text: (full.headline && full.headline.label ? full.headline.label + ' ' : '') + str((full.headline || {}).value) + ' · 세후지갑',
       done: function (res) {
         if (!res) return;
         if (res.mode === 'share') {

@@ -266,7 +266,7 @@
     var cond = r.housesLabel + ' · ' + (r.registered ? '등록임대' : '미등록') + ' · 월세 연 ' + wonText(r.rent) + ' · 보증금 ' + wonText(r.deposit) +
       ' · 다른 소득 ' + wonText(r.otherIncome);
     lastSummary =
-      '[머니랩 주택임대소득세]\n' +
+      '[세후지갑 주택임대소득세]\n' +
       '조건: ' + cond + '\n' +
       '· 판정: ' + r.verdictLabel + '\n' +
       '· 과세 월세: ' + wonText(r.taxableRent) + '\n' +

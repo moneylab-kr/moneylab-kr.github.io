@@ -289,7 +289,7 @@
         r.regionLabel + ' ' + r.rateTypeLabel +
         (r.rateType === 'variable' ? '' : ' ' + r.fixedYears + '년 고정') + ' · ' + r.sectorLabel + ' ' + r.limitPct + '%';
       lastSummary =
-        '[머니랩 주담대 DSR 한도 계산기]\n' +
+        '[세후지갑 주담대 DSR 한도 계산기]\n' +
         '조건: ' + cond + '\n' +
         '· 스트레스 가산 금리: +' + UI.pct(r.stressAddPct, 3) + 'p (심사 금리 ' + UI.pct(r.stressRatePct, 2) + ')\n' +
         '· 최대 주담대 한도: ' + UI.won(r.maxLoan) + '원\n' +

@@ -264,7 +264,7 @@
     if (!r || !r.valid) { lastSummary = ''; lastCard = null; return; }
     var cond = r.yearLabel + ' ' + r.household + '인 가구 · 소득인정액 ' + wonText(r.income);
     lastSummary =
-      '[머니랩 기준 중위소득 자격 체크]\n' +
+      '[세후지갑 기준 중위소득 자격 체크]\n' +
       '조건: ' + cond + '\n' +
       '· 기준 중위소득(100%): ' + wonText(r.base) + '\n' +
       '· 소득인정액 비율: ' + ratioText(r.ratioPct) + '\n' +

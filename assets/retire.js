@@ -145,7 +145,7 @@
     var cond = ($('retire-start') ? $('retire-start').value : '') + ' ~ ' + ($('retire-end') ? $('retire-end').value : '') +
       ' · ' + (r.wageMode === 'salary' ? '연봉 ' + wonText(r.annualSalary) + ' 간편 입력' : '3개월 임금 ' + wonText(r.wage3m));
     lastSummary =
-      '[머니랩 퇴직금·퇴직소득세 계산기]\n' +
+      '[세후지갑 퇴직금·퇴직소득세 계산기]\n' +
       '조건: ' + cond + '\n' +
       '· 실수령액(세후): ' + wonText(r.net) + '\n' +
       '· 퇴직금(세전): ' + wonText(r.severance) + '\n' +
@@ -184,7 +184,7 @@
     var condU = '3개월 임금 ' + wonText(u.wage3m) + ' · ' + u.hours + '시간 · 만 ' + u.age + '세 · 가입 ' + u.insuredYears + '년' +
       (u.eligibleByReason ? ' · 비자발적 이직' : ' · ' + u.reasonLabel);
     lastSummary =
-      '[머니랩 실업급여(구직급여) 계산기]\n' +
+      '[세후지갑 실업급여(구직급여) 계산기]\n' +
       '조건: ' + condU + '\n' +
       '· 이직 사유: ' + u.reasonLabel + ' (' + (u.eligibleByReason ? '원칙 수급 가능' : '원칙 수급 불가') + ')\n' +
       '· 총 예상 수급액: ' + wonText(u.total) + '\n' +

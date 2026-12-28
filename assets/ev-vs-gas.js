@@ -240,7 +240,7 @@
     var cond = who + ' vs 가솔린 · 연 ' + UI.won(r.annualKm) + 'km · ' +
       (r.isEv ? ('전비 ' + r.evEfficiency + 'km/kWh · 완속 ' + r.slowShare + '%') : ('하이브리드 ' + r.hybridMileage + 'km/L'));
     lastSummary =
-      '[머니랩 전기차·하이브리드 vs 가솔린 유지비]\n' +
+      '[세후지갑 전기차·하이브리드 vs 가솔린 유지비]\n' +
       '조건: ' + cond + ' · 가솔린 ' + r.gasMileage + 'km/L · 휘발유 ' + r.gasPrice + '원/L\n' +
       '· ' + who + ' 연간 에너지비: ' + wonText(r.annualAltEnergy) + ' / 가솔린: ' + wonText(r.annualGasEnergy) + '\n' +
       '· 연간 절감액: ' + signedWon(r.annualSaving) + ' (에너지 ' + signedWon(r.energySaving) + ' + 자동차세 ' + signedWon(r.taxSaving) + ')\n' +

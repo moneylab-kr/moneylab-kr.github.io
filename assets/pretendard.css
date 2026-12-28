@@ -1,4 +1,4 @@
-/* 머니랩 — Pretendard Variable 동적 서브셋 로컬 사본
+/* 세후지갑 — Pretendard Variable 동적 서브셋 로컬 사본
    원본: https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css
    변경: 1) 글꼴 표시 방식(display)을 optional 로 — 첫 방문 폰트 교체로 인한 모바일 CLS 제거, FOIT 없음
          2) woff2 상대 경로 → jsdelivr 절대 URL (폰트 파일은 CDN 그대로)

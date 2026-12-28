@@ -231,7 +231,7 @@
       ' · 부양자녀 ' + r.children + '명 · 재산 ' + wonText(r.property) +
       (r.late ? ' · 기한 후 신청(95%)' : '');
     lastSummary =
-      '[머니랩 근로·자녀장려금 모의계산기]\n' +
+      '[세후지갑 근로·자녀장려금 모의계산기]\n' +
       '조건: ' + cond + ' (2026년 신청 · 2025년 귀속 기준)\n' +
       '· 예상 지급액 합계: ' + wonText(r.total) + '\n' +
       '· 근로장려금: ' + wonText(r.eitc.final) + ' (' + r.segmentLabel + (r.eitc.eligible ? '' : ' · 해당 없음') + ')\n' +

@@ -206,7 +206,7 @@
     if (!r || !r.valid) { lastSummary = ''; lastCard = null; return; }
     var cond = r.incomeTypeShort + ' ' + r.baseMonths + '개월 + 부양가족 ' + r.extraMonths + '개월 = 권장 ' + r.recMonths + '개월 · 연 ' + r.ratePct + '% · ' + r.taxShort;
     lastSummary =
-      '[머니랩 비상금·생활비 버팀목]\n' +
+      '[세후지갑 비상금·생활비 버팀목]\n' +
       '조건: ' + cond + ' · 월 필수생활비 ' + wonText(r.monthly) + ' (주거 ' + wonText(r.amounts.housing) + ' · 식비 ' + wonText(r.amounts.food) +
       ' · 교통·통신 ' + wonText(r.amounts.transit) + ' · 보험·의료·교육 ' + wonText(r.amounts.care) + ' · 대출·카드 ' + wonText(r.amounts.debt) + ')\n' +
       '· 권장 비상금: ' + wonText(r.target) + ' (월 ' + wonText(r.monthly) + ' × ' + r.recMonths + '개월)\n' +

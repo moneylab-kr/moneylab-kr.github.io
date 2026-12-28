@@ -1,5 +1,5 @@
 /* =========================================================
-   머니랩 계산기 — QR · 공유 모달 + 자체 포함 순수 JS QR 생성기
+   세후지갑 계산기 — QR · 공유 모달 + 자체 포함 순수 JS QR 생성기
    ---------------------------------------------------------
    · 외부 QR API 호출 없음. 네트워크 요청 0.
      ISO/IEC 18004 QR Code — 바이트 모드 · 오류수정 레벨 M · 버전 1~40
@@ -731,7 +731,7 @@
     var nav = global.navigator;
     if (!nav || typeof nav.share !== 'function' || !state.url) return;
     try {
-      var p = nav.share({ title: str(doc().title || '머니랩 계산기'), text: '머니랩 계산 결과 — 같은 조건으로 다시 열기', url: state.url });
+      var p = nav.share({ title: str(doc().title || '세후지갑 계산기'), text: '세후지갑 계산 결과 — 같은 조건으로 다시 열기', url: state.url });
       if (p && typeof p.then === 'function') p.then(function () { toast('공유 창을 열었습니다.'); }, function () { /* 취소 포함 — 조용히 */ });
     } catch (e) { /* 무시 */ }
   }

@@ -194,7 +194,7 @@
     var c = r.credit;
     var cond = r.yearLabel + ' · ' + r.regionLabel + (r.disaster ? ' · 특별재난지역' : '') + ' · 기부금 ' + wonText(r.amount);
     lastSummary =
-      '[머니랩 고향사랑기부제 세액공제]\n' +
+      '[세후지갑 고향사랑기부제 세액공제]\n' +
       '조건: ' + cond + '\n' +
       '· 세액공제 합계(지방소득세 포함): ' + wonText(c.total) + '\n' +
       '  10만 원 이하 ' + wonText(c.c1) + ' + 10만~20만 ' + wonText(c.c2) + (c.rate2Pct !== 100 ? ' (' + c.rate2Pct + '%)' : '') +

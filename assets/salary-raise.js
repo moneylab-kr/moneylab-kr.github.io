@@ -234,7 +234,7 @@
           : '희망 이직 연봉 ' + wonText(r.newAnnual));
 
     lastSummary =
-      '[머니랩 연봉 인상·성과급 계산]\n' +
+      '[세후지갑 연봉 인상·성과급 계산]\n' +
       '조건: ' + cond + '\n' +
       '· 판정: ' + verdictOf(r) + '\n' +
       '· 현재 월 실수령 ' + wonText(r.before.netMonthly) + ' → 변경 후 월 실수령 ' + wonText(r.after.netMonthly) + ' (' + signedWon(r.netIncreaseMonthly) + ')\n' +

@@ -347,7 +347,7 @@
         (val('ye-rent') > 0 ? ' · 월세 ' + UI.won(val('ye-rent')) + '원' : '');
 
       lastSummary =
-        '[머니랩 연말정산 환급 계산기]\n' +
+        '[세후지갑 연말정산 환급 계산기]\n' +
         '조건: ' + cond + '\n' +
         '· ' + (result.refund > 0 ? '예상 환급액: ' + UI.won(result.refund) + '원' :
           (result.additional > 0 ? '예상 추가납부액: ' + UI.won(result.additional) + '원' : '환급·추가납부 없음')) + '\n' +

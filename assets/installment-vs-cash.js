@@ -261,7 +261,7 @@
       (r.type === 'paid' ? '유이자 ' + rateText(r.ratePct) : '무이자 0%') +
       ' · 파킹 연 ' + r.oppPct + '% · 일시불 할인 ' + r.discountPct + '%';
     lastSummary =
-      '[머니랩 카드 할부 vs 일시불 계산]\n' +
+      '[세후지갑 카드 할부 vs 일시불 계산]\n' +
       '조건: ' + cond + '\n' +
       '· 판정: ' + r.verdict + ' · 일시불 대비 순손익 ' + signedWon(r.net) + '\n' +
       '· 월 납부액 ' + wonText(r.firstPayment) + '(첫 달)~' + wonText(r.lastPayment) + '(마지막 달) · 총 할부 이자 ' + wonText(r.fee) + '\n' +

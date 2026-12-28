@@ -227,7 +227,7 @@
     var cond = '총 ' + wonText(r.total) + ' · ' + peopleText(r) + (r.marriageBirth ? ' · 혼인·출산 공제' : '') +
       ' · 분할 ' + r.rounds + '회 · 사전증여 ' + r.preGiftPct + '%';
     lastSummary =
-      '[머니랩 상속·증여 절세 분할 시뮬레이션]\n' +
+      '[세후지갑 상속·증여 절세 분할 시뮬레이션]\n' +
       '조건: ' + cond + '\n' +
       '· 한 번에 증여: ' + wonText(r.one.tax) + '\n' +
       '· 10년 단위 ' + r.rounds + '회 분할 증여: ' + wonText(r.split.tax) + ' (절세 ' + signedWon(r.split.saving) + ')\n' +

@@ -1,5 +1,5 @@
 /* =========================================================
-   머니랩 계산기 — 결과 이미지(PNG) 카드
+   세후지갑 계산기 — 결과 이미지(PNG) 카드
    ---------------------------------------------------------
    HTML5 Canvas 로 요약 카드를 그려 PNG 로 저장합니다.
    - 계산은 하지 않습니다. 넘겨받은 값만 그립니다.
@@ -115,7 +115,7 @@
     var rows = (spec.rows || []).slice(0, 6);
     var notes = (spec.notes || []).slice(0, 3);
     var headline = spec.headline || {};
-    var title = String(spec.title || '머니랩 계산 결과');
+    var title = String(spec.title || '세후지갑 계산 결과');
 
     /* --- 높이 계산 (먼저 폰트를 잡고 줄 수를 셉니다) --- */
     ctx.font = font(24, 500);
@@ -190,7 +190,7 @@
     ctx.textAlign = 'left';
     ctx.fillStyle = '#191f28';
     ctx.font = font(31, 800);
-    ctx.fillText('머니랩', x + 74, y - 12);
+    ctx.fillText('세후지갑', x + 74, y - 12);
     ctx.fillStyle = '#7b8794';
     ctx.font = font(21, 600);
     ctx.fillText('moneylab-kr.github.io', x + 74, y + 20);
@@ -286,7 +286,7 @@
     ctx.textAlign = 'left';
     ctx.fillStyle = '#0f766e';
     ctx.font = font(23, 700);
-    ctx.fillText('머니랩 · moneylab-kr.github.io', x, footY + 4);
+    ctx.fillText('세후지갑 · moneylab-kr.github.io', x, footY + 4);
 
     ctx.textAlign = 'right';
     ctx.fillStyle = '#8b95a5';

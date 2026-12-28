@@ -1,5 +1,5 @@
 /* =========================================================
-   머니랩 계산기 — 서비스워커 (PWA · 오프라인 기본 대응)
+   세후지갑 계산기 — 서비스워커 (PWA · 오프라인 기본 대응)
    ---------------------------------------------------------
    · HTML(문서 이동): network-first — 배포 즉시 새 버전 반영, 오프라인일 때만 캐시/offline.html
    · 정적 자산(assets/*): cache-first + 백그라운드 갱신, CACHE_VERSION으로 버전 관리
@@ -9,7 +9,7 @@
    ========================================================= */
 'use strict';
 
-var CACHE_VERSION = 'v62-2026-12-28';
+var CACHE_VERSION = 'v63-2026-12-29';
 var STATIC_CACHE = 'moneylab-static-' + CACHE_VERSION;
 var HTML_CACHE = 'moneylab-html-' + CACHE_VERSION;
 var OFFLINE_URL = 'offline.html';
@@ -18,20 +18,20 @@ var OFFLINE_URL = 'offline.html';
 var PRECACHE_URLS = [
   'offline.html',
   'manifest.webmanifest',
-  'assets/style.css?v=62',
-  'assets/pretendard.css?v=1',
-  'assets/ui.js?v=1',
-  'assets/card.js?v=4',
-  'assets/theme.js?v=1',
-  'assets/nav.js?v=1',
-  'assets/retention.js?v=2',
-  'assets/share.js?v=5',
-  'assets/result-reco.js?v=1',
-  'assets/share-card.js?v=1',
-  'assets/compare-box.js?v=1',
-  'assets/qr-share.js?v=1',
-  'assets/home-search.js?v=1',
-  'assets/calc/base.js?v=1',
+  'assets/style.css?v=63',
+  'assets/pretendard.css?v=2',
+  'assets/ui.js?v=2',
+  'assets/card.js?v=5',
+  'assets/theme.js?v=2',
+  'assets/nav.js?v=2',
+  'assets/retention.js?v=3',
+  'assets/share.js?v=6',
+  'assets/result-reco.js?v=2',
+  'assets/share-card.js?v=2',
+  'assets/compare-box.js?v=2',
+  'assets/qr-share.js?v=2',
+  'assets/home-search.js?v=2',
+  'assets/calc/base.js?v=2',
   'assets/icon-192.png',
   'assets/icon-512.png',
   'assets/icon-maskable-512.png'

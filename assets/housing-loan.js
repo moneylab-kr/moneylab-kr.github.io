@@ -246,7 +246,7 @@
       (r.region === 'local' ? ' · 지방' : ' · 수도권');
 
     lastSummary =
-      '[머니랩 정책대출 비교]\n' +
+      '[세후지갑 정책대출 비교]\n' +
       '조건: ' + cond + '\n' +
       '· 자격: ' + (s.eligible ? '충족' : '미달 — ' + s.fails.join(' / ')) + '\n' +
       '· 예상 한도 ' + wonText(s.limit) + ' · 적용 대출금 ' + wonText(s.loan) + '\n' +

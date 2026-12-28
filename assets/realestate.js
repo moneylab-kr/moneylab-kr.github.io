@@ -365,7 +365,7 @@
     /* 결과 요약 텍스트 */
     if (mode === 'sale' && acq.valid) {
       lastSummary =
-        '[머니랩 부동산 취득세·중개보수 계산기]\n' +
+        '[세후지갑 부동산 취득세·중개보수 계산기]\n' +
         '조건: 취득가액 ' + UI.won(acq.price) + '원 · ' + acq.houseLabel +
         (acq.firstTime ? ' · 생애최초 감면(' + UI.won(acq.firstLimit) + '원 한도)' : '') +
         ' · 전용 ' + (acq.areaOver85 ? '85㎡ 초과' : '85㎡ 이하') + '\n' +
@@ -401,7 +401,7 @@
       };
     } else if (mode === 'rent' && fee.dealAmount > 0) {
       lastSummary =
-        '[머니랩 부동산 중개보수 계산기]\n' +
+        '[세후지갑 부동산 중개보수 계산기]\n' +
         '조건: 보증금 ' + UI.won(UI.parse($('re-deposit').value)) + '원 · 월세 ' +
         UI.won(UI.parse($('re-monthly').value)) + '원 (' + fee.vatLabel + ')\n' +
         '· 환산 거래금액: ' + UI.won(fee.dealAmount) + '원 (월세 × ' + fee.rentFactor + ')\n' +

@@ -200,7 +200,7 @@
         : '') + ' · 중개사 ' + (r.broker.vatKey === 'simple' ? '간이과세' : '일반과세');
 
     lastSummary =
-      '[머니랩 부동산 복비·취득세·등기비용]\n' +
+      '[세후지갑 부동산 복비·취득세·등기비용]\n' +
       '조건: ' + cond + '\n' +
       '· 중개보수 상한: ' + wonText(r.broker.fee) + ' + VAT ' + wonText(r.broker.vat) + ' = ' + wonText(r.broker.total) +
       ' (거래금액 ' + wonText(r.broker.dealAmount) + ' × ' + r.broker.ratePct + '%)\n' +

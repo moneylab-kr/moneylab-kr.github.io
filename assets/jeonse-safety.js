@@ -188,7 +188,7 @@
       ' · 보증금 ' + wonText(r.deposit) + ' · 선순위 ' + wonText(r.senior) + ' · ' + r.years + '년 계약';
 
     lastSummary =
-      '[머니랩 전세 안전 체크]\n' +
+      '[세후지갑 전세 안전 체크]\n' +
       '조건: ' + cond + '\n' +
       '· 위험도: ' + r.gradeLabel + ' (' + r.score + '점)\n' +
       '· 전세가율 ' + ratioText(r.jeonseRatioPct) + ' · (보증금+선순위)/시세 ' + ratioText(r.totalRatioPct) + '\n' +

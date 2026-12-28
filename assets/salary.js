@@ -250,7 +250,7 @@
         ' · 부양가족 ' + res.dependents + '명 · 자녀 ' + res.children + '명 (2026년 기준)';
       var insTax = res.tax.monthlyIncomeTax + res.tax.monthlyLocalTax;
       lastSummary =
-        '[머니랩 연봉 실수령액 계산기]\n' +
+        '[세후지갑 연봉 실수령액 계산기]\n' +
         '조건: ' + cond + '\n' +
         '· 월 실수령액: ' + fmtWon(res.netMonthly) + '\n' +
         '· 연 실수령액: ' + fmtWon(res.netMonthly * 12) + '\n' +

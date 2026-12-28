@@ -86,7 +86,7 @@
       r.birthYear + '년생(정상 ' + r.normalAge + '세) · ' + timing;
     var beText = ch.breakEvenAge == null ? '정상 기준' : ch.breakEvenAge + '세';
     lastSummary =
-      '[머니랩 국민연금 예상 수령액 계산기]\n' +
+      '[세후지갑 국민연금 예상 수령액 계산기]\n' +
       '조건: ' + cond + '\n' +
       '· ' + timing + ' 월 예상 연금액: ' + wonText(ch.monthly) + ' (정상 대비 ' + UI.pct(ch.adjustRatePct, 1) + ')\n' +
       '· 정상(' + r.normalAge + '세) 월 예상액: ' + wonText(r.monthlyNormal) + '\n' +

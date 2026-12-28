@@ -304,7 +304,7 @@
     var cond = '입사 ' + r.hire + ' · 기준일 ' + r.base + ' · ' + r.accruedDays + '일 발생 · 미사용 ' + r.unusedDays +
       '일 · 1일 통상임금 ' + wonText(r.dailyWageWon);
     lastSummary =
-      '[머니랩 연차수당 · 미사용 연차 보상금]\n' +
+      '[세후지갑 연차수당 · 미사용 연차 보상금]\n' +
       '조건: ' + cond + '\n' +
       '· 판정: ' + r.verdictLabel + '\n' +
       '· 발생 연차: ' + dayText(r.accruedDays) + ' (' + r.periodStart + ' ~ ' + r.periodEnd + ')\n' +

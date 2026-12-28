@@ -171,7 +171,7 @@
       ' · 근로 ' + wonText(r.wage) + ' · 연금 ' + wonText(r.pension) + ') · 재산세 과표 ' + wonText(r.propertyTaxBase) +
       ' · 부채 공제 ' + wonText(r.mortgageDeduction);
     lastSummary =
-      '[머니랩 건보료 피부양자 탈락·지역가입자 전환 계산]\n' +
+      '[세후지갑 건보료 피부양자 탈락·지역가입자 전환 계산]\n' +
       '조건: ' + cond + '\n' +
       '· 판정: ' + r.badge + '\n' +
       '· 사유: ' + r.reasonLine + '\n' +

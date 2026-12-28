@@ -241,7 +241,7 @@
       ' · 만 ' + r.ageInput + '세' + (r.militaryCountable && r.militaryMonths > 0 ? ' · 병역 ' + r.militaryMonths + '개월' : '') +
       ' · 놓친 연도 ' + r.missedYears + '년';
     lastSummary =
-      '[머니랩 중소기업 취업자 소득세 감면 계산]\n' +
+      '[세후지갑 중소기업 취업자 소득세 감면 계산]\n' +
       '조건: ' + cond + '\n' +
       '· 병역 반영 나이: ' + r.adjustedAgeText + ' → ' + (r.typeEligible ? '대상' : '요건 미달') + '\n' +
       '· 산출세액(추정): ' + wonText(r.calculatedTax) + '\n' +

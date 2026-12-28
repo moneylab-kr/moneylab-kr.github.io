@@ -269,7 +269,7 @@
       ' · ' + r.years + '년 · 연금수령 ' + r.ageLabel.replace(/ · .*/, '') + ' · 연 ' + wonText(r.annualPension) +
       ' · 운용수익 ' + wonText(r.gain);
     lastSummary =
-      '[머니랩 연금저축·IRP 세액공제·수령세율 계산]\n' +
+      '[세후지갑 연금저축·IRP 세액공제·수령세율 계산]\n' +
       '조건: ' + cond + '\n' +
       '· 적용 세액공제율: ' + r.creditRatePct + '% (소득세 ' + r.credit.bracket.incomePct + '% + 지방소득세 ' + r.credit.bracket.localPct + '%)\n' +
       '· 공제 대상 납입액: ' + wonText(r.eligible) + ' (납입 ' + wonText(r.contribution) + ', 한도 초과 ' + wonText(r.excess) + ')\n' +

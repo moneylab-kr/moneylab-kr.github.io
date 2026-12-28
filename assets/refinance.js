@@ -184,7 +184,7 @@
       ' · 남은 ' + r.months + '개월 · ' + r.methodLabel + ' · 중도상환수수료 ' + (r.prepayWaived ? '면제' : pctText(r.prepayRatePct, 2) + (r.prepayProrate ? ' 잔여기간 비례' : ' 전액'));
 
     lastSummary =
-      '[머니랩 대환대출 갈아타기 손익분기]\n' +
+      '[세후지갑 대환대출 갈아타기 손익분기]\n' +
       '조건: ' + cond + '\n' +
       '· 판정: ' + r.verdictLabel + (r.breakEvenMonths !== null ? ' · 손익분기 ' + (r.breakEvenMonths === 0 ? '즉시' : r.breakEvenMonths + '개월') : ' · 회수 불가') + '\n' +
       '· 월 상환액 차이(첫 달): ' + savedText(r.monthlyDiffFirst) + ' · 월 평균 차이: ' + savedText(r.monthlyDiffAvg) + '\n' +

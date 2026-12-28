@@ -366,7 +366,7 @@
         : '예금 ' + UI.won(plan.principalTotal) + '원') +
         ' × ' + plan.months + '개월 · 연 ' + UI.pct(plan.ratePct, 2) + ' ' + plan.methodLabel + ' · ' + plan.taxLabel;
       lastSummary =
-        '[머니랩 예·적금 이자 계산기]\n' +
+        '[세후지갑 예·적금 이자 계산기]\n' +
         '조건: ' + cond + '\n' +
         '· 세후 만기 수령액: ' + UI.won(plan.netMaturity) + '원\n' +
         '· 총 납입 원금: ' + UI.won(plan.principalTotal) + '원\n' +

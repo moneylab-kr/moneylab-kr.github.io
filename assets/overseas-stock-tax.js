@@ -183,7 +183,7 @@
     var cond = '실현 손익 ' + signedPnl(r.netRealized) + ' · 기본공제 ' + wonText(r.deduct) +
       ' · 매도 후 세액 ' + wonText(r.taxAfter) + ' · 환율 ' + UI.won(r.fx) + '원/달러';
     lastSummary =
-      '[머니랩 해외주식 양도소득세 · 연말 손익통산]\n' +
+      '[세후지갑 해외주식 양도소득세 · 연말 손익통산]\n' +
       '조건: ' + cond + '\n' +
       '· 지금 확정 양도소득세(매도 전): ' + wonText(r.taxBefore) + '\n' +
       '· 매도 후 양도소득세: ' + wonText(r.taxAfter) + ' (절감 ' + signedWon(r.saving) + ')\n' +

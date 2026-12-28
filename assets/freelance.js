@@ -89,7 +89,7 @@
       var r = rev.res;
       var cond = '실수령 목표 ' + UI.won(rev.target) + '원 · 원천징수 ' + rateLabel();
       lastSummary =
-        '[머니랩 프리랜서 원천징수 계산기]\n' +
+        '[세후지갑 프리랜서 원천징수 계산기]\n' +
         '조건: ' + cond + '\n' +
         '· 필요 계약 금액(세전): ' + UI.won(r.gross) + '원\n' +
         '· 소득세: ' + UI.won(r.incomeTax) + '원\n' +
@@ -123,7 +123,7 @@
     if (!f || f.gross <= 0) { lastSummary = ''; lastCard = null; return; }
     var condF = '세전 계약 금액 ' + UI.won(f.gross) + '원 · 원천징수 ' + rateLabel();
     lastSummary =
-      '[머니랩 프리랜서 원천징수 계산기]\n' +
+      '[세후지갑 프리랜서 원천징수 계산기]\n' +
       '조건: ' + condF + '\n' +
       '· 세후 실수령액: ' + UI.won(f.net) + '원\n' +
       '· 소득세(' + f.incomeRatePct + '%): ' + UI.won(f.incomeTax) + '원\n' +

@@ -416,7 +416,7 @@
           '원입니다. 2026년 12월 기준 세법으로 계산한 참고값입니다.';
 
         lastSummary =
-          '[머니랩 증여세 계산기]\n' +
+          '[세후지갑 증여세 계산기]\n' +
           '조건: 증여재산 ' + UI.won(g.amount) + '원 · ' + g.relationLabel +
           ' · 10년 이내 기증여 ' + UI.won(g.priorAmount) + '원' +
           (g.marriageBirth ? ' · 혼인·출산 공제' : '') + (g.generationSkip ? ' · 세대생략 할증' : '') + '\n' +
@@ -536,7 +536,7 @@
           '원입니다. 2026년 12월 기준 세법으로 계산한 참고값입니다.';
 
         lastSummary =
-          '[머니랩 상속세 계산기]\n' +
+          '[세후지갑 상속세 계산기]\n' +
           '조건: 상속재산 ' + UI.won(h.estate) + '원 · 채무·공과금 ' + UI.won(h.debt) + '원 · 장례비 ' +
           UI.won(h.funeralDeduction) + '원 · ' + (h.hasSpouse ? '배우자 있음' : '배우자 없음') +
           ' · 자녀 ' + h.childCountText + '\n' +

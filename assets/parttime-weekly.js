@@ -258,7 +258,7 @@
     if (!r || !r.valid) { lastSummary = ''; lastCard = null; return; }
     var cond = r.yearLabel + ' 시급 ' + wonText(r.wage) + ' · 주 ' + hourText(r.weeklyHours) + ' · ' + modeLabel(r.effectiveMode);
     lastSummary =
-      '[머니랩 주휴수당·알바 실수령]\n' +
+      '[세후지갑 주휴수당·알바 실수령]\n' +
       '조건: ' + cond + '\n' +
       '· 주휴시간: ' + hourText(r.holidayHours) + '\n' +
       '· 주휴수당(1주): ' + wonText(r.holidayPay) + '\n' +

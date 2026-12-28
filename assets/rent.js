@@ -197,7 +197,7 @@
     var cond = '전세 보증금 ' + UI.won(input.jeonseDeposit) + '원(대출 ' + UI.won(input.jeonseLoan) + '원 · 연 ' + UI.pct(input.jeonseRatePct, 2) + ')' +
       ' vs 월세 보증금 ' + UI.won(input.monthlyDeposit) + '원 · 월 ' + UI.won(input.monthlyRent) + '원';
     lastSummary =
-      '[머니랩 전세 vs 월세 계산기]\n' +
+      '[세후지갑 전세 vs 월세 계산기]\n' +
       '조건: ' + cond + '\n' +
       '· 판정: ' + winnerText + (r.winner === 'tie' ? '' : ' (연 ' + UI.won(r.winnerAmountYear) + '원 차이)') + '\n' +
       '· 전세 월 비용: ' + UI.won(j.totalMonth) + '원 (연 ' + UI.won(j.totalYear) + '원)\n' +

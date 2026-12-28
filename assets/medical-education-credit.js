@@ -172,7 +172,7 @@
     var m = r.medical, e = r.education;
     var cond = r.yearLabel + ' · 총급여 ' + wonText(r.salary);
     lastSummary =
-      '[머니랩 연말정산 의료비·교육비 세액공제]\n' +
+      '[세후지갑 연말정산 의료비·교육비 세액공제]\n' +
       '조건: ' + cond + '\n' +
       '· 의료비 세액공제: ' + wonText(m.credit) + ' (3% 문턱 ' + wonText(m.threshold) + ', 공제대상 ' + wonText(m.totalTaxable) + ')\n' +
       '  일반 ' + wonText(m.creditGeneral) + ' · 본인 등 ' + wonText(m.creditSelf) + ' · 미숙아 ' + wonText(m.creditPremature) + ' · 난임 ' + wonText(m.creditInfertility) + '\n' +

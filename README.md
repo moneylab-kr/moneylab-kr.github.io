@@ -1,4 +1,4 @@
-# 머니랩 계산기 (money-calc-site)
+# 세후지갑 계산기 (money-calc-site)
 
 연봉 실수령액·배당·절세·전월세·부동산 취득세·중개보수·양도소득세·증여세·상속세·종합소득세(N잡)·퇴직금·퇴직소득세·실업급여·국민연금 조기·연기·부가가치세·근로장려금·자녀장려금·대출·DSR·예적금·연금저축·IRP·정책대출(디딤돌·신생아 특례·보금자리론·버팀목)·부동산 복비·취득세·등기비용·4대보험료 비교·전세사기 위험도·전세보증보험료·ISA 중개형·청년도약·청년미래·내일저축·대환대출 갈아타기·전세 vs 월세·반전세 손익 비교·연봉 인상률·성과급 실수령·카드 소득공제 최적화·주택청약 가점·특별공급·청약저축 소득공제·건보료 피부양자 탈락·금융소득종합과세·육아휴직 급여·6+6 부모육아휴직제·부모급여·카드 할부 vs 일시불·리볼빙 이자 비교·연말정산·연금저축·IRP 세액공제·수령세율·1세대 1주택 양도세 비과세·생애최초 취득세 감면·차량 할부 vs 리스 vs 장기렌트 총비용 비교·중소기업 취업자 소득세 감면·퇴직연금 DB형 vs DC형 vs IRP 비교·상속·증여 절세 분할·해외주식 양도소득세·연말 손익통산·연차수당·미사용 연차 보상금·월세 세액공제·학자금대출 상환·축의금·부의금 경조사비 적정액·기준 중위소득과 복지 지원금 자격·국내주식 양도소득세·증권거래세·배당 실수익·알바 주휴수당·최저시급·재산세·종합부동산세 보유세·주택임대소득세·부양가족 인적공제·고향사랑기부제·구독료·고정비 절감 복리·비상금 버팀목·해외결제 카드·환전·DCC 수수료·공휴일·휴일근로수당·주택용 전기요금·겨울 난방비·전기차 유지비를 다루는 **정적 금융 계산기 65종** 사이트입니다. 빌드 도구 없이 HTML·CSS·바닐라 JS만으로 동작하므로 어떤 정적 호스팅에도 그대로 올릴 수 있습니다.
 
@@ -81,7 +81,7 @@
 | `assets/card.js` | 계산 결과를 PNG 요약 카드로 그려 저장 (계산기 공통 레이아웃) |
 | `assets/share.js` | 조건이 담긴 공유 링크(쿼리스트링) 복원·복사, 결과 요약 텍스트 복사(자동 복사가 막히면 요약 상자를 펼쳐 안내), 교차 추천 링크에 현재 조건 전달 |
 | `tests/calc.test.js` | 계산 로직 단위 테스트 3,698건 (국내주식 양도소득세·증권거래세·배당 실수익, 알바 주휴수당·최저시급, 축의금·부의금 적정액, 기준 중위소득·복지 자격, 월세 세액공제·전세대출 이자 소득공제 비교, 학자금대출 상환(ICL·일반 상환), 해외주식 양도소득세·연말 손익통산, 연차수당·미사용 연차 보상금, DSR·스트레스 DSR, ISA·청년도약·청년미래·청년내일저축 만기 비교, 대환대출 갈아타기 손익분기, 전세 vs 월세·반전세 손익 비교, 연봉 인상률·성과급 실수령액, 카드 소득공제 최적화, 주택청약 가점·특별공급·청약저축 소득공제, 건보료 피부양자 탈락·지역가입자 전환, 금융소득종합과세, 육아휴직 급여·6+6 부모육아휴직제·부모급여, 카드 할부 vs 일시불·리볼빙 비교, 연금저축·IRP 세액공제·수령세율, 1세대 1주택 양도세 비과세·생애최초 취득세 감면, 차량 할부 vs 리스 vs 장기렌트 총비용 비교, 중소기업 취업자 소득세 감면, 퇴직연금 DB형 vs DC형 vs IRP 비교, 상속·증여 절세 분할 시뮬레이션, 대출 중도상환수수료·갈아타기 실익, 월 상환액 기준 대출 한도 역산, 취득세·중개보수, 복비·취득세·등기비용 통합, 정책대출 비교, 4대보험료 비교, 전세사기 위험도·보증보험료, 증여세·상속세, 양도소득세, 종합소득세, 자동차세·취득세, 건강보험료 피부양자·임의계속가입, 퇴직금·퇴직소득세·실업급여, 국민연금 조기·연기, 부가가치세, 근로·자녀장려금 포함) |
-| `tests/verify_site.py` | HTTP·HTML·링크·id 바인딩·실행·공유 URL 복원·PNG 카드 검증 + FAQ JSON-LD 일치·OG/canonical/sitemap 정합성·title/description/og 2026·2027 연도·sitemap lastmod·index 50종 빠른 바로가기/카테고리 커버리지·교차 추천 3~4개 상호 연결·자매 사이트(푸드픽·에어픽) 푸터 1줄·본문 deep 링크 검증·주제별 쿠팡 추천 카드(위치·subId·고지문)·재방문(retention.js 실행·최근 6개·즐겨찾기 토글·홈 스트립 hidden)·결과 아래 1줄 쿠팡 추천(AFFSRP 링크·고지문)·단위 중복 검증 |
+| `tests/verify_site.py` | HTTP·HTML·링크·id 바인딩·실행·공유 URL 복원·PNG 카드 검증 + FAQ JSON-LD 일치·OG/canonical/sitemap 정합성·title/description/og 2026·2027 연도·sitemap lastmod·index 50종 빠른 바로가기/카테고리 커버리지·교차 추천 3~4개 상호 연결·자매 사이트(오늘수저·에어픽) 푸터 1줄·본문 deep 링크 검증·주제별 쿠팡 추천 카드(위치·subId·고지문)·재방문(retention.js 실행·최근 6개·즐겨찾기 토글·홈 스트립 hidden)·결과 아래 1줄 쿠팡 추천(AFFSRP 링크·고지문)·단위 중복 검증 |
 | `tests/share.test.js` | 공유 링크(직렬화·파싱·교차 추천 매핑)·요약 복사·복사 차단 시 요약 상자 단위 테스트 |
 | `tests/dom-stub.js` | 검증용 최소 DOM 스텁 |
 
@@ -113,7 +113,7 @@ python3 -m http.server 8000
 ## 3. 배포 후 남은 작업 (AdSense)
 
 - [x] **도메인 치환** — 7개 HTML의 `canonical`·`og:url`·JSON-LD, `sitemap.xml`, `robots.txt` → `https://moneylab-kr.github.io`
-- [x] **운영자 정보** — `about.html`, `privacy.html`의 운영·문의 항목을 머니랩(MoneyLab)/ksakist4@gmail.com으로 기재 (AdSense 심사에서 확인합니다).
+- [x] **운영자 정보** — `about.html`, `privacy.html`의 운영·문의 항목을 세후지갑/ksakist4@gmail.com으로 기재 (AdSense 심사에서 확인합니다).
 - [x] **AdSense 게시자 ID** — 게시자 ID `ca-pub-2802554156227715`로 모든 페이지 `<head>`에 스크립트 적용(404 제외).
 - [ ] **광고 슬롯** — `<!-- AdSense Slot: ... -->` 주석 자리의 `.ad-slot` 박스를 `<ins class="adsbygoogle" ...>`로 바꿉니다. 위치: 홈 배너 / 각 계산기 본문 상단 / 데스크톱 사이드바.
 - [x] **ads.txt** — `google.com, pub-2802554156227715, DIRECT, f08c47fec0942fa0` 저장.
@@ -122,7 +122,7 @@ python3 -m http.server 8000
 - [x] **주제별 쿠팡 파트너스 추천 카드** — 계산기 65종의 결과·공유 영역 바로 아래에 주제군(`tax`·`home`·`work`·`invest`·`loan`·`life`)별 문구와 쿠팡 다이나믹 배너(위젯 `1068092` · `AF5533407` · `subId=주제`)를 두고, 배너 아래에 수수료 고지 문구를 함께 표시합니다. `index.html`·`guide.html` 하단에는 공용 배너 1개(`subId=home`·`subId=guide`)를 유지합니다.
 - [x] **재방문 · 즐겨찾기** — 로그인 없이 `localStorage`에 최근 본 계산기(최대 6개, 최신순·중복 제거)와 즐겨찾기를 저장합니다. 계산기 결과 저장 줄에 `☆ 즐겨찾기` 토글을 두고, 홈 빠른 바로가기 아래 `#my-strip`은 저장된 항목이 있을 때만 1~2줄 스트립으로 나타납니다(없으면 `hidden` → 첫 방문 높이 0).
 - [x] **결과 아래 1줄 쿠팡 추천** — 각 계산기 결과 카드 바로 아래에 결과 맥락에 맞는 1줄 추천(`link.coupang.com/re/AFFSRP?lptag=AF5533407&pageKey=…&subId=rc-<페이지>`, `rel="sponsored noopener"`)과 쿠팡 파트너스 수수료 고지 문구를 두고, 하단 추천 카드의 제목·설명·소재도 계산기별로 다르게 맞췄습니다. `subId=rc-<페이지>`로 계산기별 클릭·구매를 구분해 봅니다.
-- [x] **자매 사이트 교차 링크(푸드픽·에어픽)** — 모든 HTML 푸터에 `함께 쓰는 계산기: 푸드픽 (식비·모임·설 장보기) · 에어픽 (2027 연휴·공항·여행경비)` 1줄(`target="_blank" rel="noopener"`), 본문 '이 계산기 소개'에 생활·여행 맥락 deep link 6곳 — 기준 중위소득→푸드픽 월 식비 페이스(`monthbudget.html`), 알바 주휴수당→집밥 vs 외식·배달(`homevs.html`), 축의금→회식·술자리 정산(`splitbill.html`), 연말정산→설 상차림 장보기(`seollal.html`), 연차수당→에어픽 2027 연차 조합(`leave-2027.html`), 예·적금→해외여행 예산·환전(`budget.html`). 무료 `*.github.io` 주소만 사용합니다.
+- [x] **자매 사이트 교차 링크(오늘수저·에어픽)** — 모든 HTML 푸터에 `함께 쓰는 계산기: 오늘수저 (식비·모임·설 장보기) · 에어픽 (2027 연휴·공항·여행경비)` 1줄(`target="_blank" rel="noopener"`), 본문 '이 계산기 소개'에 생활·여행 맥락 deep link 6곳 — 기준 중위소득→오늘수저 월 식비 페이스(`monthbudget.html`), 알바 주휴수당→집밥 vs 외식·배달(`homevs.html`), 축의금→회식·술자리 정산(`splitbill.html`), 연말정산→설 상차림 장보기(`seollal.html`), 연차수당→에어픽 2027 연차 조합(`leave-2027.html`), 예·적금→해외여행 예산·환전(`budget.html`). 무료 `*.github.io` 주소만 사용합니다.
 
 ### AdSense 관점에서 갖춘 것
 
@@ -155,7 +155,7 @@ pip install quickjs        # 선택(있으면 JS 실행 검증까지 수행)
 
 ### PWA · 오프라인 (22차)
 
-- `manifest.webmanifest` — name `머니랩`, short_name `머니랩`, `start_url: ./`, `display: standalone`, `theme_color #2563eb`, `background_color #ffffff`, 아이콘 `assets/icon-192.png`·`assets/icon-512.png`·`assets/icon-maskable-512.png`(maskable).
+- `manifest.webmanifest` — name `세후지갑`, short_name `세후지갑`, `start_url: ./`, `display: standalone`, `theme_color #2563eb`, `background_color #ffffff`, 아이콘 `assets/icon-192.png`·`assets/icon-512.png`·`assets/icon-maskable-512.png`(maskable).
 - `sw.js` — HTML 문서 이동은 **network-first**(배포 즉시 새 버전), 같은 출처 정적 자산(`/assets/*`)은 **cache-first + 백그라운드 갱신**, `CACHE_VERSION`(`v48-2026-12-25`)으로 캐시 이름을 관리하고 `activate`에서 구버전 `moneylab-*` 캐시를 지웁니다. **외부 출처(애드센스·쿠팡 배너·jsdelivr 등) 요청은 가로채지 않으며 캐시하지 않습니다.** 오프라인에서 처음 여는 페이지는 `offline.html`로 안내합니다.
 - 전 HTML `<head>`에 `<link rel="manifest">`·`apple-touch-icon`·`theme-color`, `</body>` 앞에 안전한 SW 등록 스크립트(load 이후·실패 무시·localhost/https만).
 - 캐시 버전을 올릴 때는 `assets/style.css?v=`·`STYLE_VERSION`과 함께 `sw.js`의 `CACHE_VERSION`도 갱신하세요.
@@ -237,4 +237,4 @@ pip install quickjs        # 선택(있으면 JS 실행 검증까지 수행)
 
 이 사이트의 계산 결과는 입력값과 공개된 세율·제도에 근거한 **참고용 추정치**이며 투자·세무·법률 자문이 아닙니다. 실제 세액은 개인별 공제·감면과 제도 변경에 따라 달라집니다. 세율·한도를 수정할 때는 국세청·법령 원문을 확인하세요.
 
-© 2026 머니랩 계산기
+© 2026 세후지갑 계산기

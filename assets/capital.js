@@ -328,7 +328,7 @@
         UI.won(r.netGain) + '원입니다. 2026년 12월 기준 소득세법으로 계산한 참고값입니다.';
 
       lastSummary =
-        '[머니랩 양도소득세 계산기]\n' +
+        '[세후지갑 양도소득세 계산기]\n' +
         '조건: ' + r.assetLabel + ' · ' + houseCountText(r) +
         ' · 보유 ' + periodText(r.holdTotalMonths) +
         ' · 거주 ' + periodText(r.liveTotalMonths) +
@@ -377,7 +377,7 @@
         UI.won(r.totalTax) + '원이 나오며 세후 양도차익은 ' + UI.won(r.netGain) + '원입니다. 2026년 12월 기준 소득세법으로 계산한 참고값입니다.';
 
       lastSummary =
-        '[머니랩 양도소득세 계산기]\n' +
+        '[세후지갑 양도소득세 계산기]\n' +
         '조건: ' + r.assetLabel + (r.assetType === 'house' ? ' · ' + houseCountText(r) : '') +
         ' · 보유 ' + periodText(r.holdTotalMonths) +
         (r.assetType === 'house' ? ' · 거주 ' + periodText(r.liveTotalMonths) : '') +

@@ -157,7 +157,7 @@
       r.industryLabel + ' 산재 ' + r.accidentPct + '%' + (c.durunuri ? ' · 두루누리' : '');
 
     lastSummary =
-      '[머니랩 4대보험료 비교]\n' +
+      '[세후지갑 4대보험료 비교]\n' +
       '조건: ' + cond + '\n' +
       '· 직장인 근로자 부담: 월 ' + wonText(r.employee.total) + ' (연 ' + wonText(r.employee.annual) + ')\n' +
       '· 직장인 사업주 부담: 월 ' + wonText(r.employer.total) + ' (연 ' + wonText(r.employer.annual) + ')\n' +

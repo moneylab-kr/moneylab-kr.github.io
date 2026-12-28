@@ -217,7 +217,7 @@
     var cond = r.year + '년 양도분 · ' + (r.hold === 'before' ? '2029년 1월 1일 전 보유(2028-12-31 시가 의제)' : '2029년 1월 1일 이후 취득') +
       (r.method === 'deemed50' ? ' · 취득가액 50% 의제' : '');
     lastSummary =
-      '[머니랩 가상자산 양도소득세]\n' +
+      '[세후지갑 가상자산 양도소득세]\n' +
       '조건: ' + cond + ' · 양도가액 ' + wonText(r.proceeds) + (r.rent > 0 ? ' + 대여료 ' + wonText(r.rent) : '') +
       ' · 취득가액 ' + wonText(r.costBasis) + (r.feesAllowed > 0 ? ' + 부대비용 ' + wonText(r.feesAllowed) : '') +
       (r.carryLoss > 0 ? ' · 이월결손금 ' + wonText(r.carryLoss) : '') + '\n' +

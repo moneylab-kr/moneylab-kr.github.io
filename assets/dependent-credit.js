@@ -228,7 +228,7 @@
     var cond = r.yearLabel + ' · ' + (r.female ? '여성' : '남성') + ' · 배우자 ' + (r.hasSpouse ? '있음' : '없음') +
       ' · 총급여 ' + wonText(r.gross) + ' · 인적공제 대상 ' + r.friendCount + '명';
     lastSummary =
-      '[머니랩 부양가족 인적공제 판정]\n' +
+      '[세후지갑 부양가족 인적공제 판정]\n' +
       '조건: ' + cond + '\n' +
       '· 본인 기본공제: ' + wonText(r.selfBase) + '\n' +
       '· 부양가족 기본공제: ' + wonText(r.basicMemberTotal) + '\n' +

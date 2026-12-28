@@ -149,7 +149,7 @@
     if (!r || !r.valid) { lastSummary = ''; lastCard = null; return; }
     var cond = r.methodLabel + ' · 연 ' + r.ratePct + '% · ' + r.taxShort + ' · ' + r.years + '년';
     lastSummary =
-      '[머니랩 목돈 목표 적금 달성]\n' +
+      '[세후지갑 목돈 목표 적금 달성]\n' +
       '조건: 목표 ' + wonText(r.target) + ' · 이미 모은 돈 ' + wonText(r.current) + ' · ' + cond + '\n' +
       '· 목표까지 필요한 월 납입액: ' + wonText(r.monthly) + (r.already ? ' (추가 납입 없음)' : '') + '\n' +
       '· 총 납입 원금: ' + wonText(r.principal) + ' · 세전 이자 ' + wonText(r.interest) + ' · 세금 ' + wonText(r.tax) + '\n' +

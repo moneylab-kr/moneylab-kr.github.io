@@ -1,4 +1,4 @@
-# 머니랩 계산기 — robots.txt
+# 세후지갑 계산기 — robots.txt
 
 User-agent: *
 Allow: /

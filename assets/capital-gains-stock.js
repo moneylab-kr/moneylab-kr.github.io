@@ -293,7 +293,7 @@
     if (!r || !r.valid) { lastSummary = ''; lastCard = null; return; }
     var cond = conditionText(r) + ' · 취득 ' + wonText(r.buy) + ' → 양도 ' + wonText(r.sell);
     lastSummary =
-      '[머니랩 국내주식 양도소득세·증권거래세]\n' +
+      '[세후지갑 국내주식 양도소득세·증권거래세]\n' +
       '조건: ' + cond + '\n' +
       '· 양도차익: ' + wonText(r.gain) + '\n' +
       '· 과세표준: ' + wonText(r.taxBase) + '\n' +

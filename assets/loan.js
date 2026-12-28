@@ -348,7 +348,7 @@
       }
       var cond = UI.won(r.principal) + '원 · 연 ' + pct(r.ratePct, 2) + ' · ' + r.months + '개월 · ' + plan.methodLabel;
       lastSummary =
-        '[머니랩 대출 이자 계산기]\n' +
+        '[세후지갑 대출 이자 계산기]\n' +
         '조건: ' + cond + '\n' +
         '· 월 상환금: ' + heroValue + ' (' + heroSub + ')\n' +
         '· 총 이자: ' + UI.won(plan.totalInterest) + '원\n' +

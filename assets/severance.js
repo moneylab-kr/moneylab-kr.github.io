@@ -91,7 +91,7 @@
       if (!u || !u.valid) { lastSummary = ''; lastCard = null; return; }
       var condU = '월평균 임금 ' + UI.won(u.monthlyWage) + '원 · ' + u.hours + '시간 · 만 ' + u.age + '세 · 가입 ' + u.insuredYears + '년';
       lastSummary =
-        '[머니랩 실업급여(구직급여) 계산기]\n' +
+        '[세후지갑 실업급여(구직급여) 계산기]\n' +
         '조건: ' + condU + '\n' +
         '· 총 예상 수급액: ' + UI.won(u.total) + '원\n' +
         '· 1일 구직급여액: ' + UI.won(u.daily) + '원\n' +
@@ -126,7 +126,7 @@
     var cond = ($('sev-start') ? $('sev-start').value : '') + ' ~ ' + ($('sev-end') ? $('sev-end').value : '') +
       ' · 3개월 임금 ' + UI.won(r.wage3m) + '원';
     lastSummary =
-      '[머니랩 퇴직금 실수령액 계산기]\n' +
+      '[세후지갑 퇴직금 실수령액 계산기]\n' +
       '조건: ' + cond + '\n' +
       '· 실수령액(세후): ' + UI.won(r.net) + '원\n' +
       '· 퇴직금(세전): ' + UI.won(r.severance) + '원\n' +

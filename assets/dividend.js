@@ -475,7 +475,7 @@
         ' · 성장 ' + UI.pct(input.growthPct, 2) + ' · ' + input.years + '년 · ' + Calc.ACCOUNTS[input.account].label +
         (input.drip ? ' · 배당 재투자' : '');
       lastSummary =
-        '[머니랩 배당금 계산기]\n' +
+        '[세후지갑 배당금 계산기]\n' +
         '조건: ' + cond + '\n' +
         '· 세후 월배당(마지막 해): ' + UI.won(mine.monthlyNetLast) + '원\n' +
         '· 세후 연배당: ' + UI.won(mine.yearlyNetLast) + '원\n' +
@@ -648,7 +648,7 @@
     var condRev = '목표 ' + periodLabel + '세후 배당 ' + UI.won(plan.period === 'year' ? plan.targetYearlyNet : plan.targetMonthlyNet) +
       '원 · 연 배당률 ' + UI.pct(yPct, 2) + ' · ' + plan.taxTypeLabel;
     lastSummary =
-      '[머니랩 목표 배당금 역산]\n' +
+      '[세후지갑 목표 배당금 역산]\n' +
       '조건: ' + condRev + '\n' +
       '· 필요한 투자 원금: ' + UI.won(plan.principalRounded) + '원\n' +
       '· 세전 월배당: ' + UI.won(plan.grossMonthly) + '원\n' +
@@ -753,7 +753,7 @@
     /* 결과 요약 텍스트·이미지 카드 */
     var condYield = '매수가 ' + UI.won(res.price) + '원 × ' + res.shares + '주 · 1주당 연 배당 ' + UI.won(res.annualDps) + '원 · ' + res.marketLabel;
     lastSummary =
-      '[머니랩 배당률·수익률 계산기]\n' +
+      '[세후지갑 배당률·수익률 계산기]\n' +
       '조건: ' + condYield + '\n' +
       '· 시가배당률(세전): ' + UI.pct(res.yieldPct, 2) + '\n' +
       '· 세후 배당수익률: ' + UI.pct(res.netYieldPct, 2) + '\n' +
@@ -848,7 +848,7 @@
     /* 결과 요약 텍스트·이미지 카드 */
     var condDate = '배당기준일 ' + koDate(res.recordDate) + ' · ' + res.marketLabel;
     lastSummary =
-      '[머니랩 배당락일·마지막 매수일]\n' +
+      '[세후지갑 배당락일·마지막 매수일]\n' +
       '조건: ' + condDate + '\n' +
       '· 마지막 매수 가능일: ' + koDate(res.lastBuyDate, res.lastBuyWeekday) + '\n' +
       '· 배당락일: ' + koDate(res.exDate, res.exWeekday) + '\n' +

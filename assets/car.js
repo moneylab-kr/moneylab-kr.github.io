@@ -129,7 +129,7 @@
     var cond = (r.kind === 'ev' ? '전기차' : (r.cc + 'cc · 차령 ' + r.ageYears + '년')) +
       ' · ' + ch.label + ' (' + ch.period + ')';
     lastSummary =
-      '[머니랩 자동차세 연납 계산기]\n' +
+      '[세후지갑 자동차세 연납 계산기]\n' +
       '조건: ' + cond + '\n' +
       '· 연세액 (자동차세 + 지방교육세): ' + wonText(r.totalAnnual) + '\n' +
       '· 자동차세(본세): ' + wonText(r.autoTax) + (r.ageRatePct > 0 ? ' (차령 경감 ' + r.ageRatePct + '%)' : '') + '\n' +
@@ -160,7 +160,7 @@
       ' · ' + r.type.label + ' · ' + r.year + '년 취득' +
       (r.reduction > 0 ? ' · ' + r.reductionLabel : '');
     lastSummary =
-      '[머니랩 자동차 취득세 계산기]\n' +
+      '[세후지갑 자동차 취득세 계산기]\n' +
       '조건: ' + cond + '\n' +
       '· 과세표준: ' + wonText(r.base) + '\n' +
       '· 산출 취득세 (' + r.ratePct + '%): ' + wonText(r.grossTax) + '\n' +

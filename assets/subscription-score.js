@@ -217,7 +217,7 @@
     var cond = '무주택 ' + r.noHouse.label + ' · 부양가족 ' + r.dependents.label + ' · 통장 ' + r.account.label +
       (r.spouseBonus > 0 ? ' + 배우자 ' + r.spouseBonus + '점' : '');
     lastSummary =
-      '[머니랩 주택청약 가점·청약저축 공제]\n' +
+      '[세후지갑 주택청약 가점·청약저축 공제]\n' +
       '조건: ' + cond + '\n' +
       '· 청약 가점: ' + r.total + '점 / 84점 (' + r.verdictLabel + ')\n' +
       '  - 무주택기간 ' + r.noHouse.score + '/32 · 부양가족 ' + r.dependents.score + '/35 · 청약통장 ' + r.accountScore + '/17\n' +

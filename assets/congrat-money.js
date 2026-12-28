@@ -259,7 +259,7 @@
     var cond = r.eventTitle + ' · ' + r.relationLabel + ' · ' + attendMealLabel(r) + ' · ' + r.statusLabel +
       (r.odd ? ' · 홀수 관행' : '');
     lastSummary =
-      '[머니랩 축의금·부의금 적정액]\n' +
+      '[세후지갑 축의금·부의금 적정액]\n' +
       '조건: ' + cond + '\n' +
       '· 권장 금액: ' + wonText(r.recommended) + ' (' + r.verdictLabel + ')\n' +
       '· 범위: ' + wonText(r.minAmount) + ' ~ ' + wonText(r.maxAmount) + '\n' +

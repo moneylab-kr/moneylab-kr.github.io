@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-머니랩 계산기 — 브라우저용 JS 분할 모듈 빌드 스크립트
+세후지갑 계산기 — 브라우저용 JS 분할 모듈 빌드 스크립트
 ================================================================
 `assets/calc-core.js`(전체 번들, Node/quickjs 테스트 원본)를 그대로 원본으로 두고,
 문장(함수·상수) 단위 의존 그래프를 분석해 브라우저 페이지가 필요한 부분만 로드하도록
@@ -354,7 +354,7 @@ def compact(src):
     return "\n".join(out)
 
 
-HEADER = "/* 머니랩 계산기 — tools/build_calc_modules.py 자동 생성 파일. 직접 수정하지 말고 assets/calc-core.js 를 고친 뒤 재생성하세요. */\n"
+HEADER = "/* 세후지갑 계산기 — tools/build_calc_modules.py 자동 생성 파일. 직접 수정하지 말고 assets/calc-core.js 를 고친 뒤 재생성하세요. */\n"
 WRAP_OPEN = "(function (root) {\n'use strict';\nvar S = root.__ML_CALC__ || (root.__ML_CALC__ = {});\nvar Calc = root.Calc || (root.Calc = {});\n"
 WRAP_CLOSE = "})(typeof globalThis !== 'undefined' ? globalThis : this);\n"
 

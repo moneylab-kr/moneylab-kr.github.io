@@ -1,5 +1,5 @@
 /* =========================================================
-   머니랩 계산기 — 조건 공유 링크 · 결과 요약 복사 · 교차 추천
+   세후지갑 계산기 — 조건 공유 링크 · 결과 요약 복사 · 교차 추천
    ---------------------------------------------------------
    계산은 하지 않습니다. 화면의 입력값과 이미 계산된 결과를
    문자열로만 다룹니다.
@@ -416,7 +416,7 @@
     if (!body) return '';
     var parts = [body];
     parts.push('계산 조건: ' + Share.shareURL(target));
-    parts.push('머니랩 · moneylab-kr.github.io');
+    parts.push('세후지갑 · moneylab-kr.github.io');
     return parts.join('\n\n');
   };
 
@@ -586,7 +586,7 @@
     var head = row('print-sheet__head', null);
     var label = doc.createElement('span');
     label.className = 'print-sheet__label';
-    label.textContent = '머니랩' + (tool ? ' · ' + tool : ' 계산기');
+    label.textContent = '세후지갑' + (tool ? ' · ' + tool : ' 계산기');
     var date = doc.createElement('span');
     date.className = 'print-sheet__date';
     date.textContent = '출력일 ' + koDate();
@@ -625,7 +625,7 @@
     note.textContent = '이 리포트는 입력값과 공개된 세율·제도를 바탕으로 한 참고용 추정치이며, 실제 세액·수익은 개인 상황과 제도 변경에 따라 달라질 수 있습니다.';
     var basis = doc.createElement('p');
     basis.className = 'print-sheet__basis';
-    basis.textContent = '기준일 ' + koDate() + ' · 머니랩(moneylab-kr.github.io) 금융 계산기';
+    basis.textContent = '기준일 ' + koDate() + ' · 세후지갑(moneylab-kr.github.io) 금융 계산기';
     foot.appendChild(note);
     foot.appendChild(basis);
     sheet.appendChild(foot);

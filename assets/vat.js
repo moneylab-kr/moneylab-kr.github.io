@@ -148,7 +148,7 @@
       : (r.winner === 'general' ? '일반과세자가 ' : '간이과세자가 ') + wonText(r.diff) + ' 적음';
 
     lastSummary =
-      '[머니랩 부가가치세 계산기]\n' +
+      '[세후지갑 부가가치세 계산기]\n' +
       '조건: ' + cond + '\n' +
       '· 공급가액 ' + wonText(r.supply) + ' + 매출 부가가치세 ' + wonText(r.salesVat) + ' = 공급대가 ' + wonText(r.total) + '\n' +
       '· ' + typeLabel + ' 예상 납부세액: ' + hero + ' (공급대가 대비 ' + UI.pct(sel.effectivePct, 2) + ')\n' +

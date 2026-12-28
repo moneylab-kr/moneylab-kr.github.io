@@ -137,7 +137,7 @@
       ' · 합산소득 ' + wonText(r.totalIncome) + ' · 재산세 과표 ' + wonText(r.propertyTaxBase) +
       (r.disabled ? ' · 장애인·유공자' : '');
     lastSummary =
-      '[머니랩 피부양자 자격 판정]\n' +
+      '[세후지갑 피부양자 자격 판정]\n' +
       '조건: ' + cond + '\n' +
       '· 판정: ' + (r.eligible ? '피부양자 등재 가능 (요건 충족)' : '피부양자 자격 상실 (요건 미충족)') + '\n' +
       r.checks.map(function (c) { return '· ' + c.label + ': ' + (c.pass ? '통과' : '미충족') + ' (' + c.actual + ')'; }).join('\n') +
@@ -173,7 +173,7 @@
     var cond = '평균 보수월액 ' + wonText(v.avgMonthlyWage) + ' · 재산세 과표 ' + wonText(val('prem-property')) +
       ' · 퇴직 후 소득 ' + wonText(rg.evaluated);
     lastSummary =
-      '[머니랩 건강보험료 임의계속가입 비교]\n' +
+      '[세후지갑 건강보험료 임의계속가입 비교]\n' +
       '조건: ' + cond + '\n' +
       '· 임의계속가입 월 보험료(건강+장기요양): ' + wonText(v.total) + '\n' +
       '· 지역가입자 월 보험료(건강+장기요양): ' + wonText(rg.total) + '\n' +

@@ -147,7 +147,7 @@
     if (!r) { lastSummary = ''; lastCard = null; return; }
     var cond = r.yearLabel + ' · ' + r.householdLabel + ' · ' + r.regionLabel;
     lastSummary =
-      '[머니랩 기초연금 수급 자격·예상 연금액]\n' +
+      '[세후지갑 기초연금 수급 자격·예상 연금액]\n' +
       '조건: ' + cond + ' · 근로소득 월 ' + wonText(r.work) + ' · 기타소득 월 ' + wonText(r.other) + '\n' +
       '· 월 소득인정액: ' + wonText(r.recognized) + ' (소득평가액 ' + wonText(r.incomeEval) + ' + 재산 환산 ' + wonText(r.assetEval) + ')\n' +
       '· 선정기준액: ' + wonText(r.standard) + ' → ' + (r.eligible ? '수급 가능 (여유 ' + wonText(r.margin) + ')' : '초과 ' + wonText(-r.margin)) + '\n' +

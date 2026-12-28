@@ -246,7 +246,7 @@
       (r.selectedIs66 ? '6+6 적용(공통 ' + r.commonMonths + '개월)' : (r.use66 ? '6+6 미적용' : '6+6 미적용')) +
       ' · 배우자 ' + r.spouseMonths + '개월 · 부모급여 ' + r.benefitLabel;
     lastSummary =
-      '[머니랩 육아휴직 급여 계산]\n' +
+      '[세후지갑 육아휴직 급여 계산]\n' +
       '조건: ' + cond + '\n' +
       '· ' + r.verdict + ': 총 ' + wonText(r.selectedTotal) + ' (월 평균 ' + wonText(r.avgMonthly) + ')\n' +
       '· 일반 육아휴직 총액 ' + wonText(r.generalTotal) + ' · 6+6 총액 ' + wonText(r.sixSixTotal) + ' · 차이 ' + signedWon(r.sixSixDiff) + '\n' +

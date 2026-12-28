@@ -138,7 +138,7 @@
     var cond = '월 상환액 ' + wonText(r.monthly) + ' · 연 ' + pctText(r.ratePct) + ' · ' + r.years + '년 · ' + r.methodLabel;
 
     lastSummary =
-      '[머니랩 월 상환액 기준 대출 한도 역산]\n' +
+      '[세후지갑 월 상환액 기준 대출 한도 역산]\n' +
       '조건: ' + cond + '\n' +
       '· 최대 대출 원금(한도): ' + wonText(r.maxPrincipal) + '\n' +
       '· 월 상환액(첫 달): ' + wonText(r.firstPayment) + '\n' +

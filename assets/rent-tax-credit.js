@@ -321,7 +321,7 @@
     if (!r || !r.valid) { lastSummary = ''; lastCard = null; return; }
     var cond = '총급여 ' + wonText(r.salary) + ' · 월세 ' + wonText(r.rentMonthly) + ' × ' + r.months + '개월 · ' + r.verdictLabel;
     lastSummary =
-      '[머니랩 월세 세액공제]\n' +
+      '[세후지갑 월세 세액공제]\n' +
       '조건: ' + cond + '\n' +
       '· 종합소득금액: ' + wonText(r.comprehensive) + '\n' +
       '· 공제율: ' + (r.eligible ? r.ratePct + '%' : '대상 아님') + '\n' +

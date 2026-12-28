@@ -261,7 +261,7 @@
     var cond = '총급여 ' + wonText(r.salary) + ' (자녀 ' + r.children + '명) · 신용 ' + wonText(r.credit) + ' · 체크·현금 ' + wonText(r.debit) +
       ' · 전통시장 ' + wonText(r.market) + ' · 대중교통 ' + wonText(r.transit) + ' · 문화비 ' + wonText(r.culture) + ' → 남은 ' + wonText(r.remaining);
     lastSummary =
-      '[머니랩 카드 소득공제 최적화]\n' +
+      '[세후지갑 카드 소득공제 최적화]\n' +
       '조건: ' + cond + '\n' +
       '· 최저사용금액(총급여 25%) ' + wonText(r.threshold) + ' · 현재 사용액 ' + wonText(r.spentTotal) + (r.exceeded ? ' (문턱 초과)' : ' (문턱 미달)') + '\n' +
       '· 추천 배분: 신용카드 ' + wonText(r.goldenCreditAdd) + ' + 체크카드·현금영수증 ' + wonText(r.goldenDebitAdd) + '\n' +

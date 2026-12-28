@@ -281,7 +281,7 @@
         (t.caseKey === 'temp' ? '일시적 2주택(' + t.tempYears + '년 내 처분)' : (t.caseKey === 'multi' ? '다주택' : '1세대 1주택')) +
         ' · ' + (t.acquiredAdjusted ? '취득 당시 조정대상지역' : '조정대상지역 아님');
       lastSummary =
-        '[머니랩 1세대 1주택 양도세 비과세 판정]\n' +
+        '[세후지갑 1세대 1주택 양도세 비과세 판정]\n' +
         '조건: ' + cond + '\n' +
         '· 판정: ' + t.verdict + '\n' +
         '· 양도차익: ' + wonText(t.gain) + '\n' +
@@ -318,7 +318,7 @@
       var cond2 = '취득가액 ' + wonText(f.price) + ' · ' + (f.small ? '소형·인구감소지역(300만 원 한도)' : '일반 주택(200만 원 한도)') +
         ' · ' + (f.noHouse ? '본인·배우자 무주택' : '무주택 아님') + ' · ' + (f.areaOver85 ? '전용 85㎡ 초과' : '전용 85㎡ 이하');
       lastSummary =
-        '[머니랩 생애최초 취득세 감면 판정]\n' +
+        '[세후지갑 생애최초 취득세 감면 판정]\n' +
         '조건: ' + cond2 + '\n' +
         '· 판정: ' + f.verdict + '\n' +
         '· 취득세율: ' + pctText(f.ratePct, 4) + ' · 산출 취득세 ' + wonText(f.acquisitionTax) + '\n' +

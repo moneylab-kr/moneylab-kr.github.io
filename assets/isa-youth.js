@@ -140,7 +140,7 @@
       ' · 가입 유형 ' + s.shortLabel + ' · 도약 소득구간 ' + r.leapTier;
 
     lastSummary =
-      '[머니랩 ISA·청년저축 만기 비교]\n' +
+      '[세후지갑 ISA·청년저축 만기 비교]\n' +
       '조건: ' + cond + '\n' +
       '· ' + s.shortLabel + ' 만기 실수령액: ' + wonText(s.net) + ' (실질 연 ' + pctText(s.annualizedPct, 2) + ')\n' +
       '· 만기 원금 ' + wonText(s.principal) + ' · 세전 수익 ' + wonText(s.interest) + ' · 세금 ' + wonText(s.tax) + ' · 정부기여금 ' + wonText(s.gov) + '\n' +

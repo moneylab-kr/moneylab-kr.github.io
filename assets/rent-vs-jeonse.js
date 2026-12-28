@@ -227,7 +227,7 @@
       ' vs 월세 보증금 ' + wonText(r.monthly.deposit) + '·월 ' + wonText(r.monthly.rentMonthly) + ' · 거주 ' + t + '년';
 
     lastSummary =
-      '[머니랩 전세 vs 월세·반전세 비교]\n' +
+      '[세후지갑 전세 vs 월세·반전세 비교]\n' +
       '조건: ' + cond + '\n' +
       '· 판정: ' + r.winnerLabel + (r.winner === 'tie' ? ' (월 ' + wonText(r.savingsMonth) + ' 차이)' : ' — ' + t + '년 ' + wonText(r.savingsTerm) + ' (월 ' + wonText(r.savingsMonth) + ')') + '\n' +
       '· 전세: 월 ' + wonText(r.jeonse.totalMonth) + ' · 연 ' + wonText(r.jeonse.totalYear) + ' · ' + t + '년 ' + wonText(r.jeonse.totalTerm) + '\n' +

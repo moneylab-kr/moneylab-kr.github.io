@@ -151,7 +151,7 @@
     if (!r) { lastSummary = ''; lastCard = null; return; }
     var cond = '자녀 ' + r.childCount + '명 · 조카 ' + r.nephewCount + '명 · 부모님·조부모 ' + r.elderCount + '명 · ' + (r.minor ? '미성년' : '성년');
     lastSummary =
-      '[머니랩 설 세뱃돈·용돈 예산]\n' +
+      '[세후지갑 설 세뱃돈·용돈 예산]\n' +
       '조건: ' + cond + '\n' +
       '· 주는 세뱃돈·용돈: ' + wonText(r.giveTotal) + ' (자녀 ' + wonText(r.childTotal) + ' · 조카 ' + wonText(r.nephewTotal) + ' · 부모님·조부모 ' + wonText(r.elderTotal) + ' · 기타 ' + wonText(r.otherAmt) + ')\n' +
       '· 차례·음식·선물비: ' + wonText(r.careCost) + ' → 설 지출 예산 ' + wonText(r.eventTotal) + '\n' +

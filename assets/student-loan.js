@@ -375,7 +375,7 @@
       var cond = r.yearLabel + ' · 총급여 ' + wonText(r.grossSalary) + ' · ' + (r.grad ? '대학원 대출 25%' : '학부 대출 20%') +
         (r.voluntary > 0 ? ' · 자발적 상환 ' + wonText(r.voluntary) : '');
       lastSummary =
-        '[머니랩 학자금대출 상환 — 취업 후 상환(ICL)]\n' +
+        '[세후지갑 학자금대출 상환 — 취업 후 상환(ICL)]\n' +
         '조건: ' + cond + '\n' +
         '· 연간 소득금액: ' + wonText(r.annualIncome) + ' (근로소득공제 ' + wonText(r.earnedDeduction) + ' 차감)\n' +
         '· 상환기준소득: ' + wonText(r.threshold) + ' (총급여 ' + wonText(r.grossThreshold) + ')\n' +
@@ -405,7 +405,7 @@
       if (!p || !p.valid) { lastSummary = ''; lastCard = null; return; }
       var cond2 = '대출원금 ' + wonText(p.principal) + ' · 연 ' + p.ratePct + '% · 거치 ' + p.graceYears + '년 + 상환 ' + p.repayYears + '년 · ' + methodLabel(p.method);
       lastSummary =
-        '[머니랩 학자금대출 상환 — 일반 상환]\n' +
+        '[세후지갑 학자금대출 상환 — 일반 상환]\n' +
         '조건: ' + cond2 + '\n' +
         '· 월 상환액(원리금균등): ' + wonText(p.monthly) + '\n' +
         '· 첫 달 ~ 마지막 달(원금균등): ' + wonText(p.firstMonthly) + ' ~ ' + wonText(p.lastMonthly) + '\n' +

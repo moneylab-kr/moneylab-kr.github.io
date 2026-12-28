@@ -1,5 +1,5 @@
 /* =========================================================
-   머니랩 계산기 — 비교함 (결과 저장 · 나란히 비교)
+   세후지갑 계산기 — 비교함 (결과 저장 · 나란히 비교)
    ---------------------------------------------------------
    순수 클라이언트(localStorage)만 사용합니다. 외부 전송 0.
      · 키: moneylab_saved_results_v1 (최대 20건, 오래된 것부터 자동 정리)
@@ -157,7 +157,7 @@
     return sanitize({
       id: genId(page || spec.page),
       page: page || spec.page,
-      title: spec.title || opts.title || '머니랩 계산 결과',
+      title: spec.title || opts.title || '세후지갑 계산 결과',
       url: url || '',
       savedAt: nowISO(),
       dateLabel: spec.dateLabel || '',
@@ -187,7 +187,7 @@
       if (h1 && h1.textContent) title = String(h1.textContent);
     }
     if (!title && doc && doc.title) title = String(doc.title).split('|')[0];
-    title = title.replace(/\s+/g, ' ').trim() || '머니랩 계산 결과';
+    title = title.replace(/\s+/g, ' ').trim() || '세후지갑 계산 결과';
     return snapshotFromSpec({
       title: title,
       headline: { label: '결과 요약', value: lines[0] || '—', sub: '' },

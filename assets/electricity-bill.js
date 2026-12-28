@@ -227,7 +227,7 @@
     var cond = r.planLabel + ' · ' + r.seasonLabel + ' · 기본 ' + kwhText(r.baseKwh) +
       ' + 가전 ' + r.watt + 'W × ' + r.hours + '시간 × ' + r.days + '일';
     lastSummary =
-      '[머니랩 주택용 전기요금·겨울 난방비]\n' +
+      '[세후지갑 주택용 전기요금·겨울 난방비]\n' +
       '조건: ' + cond + '\n' +
       '· 월 사용량: ' + kwhText(r.totalKwh) + ' (가전 ' + kwhText(r.applianceKwh) + ', ' + r.tierLabel + ')\n' +
       '· 전기요금계: ' + wonText(r.subtotal) + ' (기본 ' + wonText(r.base) + ' + 전력량 ' + wonText(r.energyCharge) + ' + 기후환경 ' + wonText(r.climateCharge) + ' + 연료비 ' + wonText(r.fuelCharge) + ')\n' +

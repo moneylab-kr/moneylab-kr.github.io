@@ -1,4 +1,4 @@
-/* 머니랩 계산기 — tools/build_calc_modules.py 자동 생성 파일. 직접 수정하지 말고 assets/calc-core.js 를 고친 뒤 재생성하세요. */
+/* 세후지갑 계산기 — tools/build_calc_modules.py 자동 생성 파일. 직접 수정하지 말고 assets/calc-core.js 를 고친 뒤 재생성하세요. */
 (function (root) {
 'use strict';
 var S = root.__ML_CALC__ || (root.__ML_CALC__ = {});

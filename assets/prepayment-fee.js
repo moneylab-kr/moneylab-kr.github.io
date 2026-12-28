@@ -220,7 +220,7 @@
       ' · 수수료 ' + pctText(r.feeRatePct) + ' (면제 연 ' + r.exemptRatePct + '%)';
 
     lastSummary =
-      '[머니랩 대출 중도상환수수료 · 갈아타기 실익]\n' +
+      '[세후지갑 대출 중도상환수수료 · 갈아타기 실익]\n' +
       '조건: ' + cond + '\n' +
       '· 판정: ' + r.verdictLabel + ' · 손익분기 ' + breakEvenText(r) + '\n' +
       '· 실제 내는 중도상환수수료: ' + wonText(r.fee) + ' (면제 ' + wonText(r.exemptedFee) + ')\n' +

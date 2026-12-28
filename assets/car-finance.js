@@ -221,7 +221,7 @@
       ' · ' + (r.businessMode ? '사업자' : '개인');
 
     lastSummary =
-      '[머니랩 차량 할부 vs 리스 vs 장기렌트 비교]\n' +
+      '[세후지갑 차량 할부 vs 리스 vs 장기렌트 비교]\n' +
       '조건: ' + cond + '\n' +
       '· 할부 구입: 순비용 ' + wonText(inst.netCost) + ' (총 지출 ' + wonText(inst.totalOutflow) + ' − 잔존가치 ' + wonText(inst.assetValue) + ', 월 실질 ' + wonText(inst.monthlyBurden) + ')\n' +
       '· 리스: 순비용 ' + wonText(lease.netCost) + ' (월 ' + wonText(r.leaseMonthly) + ' × ' + r.termMonths + '개월 + 보험·세금, 보증금 ' + wonText(r.deposit) + ' 반환)\n' +

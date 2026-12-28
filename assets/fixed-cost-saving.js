@@ -169,7 +169,7 @@
     if (!r || !r.valid) { lastSummary = ''; lastCard = null; return; }
     var cond = r.methodLabel + ' · 연 ' + r.ratePct + '% · ' + r.taxShort + ' · ' + r.years + '년';
     lastSummary =
-      '[머니랩 구독료·고정비 절감 복리]\n' +
+      '[세후지갑 구독료·고정비 절감 복리]\n' +
       '조건: ' + cond + ' · 월 절감 ' + wonText(r.monthly) + ' (OTT ' + wonText(r.amounts.ott) + ' · 커피 ' + wonText(r.amounts.coffee) +
       ' · 배달 ' + wonText(r.amounts.delivery) + ' · 통신 ' + wonText(r.amounts.telecom) + ' · 기타 ' + wonText(r.amounts.other) + ')\n' +
       '· 월 절감액: ' + wonText(r.monthly) + ' · 연간 절감액: ' + wonText(r.annual) + ' (2027 최저시급 10,700원으로 ' + hoursText(r.hoursPerYear) + ')\n' +
