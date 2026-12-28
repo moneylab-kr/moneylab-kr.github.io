@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+/* 머니랩 테마·글자 크기 즉시 적용 (23차) — 저장값 또는 기기 설정을 첫 페인트 전에 반영해 깜빡임을 막습니다. 저장 키: theme, fontScale */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem("theme");
+    var f = localStorage.getItem("fontScale");
+    var dark = t === "dark" || ((!t || t === "system") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    d.setAttribute("data-theme", dark ? "dark" : "light");
+    d.setAttribute("data-theme-pref", (t === "light" || t === "dark") ? t : "system");
+    d.setAttribute("data-font-scale", (f === "large" || f === "xlarge") ? f : "normal");
+  } catch (e) {
+    d.setAttribute("data-theme", "light");
+    d.setAttribute("data-theme-pref", "system");
+    d.setAttribute("data-font-scale", "normal");
+  }
+})();
+</script>
+<title>공휴일·휴일근로수당 계산기 2026·2027 — 2027 공휴일 24일·대체공휴일 7일</title>
+<meta name="description" content="2026·2027년 공휴일·휴일근로수당 계산기. 2027년 공휴일·대체공휴일 24일(평일 15일)과 3일 이상 연휴 10번, 공휴일 근무 150%·8시간 초과 200% 가산수당을 시급·월급·5인 이상 여부로 계산합니다.">
+<link rel="canonical" href="https://moneylab-kr.github.io/holiday-pay.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="머니랩 계산기">
+<meta property="og:title" content="공휴일·휴일근로수당 계산기 2026·2027 — 2027 공휴일 24일·대체공휴일 7일">
+<meta property="og:description" content="2026·2027년 공휴일·휴일근로수당 계산기 — 2027년 공휴일 24일·대체공휴일 7일, 공휴일 근무 150%·8시간 초과 200%, 월급제 가산 50%와 5인 미만 차이까지 계산합니다.">
+<meta property="og:url" content="https://moneylab-kr.github.io/holiday-pay.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="머니랩 계산기 — 돈 문제를 숫자로 결정하는 금융 계산기 62종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="공휴일·휴일근로수당 계산기 2026·2027 — 2027 공휴일 24일·대체공휴일 7일">
+<meta name="twitter:description" content="2026·2027년 공휴일·휴일근로수당 계산기 — 2027년 공휴일 24일·대체공휴일 7일, 공휴일 근무 150%·8시간 초과 200%, 월급제 가산 50%와 5인 미만 차이까지 계산합니다.">
+<meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">休</text></svg>'>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="assets/pretendard.css?v=1">
+<link rel="stylesheet" href="assets/style.css?v=59">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "공휴일·휴일근로수당 계산기 2026·2027",
+      "url": "https://moneylab-kr.github.io/holiday-pay.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "2027년 공휴일·대체공휴일 24일(평일 15일)과 대체공휴일 7일, 3일 이상 연휴 10번을 정리하고 상시 5인 이상 사업장의 공휴일 근무 수당(8시간 이내 150%·초과 200%)을 시급·월급, 유급휴일수당 100%, 월급제 가산 50%·100%, 5인 미만 법정 가산 없음까지 계산합니다. 2027 최저임금 10,700원 기준."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://moneylab-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "공휴일·휴일근로수당",
+          "item": "https://moneylab-kr.github.io/holiday-pay.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2027년 공휴일은 모두 며칠인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 공휴일과 대체공휴일은 모두 24일이고, 이 가운데 평일이 15일·주말이 9일입니다. 대체공휴일은 7일(2월 9일·5월 3일·7월 19일·8월 16일·10월 4일·10월 11일·12월 27일)입니다. 일요일까지 포함한 관공서 공휴일은 72일, 주 5일제 기관의 휴일은 119일이고 3일 이상 이어지는 연휴는 10번입니다(우주항공청 2027년도 월력요항, 2026년 6월 29일 발표). 노동절(5월 1일)과 제헌절(7월 17일)은 2026년부터 공휴일이 됐고, 정부가 따로 지정하는 임시공휴일은 이 계산에 넣지 않았습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "공휴일에 일하면 수당은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "상시 5인 이상 사업장(주 15시간 이상)에서 시급 10,700원(2027 최저임금)으로 공휴일에 8시간 일하면 휴일근무 수당은 128,400원이고, 여기에 유급휴일수당 85,600원을 더해 모두 214,000원을 받습니다. 휴일근로는 8시간 이내 150%(임금 100% + 가산 50%), 8시간을 넘는 부분은 200%(임금 100% + 가산 100%)입니다(근로기준법 제56조 제2항). 시급 12,000원으로 12시간 일하면 휴일근무 240,000원에 유급휴일수당 96,000원을 더해 336,000원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월급제 직장인도 공휴일 수당을 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "받습니다. 다만 월급에 유급휴일 임금 100%가 이미 포함된 것으로 보아 월급 외에는 가산수당만 추가로 받습니다. 월 통상임금 3,000,000원(통상시급 14,354원 = 3,000,000 ÷ 209시간)으로 공휴일에 8시간 일하면 가산 50%인 57,416원이 월급 외 추가분이고, 10시간 일하면 8시간 이내 50%(57,416원)와 초과 100%(28,708원)를 합한 86,124원입니다. 회사 규정에 따라 150%를 통째로 지급하는 곳도 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "5인 미만 사업장은 공휴일 수당이 없나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "근로기준법 제55조 제2항(관공서 공휴일·대체공휴일 유급휴일)과 제56조 제2항(휴일근로 50%·100% 가산)은 상시 5인 이상 사업장에만 적용됩니다. 그래서 5인 미만이면 법정 유급휴일·가산수당은 0원이고, 근로계약·취업규칙으로 정한 경우에만 그 기준을 따릅니다(예: 시급 10,700원·8시간이면 85,600원). 다만 5월 1일 노동절은 노동절 제정에 관한 법률로 사업장 규모와 무관하게 유급휴일이고, 가산수당은 5인 이상만 적용됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "대체공휴일이나 노동절에 일하면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "대체공휴일도 근로기준법 시행령 제30조 제2항이 정한 공휴일이라 근무하면 같은 150%·200% 휴일근로수당이 붙습니다. 2027년 대체공휴일은 2월 9일·5월 3일·7월 19일·8월 16일·10월 4일·10월 11일·12월 27일 7일입니다. 원래 공휴일과 대체공휴일은 각각 별개의 유급휴일로 봅니다. 5월 1일 노동절은 공휴일이면서 별도 법률로 정한 유급휴일이라 5인 이상이면 가산 50%·100%가 붙고, 5인 미만도 유급휴일이지만 가산수당은 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 황금연휴와 연차 활용은 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주 5일제 기준 3일 이상 연휴는 10번입니다. 설날은 2월 6일(토)~9일(화) 4일, 추석은 9월 14일(화)~16일(목) 3일이고, 추석에 연차 2일(9월 13일·17일)을 붙이면 9월 11일(토)~19일(일) 9일을 쉴 수 있습니다. 신정(1월 1일~3일), 삼일절(2월 27일~3월 1일), 노동절(5월 1일~3일), 제헌절(7월 17일~19일), 광복절(8월 14일~16일), 개천절(10월 2일~4일), 한글날(10월 9일~11일), 기독탄신일(12월 25일~27일)도 3일 연휴입니다. 연차를 어디에 붙일지 조합은 에어픽의 2027 연차 조합 계산기에서 비교할 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="page-calc" data-calc-name="공휴일·휴일근로수당">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">₩</span>
+      <span class="brand__text">머니랩<span class="brand__sub">계산기</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav__primary" href="salary.html">연봉 실수령액</a>
+      <a class="nav__primary" href="yearend.html">연말정산</a>
+      <a class="nav__primary" href="loan.html">대출 이자</a>
+      <a class="nav__primary" href="dsr.html">DSR 한도</a>
+      <details class="nav-more">
+        <summary class="nav-more__btn">계산기 전체<svg class="nav-more__caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="nav-more__panel">
+          <div class="nav-more__group">
+            <p class="nav-more__title">소득·세금</p>
+            <a href="salary.html">연봉 실수령액</a>
+            <a href="salary-raise.html">연봉 인상·성과급</a>
+            <a href="annual-leave-pay.html">연차수당·미사용 연차</a>
+            <a href="yearend.html">2026 연말정산 환급</a>
+            <a href="card-deduction.html">카드 소득공제 최적화</a>
+            <a href="rent-tax-credit.html">월세 세액공제</a>
+            <a href="freelance.html">프리랜서 원천징수</a>
+            <a href="income.html">종합소득세(N잡)</a>
+            <a href="fin-income-tax.html">금융소득종합과세</a>
+            <a href="gift.html">증여·상속세</a>
+            <a href="gift-tax-plan.html">상속·증여 절세 분할</a>
+            <a href="capital.html">양도소득세</a>
+            <a href="overseas-stock-tax.html">해외주식 양도세</a>
+            <a href="eitc.html">근로·자녀장려금</a>
+            <a href="sme-tax-reduction.html">중소기업 취업 감면</a>
+            <a href="vat.html">부가가치세(간이·일반)</a>
+            <a href="rental-income-tax.html">주택임대소득세</a>
+            <a href="dependent-credit.html">부양가족 인적공제 판정</a>
+            <a href="hometown-donation.html">고향사랑기부제 세액공제</a>
+            <a href="medical-education-credit.html">의료비·교육비 세액공제</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">대출·주거</p>
+            <a href="dsr.html">주담대 DSR 한도</a>
+            <a href="loan.html">대출 이자·상환 방식</a>
+            <a href="student-loan.html">학자금대출 상환</a>
+            <a href="rent.html">전세 vs 월세</a>
+            <a href="rent-vs-jeonse.html">전세·반전세 손익 비교</a>
+            <a href="realestate.html">취득세·중개보수</a>
+            <a href="housing-loan.html">정책대출(디딤돌·버팀목)</a>
+            <a href="subscription-score.html">청약 가점·특공 체크</a>
+            <a href="real-estate-fee.html">중개료·취득세·등기비용</a>
+            <a href="housing-tax-benefit.html">1주택 비과세·생애최초 감면</a>
+            <a href="holding-tax.html">재산세·종부세(보유세)</a>
+            <a href="jeonse-safety.html">전세 안전 체크(HUG 126%)</a>
+            <a href="refinance.html">대환대출 손익분기</a>
+            <a href="prepayment-fee.html">중도상환수수료·갈아타기</a>
+            <a href="mortgage-reverse.html">월 상환액 대출 역산</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">저축·투자</p>
+            <a href="savings.html">예·적금 이자</a>
+            <a href="savings-goal.html">목돈 목표 적금</a>
+            <a href="fixed-cost-saving.html">고정비·구독료 절감</a>
+            <a href="emergency-fund.html">비상금·생활비 버팀목</a>
+            <a href="fx-card-fee.html">해외결제·환전 수수료</a>
+            <a href="dividend.html">배당금·ISA 절세</a>
+            <a href="isa-youth.html">ISA·청년저축 만기 비교</a>
+            <a href="pension.html">연금저축·IRP</a>
+            <a href="pension-tax.html">연금 세액공제·수령세율</a>
+            <a href="retirement-pension.html">퇴직연금 DB·DC·IRP</a>
+            <a href="national-pension.html">국민연금 조기·연기</a>
+            <a href="severance.html">퇴직금·실업급여</a>
+            <a href="retire.html">퇴직금·퇴직소득세</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">생활·보험</p>
+            <a href="car.html">자동차세·취득세</a>
+            <a href="car-finance.html">차량 할부·리스·렌트</a>
+            <a href="insurance.html">건강보험료 피부양자</a>
+            <a href="health-ins-dep.html">피부양자 탈락·건보료</a>
+            <a href="four-insurance.html">4대보험료 비교(직장인·개인사업자)</a>
+            <a href="parental-leave.html">육아휴직·부모급여</a>
+            <a href="installment-vs-cash.html">카드 할부 vs 일시불</a>
+            <a href="congrat-money.html">축의금·부의금(경조사비)</a>
+            <a href="seollal-allowance.html">설 세뱃돈·용돈</a>
+            <a href="median-income.html">기준 중위소득·복지 자격</a>
+            <a href="capital-gains-stock.html">국내주식 양도세·거래세</a>
+            <a href="parttime-weekly.html">알바 주휴수당·최저시급</a>
+            <a href="holiday-pay.html" aria-current="page">공휴일·휴일근로수당</a>
+            <a href="basic-pension.html">기초연금 수급 자격</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">머니랩</p>
+            <a href="guide.html">실전 금융 가이드</a>
+            <a href="about.html">사이트 소개</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav__primary" href="guide.html">가이드</a>
+    </nav>
+    <div class="header-tools" role="group" aria-label="화면 설정">
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="화면 테마: 기기 설정 (누르면 라이트)" aria-pressed="false" title="화면 테마: 기기 설정 → 라이트">
+        <svg class="theme-btn__ico theme-btn__ico--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8 8.4 8.4 0 1 0 20.2 14.6Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="theme-btn__ico theme-btn__ico--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <svg class="theme-btn__ico theme-btn__ico--auto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 3.8a8.2 8.2 0 0 0 0 16.4Z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="font-btn" id="font-toggle" aria-label="글자 크기: 보통 (누르면 크게)" aria-pressed="false" title="글자 크기: 보통 → 크게">
+        <span class="font-btn__g" aria-hidden="true">가</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="container layout">
+    <div class="main">
+      <div class="page-head">
+        <ol class="breadcrumb">
+          <li><a href="index.html">홈</a></li>
+          <li>공휴일·휴일근로수당</li>
+        </ol>
+        <h1>2027 공휴일·휴일근로수당 계산기</h1>
+        <p class="page-head__lede">2027년 공휴일·대체공휴일 24일을 확인하고, 공휴일 근무 시 150%·8시간 초과 200% 가산수당을 시급·월급으로 바로 계산합니다.</p>
+      </div>
+
+      <section class="section" aria-labelledby="calc-h">
+        <div class="card calc-card">
+          <div class="calc-card__head">
+            <h2 id="calc-h">공휴일·휴일근로수당 계산</h2>
+            <span style="font-size:.8rem;color:var(--muted)">2027 공휴일 24일 · 150%·200% · 5인 이상</span>
+          </div>
+
+          <div class="calc-grid">
+            <form id="hp-form" class="calc-form" autocomplete="off" novalidate>
+              <p class="field-group">프리셋으로 한 번에 채우기</p>
+              <div class="chips" role="group" aria-label="공휴일 근무 프리셋">
+                <button type="button" class="chip" id="hp-preset-minwage" data-preset="minwage">최저시급 알바 · 8시간</button>
+                <button type="button" class="chip" id="hp-preset-office" data-preset="office">월급 300만 · 8시간</button>
+                <button type="button" class="chip" id="hp-preset-over" data-preset="over">월급 400만 · 10시간</button>
+                <button type="button" class="chip" id="hp-preset-small" data-preset="small">5인 미만 · 시급 10,700</button>
+              </div>
+              <p class="field__hint">누르면 급여 유형·임금·근무시간·사업장 규모가 한 번에 바뀝니다. 이후 직접 고쳐도 됩니다.</p>
+
+              <div class="field" style="margin-top:18px">
+                <label class="field__label" for="hp-paytype">급여 유형</label>
+                <div class="inputwrap inputwrap--plain">
+                  <select id="hp-paytype" name="hp-paytype">
+                    <option value="hourly" selected>시급제·일급제·알바 (시간급)</option>
+                    <option value="monthly">월급제·직장인 (월 통상임금)</option>
+                  </select>
+                </div>
+                <p class="field__hint">시급제는 시급을, 월급제는 월 통상임금을 넣습니다. 월급제는 월급 ÷ 209시간으로 통상시급을 구합니다.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="hp-wage" id="hp-wage-label">통상시급</label>
+                <div class="inputwrap">
+                  <input id="hp-wage" name="hp-wage" type="text" inputmode="numeric" value="10,700">
+                  <span class="unit">원</span>
+                </div>
+                <div class="chips" id="hp-wage-chips-hourly" role="group" aria-label="시급 빠른 선택">
+                  <button type="button" class="chip" data-set="hp-wage" data-value="10700">10,700 (최저)</button>
+                  <button type="button" class="chip" data-set="hp-wage" data-value="12000">12,000</button>
+                  <button type="button" class="chip" data-set="hp-wage" data-value="15000">15,000</button>
+                  <button type="button" class="chip" data-set="hp-wage" data-value="20000">20,000</button>
+                </div>
+                <div class="chips" id="hp-wage-chips-monthly" role="group" aria-label="월급 빠른 선택" hidden>
+                  <button type="button" class="chip" data-set="hp-wage" data-value="2500000">250만</button>
+                  <button type="button" class="chip" data-set="hp-wage" data-value="3000000">300만</button>
+                  <button type="button" class="chip" data-set="hp-wage" data-value="4000000">400만</button>
+                  <button type="button" class="chip" data-set="hp-wage" data-value="5000000">500만</button>
+                </div>
+                <p class="field__hint">기본값 10,700원은 2027년 최저임금(고용노동부 고시 제2026-60호)입니다. 통상임금은 기본급과 고정 수당을 합친 금액으로 넣습니다.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="hp-hours">공휴일 근무시간</label>
+                <div class="inputwrap">
+                  <input id="hp-hours" name="hp-hours" type="text" inputmode="decimal" value="8">
+                  <span class="unit">시간</span>
+                </div>
+                <div class="chips" role="group" aria-label="공휴일 근무시간 빠른 선택">
+                  <button type="button" class="chip" data-set="hp-hours" data-value="4">4시간</button>
+                  <button type="button" class="chip" data-set="hp-hours" data-value="6">6시간</button>
+                  <button type="button" class="chip" data-set="hp-hours" data-value="8">8시간</button>
+                  <button type="button" class="chip" data-set="hp-hours" data-value="10">10시간</button>
+                  <button type="button" class="chip" data-set="hp-hours" data-value="12">12시간</button>
+                </div>
+                <p class="field__hint">8시간까지는 150%, 8시간을 넘는 부분은 200%로 계산합니다(근로기준법 제56조 제2항).</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="hp-size">사업장 규모</label>
+                <div class="inputwrap inputwrap--plain">
+                  <select id="hp-size" name="hp-size">
+                    <option value="five" selected>상시 5인 이상 사업장 (근로기준법 적용)</option>
+                    <option value="small">상시 5인 미만 사업장 (가산 규정 미적용)</option>
+                  </select>
+                </div>
+                <p class="field__hint">관공서 공휴일 유급휴일과 휴일근로 가산은 상시 5인 이상·주 15시간 이상 근로자에게 적용됩니다. 주 15시간 미만 초단시간은 관공서 공휴일 유급휴일 대상에서 빠집니다(5월 1일 노동절은 적용).</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="hp-daily">1일 소정근로시간 — 유급휴일수당 기준</label>
+                <div class="inputwrap inputwrap--plain">
+                  <select id="hp-daily" name="hp-daily">
+                    <option value="4">4시간 (단시간 알바)</option>
+                    <option value="6">6시간</option>
+                    <option value="8" selected>8시간 (주 5일 · 하루 8시간)</option>
+                  </select>
+                </div>
+                <p class="field__hint">공휴일에 쉬어도 받는 유급휴일수당 100%를 통상시급 × 이 시간으로 계산합니다.</p>
+              </div>
+
+              <div class="alert alert--info" style="margin-top:18px">
+                휴일근무 수당 = 통상시급 × (1.5 × 8시간 이내 근무 + 2.0 × 8시간 초과). 시급·일급제는 여기에 유급휴일수당(통상시급 × 1일 소정근로시간)을 더하고, 월급제는 월급에 이미 포함된 유급휴일 100%를 빼고 가산분(0.5·1.0)만 계산합니다. 상시 5인 미만은 법정 가산 없음.
+              </div>
+            </form>
+
+            <div class="calc-result" id="result-hp">
+              <p class="result-head"><span>계산 결과</span><span id="out-hp-verdict" class="badge badge--safe">시급제 · 유급휴일 + 휴일근무 150%</span></p>
+              <p class="hero-number">
+                <span class="hn-label" id="out-hp-hero-label">공휴일 8시간 근무 시 총 수령액 (시급제)</span>
+                <span class="hn-value" id="out-hp-hero" aria-live="polite">214,000원</span>
+                <span class="hn-sub" id="out-hp-hero-sub">유급휴일수당 85,600원 + 휴일근무 128,400원 (8시간 이내 150%)</span>
+              </p>
+
+              <div class="stat-grid">
+                <div class="stat">
+                  <span class="stat__label">통상시급</span>
+                  <span class="stat__value" id="out-hp-hourly">10,700원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">유급휴일수당 (쉴 때 100%)</span>
+                  <span class="stat__value" id="out-hp-holiday-paid">85,600원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">휴일근무 임금 (100%)</span>
+                  <span class="stat__value" id="out-hp-work-base">85,600원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">8시간 이내 가산 (50%)</span>
+                  <span class="stat__value" id="out-hp-premium1">42,800원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">8시간 초과 가산 (100%)</span>
+                  <span class="stat__value" id="out-hp-premium2">0원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">휴일근무 수당 합계 (150%·200%)</span>
+                  <span class="stat__value" id="out-hp-work-total">128,400원</span>
+                </div>
+                <div class="stat stat--accent">
+                  <span class="stat__label" id="out-hp-accent-label">시급제 총 수령액 (유급휴일 포함)</span>
+                  <span class="stat__value" id="out-hp-accent">214,000원</span>
+                </div>
+              </div>
+
+              <div id="hp-warning" class="alert" hidden></div>
+              <p class="result-note" id="out-hp-note">통상시급 10,700원 · 1일 소정근로시간 8시간 · 시급·일급제: 공휴일에 쉬어도 유급휴일수당 100%(1일 소정근로시간)를 받고, 근무하면 유급휴일수당 100% + 휴일근무 150%(8시간 초과 200%)를 받습니다. · 근거: 근로기준법 제55조 제2항·제56조 제2항, 같은 법 시행령 제30조 제2항 · 2027년 월력요항(우주항공청, 2026-06-29) · 2027 최저임금 10,700원(고용노동부 고시 제2026-60호) · 참고용 추정치입니다.</p>
+            </div>
+          </div>
+
+        <p class="result-pick">
+          <span class="result-pick__lead">공휴일 근무 확인됐다면 근무 준비물부터</span>
+          <a class="result-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EA%B0%84%ED%8E%B8%20%EB%8F%84%EC%8B%9C%EB%9D%BD&amp;subId=rc-holiday-pay-mid" target="_blank" rel="noopener sponsored nofollow">간편 도시락</a>
+          <a class="result-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%98%A8%EB%B3%91&amp;subId=rc-holiday-pay-mid" target="_blank" rel="noopener sponsored nofollow">보온병</a>
+          <span class="result-pick__note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
+        </p>
+
+          <h3 style="margin:22px 0 10px">근무시간별 휴일근무 수당 — 2027 최저시급 10,700원 기준</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>상시 5인 이상·주 15시간 이상, 통상시급 10,700원·1일 소정 8시간 기준. 8시간 초과는 200% (현재 근무시간 강조)</caption>
+              <thead>
+                <tr><th scope="col">공휴일 근무</th><th scope="col" class="is-num">휴일근무 합계 (150%·200%)</th><th scope="col" class="is-num">가산수당 (50%·100%)</th><th scope="col" class="is-num">시급제 총액 (유급휴일 포함)</th><th scope="col" class="is-num">월급제 월급 외 추가</th></tr>
+              </thead>
+              <tbody id="hp-hours-body">
+                <tr><td>4시간</td><td class="is-num">64,200원</td><td class="is-num">21,400원</td><td class="is-num">149,800원</td><td class="is-num">21,400원</td></tr>
+                <tr><td>6시간</td><td class="is-num">96,300원</td><td class="is-num">32,100원</td><td class="is-num">181,900원</td><td class="is-num">32,100원</td></tr>
+                <tr class="is-highlight"><td>8시간</td><td class="is-num">128,400원</td><td class="is-num">42,800원</td><td class="is-num">214,000원</td><td class="is-num">42,800원</td></tr>
+                <tr><td>9시간</td><td class="is-num">149,800원</td><td class="is-num">53,500원</td><td class="is-num">235,400원</td><td class="is-num">53,500원</td></tr>
+                <tr><td>10시간</td><td class="is-num">171,200원</td><td class="is-num">64,200원</td><td class="is-num">256,800원</td><td class="is-num">64,200원</td></tr>
+                <tr><td>12시간</td><td class="is-num">214,000원</td><td class="is-num">85,600원</td><td class="is-num">299,600원</td><td class="is-num">85,600원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">입력한 통상시급을 그대로 적용해 근무시간만 바꿔 본 표입니다. 시급제 총액은 유급휴일수당(8시간 100%)을 더한 금액이고, 월급제 월급 외 추가는 가산수당(8시간 이내 50%·초과 100%)만 본 금액입니다.</p>
+
+          <h3 style="margin:22px 0 10px">통상시급별 — 공휴일 8시간 근무 수당</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>상시 5인 이상, 공휴일 8시간 근무·1일 소정 8시간 기준. 시급제 총액은 유급휴일 8시간(100%) + 휴일근무 12시간(150%) = 2.5배</caption>
+              <thead>
+                <tr><th scope="col">통상시급</th><th scope="col" class="is-num">휴일근무 150% (8시간)</th><th scope="col" class="is-num">가산 50%</th><th scope="col" class="is-num">유급휴일수당 (8시간)</th><th scope="col" class="is-num">시급제 총액 (2.5배)</th></tr>
+              </thead>
+              <tbody id="hp-wage-body">
+                <tr class="is-highlight"><td>10,700원</td><td class="is-num">128,400원</td><td class="is-num">42,800원</td><td class="is-num">85,600원</td><td class="is-num">214,000원</td></tr>
+                <tr><td>12,000원</td><td class="is-num">144,000원</td><td class="is-num">48,000원</td><td class="is-num">96,000원</td><td class="is-num">240,000원</td></tr>
+                <tr><td>15,000원</td><td class="is-num">180,000원</td><td class="is-num">60,000원</td><td class="is-num">120,000원</td><td class="is-num">300,000원</td></tr>
+                <tr><td>20,000원</td><td class="is-num">240,000원</td><td class="is-num">80,000원</td><td class="is-num">160,000원</td><td class="is-num">400,000원</td></tr>
+                <tr><td>30,000원</td><td class="is-num">360,000원</td><td class="is-num">120,000원</td><td class="is-num">240,000원</td><td class="is-num">600,000원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">2027년 최저임금 10,700원(고용노동부 고시 제2026-60호, 2026-08-05)은 굵게 강조한 행입니다. 월급제라면 휴일근무 150% 중 가산 50%에 해당하는 "가산 50%" 열만 월급 외 추가로 받습니다.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">프리셋 4종 — 시급제·월급제·8시간 초과·5인 미만</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>프리셋별 기본 조건과 계산 결과 (상시 5인 이상, 1일 소정 8시간 기준. 5인 미만은 법정 가산 0원)</caption>
+              <thead>
+                <tr><th scope="col">프리셋</th><th scope="col">조건</th><th scope="col">계산 결과</th><th scope="col" class="is-num">금액</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>최저시급 알바 · 8시간</td><td>시급 10,700원 · 5인 이상 · 8시간</td><td>시급제 총액</td><td class="is-num">214,000원</td></tr>
+                <tr><td>월급 300만 · 8시간</td><td>월급 3,000,000원 · 5인 이상 · 8시간</td><td>월급 외 추가</td><td class="is-num">57,416원</td></tr>
+                <tr><td>월급 400만 · 10시간</td><td>월급 4,000,000원 · 5인 이상 · 10시간</td><td>월급 외 추가</td><td class="is-num">114,833원</td></tr>
+                <tr><td>5인 미만 · 시급 10,700</td><td>시급 10,700원 · 5인 미만 · 8시간</td><td>시급제 총액</td><td class="is-num">0원 (법정 없음)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">월급제 결과는 월급 외 추가 가산수당, 시급제 결과는 유급휴일수당을 포함한 공휴일 근무 총액입니다.</p>
+        </div>
+
+<div class="card result-tools" id="result-tools">
+          <div class="result-tools__head">
+            <h3 id="result-tools-title">결과 저장·공유</h3>
+            <p>지금 계산한 결과를 이미지나 PDF로 저장하거나 링크로 남겨 두면, 나중에 같은 조건으로 다시 열어 볼 수 있습니다. 마음에 드는 결과는 비교함에 저장해 같은 계산기의 다른 조건과 나란히 비교해 볼 수 있습니다.</p>
+          </div>
+          <div class="result-actions" role="group" aria-label="결과 저장과 공유">
+            <button type="button" class="btn" id="result-save-png">결과 이미지로 저장 (PNG)</button>
+            <button type="button" class="btn btn--ghost" id="result-print" aria-label="현재 결과를 A4 리포트로 인쇄하거나 PDF로 저장">인쇄·PDF</button>
+            <button type="button" class="btn btn--ghost" id="result-share-link">조건이 담긴 링크 복사</button>
+            <button type="button" class="btn btn--ghost btn--qr-share" id="result-qr-share" aria-label="계산 조건이 담긴 QR 코드를 열어 공유">QR · 공유</button>
+            <button type="button" class="btn btn--ghost" id="result-copy-text">결과 요약 복사</button>
+            <button type="button" class="btn btn--ghost btn--card-share" id="result-share-card" aria-label="정사각형 공유 카드 이미지 저장 (1080×1080)">카드 이미지 저장</button>
+            <button type="button" class="btn btn--ghost btn--compare-save" id="result-compare-save" aria-label="현재 결과를 비교함에 저장">비교함에 저장</button>
+          </div>
+          <p class="save-status" id="result-status" role="status" aria-live="polite" hidden></p>
+          <p class="share-url" id="result-share-url" hidden></p>
+          <figure class="card-preview" id="result-card-preview" hidden>
+            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy" width="1080" height="1120" decoding="async">
+            <figcaption>계산 결과를 그대로 담은 요약 카드입니다. 휴대폰에서는 이미지를 길게 눌러 사진에 저장할 수 있습니다.</figcaption>
+          </figure>
+        </div>
+
+        <section class="section" aria-labelledby="promo-h" data-promo-topic="work">
+          <div class="card promo">
+            <div class="promo__head">
+              <p class="promo__eyebrow">이 계산 다음에</p>
+              <h2 id="promo-h">공휴일 근무 준비는 도시락·보온병 한 번에</h2>
+              <p class="promo__sub">공휴일 근무 수당을 확인했다면 오래 서 있는 날 챙길 도시락·보온병·간식을 미리 준비해 보세요.</p>
+              <p class="promo__picks"><span class="promo__picks-label">이어서 찾는 것</span>간편 도시락 · 보온병</p>
+            </div>
+            <div class="coupang-banner">
+              <iframe class="coupang-banner__frame"
+                      src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=work&amp;width=680&amp;height=140&amp;tsource="
+                      width="680" height="140" frameborder="0" scrolling="no"
+                      referrerpolicy="unsafe-url" loading="lazy"
+                      title="쿠팡 추천 상품 배너"></iframe>
+            </div>
+            <p class="promo__caption">쿠팡 추천 상품 · 방문자의 관심사에 맞춰 자동으로 바뀝니다.</p>
+            <p class="promo__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="reco-h">
+          <div class="card reco" id="reco-list">
+            <div class="reco__head">
+              <h2 id="reco-h">다음에 많이 보는 계산기</h2>
+              <p>공휴일 수당을 확인했다면 연차수당과 알바 주휴수당, 설 연휴 예산까지 이어서 계산해 보세요.</p>
+            </div>
+            <div class="reco-grid">
+              <a class="reco__card" href="annual-leave-pay.html">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">연차수당·미사용 연차 보상금 계산기</span>
+                <span class="reco__desc">남은 연차를 연차수당으로 바꾸거나 공휴일 앞뒤에 붙여 쉬는 일정을 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="parttime-weekly.html">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">주휴수당 계산기 — 알바 최저시급·월 실수령액</span>
+                <span class="reco__desc">2027 최저시급 10,700원과 주휴수당, 알바 월 실수령액을 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="seollal-allowance.html">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">설 세뱃돈·용돈 예산 계산기</span>
+                <span class="reco__desc">2027년 설날(2월 7일) 연휴 예산과 미성년 증여세 2,000만 원 한도를 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="four-insurance.html">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">4대보험료 비교 계산기(직장인·개인사업자)</span>
+                <span class="reco__desc">2027년 요율로 4대보험료와 사업주 부담을 비교합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </section>
+
+<div class="ad-slot ad-slot--banner" aria-label="광고 영역">
+        <!-- AdSense Slot: 계산기 아래 본문 상단 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+      </div>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>2027 공휴일·대체공휴일 24일 — 평일 15일, 대체공휴일 7일</h2>
+            <p>
+              2027년 공휴일과 대체공휴일은 모두 <strong>24일</strong>입니다. 이 가운데 월요일부터 금요일까지 평일이 15일이고,
+              주말과 겹친 공휴일이 9일입니다. 대체공휴일은 7일(2월 9일·5월 3일·7월 19일·8월 16일·10월 4일·10월 11일·12월 27일)이고,
+              일요일까지 포함한 관공서 공휴일은 72일, 주 5일제 기관의 휴일은 119일입니다(우주항공청 2027년도 월력요항, 2026년 6월 29일 발표).
+            </p>
+            <p>
+              노동절(5월 1일)과 제헌절(7월 17일)은 2026년부터 관공서 공휴일이 됐고, 둘 다 토요일과 겹쳐 각각 5월 3일·7월 19일이
+              대체공휴일이 됐습니다. 1월 1일과 현충일(6월 6일)은 주말과 겹쳐도 대체공휴일이 없습니다.
+              정부가 국무회의를 거쳐 정하는 임시공휴일은 이 계산에 반영하지 않았습니다.
+            </p>
+          </div>
+          <div class="table-wrap" style="margin-top:14px">
+            <table>
+              <caption>2027년 공휴일·대체공휴일 24일 전체 — 우주항공청 2027년 월력요항·관공서의 공휴일에 관한 규정 기준 (대체공휴일 강조)</caption>
+              <thead>
+                <tr><th scope="col">날짜</th><th scope="col">요일</th><th scope="col">공휴일</th><th scope="col">구분</th><th scope="col">비고</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1월 1일</td><td>금</td><td>신정</td><td>공휴일</td><td>새해 첫날</td></tr>
+                <tr><td>2월 6일</td><td>토</td><td>설날 연휴</td><td>공휴일</td><td>음력 12월 30일</td></tr>
+                <tr><td>2월 7일</td><td>일</td><td>설날</td><td>공휴일</td><td>음력 1월 1일</td></tr>
+                <tr><td>2월 8일</td><td>월</td><td>설날 연휴</td><td>공휴일</td><td>음력 1월 2일</td></tr>
+                <tr class="is-highlight"><td>2월 9일</td><td>화</td><td>대체공휴일(설날)</td><td>대체</td><td>설날이 일요일과 겹침</td></tr>
+                <tr><td>3월 1일</td><td>월</td><td>삼일절</td><td>국경일</td><td>국경일</td></tr>
+                <tr><td>5월 1일</td><td>토</td><td>노동절</td><td>공휴일</td><td>2026년부터 공휴일·토요일 겹침</td></tr>
+                <tr class="is-highlight"><td>5월 3일</td><td>월</td><td>대체공휴일(노동절)</td><td>대체</td><td>노동절이 토요일과 겹침</td></tr>
+                <tr><td>5월 5일</td><td>수</td><td>어린이날</td><td>공휴일</td><td>어린이날</td></tr>
+                <tr><td>5월 13일</td><td>목</td><td>부처님오신날</td><td>공휴일</td><td>음력 4월 8일</td></tr>
+                <tr><td>6월 6일</td><td>일</td><td>현충일</td><td>공휴일</td><td>일요일·대체공휴일 없음</td></tr>
+                <tr><td>7월 17일</td><td>토</td><td>제헌절</td><td>국경일</td><td>2026년부터 공휴일·토요일 겹침</td></tr>
+                <tr class="is-highlight"><td>7월 19일</td><td>월</td><td>대체공휴일(제헌절)</td><td>대체</td><td>제헌절이 토요일과 겹침</td></tr>
+                <tr><td>8월 15일</td><td>일</td><td>광복절</td><td>국경일</td><td>일요일과 겹침</td></tr>
+                <tr class="is-highlight"><td>8월 16일</td><td>월</td><td>대체공휴일(광복절)</td><td>대체</td><td>광복절이 일요일과 겹침</td></tr>
+                <tr><td>9월 14일</td><td>화</td><td>추석 연휴</td><td>공휴일</td><td>음력 8월 14일</td></tr>
+                <tr><td>9월 15일</td><td>수</td><td>추석</td><td>공휴일</td><td>음력 8월 15일</td></tr>
+                <tr><td>9월 16일</td><td>목</td><td>추석 연휴</td><td>공휴일</td><td>음력 8월 16일</td></tr>
+                <tr><td>10월 3일</td><td>일</td><td>개천절</td><td>국경일</td><td>일요일과 겹침</td></tr>
+                <tr class="is-highlight"><td>10월 4일</td><td>월</td><td>대체공휴일(개천절)</td><td>대체</td><td>개천절이 일요일과 겹침</td></tr>
+                <tr><td>10월 9일</td><td>토</td><td>한글날</td><td>국경일</td><td>토요일과 겹침</td></tr>
+                <tr class="is-highlight"><td>10월 11일</td><td>월</td><td>대체공휴일(한글날)</td><td>대체</td><td>한글날이 토요일과 겹침</td></tr>
+                <tr><td>12월 25일</td><td>토</td><td>기독탄신일</td><td>공휴일</td><td>성탄절·토요일 겹침</td></tr>
+                <tr class="is-highlight"><td>12월 27일</td><td>월</td><td>대체공휴일(기독탄신일)</td><td>대체</td><td>기독탄신일이 토요일과 겹침</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">출처: 우주항공청 「2027년 월력요항」 보도자료(2026-06-29) · 관공서의 공휴일에 관한 규정(대통령령 제36290호, 2026-04-30 일부개정). 토요일·일요일과 겹친 공휴일은 요일에 따라 집계가 달라질 수 있습니다.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>2027년 3일 이상 연휴 10번 — 설날 4일, 추석 3일</h2>
+            <p>
+              주 5일제 기준으로 토·일요일과 공휴일이 이어져 3일 이상 쉬는 연휴는 2027년에 <strong>10번</strong>입니다.
+              설날은 2월 6일(토)부터 2월 9일(화)까지 4일이고, 추석은 9월 14일(화)부터 9월 16일(목)까지 3일입니다.
+              추석에는 9월 13일(월)·17일(금)에 연차 2일을 붙이면 9월 11일(토)~19일(일) 9일을 쉴 수 있습니다.
+            </p>
+          </div>
+          <div class="table-wrap" style="margin-top:14px">
+            <table>
+              <caption>2027년 3일 이상 연휴 10번 — 우주항공청 2027년 월력요항 기준</caption>
+              <thead>
+                <tr><th scope="col">연휴</th><th scope="col">기간</th><th scope="col" class="is-num">일수</th><th scope="col">이유</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>신정</td><td>1월 1일(금)~1월 3일(일)</td><td class="is-num">3일</td><td>신정 + 토·일</td></tr>
+                <tr><td>설날</td><td>2월 6일(토)~2월 9일(화)</td><td class="is-num">4일</td><td>설 연휴 + 대체공휴일</td></tr>
+                <tr><td>삼일절</td><td>2월 27일(토)~3월 1일(월)</td><td class="is-num">3일</td><td>3·1절</td></tr>
+                <tr><td>노동절</td><td>5월 1일(토)~5월 3일(월)</td><td class="is-num">3일</td><td>노동절 + 대체공휴일</td></tr>
+                <tr><td>제헌절</td><td>7월 17일(토)~7월 19일(월)</td><td class="is-num">3일</td><td>제헌절 + 대체공휴일</td></tr>
+                <tr><td>광복절</td><td>8월 14일(토)~8월 16일(월)</td><td class="is-num">3일</td><td>광복절 + 대체공휴일</td></tr>
+                <tr><td>추석</td><td>9월 14일(화)~9월 16일(목)</td><td class="is-num">3일</td><td>추석 연휴</td></tr>
+                <tr><td>개천절</td><td>10월 2일(토)~10월 4일(월)</td><td class="is-num">3일</td><td>개천절 + 대체공휴일</td></tr>
+                <tr><td>한글날</td><td>10월 9일(토)~10월 11일(월)</td><td class="is-num">3일</td><td>한글날 + 대체공휴일</td></tr>
+                <tr><td>기독탄신일</td><td>12월 25일(토)~12월 27일(월)</td><td class="is-num">3일</td><td>성탄절 + 대체공휴일</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">연차를 어디에 붙이면 가장 길게 쉬는지는 에어픽의 2027 황금연휴·설 연휴 연차 조합 계산기에서 확인할 수 있습니다(아래 ‘이 계산기 소개’에 링크).</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>공휴일 근무 수당 — 150%와 200%는 이렇게 나뉩니다</h2>
+            <p>
+              상시 5인 이상 사업장에서 주 15시간 이상 일하면 관공서 공휴일과 대체공휴일은 <strong>유급휴일</strong>입니다(근로기준법 제55조 제2항, 시행령 제30조 제2항).
+              쉬면 유급휴일수당 100%(통상시급 × 1일 소정근로시간)를 받고, 일하면 휴일근로 임금 100%에 가산수당이 붙습니다.
+              8시간 이내 휴일근로는 통상임금의 50% 이상, 8시간을 초과한 부분은 100% 이상을 가산합니다(제56조 제2항).
+            </p>
+            <p>
+              기본값(2027 최저시급 10,700원·8시간·1일 소정 8시간)이면 8시간 이내 휴일근무는 150%인 <strong>128,400원</strong>이고,
+              가산수당은 42,800원입니다. 여기에 유급휴일수당 85,600원을 더해 시급제는 모두 214,000원(2.5배)을 받습니다.
+              10시간 일하면 8시간 이내 150%(128,400원)에 초과 2시간 200%(42,800원)를 더해 휴일근무만 171,200원이고,
+              유급휴일수당 85,600원을 더하면 256,800원입니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>월급제·시급제·5인 미만 — 같은 공휴일 근무도 받는 돈이 다릅니다</h2>
+            <p>
+              <strong>월급제</strong>는 월급에 유급휴일 임금 100%가 이미 포함된 것으로 봅니다. 그래서 공휴일에 일하면 월급 외에 가산수당만 추가로 받습니다.
+              월 통상임금 3,000,000원(통상시급 14,354원)으로 8시간 일하면 가산 50%인 57,416원, 10시간 일하면 8시간 이내 50%(57,416원)와 초과 100%(28,708원)를
+              합한 86,124원이 월급 외 추가분입니다. 월 통상임금 4,000,000원·10시간이면 휴일근무 합계가 306,221원이고 월급 외 가산은 114,833원입니다.
+              일부 사업장은 휴일근무 150%를 통째로 지급하기도 하니 근로계약·취업규칙을 확인하세요.
+            </p>
+            <p>
+              <strong>상시 5인 미만</strong> 사업장은 근로기준법의 관공서 공휴일 유급휴일과 휴일근로 가산 규정이 적용되지 않습니다.
+              법정 가산수당은 0원이고 근로계약·취업규칙으로 정한 경우에만 지급합니다(예: 시급 10,700원·8시간이면 85,600원).
+              다만 5월 1일 노동절은 노동절 제정에 관한 법률로 사업장 규모와 무관하게 유급휴일이고, 가산수당은 5인 이상만 적용됩니다.
+              주 15시간 미만 초단시간 근로자는 관공서 공휴일 유급휴일 대상에서 빠집니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>계산 기준과 가정</h2>
+            <ul class="assumptions">
+              <li><strong>2027 공휴일·대체공휴일 24일</strong>: 우주항공청 「2027년 월력요항」(2026-06-29 발표), 관공서의 공휴일에 관한 규정(대통령령 제36290호, 2026-04-30 일부개정). 평일 15일·주말 9일, 대체공휴일 7일, 관공서 공휴일 72일, 주 5일제 휴일 119일, 3일 이상 연휴 10번.</li>
+              <li><strong>대체공휴일 규칙</strong>: 관공서의 공휴일에 관한 규정 제3조 — 국경일(삼일절·제헌절·광복절·개천절·한글날)·부처님오신날·노동절·어린이날·기독탄신일이 토·일요일과 겹치면 다음 첫 평일, 설·추석 연휴가 일요일과 겹치면 다음 첫 평일이 대체공휴일. 1월 1일·현충일은 대체공휴일 없음.</li>
+              <li><strong>유급휴일</strong>: 근로기준법 제55조 제2항·같은 법 시행령 제30조 제2항 — 상시 5인 이상 사업장, 주 15시간 이상 근로자에게 관공서 공휴일·대체공휴일을 유급휴일로 보장(2022년 1월 1일부터 상시 5인 이상 전체 적용). 근로자대표와 서면 합의하면 특정 근로일로 대체할 수 있고, 주 15시간 미만은 제18조 제3항으로 제외.</li>
+              <li><strong>휴일근로 가산</strong>: 근로기준법 제56조 제2항 — 8시간 이내 휴일근로는 통상임금의 100분의 50 이상, 8시간 초과분은 100분의 100 이상 가산 → 휴일근무 150%·200%. 가산은 '이상'이므로 회사가 더 줄 수 있습니다.</li>
+              <li><strong>시급·일급제</strong>: 공휴일에 쉬면 유급휴일수당 100%(통상시급 × 1일 소정근로시간), 근무하면 유급휴일수당 100% + 휴일근무 150%(8시간 초과 200%). 1일 소정근로시간 기본 8시간, 단시간은 4·6시간 선택(고용노동부 1350 상담 안내 기준).</li>
+              <li><strong>월급제</strong>: 월급에 유급휴일 임금 100%가 포함된 것으로 보아 월급 외 추가분은 가산수당 50%(8시간 이내)·100%(초과)만 계산. 통상시급 = 월 통상임금 ÷ 209시간(주 40시간·주휴 8시간 포함).</li>
+              <li><strong>상시 5인 미만</strong>: 근로기준법 제11조에 따라 제55조 제2항·제56조 미적용 → 법정 유급휴일·가산수당 없음. 5월 1일 노동절은 노동절 제정에 관한 법률로 사업장 규모와 무관하게 유급휴일(가산수당은 5인 이상만).</li>
+              <li><strong>최저임금</strong>: 2027년 적용 최저임금 10,700원(고용노동부 고시 제2026-60호, 2026-08-05, 월 환산 2,236,300원) · 2026년 10,320원(제2025-47호).</li>
+              <li><strong>반영하지 않음</strong>: 주휴수당, 연장·야간 가산과의 중복, 주 15시간 미만 초단시간의 관공서 공휴일 제외 처리, 회사 취업규칙·단체협약·휴일대체, 임시공휴일 지정, 4대보험·세금 공제.</li>
+              <li>참고용 추정치이며 노무·법률 자문이 아닙니다. 실제 지급액은 근로계약·취업규칙과 관할 고용노동관서 확인을 따르세요. 기준일 2026-12-28.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details open>
+              <summary>2027년 공휴일은 모두 며칠인가요?</summary>
+              <p class="faq-a">2027년 공휴일과 대체공휴일은 모두 24일이고, 이 가운데 평일이 15일·주말이 9일입니다. 대체공휴일은 7일(2월 9일·5월 3일·7월 19일·8월 16일·10월 4일·10월 11일·12월 27일)입니다. 일요일까지 포함한 관공서 공휴일은 72일, 주 5일제 기관의 휴일은 119일이고 3일 이상 이어지는 연휴는 10번입니다(우주항공청 2027년도 월력요항, 2026년 6월 29일 발표). 노동절(5월 1일)과 제헌절(7월 17일)은 2026년부터 공휴일이 됐고, 정부가 따로 지정하는 임시공휴일은 이 계산에 넣지 않았습니다.</p>
+            </details>
+            <details>
+              <summary>공휴일에 일하면 수당은 얼마인가요?</summary>
+              <p class="faq-a">상시 5인 이상 사업장(주 15시간 이상)에서 시급 10,700원(2027 최저임금)으로 공휴일에 8시간 일하면 휴일근무 수당은 128,400원이고, 여기에 유급휴일수당 85,600원을 더해 모두 214,000원을 받습니다. 휴일근로는 8시간 이내 150%(임금 100% + 가산 50%), 8시간을 넘는 부분은 200%(임금 100% + 가산 100%)입니다(근로기준법 제56조 제2항). 시급 12,000원으로 12시간 일하면 휴일근무 240,000원에 유급휴일수당 96,000원을 더해 336,000원입니다.</p>
+            </details>
+            <details>
+              <summary>월급제 직장인도 공휴일 수당을 받나요?</summary>
+              <p class="faq-a">받습니다. 다만 월급에 유급휴일 임금 100%가 이미 포함된 것으로 보아 월급 외에는 가산수당만 추가로 받습니다. 월 통상임금 3,000,000원(통상시급 14,354원 = 3,000,000 ÷ 209시간)으로 공휴일에 8시간 일하면 가산 50%인 57,416원이 월급 외 추가분이고, 10시간 일하면 8시간 이내 50%(57,416원)와 초과 100%(28,708원)를 합한 86,124원입니다. 회사 규정에 따라 150%를 통째로 지급하는 곳도 있습니다.</p>
+            </details>
+            <details>
+              <summary>5인 미만 사업장은 공휴일 수당이 없나요?</summary>
+              <p class="faq-a">근로기준법 제55조 제2항(관공서 공휴일·대체공휴일 유급휴일)과 제56조 제2항(휴일근로 50%·100% 가산)은 상시 5인 이상 사업장에만 적용됩니다. 그래서 5인 미만이면 법정 유급휴일·가산수당은 0원이고, 근로계약·취업규칙으로 정한 경우에만 그 기준을 따릅니다(예: 시급 10,700원·8시간이면 85,600원). 다만 5월 1일 노동절은 노동절 제정에 관한 법률로 사업장 규모와 무관하게 유급휴일이고, 가산수당은 5인 이상만 적용됩니다.</p>
+            </details>
+            <details>
+              <summary>대체공휴일이나 노동절에 일하면 어떻게 되나요?</summary>
+              <p class="faq-a">대체공휴일도 근로기준법 시행령 제30조 제2항이 정한 공휴일이라 근무하면 같은 150%·200% 휴일근로수당이 붙습니다. 2027년 대체공휴일은 2월 9일·5월 3일·7월 19일·8월 16일·10월 4일·10월 11일·12월 27일 7일입니다. 원래 공휴일과 대체공휴일은 각각 별개의 유급휴일로 봅니다. 5월 1일 노동절은 공휴일이면서 별도 법률로 정한 유급휴일이라 5인 이상이면 가산 50%·100%가 붙고, 5인 미만도 유급휴일이지만 가산수당은 없습니다.</p>
+            </details>
+            <details>
+              <summary>2027년 황금연휴와 연차 활용은 어떻게 하나요?</summary>
+              <p class="faq-a">주 5일제 기준 3일 이상 연휴는 10번입니다. 설날은 2월 6일(토)~9일(화) 4일, 추석은 9월 14일(화)~16일(목) 3일이고, 추석에 연차 2일(9월 13일·17일)을 붙이면 9월 11일(토)~19일(일) 9일을 쉴 수 있습니다. 신정(1월 1일~3일), 삼일절(2월 27일~3월 1일), 노동절(5월 1일~3일), 제헌절(7월 17일~19일), 광복절(8월 14일~16일), 개천절(10월 2일~4일), 한글날(10월 9일~11일), 기독탄신일(12월 25일~27일)도 3일 연휴입니다. 연차를 어디에 붙일지 조합은 에어픽의 2027 연차 조합 계산기에서 비교할 수 있습니다.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>이 계산기 소개</h2>
+          <div class="prose">
+            <p>
+              공휴일·휴일근로수당 계산기는 2027년 공휴일·대체공휴일 24일을 확인하고,
+              시급·월급과 공휴일 근무시간, 상시 5인 이상 여부를 넣으면 유급휴일수당 100%·휴일근무 150%·200%·가산 50%·100%를 바로 계산합니다.
+              프리셋 4종(최저시급 알바 8시간·월급 300만 8시간·월급 400만 10시간·5인 미만)으로 처음에도 바로 써 볼 수 있습니다.
+            </p>
+            <p>
+              공휴일 대신 평일을 붙여 쉬고 싶다면 <a href="annual-leave-pay.html">연차수당·미사용 연차 보상금 계산기</a>,
+              알바 주휴수당과 2027 최저시급 10,700원은 <a href="parttime-weekly.html">주휴수당 계산기</a>,
+              2027년 설 연휴(2월 6일~9일) 예산은 <a href="seollal-allowance.html">설 세뱃돈·용돈 예산 계산기</a>,
+              연차를 어디에 붙일지 조합은 에어픽 <a href="https://airpick-kr.github.io/leave-2027.html" target="_blank" rel="noopener">2027 황금연휴·연차 조합 계산기</a>에서 이어서 확인하세요.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="next-tools">
+          <a href="annual-leave-pay.html">연차수당·미사용 연차 보상금 계산기 <span>공휴일 앞뒤 연차 붙이기 →</span></a>
+          <a href="parttime-weekly.html">주휴수당 계산기 — 알바 최저시급 <span>2027 최저시급 10,700원 →</span></a>
+          <a href="seollal-allowance.html">설 세뱃돈·용돈 예산 계산기 <span>2027 설 연휴 2월 6~9일 →</span></a>
+          <a href="four-insurance.html">4대보험료 비교 계산기 <span>직장인·개인사업자 부담 →</span></a>
+        </div>
+      </section>
+    </div>
+
+<aside class="sidebar">
+<div class="ad-slot ad-slot--sidebar" aria-label="광고 영역">
+        <!-- AdSense Slot: 사이드바 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3 style="font-size:.95rem;margin-bottom:8px">바로가기</h3>
+        <ul class="assumptions">
+          <li><a href="#calc-h">계산기로 돌아가기</a></li>
+          <li><a href="annual-leave-pay.html">연차수당·미사용 연차 보상금 계산기</a></li>
+          <li><a href="parttime-weekly.html">주휴수당 계산기 — 알바 최저시급</a></li>
+          <li><a href="seollal-allowance.html">설 세뱃돈·용돈 예산 계산기</a></li>
+          <li><a href="four-insurance.html">4대보험료 비교 계산기</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer__brand">머니랩 계산기</p>
+      <p class="footer__desc">배당·절세·전월세·퇴직금처럼 숫자로 판단해야 하는 돈 문제를 위한 계산기 모음입니다.</p>
+      <p class="footer__sister">함께 쓰는 계산기: <a href="https://today-food-pick.github.io/" target="_blank" rel="noopener">푸드픽 (식비·모임·설 장보기)</a> · <a href="https://airpick-kr.github.io/" target="_blank" rel="noopener">에어픽 (2027 연휴·공항·여행경비)</a></p>
+    </div>
+    <nav class="footer__links" aria-label="바닥글 메뉴">
+      <a href="yearend.html">2026 연말정산 환급 계산기</a>
+      <a href="card-deduction.html">카드 소득공제 최적화 계산기</a>
+      <a href="rent-tax-credit.html">월세 세액공제 계산기</a>
+      <a href="dividend.html">배당·ISA 절세 계산기</a>
+      <a href="salary.html">연봉 실수령액 계산기</a>
+      <a href="salary-raise.html">연봉 인상·성과급 실수령 계산기</a>
+      <a href="freelance.html">프리랜서 원천징수 계산기</a>
+      <a href="income.html">종합소득세 계산기</a>
+      <a href="fin-income-tax.html">금융소득종합과세 계산기</a>
+      <a href="rent.html">전세 vs 월세 계산기</a>
+      <a href="rent-vs-jeonse.html">전세 vs 월세·반전세 손익 비교 계산기</a>
+      <a href="realestate.html">부동산 취득세·중개보수 계산기</a>
+      <a href="housing-loan.html">정책대출 비교 계산기(디딤돌·버팀목)</a>
+      <a href="subscription-score.html">주택청약 가점·특별공급·청약저축 공제 계산기</a>
+      <a href="real-estate-fee.html">부동산 복비·취득세·등기비용 계산기</a>
+      <a href="jeonse-safety.html">전세사기 위험도·보증보험료 체크기</a>
+      <a href="isa-youth.html">ISA·청년도약·청년미래·내일저축 비교 계산기</a>
+      <a href="refinance.html">대환대출 갈아타기 손익분기 계산기</a>
+      <a href="prepayment-fee.html">대출 중도상환수수료·갈아타기 실익 계산기</a>
+      <a href="mortgage-reverse.html">월 상환액 기준 대출 한도 역산기</a>
+      <a href="four-insurance.html">4대보험료 비교 계산기(직장인·개인사업자)</a>
+      <a href="gift.html">증여세·상속세 계산기</a>
+      <a href="gift-tax-plan.html">상속·증여 절세 분할 시뮬레이터</a>
+      <a href="capital.html">양도소득세 계산기</a>
+      <a href="overseas-stock-tax.html">해외주식 양도소득세·손익통산 계산기</a>
+      <a href="housing-tax-benefit.html">1세대 1주택 비과세·생애최초 취득세 감면 판정기</a>
+      <a href="severance.html">퇴직금·실업급여 계산기</a>
+      <a href="retire.html">퇴직금·퇴직소득세 계산기</a>
+      <a href="annual-leave-pay.html">연차수당·미사용 연차 계산기</a>
+      <a href="loan.html">대출 이자 계산기</a>
+      <a href="student-loan.html">학자금대출 상환 계산기</a>
+      <a href="dsr.html">주담대 DSR 한도 계산기</a>
+      <a href="savings.html">예·적금 이자 계산기</a>
+      <a href="pension.html">연금저축·IRP·연말정산 계산기</a>
+      <a href="pension-tax.html">연금저축·IRP 세액공제·수령세율 계산기</a>
+      <a href="retirement-pension.html">퇴직연금 DB형 vs DC형 vs IRP 비교기</a>
+      <a href="national-pension.html">국민연금 예상 수령액 계산기</a>
+      <a href="car.html">자동차세·취득세 계산기</a>
+      <a href="car-finance.html">차량 할부 vs 리스 vs 장기렌트 비교 계산기</a>
+      <a href="insurance.html">건강보험료·피부양자 계산기</a>
+      <a href="health-ins-dep.html">건보료 피부양자 탈락·지역가입자 계산기</a>
+      <a href="parental-leave.html">육아휴직 급여·6+6·부모급여 계산기</a>
+      <a href="installment-vs-cash.html">카드 할부 vs 일시불·리볼빙 비교 계산기</a>
+      <a href="eitc.html">근로·자녀장려금 계산기</a>
+      <a href="sme-tax-reduction.html">중소기업 취업자 소득세 감면 계산기</a>
+      <a href="vat.html">부가가치세 계산기(간이·일반)</a>
+      <a href="congrat-money.html">축의금·부의금 적정액 계산기</a>
+      <a href="median-income.html">기준 중위소득·복지 지원금 자격 체크</a>
+      <a href="capital-gains-stock.html">국내주식 양도소득세·증권거래세 계산기</a>
+      <a href="parttime-weekly.html">알바 주휴수당·최저시급 계산기</a>
+      <a href="holiday-pay.html">공휴일·휴일근로수당 계산기</a>
+      <a href="holding-tax.html">재산세·종합부동산세(보유세) 계산기</a>
+      <a href="rental-income-tax.html">주택임대소득세 계산기</a>
+      <a href="dependent-credit.html">부양가족 인적공제 판정 계산기</a>
+      <a href="hometown-donation.html">고향사랑기부제 세액공제·답례품 계산기</a>
+      <a href="medical-education-credit.html">연말정산 의료비·교육비 세액공제 계산기</a>
+      <a href="basic-pension.html">기초연금 수급 자격·예상 연금액 계산기</a>
+      <a href="savings-goal.html">목돈 목표 적금 달성 계산기</a>
+      <a href="seollal-allowance.html">설 세뱃돈·용돈 예산 계산기</a>
+      <a href="fixed-cost-saving.html">구독료·고정비 절감 복리 계산기</a>
+      <a href="emergency-fund.html">비상금·생활비 버팀목 계산기</a>
+      <a href="fx-card-fee.html">해외결제·환전·DCC 수수료 비교 계산기</a>
+      <a href="guide.html">실전 금융·절세 가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="footer__note">
+      본 사이트의 계산 결과는 입력값과 공개된 세율·제도를 바탕으로 한 참고용 추정치이며, 투자·세무·법률 자문이 아닙니다.
+      실제 세액과 수익은 개인 상황과 제도 변경에 따라 달라질 수 있습니다.
+    </p>
+    <p class="footer__copy">© 2026 머니랩 계산기</p>
+  </div>
+</footer>
+
+<script src="assets/calc/base.js?v=1" defer></script>
+<script src="assets/calc/holiday-pay.js?v=1" defer></script>
+<script src="assets/ui.js?v=1" defer></script>
+<script src="assets/card.js?v=4" defer></script>
+<script src="assets/share.js?v=5" defer></script>
+<script src="assets/share-card.js?v=1" defer></script>
+<script src="assets/compare-box.js?v=1" defer></script>
+<script src="assets/qr-share.js?v=1" defer></script>
+<script src="assets/holiday-pay.js?v=1" defer></script>
+<script src="assets/result-reco.js?v=1" defer></script>
+<script>
+(function () {
+  var box = document.querySelector('.coupang-banner');
+  if (!box) return;
+  var frame = box.querySelector('iframe');
+  if (!frame) return;
+  var W = 680, H = 140;
+  function fit() {
+    var avail = box.clientWidth;
+    if (!avail) return;
+    var s = Math.min(1, avail / W);
+    frame.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.ceil(H * s) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+})();
+</script>
+<script src="assets/nav.js?v=1" defer></script>
+<script src="assets/retention.js?v=2" defer></script>
+<script>
+/* PWA: 서비스워커 등록 — 네트워크 우선(HTML) / 정적 자산 캐시 · 화면·localStorage 무영향 */
+(function () {
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function () {
+      try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
+    });
+  }
+})();
+</script>
+<script src="assets/theme.js?v=1" defer></script>
+</body>
+</html>
+
