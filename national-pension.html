@@ -22,15 +22,15 @@
   }
 })();
 </script>
-<title>국민연금 예상 수령액 계산기 2026·2027 — 조기·연기수령 손익분기 비교 | 세후지갑</title>
-<meta name="description" content="2026·2027년 국민연금 예상 수령액을 계산합니다. 월평균 소득·가입기간·출생연도를 넣으면 예상 월 수령액과 조기(연 6% 감액)·연기(연 7.2% 증액) 수령의 손익분기 나이를 비교합니다.">
+<title>국민연금 예상 수령액 계산기 2026·2027 — 2027 보험료율 10%·조기연기 | 세후지갑</title>
+<meta name="description" content="2027년 국민연금 보험료율 10%(2026년 9.5%)와 소득대체율 43%를 반영해 예상 월 수령액을 계산합니다. 월평균 소득·가입기간·출생연도를 넣으면 조기수령(연 6% 감액)·연기수령(연 7.2% 증액)의 손익분기 나이를 비교합니다.">
 <link rel="canonical" href="https://moneylab-kr.github.io/national-pension.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="세후지갑 계산기">
-<meta property="og:title" content="국민연금 예상 수령액 계산기 2026·2027 — 조기·연기수령 손익분기 비교 | 세후지갑">
-<meta property="og:description" content="2026년 A값 3,193,511원·비례상수 1.29로 국민연금 예상 월액을 계산하고, 조기 5년(−30%)·연기 5년(+36%)의 손익분기 나이와 누적 수령액을 2026·2027년 기준으로 비교합니다.">
+<meta property="og:title" content="국민연금 예상 수령액 계산기 2026·2027 — 2027 보험료율 10%·조기연기 | 세후지갑">
+<meta property="og:description" content="2027년 국민연금 보험료율 10% 인상과 2026년 A값 3,193,511원·비례상수 1.29를 반영해 예상 월 수령액을 계산하고, 조기 5년(−30%)·연기 5년(+36%)의 손익분기 나이를 비교합니다.">
 <meta property="og:url" content="https://moneylab-kr.github.io/national-pension.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
@@ -38,8 +38,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="세후지갑 계산기 — 돈 문제를 숫자로 결정하는 금융 계산기 65종">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="국민연금 예상 수령액 계산기 2026·2027 — 조기·연기수령 손익분기 비교 | 세후지갑">
-<meta name="twitter:description" content="2026년 A값 3,193,511원·비례상수 1.29로 국민연금 예상 월액을 계산하고, 조기 5년(−30%)·연기 5년(+36%)의 손익분기 나이와 누적 수령액을 2026·2027년 기준으로 비교합니다.">
+<meta name="twitter:title" content="국민연금 예상 수령액 계산기 2026·2027 — 2027 보험료율 10%·조기연기 | 세후지갑">
+<meta name="twitter:description" content="2027년 국민연금 보험료율 10% 인상과 2026년 A값 3,193,511원·비례상수 1.29를 반영해 예상 월 수령액을 계산하고, 조기 5년(−30%)·연기 5년(+36%)의 손익분기 나이를 비교합니다.">
 <meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">연</text></svg>'>
 <link rel="manifest" href="manifest.webmanifest">
@@ -88,10 +88,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "2026년 국민연금 보험료율은 얼마인가요?",
+          "name": "2026·2027년 국민연금 보험료율은 얼마인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "2026년 보험료율은 9.5%입니다. 사업장가입자는 본인과 회사가 4.75%씩 나눠 내고, 지역가입자는 9.5% 전부를 냅니다. 2025년 연금개혁에 따라 2026년부터 매년 0.5%p씩 인상되어 2033년 13%에 도달합니다."
+            "text": "2026년 보험료율은 9.5%, 2027년은 10.0%입니다. 사업장가입자는 본인과 회사가 2026년 4.75%씩, 2027년 5.0%씩 나눠 내고, 지역가입자는 2026년 9.5%, 2027년 10.0% 전부를 냅니다. 2025년 연금개혁에 따라 2026년부터 매년 0.5%p씩 인상되어 2033년 13%에 도달합니다."
           }
         },
         {
@@ -282,7 +282,7 @@
         <div class="card calc-card">
           <div class="calc-card__head">
             <h2 id="calc-h">국민연금 예상 수령액 계산</h2>
-            <span class="muted-nowrap">2026년 기준 · 연금개혁 반영</span>
+            <span class="muted-nowrap">2026·2027년 기준 · 연금개혁 반영</span>
           </div>
 
           <div class="calc-grid">
@@ -529,20 +529,20 @@
       <section class="section">
         <div class="card">
           <div class="prose">
-            <h2>2026년 국민연금 — 보험료율 9.5%, 소득대체율 43%</h2>
+            <h2>2026·2027년 국민연금 — 보험료율 2027년 10%, 소득대체율 43%</h2>
             <p>
-              2025년 3월 국민연금법 개정으로 보험료율은 2025년 9%에서 <strong>2026년 9.5%</strong>로 올랐고,
-              매년 0.5%p씩 인상되어 2033년 13%에 도달합니다. 사업장가입자는 본인과 회사가 4.75%씩 나누고,
-              지역가입자는 9.5% 전부를 냅니다. 보험료와 연금액의 기준이 되는 <strong>기준소득월액</strong>은
+              2025년 3월 국민연금법 개정으로 보험료율은 2025년 9%에서 <strong>2026년 9.5%</strong>, <strong>2027년 10.0%</strong>로
+              매년 0.5%p씩 인상되어 2033년 13%에 도달합니다. 사업장가입자는 본인과 회사가 2026년 4.75%씩, 2027년 5.0%씩 나누고,
+              지역가입자는 2026년 9.5%, 2027년 10.0% 전부를 냅니다. 보험료와 연금액의 기준이 되는 <strong>기준소득월액</strong>은
               2026년 7월 1일부터 2027년 6월 30일까지 <strong>하한 410,000원·상한 6,590,000원</strong>입니다.
               소득대체율은 41.5%에서 <strong>43%</strong>로 올라 2026년 이후 가입기간의 비례상수는 1.29를 씁니다.
             </p>
             <div class="table-wrap">
               <table>
-                <caption>2026년 국민연금 주요 기준</caption>
-                <thead><tr><th scope="col">항목</th><th scope="col">2026년 기준</th><th scope="col">비고</th></tr></thead>
+                <caption>2026·2027년 국민연금 주요 기준</caption>
+                <thead><tr><th scope="col">항목</th><th scope="col">2026년 기준</th><th scope="col">2027년 기준 · 비고</th></tr></thead>
                 <tbody>
-                  <tr><td>보험료율</td><td>9.5%</td><td>사업장 본인 4.75% + 회사 4.75% · 2033년 13%</td></tr>
+                  <tr><td>보험료율</td><td>9.5%</td><td><strong>2027년 10.0%</strong> · 사업장 본인 4.75%→5.0% + 회사 동일 · 2033년 13%</td></tr>
                   <tr><td>기준소득월액</td><td>410,000 ~ 6,590,000원</td><td>2026.7.1.~2027.6.30. 적용</td></tr>
                   <tr><td>A값 (전체 가입자 평균소득월액)</td><td>3,193,511원</td><td>2026년 적용</td></tr>
                   <tr><td>비례상수 / 소득대체율</td><td>1.29 / 43%</td><td>2026년 이후 가입기간 · 2025년 1.245(41.5%)</td></tr>
@@ -624,7 +624,7 @@
               <li><strong>조기·연기 조정률</strong> 제62조·제63조 — 조기 1년 6%(월 0.5%) 감액(최대 30%), 연기 1년 7.2%(월 0.6%) 증액(최대 36%). 부양가족연금은 감액·가산 대상에서 제외했습니다.</li>
               <li><strong>정상 지급개시연령</strong> 출생연도별 60~65세(1953~56년생 61세 … 1969년생 이후 65세). 1952년생 이전은 60세로 계산합니다.</li>
               <li><strong>누적 수령액·손익분기</strong> 월 연금액 × 12개월 × 수령 연수로 계산한 명목 금액입니다. 물가상승률(실제 연금은 매년 물가 변동에 따라 오름), 연금 수익 재투자, 세금·건강보험료는 반영하지 않았습니다.</li>
-              <li><strong>보험료</strong> 2026년 보험료율 9.5%(사업장 본인 4.75%)를 기준소득월액에 곱한 월 보험료를 참고로 보여줍니다. 가입기간 전체의 실제 납부 보험료 합계는 연도별 요율이 달라 반영하지 않았습니다.</li>
+              <li><strong>보험료</strong> 2026년 보험료율 9.5%(사업장 본인 4.75%)를 기준소득월액에 곱한 월 보험료를 참고로 보여줍니다. 2027년 보험료율은 10.0%(사업장 본인 5.0%·지역가입자 10.0%)입니다. 가입기간 전체의 실제 납부 보험료 합계는 연도별 요율이 달라 반영하지 않았습니다.</li>
               <li><strong>반영하지 않은 것</strong> 재평가율(가입 시점 소득의 현재가치 환산), 크레딧(출산·군복무), 분할연금, 소득활동에 따른 감액(A값+200만 원 이상), 국민연금 소득세·건강보험료, 반환일시금 이자.</li>
             </ul>
             <p class="table-note">이 계산기는 공개된 국민연금법 조문과 국민연금공단·보건복지부 2026년 고시 기준을 바탕으로 한 참고용 추정치이며 투자·연금 자문이 아닙니다. 정확한 예상 금액은 국민연금공단 '내 연금 알아보기'(nps.or.kr) 또는 1355에서 확인하세요.</p>
@@ -637,8 +637,8 @@
           <h2>자주 묻는 질문</h2>
           <div class="faq">
             <details open>
-              <summary>2026년 국민연금 보험료율은 얼마인가요?</summary>
-              <p class="faq-a">2026년 보험료율은 9.5%입니다. 사업장가입자는 본인과 회사가 4.75%씩 나눠 내고, 지역가입자는 9.5% 전부를 냅니다. 2025년 연금개혁에 따라 2026년부터 매년 0.5%p씩 인상되어 2033년 13%에 도달합니다.</p>
+              <summary>2026·2027년 국민연금 보험료율은 얼마인가요?</summary>
+              <p class="faq-a">2026년 보험료율은 9.5%, 2027년은 10.0%입니다. 사업장가입자는 본인과 회사가 2026년 4.75%씩, 2027년 5.0%씩 나눠 내고, 지역가입자는 2026년 9.5%, 2027년 10.0% 전부를 냅니다. 2025년 연금개혁에 따라 2026년부터 매년 0.5%p씩 인상되어 2033년 13%에 도달합니다.</p>
             </details>
             <details>
               <summary>조기수령은 얼마나 감액되고 언제 유리한가요?</summary>
@@ -686,6 +686,12 @@
             <p>
               부모님이나 배우자가 기초연금 대상인지 궁금하다면 <a href="basic-pension.html">기초연금 수급 자격·예상 연금액 계산기</a>에서
               소득인정액과 선정기준액(단독 247만·부부 395.2만 원)을 비교해 보세요.
+            </p>
+            <p>
+              연금을 받을 때 내는 세금이 궁금하면 <a href="pension-tax.html">연금 세액공제·수령세율 계산기</a>,
+              회사 퇴직연금은 <a href="retirement-pension.html">퇴직연금 DB·DC·IRP 비교기</a>,
+              건강보험료 피부양자 조건은 <a href="health-ins-dep.html">건강보험료 피부양자 계산기</a>,
+              국민연금을 포함한 급여 공제는 <a href="four-insurance.html">4대보험료 비교 계산기</a>에서 이어서 확인해 보세요.
             </p>
           </div>
         </div>
