@@ -152,7 +152,12 @@ tempGapYears: 1,
 firstMaxPrice: 1200000000,
 firstReliefNormal: 2000000,
 firstReliefSmall: 3000000,
-firstDeadline: '2028-12-31'
+firstReliefUnder40: 3000000,
+firstDeadline: '2028-12-31',
+officetelRatePct: 4,
+officetelEduRatePct: 0.4,
+officetelRuralRatePct: 0.2,
+firstEduSharePct: 20
 };
 function housingTaxBenefitTransfer(input) {
 input = input || {};
@@ -325,22 +330,55 @@ var H = HOUSING_BENEFIT;
 var warnings = [];
 var price = won(nonNeg(input.price));
 var priceOk = price > 0 && price <= H.firstMaxPrice;
-var noHouse = (input.noHouse === undefined) ? true : !!input.noHouse;
+var propertyType = input.propertyType === 'officetel' ? 'officetel' : 'house';
+var isOfficetel = propertyType === 'officetel';
+var under40 = !!input.under40;
+var disposedSmall = !!input.disposedSmall;
+var noHouseRaw = (input.noHouse === undefined) ? true : !!input.noHouse;
+var noHouse = noHouseRaw || disposedSmall;   // 제3항 제7호: 소형 주택등 1채 처분 → 무주택으로 봄
 var adult = (input.adult === undefined) ? true : !!input.adult;
 var paid = (input.paid === undefined) ? true : !!input.paid;
 var reside3 = (input.reside3 === undefined) ? true : !!input.reside3;
 var areaOver85 = !!input.areaOver85;
 var small = !!input.small;
-var limit = small ? H.firstReliefSmall : H.firstReliefNormal;
+var limit = (under40 || small) ? H.firstReliefSmall : H.firstReliefNormal;
+if (under40) limit = H.firstReliefUnder40;
+var limitBasis = under40 ? '40세 미만' : (small ? '소형·인구감소지역' : '그 밖의 주택등');
 var valid = price > 0;
 var eligible = valid && priceOk && noHouse && adult && paid && reside3;
-var acq = acquisitionTaxOf({
+var acq;
+if (isOfficetel) {
+var ofRateUnits = Math.round(H.officetelRatePct * 10000);
+var ofGross = roundTo10(price * ofRateUnits / 1000000);
+var ofRelief = eligible ? Math.min(limit, ofGross) : 0;
+var ofRatio = ofGross > 0 ? ofRelief / ofGross : 0;
+var ofEdu = roundTo10(price * Math.round(H.officetelEduRatePct * 10000) / 1000000 * (1 - ofRatio));
+var ofRuralBase = roundTo10(price * Math.round(H.officetelRuralRatePct * 10000) / 1000000);
+var ofRuralRelief = roundTo10(ofRelief * H.firstEduSharePct / 100);
+var ofRural = ofRuralBase + ofRuralRelief;
+acq = {
+ratePct: H.officetelRatePct,
+standardRatePct: H.officetelRatePct,
+acquisitionTax: ofGross,
+relief: ofRelief,
+reliefEligible: eligible,
+firstLimit: limit,
+taxAfterRelief: ofGross - ofRelief,
+educationTax: ofEdu,
+ruralTaxBase: ofRuralBase,
+ruralReliefTax: ofRuralRelief,
+ruralTax: ofRural,
+total: ofGross - ofRelief + ofEdu + ofRural
+};
+} else {
+acq = acquisitionTaxOf({
 price: price,
 houseKey: 'one',
 areaOver85: areaOver85,
 firstTime: eligible,
 firstLimit: limit
 });
+}
 var checks = [];
 checks.push({
 label: '취득당시가액 12억 원 이하',
@@ -348,9 +386,11 @@ pass: priceOk,
 detail: price > 0 ? comma(price) + '원' : '취득가액 입력 필요'
 });
 checks.push({
-label: '본인·배우자 무주택 (생애최초)',
+label: '생애최초 주택등 — 본인·배우자 무주택',
 pass: noHouse,
-detail: noHouse ? '취득일 현재 본인·배우자 모두 주택 소유 없음' : '본인 또는 배우자가 주택을 소유한 적 있음'
+detail: disposedSmall
+? '전용 40㎡ 이하·시가표준액 2억(수도권 4억) 이하 주택등 1채 처분 → 무주택으로 보는 특례(제3항 제7호) 적용'
+: (noHouse ? '취득일 현재 본인·배우자 모두 주택 소유 없음' : '본인 또는 배우자가 주택을 소유한 적 있음')
 });
 checks.push({
 label: '성인·대한민국 국민',
@@ -368,14 +408,26 @@ pass: reside3,
 detail: reside3 ? '취득일부터 3년 이내 매각·증여·임대하지 않음' : '3년 이내 매각·증여·임대 시 감면액 추징'
 });
 checks.push({
+label: isOfficetel ? '주거용 오피스텔 포함 (2027.1.1. 시행 예정)' : '주택 대상',
+pass: true,
+detail: isOfficetel
+? '주택법 제2조 제4호 오피스텔 — 2026-12-29 국회 본회의 통과·국무회의 공포 예정(2027.1.1. 이후 취득분)'
+: '지방세법 제11조제1항제8호 주택'
+});
+checks.push({
+label: '40세 미만 300만 원 한도 (2027.1.1. 시행 예정)',
+pass: true,
+detail: under40 ? '만 40세 미만 취득 — 300만 원 한도 적용' : '만 40세 이상 — 기본 한도 적용'
+});
+checks.push({
 label: '2028년 12월 31일까지 취득',
 pass: true,
-detail: '2026년 현재 기준 충족'
+detail: '2027.1.1. 이후 취득분부터 개정 적용(국회 통과·공포 예정)'
 });
 checks.push({
 label: '감면 한도',
 pass: eligible,
-detail: small ? '300만 원 (소형·인구감소지역 주택)' : '200만 원 (일반 주택)'
+detail: comma(limit) + '원 (' + limitBasis + (isOfficetel ? ' · 오피스텔' : '') + ')'
 });
 var verdict, verdictKey;
 if (!valid) {
@@ -403,13 +455,28 @@ warnings.push('산출 취득세가 감면 한도(' + comma(limit) + '원)를 넘
 } else if (acq.relief > 0 && acq.acquisitionTax <= limit) {
 warnings.push('산출 취득세가 감면 한도보다 작아 취득세 전액(' + comma(acq.relief) + '원)을 감면했습니다.');
 }
-if (eligible && areaOver85) {
+if (isOfficetel && eligible) {
+warnings.push('오피스텔은 주택이 아니어서 취득세 4%·지방교육세 0.4%·농어촌특별세 0.2%가 적용되고, 감면받은 세액의 20%(' + comma(acq.ruralReliefTax) + '원)가 농어촌특별세로 다시 부과됩니다. 지방교육세는 감면 비율만큼 함께 감면했습니다(지자체 고지 방식에 따라 원 단위 차이 가능).');
+}
+if (isOfficetel && valid) {
+warnings.push('오피스텔 생애최초 감면은 2026-12-29 국회 본회의를 통과한 개정안(국무회의 공포 예정)으로 2027년 1월 1일 이후 취득분부터 적용됩니다. 2026년 12월 31일까지 취득분은 종전 기준(주택만 대상)입니다.');
+}
+if (under40 && valid) {
+warnings.push('40세 미만 300만 원 한도는 2026-12-29 국회 본회의를 통과한 개정안(국무회의 공포 예정)으로 2027년 1월 1일 이후 취득분부터 적용됩니다(취득일 현재 만 40세 미만).');
+}
+if (disposedSmall && valid && eligible) {
+warnings.push('소형 주택등 처분 특례(제3항 제7호)는 전용 40㎡ 이하·시가표준액 2억 원(수도권 4억 원) 이하 주택등(아파트 제외)을 1채 처분한 경우에만 적용되며, 둘 이상 처분하면 해당되지 않습니다.');
+}
+if (eligible && !isOfficetel && areaOver85) {
 warnings.push('전용 85㎡를 넘는 주택은 감면받은 세액의 20%(' + comma(acq.ruralTax - acq.ruralTaxBase) + '원)가 농어촌특별세로 다시 부과됩니다.');
 }
 return {
 valid: valid,
 price: price,
 priceOk: priceOk,
+propertyType: propertyType,
+under40: under40,
+disposedSmall: disposedSmall,
 noHouse: noHouse,
 adult: adult,
 paid: paid,
@@ -417,6 +484,7 @@ reside3: reside3,
 areaOver85: areaOver85,
 small: small,
 limit: limit,
+limitBasis: limitBasis,
 eligible: eligible,
 acq: acq,
 ratePct: acq.ratePct,

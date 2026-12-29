@@ -9,7 +9,7 @@
    ========================================================= */
 'use strict';
 
-var CACHE_VERSION = 'v63-2026-12-29';
+var CACHE_VERSION = 'v64-2026-12-29';
 var STATIC_CACHE = 'moneylab-static-' + CACHE_VERSION;
 var HTML_CACHE = 'moneylab-html-' + CACHE_VERSION;
 var OFFLINE_URL = 'offline.html';
@@ -31,7 +31,7 @@ var PRECACHE_URLS = [
   'assets/compare-box.js?v=2',
   'assets/qr-share.js?v=2',
   'assets/home-search.js?v=2',
-  'assets/calc/base.js?v=2',
+  'assets/calc/base.js?v=3',
   'assets/icon-192.png',
   'assets/icon-512.png',
   'assets/icon-maskable-512.png'

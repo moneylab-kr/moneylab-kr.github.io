@@ -358,7 +358,7 @@ if (count === 2) houseKey = adjust ? 'adj2' : 'one';
 else if (count === 3) houseKey = adjust ? 'adj3' : 'nonAdj3';
 else if (count >= 4) houseKey = adjust ? 'adj3' : 'nonAdj4';
 }
-var firstLimit = (input.popDecline || input.small60) ? ACQ_TAX.reliefSmall : ACQ_TAX.reliefNormal;
+var firstLimit = (input.popDecline || input.small60 || input.under40) ? ACQ_TAX.reliefSmall : ACQ_TAX.reliefNormal;
 var acq = acquisitionTaxOf({
 price: price,
 houseKey: houseKey,
@@ -390,8 +390,24 @@ notes: notes
 var acqTax = roundTo10(price * 40000 / 1000000);
 var eduTax = roundTo10(price * 4000 / 1000000);
 var ruralTax = roundTo10(price * 2000 / 1000000);
-if (input.firstTime) {
-notes.push('현행법상 생애최초 취득세 감면은 주택만 대상입니다. 주거용 오피스텔 포함 개편안은 국회 심사 중(2026.8 정부안)이라 감면을 반영하지 않았습니다.');
+var ofRelief = 0, ofReliefLimit = 0, ofReliefEligible = false, ofReliefRatio = 0;
+if (propertyType === 'officetel' && input.firstTime && price > 0 && price <= ACQ_TAX.firstTimeMaxPrice) {
+var isMetroRegion = (input.region === 'seoul' || input.region === 'incheon' || input.region === 'gyeonggi' || input.region === 'metro');
+var smallOfficetel = !!input.small60 && price <= (isMetroRegion ? 600000000 : 300000000);
+ofReliefLimit = (input.under40 || input.popDecline || smallOfficetel) ? ACQ_TAX.reliefSmall : ACQ_TAX.reliefNormal;
+ofReliefEligible = true;
+ofRelief = Math.min(ofReliefLimit, acqTax);
+ofReliefRatio = acqTax > 0 ? ofRelief / acqTax : 0;
+eduTax = roundTo10(price * 4000 / 1000000 * (1 - ofReliefRatio));
+var ofRuralRelief = roundTo10(ofRelief * ACQ_TAX.reliefRuralPct / 100);
+ruralTax += ofRuralRelief;
+notes.push('생애최초 오피스텔 감면은 2026-12-29 국회 본회의 통과·국무회의 공포 예정(2027.1.1. 이후 취득분) 기준입니다. 감면액의 20%(' + comma(ofRuralRelief) + '원)는 농어촌특별세로 다시 부과됩니다.');
+}
+if (input.firstTime && propertyType === 'commercial') {
+notes.push('상가는 생애최초 취득세 감면 대상이 아닙니다.');
+}
+if (input.firstTime && propertyType === 'officetel' && !ofReliefEligible) {
+notes.push('생애최초 오피스텔 감면은 취득당시가액 12억 원 이하일 때만 적용됩니다. 이 조건에서는 감면 없이 4.6%로 계산했습니다.');
 }
 if (propertyType === 'commercial') {
 notes.push('상가 취득세는 건물분 기준 4.6%입니다. 토지분은 별도 과세표준으로 계산합니다.');
@@ -403,13 +419,13 @@ price: price,
 ratePct: 4,
 standardRatePct: 4,
 acquisitionTax: acqTax,
-taxAfterRelief: acqTax,
+taxAfterRelief: acqTax - ofRelief,
 educationTax: eduTax,
 ruralTax: ruralTax,
-total: acqTax + eduTax + ruralTax,
-relief: 0,
-reliefLimit: 0,
-reliefEligible: false,
+total: acqTax - ofRelief + eduTax + ruralTax,
+relief: ofRelief,
+reliefLimit: ofReliefLimit,
+reliefEligible: ofReliefEligible,
 houseKey: 'none',
 houseLabel: '주택 외(4.6%)',
 surcharge: false,
@@ -474,6 +490,7 @@ region: region,
 adjust: adjust,
 houseCount: houseCount,
 firstTime: !!input.firstTime,
+under40: !!input.under40,
 areaOver85: !!input.areaOver85,
 small60: !!input.small60,
 popDecline: popDecline,
@@ -507,13 +524,22 @@ warnings.push('분양권 자체에는 취득세가 없고, 준공 후 잔금을 
 if (acq.applicable && acq.surcharge) {
 warnings.push('다주택 중과(취득세 ' + acq.ratePct + '%)가 적용됐습니다. 일시적 2주택 등 중과 배제 대상은 세율이 달라집니다.');
 }
-if (f.firstTime && propertyType === 'house' && price > ACQ_TAX.firstTimeMaxPrice) {
-warnings.push('생애최초 감면은 취득당시가액 12억 원 이하 주택만 대상입니다. 감면 없이 표준세율로 계산했습니다.');
+if (f.firstTime && (propertyType === 'house' || propertyType === 'officetel') && price > ACQ_TAX.firstTimeMaxPrice) {
+warnings.push('생애최초 감면은 취득당시가액 12억 원 이하 주택등만 대상입니다. 감면 없이 표준세율로 계산했습니다.');
 }
 if (f.firstTime && propertyType === 'house' && houseCount > 1) {
 warnings.push('생애최초 감면은 본인과 배우자가 무주택일 때만 받을 수 있습니다. 주택 수 선택과 관계없이 1주택 표준세율과 감면으로 계산했습니다.');
 }
-if (f.firstTime && propertyType === 'house' && acq.relief === 0 && acq.reliefEligible) { /* noop */ }
+if (f.firstTime && propertyType === 'officetel' && acq.reliefEligible) {
+warnings.push('생애최초 오피스텔 감면은 2026-12-29 국회 본회의 통과·국무회의 공포 예정(2027.1.1. 이후 취득분) 기준 ' + comma(acq.reliefLimit / 10000) + '만 원 한도입니다. 감면액의 20%(' + comma(acq.ruralTax - roundTo10(price * 2000 / 1000000)) + '원)는 농어촌특별세로 다시 부과됩니다.');
+}
+if (f.firstTime && propertyType === 'officetel') {
+warnings.push('생애최초 오피스텔 감면은 2026-12-29 국회 본회의 통과·국무회의 공포 예정으로 2027년 1월 1일 이후 취득분부터 적용됩니다. 2026년 12월 31일까지 취득분은 종전 기준(주택만 대상)입니다.');
+}
+if (f.firstTime && propertyType === 'commercial') {
+warnings.push('상가는 생애최초 취득세 감면 대상이 아닙니다.');
+}
+if (f.firstTime && (propertyType === 'house' || propertyType === 'officetel') && acq.relief === 0 && acq.reliefEligible) { /* noop */ }
 if (propertyType === 'officetel' && !f.areaOver85 && !f.firstTime) { /* noop */ }
 if (propertyType === 'officetel') {
 warnings.push('오피스텔 85㎡ 이하 주거용(전용입식 부엌·화장실·목욕시설) 상한요율 0.5%/0.4%입니다. 요건을 갖추지 못한 오피스텔은 0.9% 이내에서 협의합니다.');
@@ -542,6 +568,7 @@ region: region,
 adjust: adjust,
 houseCount: houseCount,
 firstTime: f.firstTime,
+under40: f.under40,
 areaOver85: f.areaOver85,
 small60: f.small60,
 popDecline: popDecline,

@@ -3,7 +3,7 @@
 'use strict';
 var S = root.__ML_CALC__ || (root.__ML_CALC__ = {});
 var Calc = root.Calc || (root.Calc = {});
-var toNum = S.toNum, nonNeg = S.nonNeg, floorTo = S.floorTo, won = S.won;
+var toNum = S.toNum, nonNeg = S.nonNeg, floorTo = S.floorTo, won = S.won, comma = S.comma;
 var CAR_TAX = {
 year: 2026,
 yearDays: 365,
@@ -132,9 +132,8 @@ business: { key: 'business', label: '영업용 자동차', ratePct: 4, passenger
 },
 compactLimit: 750000,
 compactUntilYear: 2027,
-evLimit: 1400000,
-evUntilYear: 2026,
-evReformLimit: 900000,       // 2027년 지방세특례제한법 개정안(행안위·법사위 2026.12.21 통과, 본회의 대기) — 2027년 90만 원
+evLimits: { 2026: 1400000, 2027: 900000, 2028: 700000, 2029: 700000 },
+evUntilYear: 2029,
 hydrogenLimit: 1400000,
 hydrogenUntilYear: 2027,
 multiChild3Limit: 1400000,
@@ -147,7 +146,8 @@ input = input || {};
 var T = CAR_ACQ;
 var typeKey = T.types[input.carType] ? input.carType : 'ice';
 var type = T.types[typeKey];
-var year = Math.round(toNum(input.year, 2026)) >= 2027 ? 2027 : 2026;
+var year = Math.round(toNum(input.year, 2026));
+if (year < 2026) year = 2026;
 var priceMode = input.priceMode === 'base' ? 'base' : 'new';
 var price = nonNeg(input.price);
 var base = priceMode === 'new' ? won(price / T.vatDivisor) : won(price);
@@ -162,12 +162,10 @@ candidates.push({ key: 'compact', label: '경차 감면(75만 원 한도)', amou
 note: '2027.12.31까지 취득분 · 1년 내 영업용 사용 시 추징' });
 }
 if (typeKey === 'ev') {
-if (year <= T.evUntilYear) {
-candidates.push({ key: 'ev', label: '전기차 감면(140만 원 한도)', amount: Math.min(grossTax, T.evLimit),
-note: '2026.12.31까지 취득분(인도일·잔금일 중 빠른 날)' });
-} else if (input.evReform) {
-candidates.push({ key: 'evReform', label: '전기차 개정안(90만 원 한도)', amount: Math.min(grossTax, T.evReformLimit),
-note: '2026.12.21 행안위·법사위 통과 · 12.29 본회의 예정(미확정)' });
+var evLimit = T.evLimits[year] || 0;
+if (year <= T.evUntilYear && evLimit > 0) {
+candidates.push({ key: 'ev', label: '전기차 감면(' + comma(evLimit / 10000) + '만 원 한도)', amount: Math.min(grossTax, evLimit),
+note: year === 2026 ? '2026.12.31까지 취득분(인도일·잔금일 중 빠른 날)' : year + '년 취득분 · 2026-12-29 국회 본회의 통과·국무회의 공포 예정' });
 }
 }
 if (typeKey === 'hydrogen' && year <= T.hydrogenUntilYear) {
@@ -228,13 +226,13 @@ if (!valid) {
 warnings.push('차량 가격(또는 과세표준)을 입력하면 취득세가 계산됩니다.');
 }
 if (typeKey === 'ev' && year === 2026) {
-warnings.push('전기차 취득세 140만 원 감면은 2026년 12월 31일까지 취득분에만 적용됩니다. 2027년 1월 1일 이후 인도·잔금이면 감면이 빠집니다.');
+warnings.push('전기차 취득세 140만 원 감면은 2026년 12월 31일까지 취득분(인도일·잔금일 중 빠른 날)에 적용됩니다. 2027년 취득분부터는 2026-12-29 국회 본회의를 통과한 지방세특례제한법 개정안(국무회의 공포 예정)에 따라 2027년 90만 원, 2028~2029년 70만 원으로 줄어 연장됩니다.');
 }
-if (typeKey === 'ev' && year === 2027 && !input.evReform) {
-warnings.push('2027년 취득분은 현행 지방세특례제한법상 전기차 취득세 감면이 2026년 12월 31일로 종료됩니다. 국회 행안위·법사위를 통과한 개정안(2027년 90만 원, 2028~2029년 70만 원)은 2026년 12월 29일 본회의 예정이라 확정되지 않았습니다.');
+if (typeKey === 'ev' && year >= 2027 && year <= 2029) {
+warnings.push(year + '년 전기차 취득세 감면은 2026-12-29 국회 본회의를 통과한 지방세특례제한법 개정안(대안 2224184 · 국무회의 공포 예정) 기준 ' + comma(T.evLimits[year] / 10000) + '만 원 한도입니다(2029년 12월 31일까지 취득분).');
 }
-if (typeKey === 'ev' && year === 2027 && input.evReform) {
-warnings.push('2027년 전기차 90만 원 감면은 2026.12.21 행안위·법사위를 통과한 개정안을 가정한 값이며, 12.29 본회의 전이라 아직 확정되지 않았습니다.');
+if (typeKey === 'ev' && year > 2029) {
+warnings.push('전기차 취득세 감면은 2029년 12월 31일까지 취득분에만 적용됩니다.');
 }
 if (typeKey === 'ice' && candidates.length === 0) {
 warnings.push('하이브리드 취득세 감면(40만 원)은 2024.12.31에 종료되어 2026~2027년 취득분에는 감면이 없습니다.');

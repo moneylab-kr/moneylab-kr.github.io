@@ -43,6 +43,7 @@
       adjust: isChecked('rf-adjust'),
       houseCount: val('rf-housecount'),
       firstTime: isChecked('rf-first'),
+      under40: isChecked('rf-under40'),
       areaOver85: areaOver85(),
       small60: isChecked('rf-small60'),
       price: val('rf-price'),
@@ -62,6 +63,7 @@
       adjust: isChecked('rf-adjust') ? '1' : '0',
       houses: String(Math.round(val('rf-housecount'))),
       first: isChecked('rf-first') ? '1' : '0',
+      u40: isChecked('rf-under40') ? '1' : '0',
       area: areaOver85() ? 'over' : 'under',
       small60: isChecked('rf-small60') ? '1' : '0',
       price: String(val('rf-price')),
@@ -96,6 +98,10 @@
     }
     if (q.first != null && q.first !== '') {
       $('rf-first').checked = !(String(q.first) === '0' || q.first === 'no' || q.first === 'false');
+      applied = true;
+    }
+    if (q.u40 != null && q.u40 !== '') {
+      $('rf-under40').checked = !(String(q.u40) === '0' || q.u40 === 'no' || q.u40 === 'false');
       applied = true;
     }
     if (q.area === 'under' || q.area === 'over') {
@@ -165,7 +171,7 @@
     var firstField = $('rf-first-field');
     var areaField = $('rf-area-field');
     if (adjustField) adjustField.hidden = !(isSale && prop === 'house');
-    if (firstField) firstField.hidden = !(isSale && prop === 'house');
+    if (firstField) firstField.hidden = !(isSale && (prop === 'house' || prop === 'officetel'));
     if (areaField) areaField.hidden = prop === 'commercial';
 
     var priceLabel = $('rf-price-label');
@@ -181,7 +187,7 @@
       propHint.textContent = prop === 'house'
         ? '주택은 취득세 1~3%(다주택 중과 8%·12%), 중개보수는 주택 상한요율표를 적용합니다.'
         : (prop === 'officetel'
-          ? '오피스텔은 취득세 4.6% 고정, 중개보수는 85㎡ 이하 주거용이면 매매 0.5%·임대차 0.4% 상한입니다.'
+          ? '오피스텔은 취득세 4.6% 고정, 중개보수는 85㎡ 이하 주거용이면 매매 0.5%·임대차 0.4% 상한입니다. 2027.1.1. 이후 취득분부터 생애최초 감면(국회 통과·공포 예정) 대상입니다.'
           : '상가는 취득세 4.6% 고정, 중개보수는 거래금액의 0.9% 이내 협의입니다.');
     }
   }
@@ -319,7 +325,11 @@
         taxRows.push(row('농어촌특별세', wonText(r.acq.ruralTax)));
       } else {
         taxRows.push(row('적용 세율', '취득세 4% + 지방교육세 0.4% + 농어촌특별세 0.2% = 4.6%'));
-        taxRows.push(row('취득세', wonText(r.acq.acquisitionTax)));
+        taxRows.push(row('취득세 (감면 전)', wonText(r.acq.acquisitionTax)));
+        if (r.propertyType === 'officetel') {
+          taxRows.push(row('생애최초 감면 (' + (r.acq.reliefLimit >= 3000000 ? '300만' : '200만') + ' 원 한도)', r.acq.relief > 0 ? '−' + wonText(r.acq.relief) : '해당 없음'));
+        }
+        taxRows.push(row(r.propertyType === 'officetel' && r.acq.relief > 0 ? '취득세 (감면 후)' : '취득세', wonText(r.acq.taxAfterRelief), { bold: true }));
         taxRows.push(row('지방교육세', wonText(r.acq.educationTax)));
         taxRows.push(row('농어촌특별세', wonText(r.acq.ruralTax)));
       }
@@ -378,7 +388,7 @@
     ['rf-deal-sale', 'rf-deal-presale', 'rf-deal-jeonse', 'rf-deal-monthly',
       'rf-prop-house', 'rf-prop-officetel', 'rf-prop-commercial',
       'rf-area-under', 'rf-area-over', 'rf-vat-general', 'rf-vat-simple',
-      'rf-adjust', 'rf-first', 'rf-small60'].forEach(function (id) {
+      'rf-adjust', 'rf-first', 'rf-under40', 'rf-small60'].forEach(function (id) {
       var el = $(id);
       if (el) el.addEventListener('change', function () { syncFields(); render(); });
     });

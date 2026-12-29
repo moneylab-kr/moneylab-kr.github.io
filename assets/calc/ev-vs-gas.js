@@ -19,6 +19,8 @@ acqRate: 0.07,
 acqVatDiv: 1.1,
 evAcqReduction2026: 1400000,
 evAcqReduction2027Plan: 900000,
+evAcqReduction2028: 700000,
+evAcqReduction2029: 700000,
 charge: [
 { key: 'slow', label: '완속 (30kW 미만)', price: 295.0 },
 { key: 'mid', label: '중속 (30~50kW)', price: 307.2 },
@@ -43,7 +45,7 @@ presets: [
 { key: 'commute', label: '전기차 출퇴근 연 15,000km (완속 70%)', mode: 'ev', annualKm: 15000, gasMileage: 15, gasPrice: 1806.19, evEfficiency: 5.0, slowShare: 70, slowPrice: 295.0, fastPrice: 325.6, hybridMileage: 18, gasCarPrice: 35000000, altCarPrice: 50000000, subsidyNational: 5800000, subsidyLocal: 1740000, acqReduction: 1400000, gasCarTax: 520000 },
 { key: 'long', label: '장거리 전기차 연 30,000km (급속 100%)', mode: 'ev', annualKm: 30000, gasMileage: 15, gasPrice: 1806.19, evEfficiency: 5.0, slowShare: 0, slowPrice: 295.0, fastPrice: 325.6, hybridMileage: 18, gasCarPrice: 35000000, altCarPrice: 50000000, subsidyNational: 5800000, subsidyLocal: 1740000, acqReduction: 1400000, gasCarTax: 520000 },
 { key: 'hybrid', label: '하이브리드 vs 가솔린 연 15,000km', mode: 'hybrid', annualKm: 15000, gasMileage: 15, gasPrice: 1806.19, evEfficiency: 5.0, slowShare: 70, slowPrice: 295.0, fastPrice: 325.6, hybridMileage: 18, gasCarPrice: 35000000, altCarPrice: 38000000, subsidyNational: 0, subsidyLocal: 0, acqReduction: 0, gasCarTax: 520000 },
-{ key: 'plan2027', label: '2027 전기차 · 보조금·감면 미반영', mode: 'ev', annualKm: 15000, gasMileage: 15, gasPrice: 1806.19, evEfficiency: 5.0, slowShare: 70, slowPrice: 295.0, fastPrice: 325.6, hybridMileage: 18, gasCarPrice: 35000000, altCarPrice: 50000000, subsidyNational: 0, subsidyLocal: 0, acqReduction: 0, gasCarTax: 520000 }
+{ key: 'plan2027', label: '2027 전기차 · 보조금 미반영 · 감면 90만', mode: 'ev', annualKm: 15000, gasMileage: 15, gasPrice: 1806.19, evEfficiency: 5.0, slowShare: 70, slowPrice: 295.0, fastPrice: 325.6, hybridMileage: 18, gasCarPrice: 35000000, altCarPrice: 50000000, subsidyNational: 0, subsidyLocal: 0, acqReduction: 900000, gasCarTax: 520000 }
 ]
 };
 function evModeOf(key) { return key === 'hybrid' ? 'hybrid' : 'ev'; }

@@ -7,6 +7,9 @@
      12억 원 초과 고가주택 초과분 안분 비과세
    · ② 생애최초 취득세 감면: 12억 원 이하·본인·배우자 무주택·성인·
      유상취득·본인 거주 목적, 200만 원(소형·인구감소지역 300만 원) 한도
+     + 2026-12-29 국회 본회의 통과(대안 2224184)·국무회의 공포 예정:
+       2027.1.1. 이후 취득분부터 주거용 오피스텔 포함, 40세 미만 300만 원,
+       전용 40㎡ 이하·시가표준액 2억(수도권 4억) 이하 주택등 1채 처분 시 무주택 간주
    ========================================================= */
 (function () {
   'use strict';
@@ -54,7 +57,10 @@
       noHouse: isChecked('hb-nohouse'),
       adult: isChecked('hb-adult'),
       paid: isChecked('hb-paid'),
-      reside3: isChecked('hb-reside3')
+      reside3: isChecked('hb-reside3'),
+      propertyType: isChecked('hb-prop-officetel') ? 'officetel' : 'house',
+      under40: isChecked('hb-under40'),
+      disposedSmall: isChecked('hb-disposed')
     };
   }
 
@@ -80,7 +86,10 @@
       nohouse: isChecked('hb-nohouse') ? '1' : '0',
       adult: isChecked('hb-adult') ? '1' : '0',
       paid: isChecked('hb-paid') ? '1' : '0',
-      reside3: isChecked('hb-reside3') ? '1' : '0'
+      reside3: isChecked('hb-reside3') ? '1' : '0',
+      prop: isChecked('hb-prop-officetel') ? 'officetel' : 'house',
+      u40: isChecked('hb-under40') ? '1' : '0',
+      dsp: isChecked('hb-disposed') ? '1' : '0'
     };
   }
 
@@ -123,6 +132,12 @@
     if (q.adult != null && q.adult !== '') { setBool('hb-adult', q.adult); applied = true; }
     if (q.paid != null && q.paid !== '') { setBool('hb-paid', q.paid); applied = true; }
     if (q.reside3 != null && q.reside3 !== '') { setBool('hb-reside3', q.reside3); applied = true; }
+    if (q.prop === 'house' || q.prop === 'officetel') {
+      var pr = $(q.prop === 'officetel' ? 'hb-prop-officetel' : 'hb-prop-house');
+      if (pr) { pr.checked = true; applied = true; }
+    }
+    if (q.u40 != null && q.u40 !== '') { setBool('hb-under40', q.u40); applied = true; }
+    if (q.dsp != null && q.dsp !== '') { setBool('hb-disposed', q.dsp); applied = true; }
     syncPanels();
     return applied;
   }
@@ -256,14 +271,16 @@
 
   function firstSummary(f) {
     if (!f || !f.valid) {
-      return '취득가액을 입력하면 생애최초 주택 구입 취득세 감면 요건과 200만 원 한도 감면액을 판정합니다.';
+      return '취득가액을 입력하면 생애최초 주택등 구입 취득세 감면 요건과 200만·300만 원 한도 감면액을 판정합니다.';
     }
+    var what = f.propertyType === 'officetel' ? '주거용 오피스텔' : '주택';
     if (f.eligible) {
-      var s = '취득가액 ' + wonText(f.price) + ' 주택은 생애최초 취득세 감면 대상입니다. 취득세율 ' + pctText(f.ratePct, 4) +
-        '를 적용한 산출 취득세 ' + wonText(f.acquisitionTax) + '에서 감면 한도 ' + wonText(f.limit) + '만큼 ' + wonText(f.relief) +
+      var s = '취득가액 ' + wonText(f.price) + ' ' + what + '은 생애최초 취득세 감면 대상입니다. 취득세율 ' + pctText(f.ratePct, 4) +
+        '를 적용한 산출 취득세 ' + wonText(f.acquisitionTax) + '에서 감면 한도 ' + wonText(f.limit) + '(' + f.limitBasis + ')만큼 ' + wonText(f.relief) +
         '을 빼고, 지방교육세 ' + wonText(f.educationTax) +
-        (f.ruralTax > 0 ? ', 농어촌특별세 ' + wonText(f.ruralTax) : '') + '를 더해 총 ' + wonText(f.total) + '을 냅니다. ';
-      s += '취득일부터 3년 이내에 이 주택을 매각·증여하거나 임대하면 감면받은 세액을 추징합니다.';
+        (f.ruralTax > 0 ? ', 농어촌특별세 ' + wonText(f.ruralTax) : '') + '을 더해 총 ' + wonText(f.total) + '을 냅니다. ';
+      s += '취득일부터 3년 이내에 이 ' + (f.propertyType === 'officetel' ? '오피스텔' : '주택') + '을 매각·증여하거나 임대하면 감면받은 세액을 추징합니다. ';
+      s += '2026-12-29 국회 본회의 통과(대안 2224184) · 국무회의 공포 후 시행 예정 기준이며, 2027년 1월 1일 이후 취득분부터 주거용 오피스텔 포함·40세 미만 300만 원이 적용됩니다.';
       return s;
     }
     return '생애최초 취득세 감면 요건을 충족하지 못해 감면 없이 표준세율로 계산했습니다. 산출 취득세 ' +
@@ -315,8 +332,10 @@
       };
     } else {
       var f = r.first;
-      var cond2 = '취득가액 ' + wonText(f.price) + ' · ' + (f.small ? '소형·인구감소지역(300만 원 한도)' : '일반 주택(200만 원 한도)') +
-        ' · ' + (f.noHouse ? '본인·배우자 무주택' : '무주택 아님') + ' · ' + (f.areaOver85 ? '전용 85㎡ 초과' : '전용 85㎡ 이하');
+      var typeLabel = f.propertyType === 'officetel' ? '주거용 오피스텔' : '주택';
+      var cond2 = '취득가액 ' + wonText(f.price) + ' · ' + typeLabel + ' · ' + (f.small ? '소형·인구감소지역(300만 원 한도)' : '그 밖의 주택등(200만 원 한도)') +
+        (f.under40 ? ' · 만 40세 미만(300만 원 한도)' : '') +
+        ' · ' + (f.noHouse ? (f.disposedSmall ? '소형 주택등 처분 특례' : '본인·배우자 무주택') : '무주택 아님') + ' · ' + (f.areaOver85 ? '전용 85㎡ 초과' : '전용 85㎡ 이하');
       lastSummary =
         '[세후지갑 생애최초 취득세 감면 판정]\n' +
         '조건: ' + cond2 + '\n' +
@@ -344,8 +363,8 @@
           { label: '취득세 등 총 납부', value: wonText(f.total) }
         ],
         notes: [
-          '생애최초 취득세 감면은 취득당시가액 12억 원 이하, 본인·배우자 무주택, 성인·대한민국 국민, 유상취득, 본인 거주 목적일 때 적용됩니다(2028.12.31까지 취득분).',
-          '일반 주택은 200만 원, 소형(전용 60㎡ 이하)·인구감소지역 주택은 300만 원 한도입니다. 취득일부터 3년 이내 매각·증여·임대하면 감면액을 추징합니다.'
+          '생애최초 취득세 감면은 취득당시가액 12억 원 이하 주택등, 본인·배우자 무주택, 성인·대한민국 국민, 유상취득, 본인 거주 목적일 때 적용됩니다(2028.12.31까지 취득분).',
+          '2026-12-29 국회 본회의 통과(대안 2224184)·국무회의 공포 예정 — 2027.1.1. 이후 취득분부터 주거용 오피스텔 포함·40세 미만 300만 원. 그 밖의 주택등은 200만 원, 소형(전용 60㎡ 이하)·인구감소지역 주택등은 300만 원 한도입니다. 취득일부터 3년 이내 매각·증여·임대하면 감면액을 추징합니다.'
         ],
         dateLabel: (SHARE ? SHARE.koToday() : '')
       };

@@ -31,7 +31,7 @@
 
   function currentFirst() {
     var v = textVal('re-first');
-    if (v === '300') return { firstTime: true, firstLimit: 3000000 };
+    if (v === '300' || v === '300u') return { firstTime: true, firstLimit: 3000000 };
     if (v === '200') return { firstTime: true, firstLimit: 2000000 };
     return { firstTime: false, firstLimit: 2000000 };
   }
@@ -113,7 +113,7 @@
     if (q.area === 'under' && checkRadio('area-under')) applied = true;
     if (q.first != null && $('re-first')) {
       var f = String(q.first);
-      if (f === 'none' || f === '200' || f === '300') {
+      if (f === 'none' || f === '200' || f === '300' || f === '300u') {
         $('re-first').value = f;
         applied = true;
       }

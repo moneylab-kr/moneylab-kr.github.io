@@ -33,7 +33,12 @@
     return { kind: readKind(), cc: val('car-cc'), age: val('car-age'), prepay: readPrepay() };
   }
 
-  function readYear() { return checked('acq-year-2027') ? 2027 : 2026; }
+  function readYear() {
+    if (checked('acq-year-2029')) return 2029;
+    if (checked('acq-year-2028')) return 2028;
+    if (checked('acq-year-2027')) return 2027;
+    return 2026;
+  }
   function readPriceMode() { return checked('pmode-base') ? 'base' : 'new'; }
 
   function readAcqInput() {
@@ -42,7 +47,6 @@
       price: val('acq-price'),
       carType: selected('acq-type') || 'ice',
       year: readYear(),
-      evReform: checked('acq-ev-reform'),
       children: val('acq-children'),
       cc: val('acq-cc'),
       bondRegion: selected('bond-region') || 'seoul',
@@ -62,7 +66,6 @@
       price: val('acq-price'),
       ctype: selected('acq-type') || 'ice',
       cyear: String(readYear()),
-      evreform: checked('acq-ev-reform') ? '1' : '0',
       kids: selected('acq-children') || '0',
       acc: val('acq-cc'),
       bregion: selected('bond-region') || 'seoul',
@@ -100,13 +103,9 @@
     }
     if (q.price != null && q.price !== '' && $('acq-price')) { $('acq-price').value = UI.won(UI.parse(q.price)); applied = true; }
     if (q.ctype && ACQ_TYPES[q.ctype] && $('acq-type')) { $('acq-type').value = q.ctype; applied = true; }
-    if (q.cyear === '2026' || q.cyear === '2027') {
-      selectRadio(['acq-year-2026', 'acq-year-2027'], q.cyear === '2027' ? 'acq-year-2027' : 'acq-year-2026');
+    if (q.cyear === '2026' || q.cyear === '2027' || q.cyear === '2028' || q.cyear === '2029') {
+      selectRadio(['acq-year-2026', 'acq-year-2027', 'acq-year-2028', 'acq-year-2029'], 'acq-year-' + q.cyear);
       applied = true;
-    }
-    if (q.evreform === '1' || q.evreform === '0') {
-      var er = $('acq-ev-reform');
-      if (er) { er.checked = q.evreform === '1'; applied = true; }
     }
     if (q.kids === '0' || q.kids === '2' || q.kids === '3') {
       if ($('acq-children')) { $('acq-children').value = q.kids; applied = true; }
@@ -179,7 +178,9 @@
         { label: '공채 할인 부담 (참고)', value: r.bond.computed ? wonText(r.bond.discountCost) : '별도 확인' }
       ],
       notes: [
-        '2026년 기준 지방세법 제12조·지방세특례제한법 제66조·제67조·제22조의2 추정치입니다.',
+        r.carType === 'ev'
+          ? '2026-12-29 국회 본회의 통과(지방세특례제한법 대안 2224184)·국무회의 공포 예정 — 전기차 취득세 감면 2026년 140만·2027년 90만·2028~2029년 70만 원(2029.12.31까지).'
+          : '2026년 기준 지방세법 제12조·지방세특례제한법 제66조·제67조·제22조의2 추정치입니다.',
         '지자체 조례, 감면 신청 순서, 공채 시세에 따라 달라질 수 있습니다.'
       ],
       dateLabel: (SHARE ? SHARE.koToday() : '')
@@ -306,9 +307,6 @@
     last = { tab: 'acq', data: r };
 
     UI.text('acq-price-label', r.priceMode === 'new' ? '차량 출고가 (부가세 포함)' : '취득세 과세표준 (부가세 제외)');
-    var showReform = r.carType === 'ev' && r.year === 2027;
-    UI.show('acq-ev-reform-wrap', showReform);
-    if ($('acq-ev-reform') && !showReform) $('acq-ev-reform').checked = false;
 
     if (!r.valid) {
       UI.text('out-acq-badge', '—');
@@ -414,7 +412,7 @@
     });
 
     ['tab-tax', 'tab-acq', 'car-kind-ice', 'car-kind-ev', 'prepay-jan', 'prepay-mar', 'prepay-jun', 'prepay-sep',
-      'pmode-new', 'pmode-base', 'acq-type', 'acq-year-2026', 'acq-year-2027', 'acq-ev-reform',
+      'pmode-new', 'pmode-base', 'acq-type', 'acq-year-2026', 'acq-year-2027', 'acq-year-2028', 'acq-year-2029',
       'acq-children', 'bond-region'].forEach(function (id) {
       var el = $(id);
       if (el) el.addEventListener('change', render);

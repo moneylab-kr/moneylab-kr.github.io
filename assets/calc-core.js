@@ -4671,10 +4671,9 @@
        - 자동차 취득세에는 지방교육세·농어촌특별세가 붙지 않음
        - 감면(지방세특례제한법 제66조·제67조·제22조의2)
          · 경차: 산출 취득세 75만 원 이하 면제, 초과 시 75만 원 공제(2027.12.31까지)
-         · 전기차: 140만 원 이하 면제, 초과 시 140만 원 공제(2026.12.31 취득분까지)
-           - 2027년 취득분: 현행법상 감면 종료(일몰). 2026.12.21 국회 행안위·법사위를
-             통과한 지방세특례제한법 개정안은 2027년 90만 원, 2028~2029년 70만 원.
-             12.22 본회의 산회로 12.29 재상정 예정 → 선택 시 비교용으로만 반영
+         · 전기차: 2026.12.31까지 취득분 140만 원 이하 면제·초과 시 140만 원 공제
+           - 2026-12-29 국회 본회의 통과(지방세특례제한법 일부개정법률안 대안, 의안 2224184)·
+             국무회의 공포 예정: 2029.12.31까지 연장, 2027년 90만 원, 2028·2029년 70만 원
          · 수소전기차: 140만 원 한도(2027.12.31까지)
          · 하이브리드: 2024.12.31 종료(감면 없음)
          · 다자녀(18세 미만): 3명 이상 140만 원 한도 면제,
@@ -4826,9 +4825,10 @@
     },
     compactLimit: 750000,
     compactUntilYear: 2027,
-    evLimit: 1400000,
-    evUntilYear: 2026,
-    evReformLimit: 900000,       // 2027년 지방세특례제한법 개정안(행안위·법사위 2026.12.21 통과, 본회의 대기) — 2027년 90만 원
+    // 전기차 취득세 감면 한도 — 2026-12-29 국회 본회의 통과(대안 2224184)·국무회의 공포 예정
+    //   지방세특례제한법 제66조 제4항: 2029.12.31까지, 2026년 140만 → 2027년 90만 → 2028·2029년 70만 원
+    evLimits: { 2026: 1400000, 2027: 900000, 2028: 700000, 2029: 700000 },
+    evUntilYear: 2029,
     hydrogenLimit: 1400000,
     hydrogenUntilYear: 2027,
     multiChild3Limit: 1400000,
@@ -4847,8 +4847,7 @@
    *   priceMode 'new' 신차(부가세 포함 가격) | 'base' 과세표준 직접
    *   price     가격 또는 과세표준(원)
    *   carType   'ice' | 'ev' | 'hydrogen' | 'compact' | 'van' | 'business'
-   *   year      2026 | 2027 (취득 연도)
-   *   evReform  true면 2027년 전기차 개정안(90만 원·행안위 통과, 본회의 대기) 가정
+   *   year      2026 | 2027 | 2028 | 2029 (취득 연도 — 전기차 감면 140만·90만·70만·70만 원)
    *   children  18세 미만 자녀 수(0·2·3 이상만 구분)
    *   cc        배기량(cc) — 공채 참고용
    *   bondRegion 'seoul' | 'gyeonggi' | 'other'
@@ -4859,7 +4858,8 @@
     var T = CAR_ACQ;
     var typeKey = T.types[input.carType] ? input.carType : 'ice';
     var type = T.types[typeKey];
-    var year = Math.round(toNum(input.year, 2026)) >= 2027 ? 2027 : 2026;
+    var year = Math.round(toNum(input.year, 2026));
+    if (year < 2026) year = 2026;
     var priceMode = input.priceMode === 'base' ? 'base' : 'new';
     var price = nonNeg(input.price);
     var base = priceMode === 'new' ? won(price / T.vatDivisor) : won(price);
@@ -4876,12 +4876,10 @@
         note: '2027.12.31까지 취득분 · 1년 내 영업용 사용 시 추징' });
     }
     if (typeKey === 'ev') {
-      if (year <= T.evUntilYear) {
-        candidates.push({ key: 'ev', label: '전기차 감면(140만 원 한도)', amount: Math.min(grossTax, T.evLimit),
-          note: '2026.12.31까지 취득분(인도일·잔금일 중 빠른 날)' });
-      } else if (input.evReform) {
-        candidates.push({ key: 'evReform', label: '전기차 개정안(90만 원 한도)', amount: Math.min(grossTax, T.evReformLimit),
-          note: '2026.12.21 행안위·법사위 통과 · 12.29 본회의 예정(미확정)' });
+      var evLimit = T.evLimits[year] || 0;
+      if (year <= T.evUntilYear && evLimit > 0) {
+        candidates.push({ key: 'ev', label: '전기차 감면(' + comma(evLimit / 10000) + '만 원 한도)', amount: Math.min(grossTax, evLimit),
+          note: year === 2026 ? '2026.12.31까지 취득분(인도일·잔금일 중 빠른 날)' : year + '년 취득분 · 2026-12-29 국회 본회의 통과·국무회의 공포 예정' });
       }
     }
     if (typeKey === 'hydrogen' && year <= T.hydrogenUntilYear) {
@@ -4946,13 +4944,13 @@
       warnings.push('차량 가격(또는 과세표준)을 입력하면 취득세가 계산됩니다.');
     }
     if (typeKey === 'ev' && year === 2026) {
-      warnings.push('전기차 취득세 140만 원 감면은 2026년 12월 31일까지 취득분에만 적용됩니다. 2027년 1월 1일 이후 인도·잔금이면 감면이 빠집니다.');
+      warnings.push('전기차 취득세 140만 원 감면은 2026년 12월 31일까지 취득분(인도일·잔금일 중 빠른 날)에 적용됩니다. 2027년 취득분부터는 2026-12-29 국회 본회의를 통과한 지방세특례제한법 개정안(국무회의 공포 예정)에 따라 2027년 90만 원, 2028~2029년 70만 원으로 줄어 연장됩니다.');
     }
-    if (typeKey === 'ev' && year === 2027 && !input.evReform) {
-      warnings.push('2027년 취득분은 현행 지방세특례제한법상 전기차 취득세 감면이 2026년 12월 31일로 종료됩니다. 국회 행안위·법사위를 통과한 개정안(2027년 90만 원, 2028~2029년 70만 원)은 2026년 12월 29일 본회의 예정이라 확정되지 않았습니다.');
+    if (typeKey === 'ev' && year >= 2027 && year <= 2029) {
+      warnings.push(year + '년 전기차 취득세 감면은 2026-12-29 국회 본회의를 통과한 지방세특례제한법 개정안(대안 2224184 · 국무회의 공포 예정) 기준 ' + comma(T.evLimits[year] / 10000) + '만 원 한도입니다(2029년 12월 31일까지 취득분).');
     }
-    if (typeKey === 'ev' && year === 2027 && input.evReform) {
-      warnings.push('2027년 전기차 90만 원 감면은 2026.12.21 행안위·법사위를 통과한 개정안을 가정한 값이며, 12.29 본회의 전이라 아직 확정되지 않았습니다.');
+    if (typeKey === 'ev' && year > 2029) {
+      warnings.push('전기차 취득세 감면은 2029년 12월 31일까지 취득분에만 적용됩니다.');
     }
     if (typeKey === 'ice' && candidates.length === 0) {
       warnings.push('하이브리드 취득세 감면(40만 원)은 2024.12.31에 종료되어 2026~2027년 취득분에는 감면이 없습니다.');
@@ -6476,7 +6474,7 @@
         else if (count === 3) houseKey = adjust ? 'adj3' : 'nonAdj3';
         else if (count >= 4) houseKey = adjust ? 'adj3' : 'nonAdj4';
       }
-      var firstLimit = (input.popDecline || input.small60) ? ACQ_TAX.reliefSmall : ACQ_TAX.reliefNormal;
+      var firstLimit = (input.popDecline || input.small60 || input.under40) ? ACQ_TAX.reliefSmall : ACQ_TAX.reliefNormal;
       var acq = acquisitionTaxOf({
         price: price,
         houseKey: houseKey,
@@ -6510,8 +6508,26 @@
     var acqTax = roundTo10(price * 40000 / 1000000);
     var eduTax = roundTo10(price * 4000 / 1000000);
     var ruralTax = roundTo10(price * 2000 / 1000000);
-    if (input.firstTime) {
-      notes.push('현행법상 생애최초 취득세 감면은 주택만 대상입니다. 주거용 오피스텔 포함 개편안은 국회 심사 중(2026.8 정부안)이라 감면을 반영하지 않았습니다.');
+    var ofRelief = 0, ofReliefLimit = 0, ofReliefEligible = false, ofReliefRatio = 0;
+    if (propertyType === 'officetel' && input.firstTime && price > 0 && price <= ACQ_TAX.firstTimeMaxPrice) {
+      /* 2026-12-29 국회 본회의 통과(지방세특례제한법 대안 2224184)·국무회의 공포 예정:
+         2027.1.1. 이후 취득분부터 주거용 오피스텔도 생애최초 감면 대상, 40세 미만 300만 원 */
+      var isMetroRegion = (input.region === 'seoul' || input.region === 'incheon' || input.region === 'gyeonggi' || input.region === 'metro');
+      var smallOfficetel = !!input.small60 && price <= (isMetroRegion ? 600000000 : 300000000);
+      ofReliefLimit = (input.under40 || input.popDecline || smallOfficetel) ? ACQ_TAX.reliefSmall : ACQ_TAX.reliefNormal;
+      ofReliefEligible = true;
+      ofRelief = Math.min(ofReliefLimit, acqTax);
+      ofReliefRatio = acqTax > 0 ? ofRelief / acqTax : 0;
+      eduTax = roundTo10(price * 4000 / 1000000 * (1 - ofReliefRatio));
+      var ofRuralRelief = roundTo10(ofRelief * ACQ_TAX.reliefRuralPct / 100);
+      ruralTax += ofRuralRelief;
+      notes.push('생애최초 오피스텔 감면은 2026-12-29 국회 본회의 통과·국무회의 공포 예정(2027.1.1. 이후 취득분) 기준입니다. 감면액의 20%(' + comma(ofRuralRelief) + '원)는 농어촌특별세로 다시 부과됩니다.');
+    }
+    if (input.firstTime && propertyType === 'commercial') {
+      notes.push('상가는 생애최초 취득세 감면 대상이 아닙니다.');
+    }
+    if (input.firstTime && propertyType === 'officetel' && !ofReliefEligible) {
+      notes.push('생애최초 오피스텔 감면은 취득당시가액 12억 원 이하일 때만 적용됩니다. 이 조건에서는 감면 없이 4.6%로 계산했습니다.');
     }
     if (propertyType === 'commercial') {
       notes.push('상가 취득세는 건물분 기준 4.6%입니다. 토지분은 별도 과세표준으로 계산합니다.');
@@ -6523,13 +6539,13 @@
       ratePct: 4,
       standardRatePct: 4,
       acquisitionTax: acqTax,
-      taxAfterRelief: acqTax,
+      taxAfterRelief: acqTax - ofRelief,
       educationTax: eduTax,
       ruralTax: ruralTax,
-      total: acqTax + eduTax + ruralTax,
-      relief: 0,
-      reliefLimit: 0,
-      reliefEligible: false,
+      total: acqTax - ofRelief + eduTax + ruralTax,
+      relief: ofRelief,
+      reliefLimit: ofReliefLimit,
+      reliefEligible: ofReliefEligible,
       houseKey: 'none',
       houseLabel: '주택 외(4.6%)',
       surcharge: false,
@@ -6606,6 +6622,7 @@
       adjust: adjust,
       houseCount: houseCount,
       firstTime: !!input.firstTime,
+      under40: !!input.under40,
       areaOver85: !!input.areaOver85,
       small60: !!input.small60,
       popDecline: popDecline,
@@ -6642,13 +6659,22 @@
     if (acq.applicable && acq.surcharge) {
       warnings.push('다주택 중과(취득세 ' + acq.ratePct + '%)가 적용됐습니다. 일시적 2주택 등 중과 배제 대상은 세율이 달라집니다.');
     }
-    if (f.firstTime && propertyType === 'house' && price > ACQ_TAX.firstTimeMaxPrice) {
-      warnings.push('생애최초 감면은 취득당시가액 12억 원 이하 주택만 대상입니다. 감면 없이 표준세율로 계산했습니다.');
+    if (f.firstTime && (propertyType === 'house' || propertyType === 'officetel') && price > ACQ_TAX.firstTimeMaxPrice) {
+      warnings.push('생애최초 감면은 취득당시가액 12억 원 이하 주택등만 대상입니다. 감면 없이 표준세율로 계산했습니다.');
     }
     if (f.firstTime && propertyType === 'house' && houseCount > 1) {
       warnings.push('생애최초 감면은 본인과 배우자가 무주택일 때만 받을 수 있습니다. 주택 수 선택과 관계없이 1주택 표준세율과 감면으로 계산했습니다.');
     }
-    if (f.firstTime && propertyType === 'house' && acq.relief === 0 && acq.reliefEligible) { /* noop */ }
+    if (f.firstTime && propertyType === 'officetel' && acq.reliefEligible) {
+      warnings.push('생애최초 오피스텔 감면은 2026-12-29 국회 본회의 통과·국무회의 공포 예정(2027.1.1. 이후 취득분) 기준 ' + comma(acq.reliefLimit / 10000) + '만 원 한도입니다. 감면액의 20%(' + comma(acq.ruralTax - roundTo10(price * 2000 / 1000000)) + '원)는 농어촌특별세로 다시 부과됩니다.');
+    }
+    if (f.firstTime && propertyType === 'officetel') {
+      warnings.push('생애최초 오피스텔 감면은 2026-12-29 국회 본회의 통과·국무회의 공포 예정으로 2027년 1월 1일 이후 취득분부터 적용됩니다. 2026년 12월 31일까지 취득분은 종전 기준(주택만 대상)입니다.');
+    }
+    if (f.firstTime && propertyType === 'commercial') {
+      warnings.push('상가는 생애최초 취득세 감면 대상이 아닙니다.');
+    }
+    if (f.firstTime && (propertyType === 'house' || propertyType === 'officetel') && acq.relief === 0 && acq.reliefEligible) { /* noop */ }
     if (propertyType === 'officetel' && !f.areaOver85 && !f.firstTime) { /* noop */ }
     if (propertyType === 'officetel') {
       warnings.push('오피스텔 85㎡ 이하 주거용(전용입식 부엌·화장실·목욕시설) 상한요율 0.5%/0.4%입니다. 요건을 갖추지 못한 오피스텔은 0.9% 이내에서 협의합니다.');
@@ -6679,6 +6705,7 @@
       adjust: adjust,
       houseCount: houseCount,
       firstTime: f.firstTime,
+      under40: f.under40,
       areaOver85: f.areaOver85,
       small60: f.small60,
       popDecline: popDecline,
@@ -9548,13 +9575,20 @@
          신규 취득일부터 3년 이내(종전·신규 모두 조정대상지역이면 2년) 종전 주택 양도
          (소득세법 시행령 제155조)
        · 양도가액 12억 원 초과 고가주택: 양도차익 × (양도가액 − 12억) ÷ 양도가액 안분
-     [생애최초 취득세 감면]
+     [생애최초 취득세 감면] — 2026-12-29 국회 본회의 통과(지방세특례제한법 일부개정법률안
+       대안, 의안 2224184)·국무회의 공포 예정, 2027.1.1. 시행 예정
        · 지방세특례제한법 제36조의3 (2028.12.31까지 취득분)
-       · 취득당시가액 12억 원 이하, 본인·배우자 무주택, 성인·대한민국 국민,
-         유상취득(부담부증여 제외), 본인 거주 목적
+       · 취득당시가액 12억 원 이하 주택등(주택 + 주택법 제2조 제4호 오피스텔),
+         본인·배우자 무주택, 성인·대한민국 국민, 유상취득(부담부증여 제외), 본인 거주 목적
        · 2026.1.1. 개정으로 3개월 내 전입·3년 상시거주 요건 삭제,
          취득일부터 3년 이내 매각·증여·임대 시 감면 추징
-       · 한도: 일반 주택 200만 원 / 소형·인구감소지역 주택 300만 원
+       · 한도(개정): 40세 미만이 취득하는 주택등 300만 원,
+         소형(전용 60㎡ 이하·3억/수도권 6억 이하) 오피스텔 포함·인구감소지역 주택등 300만 원,
+         그 밖의 주택등 200만 원
+       · 제3항 제7호 신설: 전용 40㎡ 이하·시가표준액 2억(수도권 4억) 이하 주택등(아파트 제외)을
+         1채 처분한 경우 무주택으로 봄(둘 이상 처분은 제외)
+       · 오피스텔은 취득세율 제11조제1항제7호나목 4% + 지방교육세 0.4% + 농어촌특별세 0.2%,
+         감면세액의 20%는 농어촌특별세로 다시 부과
      ========================================================= */
   var HOUSING_BENEFIT = {
     exemptLimit: 1200000000,
@@ -9566,7 +9600,12 @@
     firstMaxPrice: 1200000000,
     firstReliefNormal: 2000000,
     firstReliefSmall: 3000000,
-    firstDeadline: '2028-12-31'
+    firstReliefUnder40: 3000000,
+    firstDeadline: '2028-12-31',
+    officetelRatePct: 4,
+    officetelEduRatePct: 0.4,
+    officetelRuralRatePct: 0.2,
+    firstEduSharePct: 20
   };
 
   function housingTaxBenefitTransfer(input) {
@@ -9745,23 +9784,58 @@
     var warnings = [];
     var price = won(nonNeg(input.price));
     var priceOk = price > 0 && price <= H.firstMaxPrice;
-    var noHouse = (input.noHouse === undefined) ? true : !!input.noHouse;
+    var propertyType = input.propertyType === 'officetel' ? 'officetel' : 'house';
+    var isOfficetel = propertyType === 'officetel';
+    var under40 = !!input.under40;
+    var disposedSmall = !!input.disposedSmall;
+    var noHouseRaw = (input.noHouse === undefined) ? true : !!input.noHouse;
+    var noHouse = noHouseRaw || disposedSmall;   // 제3항 제7호: 소형 주택등 1채 처분 → 무주택으로 봄
     var adult = (input.adult === undefined) ? true : !!input.adult;
     var paid = (input.paid === undefined) ? true : !!input.paid;
     var reside3 = (input.reside3 === undefined) ? true : !!input.reside3;
     var areaOver85 = !!input.areaOver85;
     var small = !!input.small;
-    var limit = small ? H.firstReliefSmall : H.firstReliefNormal;
+    var limit = (under40 || small) ? H.firstReliefSmall : H.firstReliefNormal;
+    if (under40) limit = H.firstReliefUnder40;
+    var limitBasis = under40 ? '40세 미만' : (small ? '소형·인구감소지역' : '그 밖의 주택등');
     var valid = price > 0;
     var eligible = valid && priceOk && noHouse && adult && paid && reside3;
 
-    var acq = acquisitionTaxOf({
-      price: price,
-      houseKey: 'one',
-      areaOver85: areaOver85,
-      firstTime: eligible,
-      firstLimit: limit
-    });
+    var acq;
+    if (isOfficetel) {
+      /* 주택법 제2조 제4호 오피스텔: 취득세 4%(지방세법 제11조제1항제7호나목) + 지방교육세 0.4% + 농특세 0.2%
+         생애최초 감면은 2027.1.1. 이후 취득분부터 적용(2026-12-29 국회 본회의 통과·공포 예정) */
+      var ofRateUnits = Math.round(H.officetelRatePct * 10000);
+      var ofGross = roundTo10(price * ofRateUnits / 1000000);
+      var ofRelief = eligible ? Math.min(limit, ofGross) : 0;
+      var ofRatio = ofGross > 0 ? ofRelief / ofGross : 0;
+      var ofEdu = roundTo10(price * Math.round(H.officetelEduRatePct * 10000) / 1000000 * (1 - ofRatio));
+      var ofRuralBase = roundTo10(price * Math.round(H.officetelRuralRatePct * 10000) / 1000000);
+      var ofRuralRelief = roundTo10(ofRelief * H.firstEduSharePct / 100);
+      var ofRural = ofRuralBase + ofRuralRelief;
+      acq = {
+        ratePct: H.officetelRatePct,
+        standardRatePct: H.officetelRatePct,
+        acquisitionTax: ofGross,
+        relief: ofRelief,
+        reliefEligible: eligible,
+        firstLimit: limit,
+        taxAfterRelief: ofGross - ofRelief,
+        educationTax: ofEdu,
+        ruralTaxBase: ofRuralBase,
+        ruralReliefTax: ofRuralRelief,
+        ruralTax: ofRural,
+        total: ofGross - ofRelief + ofEdu + ofRural
+      };
+    } else {
+      acq = acquisitionTaxOf({
+        price: price,
+        houseKey: 'one',
+        areaOver85: areaOver85,
+        firstTime: eligible,
+        firstLimit: limit
+      });
+    }
 
     var checks = [];
     checks.push({
@@ -9770,9 +9844,11 @@
       detail: price > 0 ? comma(price) + '원' : '취득가액 입력 필요'
     });
     checks.push({
-      label: '본인·배우자 무주택 (생애최초)',
+      label: '생애최초 주택등 — 본인·배우자 무주택',
       pass: noHouse,
-      detail: noHouse ? '취득일 현재 본인·배우자 모두 주택 소유 없음' : '본인 또는 배우자가 주택을 소유한 적 있음'
+      detail: disposedSmall
+        ? '전용 40㎡ 이하·시가표준액 2억(수도권 4억) 이하 주택등 1채 처분 → 무주택으로 보는 특례(제3항 제7호) 적용'
+        : (noHouse ? '취득일 현재 본인·배우자 모두 주택 소유 없음' : '본인 또는 배우자가 주택을 소유한 적 있음')
     });
     checks.push({
       label: '성인·대한민국 국민',
@@ -9790,14 +9866,26 @@
       detail: reside3 ? '취득일부터 3년 이내 매각·증여·임대하지 않음' : '3년 이내 매각·증여·임대 시 감면액 추징'
     });
     checks.push({
+      label: isOfficetel ? '주거용 오피스텔 포함 (2027.1.1. 시행 예정)' : '주택 대상',
+      pass: true,
+      detail: isOfficetel
+        ? '주택법 제2조 제4호 오피스텔 — 2026-12-29 국회 본회의 통과·국무회의 공포 예정(2027.1.1. 이후 취득분)'
+        : '지방세법 제11조제1항제8호 주택'
+    });
+    checks.push({
+      label: '40세 미만 300만 원 한도 (2027.1.1. 시행 예정)',
+      pass: true,
+      detail: under40 ? '만 40세 미만 취득 — 300만 원 한도 적용' : '만 40세 이상 — 기본 한도 적용'
+    });
+    checks.push({
       label: '2028년 12월 31일까지 취득',
       pass: true,
-      detail: '2026년 현재 기준 충족'
+      detail: '2027.1.1. 이후 취득분부터 개정 적용(국회 통과·공포 예정)'
     });
     checks.push({
       label: '감면 한도',
       pass: eligible,
-      detail: small ? '300만 원 (소형·인구감소지역 주택)' : '200만 원 (일반 주택)'
+      detail: comma(limit) + '원 (' + limitBasis + (isOfficetel ? ' · 오피스텔' : '') + ')'
     });
 
     var verdict, verdictKey;
@@ -9827,7 +9915,19 @@
     } else if (acq.relief > 0 && acq.acquisitionTax <= limit) {
       warnings.push('산출 취득세가 감면 한도보다 작아 취득세 전액(' + comma(acq.relief) + '원)을 감면했습니다.');
     }
-    if (eligible && areaOver85) {
+    if (isOfficetel && eligible) {
+      warnings.push('오피스텔은 주택이 아니어서 취득세 4%·지방교육세 0.4%·농어촌특별세 0.2%가 적용되고, 감면받은 세액의 20%(' + comma(acq.ruralReliefTax) + '원)가 농어촌특별세로 다시 부과됩니다. 지방교육세는 감면 비율만큼 함께 감면했습니다(지자체 고지 방식에 따라 원 단위 차이 가능).');
+    }
+    if (isOfficetel && valid) {
+      warnings.push('오피스텔 생애최초 감면은 2026-12-29 국회 본회의를 통과한 개정안(국무회의 공포 예정)으로 2027년 1월 1일 이후 취득분부터 적용됩니다. 2026년 12월 31일까지 취득분은 종전 기준(주택만 대상)입니다.');
+    }
+    if (under40 && valid) {
+      warnings.push('40세 미만 300만 원 한도는 2026-12-29 국회 본회의를 통과한 개정안(국무회의 공포 예정)으로 2027년 1월 1일 이후 취득분부터 적용됩니다(취득일 현재 만 40세 미만).');
+    }
+    if (disposedSmall && valid && eligible) {
+      warnings.push('소형 주택등 처분 특례(제3항 제7호)는 전용 40㎡ 이하·시가표준액 2억 원(수도권 4억 원) 이하 주택등(아파트 제외)을 1채 처분한 경우에만 적용되며, 둘 이상 처분하면 해당되지 않습니다.');
+    }
+    if (eligible && !isOfficetel && areaOver85) {
       warnings.push('전용 85㎡를 넘는 주택은 감면받은 세액의 20%(' + comma(acq.ruralTax - acq.ruralTaxBase) + '원)가 농어촌특별세로 다시 부과됩니다.');
     }
 
@@ -9835,6 +9935,9 @@
       valid: valid,
       price: price,
       priceOk: priceOk,
+      propertyType: propertyType,
+      under40: under40,
+      disposedSmall: disposedSmall,
       noHouse: noHouse,
       adult: adult,
       paid: paid,
@@ -9842,6 +9945,7 @@
       areaOver85: areaOver85,
       small: small,
       limit: limit,
+      limitBasis: limitBasis,
       eligible: eligible,
       acq: acq,
       ratePct: acq.ratePct,
@@ -9865,7 +9969,8 @@
    *   양도세: salePrice, acquirePrice, holdYears, holdMonths, liveYears, liveMonths,
    *           caseKey('one'|'temp'|'multi'), sameHousehold, acquiredAdjusted,
    *           tempYears, tempBothAdjusted, tempGapOk
-   *   취득세: price, areaOver85, small, noHouse, adult, paid, reside3
+   *   취득세: price, areaOver85, small, noHouse, adult, paid, reside3,
+   *           propertyType('house'|'officetel'), under40, disposedSmall
    */
   function housingTaxBenefitCalc(input) {
     input = input || {};
@@ -13979,6 +14084,7 @@
      - 2027.1.1 시행 개정(법률 제22152호, 2026.12.22. 공포): 지방우대권역별 차등
        1·2권역 44%/16.5%, 3권역 55%/16.5%, 4권역 55%/27.5%(지방소득세 포함)
        소득세 공제율은 50%·25%이고 지방소득세 10% 감면(지방세특례제한법 제167조의2) 포함 시 55%·27.5%
+       — 제167조의2 적용기한은 2029.12.31까지 연장: 2026-12-29 국회 본회의 통과(대안 2224184)·국무회의 공포 예정
      - 특별재난지역 선포일부터 3개월 이내 기부: 20만 원 초과분 33%(모든 권역)
      - 1인 연간 한도 2,000만 원(2025.1.1부터), 답례품·포인트 30% 한도
      ========================================================= */
@@ -14060,7 +14166,7 @@
       var nb = hometownCreditOf(a, '2027', regionKey, false);
       var altRate3 = disaster ? HOMETOWN_DONATION.disasterRatePct : (regionKey === '4' ? 25 : 15);
       var altTotal = Math.round(nb.seg1 * 1) + Math.round(nb.seg2 * 50 / 100) + Math.round(nb.seg3 * altRate3 / 100);
-      warnings.push('2027년 ' + (regionKey === '3' ? '3권역 55%' : '4권역 55%·27.5%') + '는 소득세 공제율 50%·25%(조세특례제한법 제58조, 법률 제22152호)에 지방소득세 10% 감면을 더한 비율입니다. 지방세특례제한법 제167조의2 감면은 2026.12.31 일몰 예정이고 연장안(의안 2221925)이 계류 중이어서, 연장되지 않으면 세액공제는 ' + comma(altTotal) + '원(소득세 기준 50%' + (regionKey === '4' ? '·25%' : '') + ')으로 낮아집니다. 세액공제용 권역 명단도 시행령 확정 전이라 고향사랑e음 공지로 확인하세요.');
+      warnings.push('2027년 ' + (regionKey === '3' ? '3권역 55%' : '4권역 55%·27.5%') + '는 소득세 공제율 50%·25%(조세특례제한법 제58조, 법률 제22152호)에 지방소득세 10% 감면을 더한 비율입니다. 지방세특례제한법 제167조의2 감면은 2026.12.31 일몰 예정이었으나 2026-12-29 국회 본회의를 통과한 개정안(의안 2224184, 국무회의 공포 예정)으로 2029.12.31까지 연장됩니다. 공포 전이므로 공포되지 않으면 세액공제는 ' + comma(altTotal) + '원(소득세 기준 50%' + (regionKey === '4' ? '·25%' : '') + ')으로 낮아집니다. 세액공제용 권역 명단도 시행령 확정 전이라 고향사랑e음 공지로 확인하세요.');
     }
     if (limitedByTax) warnings.push('종합소득산출세액(' + comma(taxDue) + '원)을 넘는 세액공제 ' + comma(credit.total - taxDue) + '원은 공제되지 않고 다음 해로 이월되지 않습니다(조세특례제한법 제58조 제2항).');
     if (requested > 0 && requested < 100000) warnings.push('10만 원 이하 기부는 세액공제 100%지만, 기부처가 거주지가 아닌 다른 지자체여야 합니다(주민등록 기준).');
@@ -15573,10 +15679,13 @@ var EV_VS_GAS = {
   localEduRate: 0.3,
   evCarTax: 130000,
   // 취득세(지방세법 제12조 제1항 제2호 7%, 과세표준 = 차량가 ÷ 1.1) — 지방세특례제한법 제66조 제4항
+  // 2026-12-29 국회 본회의 통과(대안 2224184)·국무회의 공포 예정: 2026년 140만 → 2027년 90만 → 2028·2029년 70만 원(2029.12.31까지)
   acqRate: 0.07,
   acqVatDiv: 1.1,
   evAcqReduction2026: 1400000,
   evAcqReduction2027Plan: 900000,
+  evAcqReduction2028: 700000,
+  evAcqReduction2029: 700000,
   // 공공 충전요금(기후에너지환경부, 2026-08-01 시행, 원/kWh)
   charge: [
     { key: 'slow', label: '완속 (30kW 미만)', price: 295.0 },
@@ -15604,7 +15713,7 @@ var EV_VS_GAS = {
     { key: 'commute', label: '전기차 출퇴근 연 15,000km (완속 70%)', mode: 'ev', annualKm: 15000, gasMileage: 15, gasPrice: 1806.19, evEfficiency: 5.0, slowShare: 70, slowPrice: 295.0, fastPrice: 325.6, hybridMileage: 18, gasCarPrice: 35000000, altCarPrice: 50000000, subsidyNational: 5800000, subsidyLocal: 1740000, acqReduction: 1400000, gasCarTax: 520000 },
     { key: 'long', label: '장거리 전기차 연 30,000km (급속 100%)', mode: 'ev', annualKm: 30000, gasMileage: 15, gasPrice: 1806.19, evEfficiency: 5.0, slowShare: 0, slowPrice: 295.0, fastPrice: 325.6, hybridMileage: 18, gasCarPrice: 35000000, altCarPrice: 50000000, subsidyNational: 5800000, subsidyLocal: 1740000, acqReduction: 1400000, gasCarTax: 520000 },
     { key: 'hybrid', label: '하이브리드 vs 가솔린 연 15,000km', mode: 'hybrid', annualKm: 15000, gasMileage: 15, gasPrice: 1806.19, evEfficiency: 5.0, slowShare: 70, slowPrice: 295.0, fastPrice: 325.6, hybridMileage: 18, gasCarPrice: 35000000, altCarPrice: 38000000, subsidyNational: 0, subsidyLocal: 0, acqReduction: 0, gasCarTax: 520000 },
-    { key: 'plan2027', label: '2027 전기차 · 보조금·감면 미반영', mode: 'ev', annualKm: 15000, gasMileage: 15, gasPrice: 1806.19, evEfficiency: 5.0, slowShare: 70, slowPrice: 295.0, fastPrice: 325.6, hybridMileage: 18, gasCarPrice: 35000000, altCarPrice: 50000000, subsidyNational: 0, subsidyLocal: 0, acqReduction: 0, gasCarTax: 520000 }
+    { key: 'plan2027', label: '2027 전기차 · 보조금 미반영 · 감면 90만', mode: 'ev', annualKm: 15000, gasMileage: 15, gasPrice: 1806.19, evEfficiency: 5.0, slowShare: 70, slowPrice: 295.0, fastPrice: 325.6, hybridMileage: 18, gasCarPrice: 35000000, altCarPrice: 50000000, subsidyNational: 0, subsidyLocal: 0, acqReduction: 900000, gasCarTax: 520000 }
   ]
 };
 
@@ -16023,7 +16132,7 @@ function cryptoTaxCalc(input) {
 
  /* ---------- 내보내기 ---------- */
   var Calc = { 
-    version: '1.29.0',
+    version: '1.30.0',
     // 배당
     ACCOUNTS: ACCOUNTS,
     simulateDividend: simulateDividend,
