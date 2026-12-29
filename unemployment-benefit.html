@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+/* 세후지갑 테마·글자 크기 즉시 적용 (23차) — 저장값 또는 기기 설정을 첫 페인트 전에 반영해 깜빡임을 막습니다. 저장 키: theme, fontScale */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem("theme");
+    var f = localStorage.getItem("fontScale");
+    var dark = t === "dark" || ((!t || t === "system") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    d.setAttribute("data-theme", dark ? "dark" : "light");
+    d.setAttribute("data-theme-pref", (t === "light" || t === "dark") ? t : "system");
+    d.setAttribute("data-font-scale", (f === "large" || f === "xlarge") ? f : "normal");
+  } catch (e) {
+    d.setAttribute("data-theme", "light");
+    d.setAttribute("data-theme-pref", "system");
+    d.setAttribute("data-font-scale", "normal");
+  }
+})();
+</script>
+<title>실업급여 계산기 2026·2027 — 1일 구직급여·소정급여일수 120~270일 | 세후지갑</title>
+<meta name="description" content="2026·2027년 실업급여(구직급여)를 계산합니다. 이직일 기준 최저임금 10,320원→10,700원, 1일 하한 66,048원→68,480원(8시간), 상한 68,100원→70,534원, 소정급여일수 120~270일, 월 환산·총 수급액과 2026 vs 2027 비교까지 확인하세요.">
+<link rel="canonical" href="https://moneylab-kr.github.io/unemployment-benefit.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="세후지갑 계산기">
+<meta property="og:title" content="실업급여 계산기 2026·2027 — 1일 구직급여·소정급여일수 120~270일 | 세후지갑">
+<meta property="og:description" content="2026·2027년 이직일 기준 실업급여(구직급여) 계산기 — 평균임금 60%에 하한 66,048원→68,480원·상한 68,100원→70,534원을 적용해 1일 급여, 소정급여일수 120~270일, 총 수급액을 계산합니다.">
+<meta property="og:url" content="https://moneylab-kr.github.io/unemployment-benefit.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="세후지갑 계산기 — 돈 문제를 숫자로 결정하는 금융 계산기 66종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="실업급여 계산기 2026·2027 — 1일 구직급여·소정급여일수 120~270일 | 세후지갑">
+<meta name="twitter:description" content="2026·2027년 이직일 기준 실업급여(구직급여) 계산기 — 평균임금 60%에 하한 66,048원→68,480원·상한 68,100원→70,534원을 적용해 1일 급여, 소정급여일수 120~270일, 총 수급액을 계산합니다.">
+<meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-cover.png">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">₩</text></svg>'>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="assets/pretendard.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=64">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "실업급여(구직급여) 계산기 2026·2027",
+      "url": "https://moneylab-kr.github.io/unemployment-benefit.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "2026·2027년 이직일 기준 실업급여(구직급여) 계산기. 이직 전 3개월 월 평균임금의 60%에 상한·하한을 적용해 1일 구직급여, 소정급여일수(120~270일), 월(30일) 환산, 예상 총 수급액을 계산하고 2026년과 2027년을 비교합니다. 2026년 이직자는 최저임금 10,320원·하한 66,048원·상한 68,100원, 2027년 이직자는 최저임금 10,700원(고용노동부 고시 제2026-60호)·하한 68,480원(8시간)·상한 70,534원(하한액의 103% 연동, 2026-12-29 국무회의 의결 고용보험법 시행령 개정)을 반영합니다. 2026-12-30 기준."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://moneylab-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실업급여·구직급여",
+          "item": "https://moneylab-kr.github.io/unemployment-benefit.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2027년 실업급여 1일 상한액과 하한액은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 1월 1일 이후 이직자는 1일 하한액(최저구직급여일액)이 68,480원입니다. 2027년 최저임금 10,700원(고용노동부 고시 제2026-60호) × 8시간 × 80%로 계산한 값입니다. 상한액은 2026년 12월 29일 국무회의에서 의결된 고용보험법 시행령 개정으로 하한액의 103%에 연동되어 70,534원(68,480원 × 103%)이 됩니다. 입법예고 산식(최저임금 × 8시간 × 1.374 × 60%)으로 계산하면 70,568원이며, 원 단위는 공포된 시행령에서 확정됩니다. 2026년 이직자는 하한 66,048원·상한 68,100원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년과 2027년 이직, 얼마나 차이가 나나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "8시간 근무 기준 하한액이 66,048원에서 68,480원으로 하루 2,432원(3.7%) 오르고, 30일 환산으로 72,960원, 소정급여일수 150일이면 364,800원 차이입니다. 기준은 신청일이 아니라 마지막 근무일인 이직일이라 2026년 12월 31일 이직은 2026년 기준, 2027년 1월 1일 이후 이직은 2027년 기준을 적용합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1일 구직급여는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이직 전 3개월 월 평균임금을 30일로 나눈 1일 평균임금의 60%(고용보험법 제46조 제1항 제1호)가 기본입니다. 이 금액이 하한액(최저임금 × 1일 소정근로시간 × 80%)보다 낮으면 하한액을, 상한액보다 높으면 상한액을 적용합니다(같은 조 제2항). 월 300만 원·8시간·2027년 이직이면 1일 평균임금 100,000원의 60%인 60,000원이 하한 68,480원보다 낮아 68,480원이 적용됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "소정급여일수는 몇 일인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이직일 현재 만 나이와 고용보험 피보험기간으로 정해집니다(고용보험법 별표 1). 50세 미만은 1년 미만 120일, 1년 이상 3년 미만 150일, 3년 이상 5년 미만 180일, 5년 이상 10년 미만 210일, 10년 이상 240일이고, 50세 이상 또는 장애인은 120·180·210·240·270일입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "자진퇴사도 실업급여를 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "자발적 이직(자진퇴사)은 원칙적으로 수급 자격이 없습니다. 다만 임금체불, 최저임금 미달, 성희롱·성폭력, 질병·부상, 임신·출산·육아, 배우자 전근 등 고용보험법 시행규칙 별표 2의 정당한 이직 사유가 인정되면 받을 수 있습니다. 이직일 전 18개월 중 피보험단위기간 180일 이상(초단시간 근로자는 24개월)과 재취업 의사·능력도 갖춰야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "언제까지 신청해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "수급자격 인정 신청은 이직일 다음 날부터 12개월 안에 해야 합니다(고용보험법 제48조). 고용24에서 구직신청을 하고 거주지 관할 고용센터에 수급자격인정신청서를 제출하며, 실업 신고일부터 7일의 대기기간이 지나면 실업인정을 받은 날마다 구직급여가 지급됩니다. 소정급여일수는 수급자격 인정일부터 12개월 안에 모두 받아야 합니다(제50조)."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="page-calc" data-calc-name="실업급여·구직급여">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">₩</span>
+      <span class="brand__text">세후지갑<span class="brand__sub">계산기</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav__primary" href="salary.html">연봉 실수령액</a>
+      <a class="nav__primary" href="yearend.html">연말정산</a>
+      <a class="nav__primary" href="loan.html">대출 이자</a>
+      <a class="nav__primary" href="dsr.html">DSR 한도</a>
+      <details class="nav-more">
+        <summary class="nav-more__btn">계산기 전체<svg class="nav-more__caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="nav-more__panel">
+          <div class="nav-more__group">
+            <p class="nav-more__title">소득·세금</p>
+            <a href="salary.html">연봉 실수령액</a>
+            <a href="salary-raise.html">연봉 인상·성과급</a>
+            <a href="annual-leave-pay.html">연차수당·미사용 연차</a>
+            <a href="yearend.html">2026 연말정산 환급</a>
+            <a href="card-deduction.html">카드 소득공제 최적화</a>
+            <a href="rent-tax-credit.html">월세 세액공제</a>
+            <a href="freelance.html">프리랜서 원천징수</a>
+            <a href="income.html">종합소득세(N잡)</a>
+            <a href="fin-income-tax.html">금융소득종합과세</a>
+            <a href="gift.html">증여·상속세</a>
+            <a href="gift-tax-plan.html">상속·증여 절세 분할</a>
+            <a href="capital.html">양도소득세</a>
+            <a href="overseas-stock-tax.html">해외주식 양도세</a>
+            <a href="eitc.html">근로·자녀장려금</a>
+            <a href="sme-tax-reduction.html">중소기업 취업 감면</a>
+            <a href="vat.html">부가가치세(간이·일반)</a>
+            <a href="rental-income-tax.html">주택임대소득세</a>
+            <a href="dependent-credit.html">부양가족 인적공제 판정</a>
+            <a href="hometown-donation.html">고향사랑기부제 세액공제</a>
+            <a href="medical-education-credit.html">의료비·교육비 세액공제</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">대출·주거</p>
+            <a href="dsr.html">주담대 DSR 한도</a>
+            <a href="loan.html">대출 이자·상환 방식</a>
+            <a href="student-loan.html">학자금대출 상환</a>
+            <a href="rent.html">전세 vs 월세</a>
+            <a href="rent-vs-jeonse.html">전세·반전세 손익 비교</a>
+            <a href="realestate.html">취득세·중개보수</a>
+            <a href="housing-loan.html">정책대출(디딤돌·버팀목)</a>
+            <a href="subscription-score.html">청약 가점·특공 체크</a>
+            <a href="real-estate-fee.html">중개료·취득세·등기비용</a>
+            <a href="housing-tax-benefit.html">1주택 비과세·생애최초 감면</a>
+            <a href="holding-tax.html">재산세·종부세(보유세)</a>
+            <a href="jeonse-safety.html">전세 안전 체크(HUG 126%)</a>
+            <a href="refinance.html">대환대출 손익분기</a>
+            <a href="prepayment-fee.html">중도상환수수료·갈아타기</a>
+            <a href="mortgage-reverse.html">월 상환액 대출 역산</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">저축·투자</p>
+            <a href="savings.html">예·적금 이자</a>
+            <a href="savings-goal.html">목돈 목표 적금</a>
+            <a href="fixed-cost-saving.html">고정비·구독료 절감</a>
+            <a href="emergency-fund.html">비상금·생활비 버팀목</a>
+            <a href="fx-card-fee.html">해외결제·환전 수수료</a>
+            <a href="dividend.html">배당금·ISA 절세</a>
+            <a href="isa-youth.html">ISA·청년저축 만기 비교</a>
+            <a href="pension.html">연금저축·IRP</a>
+            <a href="pension-tax.html">연금 세액공제·수령세율</a>
+            <a href="retirement-pension.html">퇴직연금 DB·DC·IRP</a>
+            <a href="national-pension.html">국민연금 조기·연기</a>
+            <a href="severance.html">퇴직금·실업급여</a>
+            <a href="retire.html">퇴직금·퇴직소득세</a>
+            <a href="unemployment-benefit.html" aria-current="page">실업급여·구직급여</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">생활·보험</p>
+            <a href="car.html">자동차세·취득세</a>
+            <a href="car-finance.html">차량 할부·리스·렌트</a>
+            <a href="insurance.html">건강보험료 피부양자</a>
+            <a href="health-ins-dep.html">피부양자 탈락·건보료</a>
+            <a href="four-insurance.html">4대보험료 비교(직장인·개인사업자)</a>
+            <a href="parental-leave.html">육아휴직·부모급여</a>
+            <a href="installment-vs-cash.html">카드 할부 vs 일시불</a>
+            <a href="congrat-money.html">축의금·부의금(경조사비)</a>
+            <a href="seollal-allowance.html">설 세뱃돈·용돈</a>
+            <a href="median-income.html">기준 중위소득·복지 자격</a>
+            <a href="capital-gains-stock.html">국내주식 양도세·거래세</a>
+            <a href="parttime-weekly.html">알바 주휴수당·최저시급</a>
+            <a href="holiday-pay.html">공휴일·휴일근로수당</a>
+            <a href="electricity-bill.html">전기요금·겨울 난방비</a>
+            <a href="ev-vs-gas.html">전기차 vs 가솔린 유지비</a>
+            <a href="crypto-tax.html">가상자산 양도세</a>
+            <a href="basic-pension.html">기초연금 수급 자격</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">세후지갑</p>
+            <a href="guide.html">실전 금융 가이드</a>
+            <a href="about.html">사이트 소개</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav__primary" href="guide.html">가이드</a>
+    </nav>
+    <div class="header-tools" role="group" aria-label="화면 설정">
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="화면 테마: 기기 설정 (누르면 라이트)" aria-pressed="false" title="화면 테마: 기기 설정 → 라이트">
+        <svg class="theme-btn__ico theme-btn__ico--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8 8.4 8.4 0 1 0 20.2 14.6Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="theme-btn__ico theme-btn__ico--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <svg class="theme-btn__ico theme-btn__ico--auto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 3.8a8.2 8.2 0 0 0 0 16.4Z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="font-btn" id="font-toggle" aria-label="글자 크기: 보통 (누르면 크게)" aria-pressed="false" title="글자 크기: 보통 → 크게">
+        <span class="font-btn__g" aria-hidden="true">가</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="container layout">
+    <div class="main">
+      <div class="page-head">
+        <ol class="breadcrumb">
+          <li><a href="index.html">홈</a></li>
+          <li>실업급여·구직급여</li>
+        </ol>
+        <h1>실업급여(구직급여) 계산기</h1>
+        <p class="page-head__lede">2026·2027년 이직일 기준. 평균임금 60%에 상한·하한을 적용해 1일 구직급여와 120~270일 총 수급액을 계산합니다.</p>
+      </div>
+
+      <section class="section" aria-labelledby="calc-h">
+        <div class="card calc-card">
+          <div class="calc-card__head">
+            <h2 id="calc-h">실업급여(구직급여) 계산</h2>
+            <span style="font-size:.8rem;color:var(--muted)">2027년 이직 · 하한 68,480원 · 상한 70,534원 · 120~270일</span>
+          </div>
+
+          <div class="calc-grid">
+            <form id="ub-form" class="calc-form" autocomplete="off" novalidate>
+              <p class="field-group">프리셋으로 한 번에 채우기</p>
+              <div class="chips" role="group" aria-label="실업급여 프리셋">
+                <button type="button" class="chip" id="ub-preset-2027" data-preset="y2027">2027 이직 · 월 300만</button>
+                <button type="button" class="chip" id="ub-preset-2026" data-preset="y2026">2026 이직 · 월 300만</button>
+                <button type="button" class="chip" id="ub-preset-senior" data-preset="senior">50세 이상 · 10년 이상</button>
+                <button type="button" class="chip" id="ub-preset-part" data-preset="part">단시간 4시간 · 1년 미만</button>
+              </div>
+              <p class="field__hint">누르면 이직 연도·나이·가입기간·근로시간·월급이 한 번에 바뀝니다. 이후 직접 고쳐도 됩니다.</p>
+
+              <div class="field" style="margin-top:18px">
+                <label class="field__label" for="ub-year">적용 연도 (이직일 기준)</label>
+                <div class="inputwrap inputwrap--plain">
+                  <select id="ub-year" name="ub-year">
+                    <option value="2027" selected>2027년 1월 1일 이후 이직</option>
+                    <option value="2026">2026년 이직 (1월 1일~12월 31일)</option>
+                  </select>
+                </div>
+                <p class="field__hint">신청일이 아니라 마지막 근무일(이직일)이 기준입니다. 2026-12-31 이직은 2026년, 2027-01-01 이후 이직은 2027년 기준을 적용합니다.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="ub-age">이직일 현재 나이</label>
+                <div class="inputwrap inputwrap--plain">
+                  <select id="ub-age" name="ub-age">
+                    <option value="under50" selected>50세 미만</option>
+                    <option value="senior">50세 이상 또는 장애인</option>
+                  </select>
+                </div>
+                <p class="field__hint">만 나이 기준입니다. 장애인은 나이와 관계없이 50세 이상과 같은 소정급여일수를 적용합니다(고용보험법 별표 1).</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="ub-band">고용보험 피보험기간 (가입기간)</label>
+                <div class="inputwrap inputwrap--plain">
+                  <select id="ub-band" name="ub-band">
+                    <option value="lt1">1년 미만</option>
+                    <option value="1to3" selected>1년 이상 ~ 3년 미만</option>
+                    <option value="3to5">3년 이상 ~ 5년 미만</option>
+                    <option value="5to10">5년 이상 ~ 10년 미만</option>
+                    <option value="ge10">10년 이상</option>
+                  </select>
+                </div>
+                <p class="field__hint">수급 자격에는 이직일 전 18개월 중 피보험단위기간 180일 이상이 필요합니다. 초단시간 근로자(주 15시간 미만)는 24개월을 기준으로 봅니다.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="ub-hours">1일 소정근로시간</label>
+                <div class="inputwrap inputwrap--plain">
+                  <select id="ub-hours" name="ub-hours">
+                    <option value="8" selected>8시간 (하루 종일)</option>
+                    <option value="7">7시간</option>
+                    <option value="6">6시간</option>
+                    <option value="5">5시간</option>
+                    <option value="4">4시간</option>
+                    <option value="3">3시간</option>
+                    <option value="2">2시간</option>
+                    <option value="1">1시간</option>
+                  </select>
+                </div>
+                <p class="field__hint">마지막 이직 사업장 기준입니다. 하한액은 이 시간에 비례해 낮아지고, 상한액은 하루 8시간 기준으로 같습니다.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="ub-wage">퇴직 전 3개월 월 평균임금 (세전)</label>
+                <div class="inputwrap">
+                  <input id="ub-wage" name="ub-wage" type="text" inputmode="numeric" value="3,000,000">
+                  <span class="unit">원</span>
+                </div>
+                <div class="chips" role="group" aria-label="월 평균임금 빠른 선택">
+                  <button type="button" class="chip" data-set="ub-wage" data-value="2500000">250만 원</button>
+                  <button type="button" class="chip" data-set="ub-wage" data-value="3000000">300만 원</button>
+                  <button type="button" class="chip" data-set="ub-wage" data-value="3500000">350만 원</button>
+                  <button type="button" class="chip" data-set="ub-wage" data-value="4000000">400만 원</button>
+                </div>
+                <p class="field__hint">세 달 월급이 다르면 3개월 임금 총액을 3으로 나눠 넣으세요. 1일 평균임금 = 월 평균임금 ÷ 30으로 간단히 계산합니다(실제 기초일액은 이직 전 3개월 총일수 89~92일로 나눕니다).</p>
+              </div>
+
+              <div class="alert alert--info" style="margin-top:18px">
+                1일 구직급여 = 기초일액(1일 평균임금) × 60%를 상한·하한 안에 넣어 정합니다. 60% 금액이 하한액보다 낮으면 하한액, 상한액보다 높으면 상한액을 지급합니다(고용보험법 제46조).
+                2026년 이직: 하한 66,048원(8시간)·상한 68,100원 → 2027년 이직: 하한 68,480원(8시간)·상한 70,534원(하한액의 103% 연동).
+              </div>
+            </form>
+
+            <div class="calc-result" id="result-ub">
+              <p class="result-head"><span>계산 결과</span><span id="out-ub-verdict" class="badge badge--safe">하한액 적용 · 68,480원</span></p>
+              <p class="hero-number">
+                <span class="hn-label" id="out-ub-hero-label">1일 구직급여액 (2027년 이직 · 하한액 적용)</span>
+                <span class="hn-value" id="out-ub-hero" aria-live="polite">68,480원</span>
+                <span class="hn-sub" id="out-ub-hero-sub">소정급여일수 150일 · 월(30일) 환산 2,054,400원 · 총 예상 수급액 10,272,000원</span>
+              </p>
+
+              <div class="stat-grid">
+                <div class="stat">
+                  <span class="stat__label">퇴직 전 3개월 월 평균임금</span>
+                  <span class="stat__value" id="out-ub-wage">3,000,000원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">1일 평균임금 (월급 ÷ 30)</span>
+                  <span class="stat__value" id="out-ub-avgdaily">100,000원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">평균임금의 60%</span>
+                  <span class="stat__value" id="out-ub-sixty">60,000원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">1일 하한액 (최저구직급여일액)</span>
+                  <span class="stat__value" id="out-ub-lower">68,480원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">1일 상한액</span>
+                  <span class="stat__value" id="out-ub-upper">70,534원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">적용 결과</span>
+                  <span class="stat__value" id="out-ub-applied">하한액 적용</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">1일 구직급여액</span>
+                  <span class="stat__value" id="out-ub-daily">68,480원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">소정급여일수</span>
+                  <span class="stat__value" id="out-ub-days">150일</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">월(30일) 환산</span>
+                  <span class="stat__value" id="out-ub-monthly">2,054,400원</span>
+                </div>
+                <div class="stat stat--accent">
+                  <span class="stat__label">예상 총 수급액 (대기기간 7일 제외)</span>
+                  <span class="stat__value" id="out-ub-total">10,272,000원</span>
+                </div>
+              </div>
+
+              <h3 style="margin:20px 0 8px;font-size:1rem">2026 vs 2027 비교 — 같은 조건일 때</h3>
+              <div class="table-wrap">
+                <table>
+                  <caption>이직일 기준 연도별 1일 구직급여·월 환산·총 수급액 비교 (같은 월급·근로시간·가입기간·나이 조건 · 소정급여일수 150일 그대로)</caption>
+                  <thead>
+                    <tr><th scope="col">구분</th><th scope="col" class="is-num">2026년 이직</th><th scope="col" class="is-num">2027년 이직</th><th scope="col" class="is-num">차이 (2027−2026)</th></tr>
+                  </thead>
+                  <tbody id="out-ub-compare-body"><tr><td>최저임금 (시간급)</td><td class="is-num">10,320원</td><td class="is-num">10,700원</td><td class="is-num">+380원</td></tr><tr><td>1일 하한액 (8시간)</td><td class="is-num">66,048원</td><td class="is-num">68,480원</td><td class="is-num">+2,432원</td></tr><tr><td>1일 상한액</td><td class="is-num">68,100원</td><td class="is-num">70,534원</td><td class="is-num">+2,434원</td></tr><tr><td>1일 구직급여 (내 조건)</td><td class="is-num">66,048원 (하한)</td><td class="is-num">68,480원 (하한)</td><td class="is-num">+2,432원</td></tr><tr><td>월(30일) 환산</td><td class="is-num">1,981,440원</td><td class="is-num">2,054,400원</td><td class="is-num">+72,960원</td></tr><tr><td>총 수급액 (150일)</td><td class="is-num">9,907,200원</td><td class="is-num">10,272,000원</td><td class="is-num">+364,800원</td></tr></tbody>
+                </table>
+              </div>
+
+              <div id="ub-warning" class="alert" style="margin-top:14px"></div>
+              <p class="result-note" id="out-ub-note">월 평균임금 3,000,000원 ÷ 30 = 1일 평균임금 100,000원 × 60% = 60,000원 → 하한액 적용 68,480원 × 소정급여일수 150일(1년 이상 ~ 3년 미만 · 50세 미만) = 총 수급액 10,272,000원 · 월(30일) 환산 2,054,400원 · 대기기간 7일 제외 · 2026년 이직이면 1일 66,048원(총 9,907,200원) · 근거: 고용보험법 제45조·제46조·제50조·별표 1, 고용보험법 시행령 제68조(2026-12-29 국무회의 의결 개정 포함), 고용노동부 고시 제2026-60호(2027년 최저임금 10,700원) · 2026-12-30 기준 참고용 추정치입니다.</p>
+            </div>
+          </div>
+
+        <p class="result-pick">
+          <span class="result-pick__lead">하한액이면 재취업 활동·생활비 예산부터</span>
+          <a class="result-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=2027%20%EA%B0%80%EA%B3%84%EB%B6%80&amp;subId=rc-unemployment-benefit-low" target="_blank" rel="noopener sponsored nofollow">2027 가계부</a>
+          <a class="result-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%83%9D%ED%99%9C%EB%B9%84%20%EC%A0%88%EC%95%BD%20%EC%83%9D%ED%95%84%ED%92%88&amp;subId=rc-unemployment-benefit-low" target="_blank" rel="noopener sponsored nofollow">생활비 절약 생필품</a>
+          <span class="result-pick__note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
+        </p>
+
+          <h3 style="margin:22px 0 10px">월 평균임금별 1일 구직급여 — 2026 vs 2027 (8시간 · 같은 월급 기준)</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>이직 전 3개월 월 평균임금만 바꿔 계산한 1일 구직급여 (8시간 기준 · 50세 미만 · 현재 입력과 가까운 행 강조 · 괄호는 적용 구간)</caption>
+              <thead>
+                <tr><th scope="col" class="is-num">월 평균임금</th><th scope="col" class="is-num">2026년 이직</th><th scope="col" class="is-num">2027년 이직</th><th scope="col" class="is-num">차이</th></tr>
+              </thead>
+              <tbody id="out-ub-wage-body"><tr><td class="is-num">2,000,000원</td><td class="is-num">66,048원 (하한)</td><td class="is-num">68,480원 (하한)</td><td class="is-num">+2,432원</td></tr><tr class="is-highlight"><td class="is-num">3,000,000원</td><td class="is-num">66,048원 (하한)</td><td class="is-num">68,480원 (하한)</td><td class="is-num">+2,432원</td></tr><tr><td class="is-num">3,360,000원</td><td class="is-num">67,200원 (60%)</td><td class="is-num">68,480원 (하한)</td><td class="is-num">+1,280원</td></tr><tr><td class="is-num">3,400,000원</td><td class="is-num">68,000원 (60%)</td><td class="is-num">68,480원 (하한)</td><td class="is-num">+480원</td></tr><tr><td class="is-num">3,480,000원</td><td class="is-num">68,100원 (상한)</td><td class="is-num">69,600원 (60%)</td><td class="is-num">+1,500원</td></tr><tr><td class="is-num">4,000,000원</td><td class="is-num">68,100원 (상한)</td><td class="is-num">70,534원 (상한)</td><td class="is-num">+2,434원</td></tr><tr><td class="is-num">5,000,000원</td><td class="is-num">68,100원 (상한)</td><td class="is-num">70,534원 (상한)</td><td class="is-num">+2,434원</td></tr></tbody>
+            </table>
+          </div>
+          <p class="table-note">2026년은 월 약 330만~340만 원 구간에서만 평균임금 60%가 그대로 적용되고, 그 밖에는 하한(66,048원)이나 상한(68,100원)에 걸립니다. 2027년에는 하한이 68,480원, 상한이 70,534원으로 올라가 월 약 342만~353만 원 구간이 60% 적용 구간이 됩니다.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">소정급여일수 — 이직일 현재 나이와 고용보험 가입기간 (고용보험법 별표 1)</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>소정급여일수 120~270일 (이직일 현재 만 나이 · 장애인은 50세 이상과 동일)</caption>
+              <thead>
+                <tr><th scope="col">피보험기간</th><th scope="col" class="is-num">50세 미만</th><th scope="col" class="is-num">50세 이상·장애인</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1년 미만</td><td class="is-num">120일</td><td class="is-num">120일</td></tr>
+                <tr><td>1년 이상 ~ 3년 미만</td><td class="is-num">150일</td><td class="is-num">180일</td></tr>
+                <tr><td>3년 이상 ~ 5년 미만</td><td class="is-num">180일</td><td class="is-num">210일</td></tr>
+                <tr><td>5년 이상 ~ 10년 미만</td><td class="is-num">210일</td><td class="is-num">240일</td></tr>
+                <tr><td>10년 이상</td><td class="is-num">240일</td><td class="is-num">270일</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">소정급여일수는 지급 한도이고, 실제로는 실업인정을 받은 날에만 지급됩니다. 수급자격 인정일부터 12개월 안에 모두 받아야 합니다(고용보험법 제50조).</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">단시간 근로자 1일 하한액 — 1일 소정근로시간에 비례</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>최저임금 × 1일 소정근로시간 × 80% (2026년 최저임금 10,320원 · 2027년 10,700원 · 현재 선택한 근로시간 행 강조)</caption>
+              <thead>
+                <tr><th scope="col" class="is-num">1일 소정근로시간</th><th scope="col" class="is-num">2026년 하한</th><th scope="col" class="is-num">2027년 하한</th><th scope="col" class="is-num">차이</th></tr>
+              </thead>
+              <tbody id="out-ub-hour-body"><tr><td class="is-num">1시간</td><td class="is-num">8,256원</td><td class="is-num">8,560원</td><td class="is-num">+304원</td></tr><tr><td class="is-num">2시간</td><td class="is-num">16,512원</td><td class="is-num">17,120원</td><td class="is-num">+608원</td></tr><tr><td class="is-num">3시간</td><td class="is-num">24,768원</td><td class="is-num">25,680원</td><td class="is-num">+912원</td></tr><tr><td class="is-num">4시간</td><td class="is-num">33,024원</td><td class="is-num">34,240원</td><td class="is-num">+1,216원</td></tr><tr><td class="is-num">5시간</td><td class="is-num">41,280원</td><td class="is-num">42,800원</td><td class="is-num">+1,520원</td></tr><tr><td class="is-num">6시간</td><td class="is-num">49,536원</td><td class="is-num">51,360원</td><td class="is-num">+1,824원</td></tr><tr><td class="is-num">7시간</td><td class="is-num">57,792원</td><td class="is-num">59,920원</td><td class="is-num">+2,128원</td></tr><tr class="is-highlight"><td class="is-num">8시간</td><td class="is-num">66,048원</td><td class="is-num">68,480원</td><td class="is-num">+2,432원</td></tr></tbody>
+            </table>
+          </div>
+          <p class="table-note">하한액만 시간에 비례합니다. 상한액(2026년 68,100원 · 2027년 70,534원)은 근로시간과 관계없이 8시간 기준 하한액으로 정해집니다. 1일 소정근로시간은 마지막 이직 사업장 기준이며, 일·주·월 단위 근로계약은 시행규칙 제91조의2에 따라 8시간 기준으로 환산합니다.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">프리셋 4종 — 2027·2026 이직·50세 이상·단시간</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>프리셋별 조건과 계산 결과 (2026-12-30 기준 · 대기기간 7일 제외)</caption>
+              <thead>
+                <tr><th scope="col">프리셋</th><th scope="col">조건</th><th scope="col">결과</th><th scope="col" class="is-num">예상 총 수급액</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2027 이직 · 월 300만</td><td>2027년 이직 · 50세 미만 · 1~3년 미만 · 8시간 · 월 평균임금 3,000,000</td><td>하한 68,480원 · 150일</td><td class="is-num">10,272,000원</td></tr>
+                <tr><td>2026 이직 · 월 300만</td><td>2026년 이직 · 50세 미만 · 1~3년 미만 · 8시간 · 월 평균임금 3,000,000</td><td>하한 66,048원 · 150일</td><td class="is-num">9,907,200원</td></tr>
+                <tr><td>50세 이상 · 10년 이상</td><td>2027년 이직 · 50세 이상 · 10년 이상 · 8시간 · 월 평균임금 4,000,000</td><td>상한 70,534원 · 270일</td><td class="is-num">19,044,180원</td></tr>
+                <tr><td>단시간 4시간 · 1년 미만</td><td>2027년 이직 · 50세 미만 · 1년 미만 · 4시간 · 월 평균임금 1,000,000</td><td>하한 34,240원 · 120일</td><td class="is-num">4,108,800원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">예시 금액이니 내 월급·가입기간·근로시간으로 고쳐 계산하세요. 50세 이상 프리셋은 월 400만 원의 60%(80,000원)가 2027년 상한 70,534원을 넘어 상한액이 적용되는 경우입니다.</p>
+        </div>
+
+<div class="card result-tools" id="result-tools">
+          <div class="result-tools__head">
+            <h3 id="result-tools-title">결과 저장·공유</h3>
+            <p>지금 계산한 결과를 이미지나 PDF로 저장하거나 링크로 남겨 두면, 나중에 같은 조건으로 다시 열어 볼 수 있습니다. 마음에 드는 결과는 비교함에 저장해 같은 계산기의 다른 조건과 나란히 비교해 볼 수 있습니다.</p>
+          </div>
+          <div class="result-actions" role="group" aria-label="결과 저장과 공유">
+            <button type="button" class="btn" id="result-save-png">결과 이미지로 저장 (PNG)</button>
+            <button type="button" class="btn btn--ghost" id="result-print" aria-label="현재 결과를 A4 리포트로 인쇄하거나 PDF로 저장">인쇄·PDF</button>
+            <button type="button" class="btn btn--ghost" id="result-share-link">조건이 담긴 링크 복사</button>
+            <button type="button" class="btn btn--ghost btn--qr-share" id="result-qr-share" aria-label="계산 조건이 담긴 QR 코드를 열어 공유">QR · 공유</button>
+            <button type="button" class="btn btn--ghost" id="result-copy-text">결과 요약 복사</button>
+            <button type="button" class="btn btn--ghost btn--card-share" id="result-share-card" aria-label="정사각형 공유 카드 이미지 저장 (1080×1080)">카드 이미지 저장</button>
+            <button type="button" class="btn btn--ghost btn--compare-save" id="result-compare-save" aria-label="현재 결과를 비교함에 저장">비교함에 저장</button>
+          </div>
+          <p class="save-status" id="result-status" role="status" aria-live="polite" hidden></p>
+          <p class="share-url" id="result-share-url" hidden></p>
+          <figure class="card-preview" id="result-card-preview" hidden>
+            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy" width="1080" height="1120" decoding="async">
+            <figcaption>계산 결과를 그대로 담은 요약 카드입니다. 휴대폰에서는 이미지를 길게 눌러 사진에 저장할 수 있습니다.</figcaption>
+          </figure>
+        </div>
+
+        <section class="section" aria-labelledby="promo-h" data-promo-topic="work">
+          <div class="card promo">
+            <div class="promo__head">
+              <p class="promo__eyebrow">이 계산 다음에</p>
+              <h2 id="promo-h">실직 후 생활비, 고정비부터 정리</h2>
+              <p class="promo__sub">구직급여가 하한액에 걸렸다면 다음 달 생활비와 고정비를 먼저 정리하고, 재취업 활동 기록을 남겨 두세요.</p>
+              <p class="promo__picks"><span class="promo__picks-label">이어서 찾는 것</span>2027 가계부 · 생활비 절약 생필품</p>
+            </div>
+            <div class="coupang-banner">
+              <iframe class="coupang-banner__frame"
+                      src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=work&amp;width=680&amp;height=140&amp;tsource="
+                      width="680" height="140" frameborder="0" scrolling="no"
+                      referrerpolicy="unsafe-url" loading="lazy"
+                      title="쿠팡 추천 상품 배너"></iframe>
+            </div>
+            <p class="promo__caption">쿠팡 추천 상품 · 방문자의 관심사에 맞춰 자동으로 바뀝니다.</p>
+            <p class="promo__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="reco-h">
+          <div class="card reco" id="reco-list">
+            <div class="reco__head">
+              <h2 id="reco-h">다음에 많이 보는 계산기</h2>
+              <p>퇴직금·월급·주휴수당·4대보험까지 이어서 계산해 보세요.</p>
+            </div>
+            <div class="reco-grid">
+              <a class="reco__card" href="severance.html">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">퇴직금·실업급여 계산기</span>
+                <span class="reco__desc">퇴직금 실수령액과 1일 구직급여, 수급기간을 한 화면에서 함께 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="salary.html">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">연봉 실수령액 계산기</span>
+                <span class="reco__desc">4대 보험과 소득세를 뺀 월·연 실수령액을 항목별로 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="retire.html">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">퇴직금·퇴직소득세 계산기</span>
+                <span class="reco__desc">퇴직금과 퇴직소득세, IRP 이체 과세이연 절세액을 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="four-insurance.html">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">4대보험료 비교 계산기</span>
+                <span class="reco__desc">직장인·개인사업자 4대보험료와 2027년 고용보험료율 2.0%를 반영합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </section>
+
+<div class="ad-slot ad-slot--banner" aria-label="광고 영역">
+        <!-- AdSense Slot: 계산기 아래 본문 상단 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+      </div>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>2027년 실업급여 — 하한 68,480원, 상한은 하한액의 103%인 70,534원</h2>
+            <p>
+              2027년 1월 1일 이후 이직자의 구직급여는 하한액(최저구직급여일액)이 <strong>68,480원</strong>(1일 8시간 기준)으로 오릅니다.
+              2027년 최저임금이 시간급 <strong>10,700원</strong>으로 확정·고시(고용노동부 고시 제2026-60호, 2026-08-05)돼 하한액이 최저임금 × 8시간 × 80%로 자동으로 따라 오르기 때문입니다.
+              2026년 이직자의 하한액 66,048원보다 하루 <strong>2,432원</strong>(3.7%) 높습니다.
+            </p>
+            <p>
+              상한액은 2026년까지 <strong>68,100원</strong>(기초일액 상한 113,500원 × 60%)으로 고정돼 있어 그대로 두면 하한액 68,480원보다 380원 낮아지는 역전이 생깁니다.
+              정부는 2026년 12월 29일 국무회의에서 고용보험법 시행령 개정안을 의결해 2027년 1월 1일부터 상한액을 <strong>하한액의 103%</strong>에 연동하기로 했습니다.
+              그러면 2027년 상한액은 68,480원 × 103% = <strong>70,534원</strong>이 됩니다. 입법예고 때 산식(최저임금 × 8시간 × 1.374 × 60%)으로 계산한 70,568원과는 34원 차이가 나며, 원 단위는 공포된 시행령에서 확인해야 합니다.
+              2026년 12월 30일 기준 국무회의 의결까지 확인했고 관보 공포본은 아직 게재 전입니다.
+            </p>
+            <p>
+              같은 개정으로 2027년부터 실업급여 보험료율은 1.8%에서 <strong>2.0%</strong>(노사 각 1.0%)로, 고용보험 가입 기준은 월 60시간 이상 근로에서 <strong>월 보수 80만 원 이상</strong>으로 바뀝니다.
+              구직급여를 이직 전 1년 보수로 계산하는 방식은 2028년 1월 1일부터라 2027년 이직자는 지금처럼 이직 전 3개월 평균임금으로 계산합니다.
+              구직급여를 주 7일에서 주 6일로 바꾸는 고용보험법 개정안(의안 2223756, 2027-04-01 시행 예정)은 2026-12-30 기준 국회 본회의 표결 전이라, 통과 전까지는 이 계산기의 주 7일 기준이 그대로 적용됩니다.
+            </p>
+          </div>
+          <div class="table-wrap" style="margin-top:14px">
+            <table>
+              <caption>2026·2027 이직일 기준 구직급여(실업급여) 주요 수치 (2026-12-30 확인)</caption>
+              <thead>
+                <tr><th scope="col">구분</th><th scope="col">2026년 이직</th><th scope="col">2027년 이직</th><th scope="col">근거·상태</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>최저임금 (시간급)</strong></td><td>10,320원</td><td><strong>10,700원</strong></td><td>고용노동부 고시 제2026-60호(2026-08-05) · 2027-01-01~12-31 적용 · 월 환산 2,236,300원(209시간)</td></tr>
+                <tr><td><strong>1일 하한액 (8시간)</strong></td><td>66,048원</td><td><strong>68,480원</strong></td><td>최저임금 × 1일 소정근로시간 × 80% (고용보험법 제45조 제4항·제46조 제1항 제2호) — 확정</td></tr>
+                <tr><td><strong>1일 하한액 (4시간)</strong></td><td>33,024원</td><td>34,240원</td><td>소정근로시간에 비례 — 확정</td></tr>
+                <tr><td><strong>기초일액 상한</strong></td><td>113,500원</td><td>하한액 연동(103%)</td><td>고용보험법 시행령 제68조 제1항 — 2026-12-29 국무회의 의결 개정, 2027-01-01 시행</td></tr>
+                <tr><td><strong>1일 상한액</strong></td><td>68,100원</td><td><strong>70,534원</strong></td><td>113,500원 × 60% → 하한액 × 103%(공포본 원 단위 확정 전 · 입법예고 산식은 70,568원)</td></tr>
+                <tr><td><strong>1일 지급 범위 (8시간)</strong></td><td>66,048~68,100원</td><td>68,480~70,534원</td><td>평균임금의 60%를 상·하한 안에 적용(제46조 제1항·제2항)</td></tr>
+                <tr><td><strong>월 30일 환산 (하한)</strong></td><td>1,981,440원</td><td>2,054,400원</td><td>계산값 — 차이 72,960원</td></tr>
+                <tr><td><strong>소정급여일수</strong></td><td>120~270일</td><td>120~270일</td><td>고용보험법 별표 1 — 이직일 현재 만 나이·피보험기간</td></tr>
+                <tr><td><strong>대기기간</strong></td><td>7일</td><td>7일</td><td>실업 신고일부터</td></tr>
+                <tr><td><strong>수급자격 신청기한</strong></td><td>12개월</td><td>12개월</td><td>이직일 다음 날부터 12개월(고용보험법 제48조)</td></tr>
+                <tr><td><strong>실업급여 보험료율</strong></td><td>1.8% (노사 각 0.9%)</td><td>2.0% (노사 각 1.0%)</td><td>2026-12-29 국무회의 의결 시행령 개정, 2027-01-01 시행</td></tr>
+                <tr><td><strong>고용보험 가입 기준</strong></td><td>월 60시간(주 15시간) 이상</td><td>월 보수 80만 원 이상</td><td>같은 개정, 2027-01-01 시행 · 여러 사업장 보수 합산 80만 원 이상은 본인 신청</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">상한액 70,534원은 2026-12-29 국무회의에서 의결된 시행령 개정(하한액의 103% 연동)의 비율로 계산한 값입니다. 공포본의 원 단위 처리가 달라지면 금액이 몇 원 차이 날 수 있으니, 이직 전 고용24 공지와 국가법령정보센터에서 한 번 더 확인하세요.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>1일 구직급여 — 평균임금 60%를 상한·하한 안에</h2>
+            <p>
+              1일 구직급여는 기초일액(이직 전 3개월 평균임금, 통상임금보다 적으면 통상임금)의 <strong>60%</strong>를 상한과 하한 안에 넣어 정합니다(고용보험법 제45조·제46조).
+              ① 평균임금의 60%를 구하고, ② 그 금액이 상한액보다 크면 상한액을, ③ 60% 금액(상한을 적용한 금액 포함)이 하한액보다 낮으면 하한액을 지급합니다(제46조 제2항).
+            </p>
+            <p>
+              기본 조건(2027년 이직 · 월 평균임금 300만 원 · 1일 8시간 · 1년 이상 3년 미만 · 50세 미만)이면 1일 평균임금 100,000원의 60%인 60,000원이 하한액 68,480원보다 낮아
+              <strong>1일 68,480원</strong>이 적용됩니다. 소정급여일수 150일이면 예상 총 수급액은 <strong>10,272,000원</strong>, 월(30일) 환산으로는 2,054,400원입니다.
+              같은 조건을 2026년 이직 기준으로 계산하면 1일 66,048원, 총 9,907,200원이라 2027년에 <strong>364,800원</strong> 더 받습니다.
+            </p>
+            <p>
+              월급이 높아 60% 금액이 상한을 넘으면 상한액이 적용됩니다. 월 400만 원이면 60%가 80,000원이어서 2026년에는 상한 68,100원, 2027년에는 상한 70,534원을 받습니다.
+              2026년에는 60%가 그대로 적용되는 구간이 월 약 330만~340만 원으로 좁았지만, 2027년에는 하한 68,480원과 상한 70,534원 사이가 2,054원으로 벌어져 월 약 342만~353만 원 구간에서 60%가 그대로 적용됩니다.
+            </p>
+            <p>
+              실제 기초일액은 이직 전 3개월 임금 총액을 그 기간의 총일수(89~92일)로 나눠 정합니다. 이 계산기는 월 평균임금 ÷ 30으로 간단히 계산하므로 실제 금액과 수천 원 차이가 날 수 있습니다.
+              정확한 금액은 고용24 모의계산이나 관할 고용센터에서 확인하세요.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>소정급여일수 120~270일 — 나이와 고용보험 가입기간이 정합니다</h2>
+            <p>
+              소정급여일수는 이직일 현재 만 나이와 고용보험 피보험기간(가입기간)으로 정해집니다(고용보험법 별표 1).
+              50세 미만은 1년 미만 120일, 1년 이상 3년 미만 150일, 3년 이상 5년 미만 180일, 5년 이상 10년 미만 210일, 10년 이상 240일이고,
+              50세 이상 또는 장애인은 1년 미만 120일, 1년 이상 3년 미만 180일, 3년 이상 5년 미만 210일, 5년 이상 10년 미만 240일, 10년 이상 270일입니다.
+            </p>
+            <p>
+              월 300만 원·2027년 이직이라도 50세 이상이고 가입기간이 10년 이상이면 270일을 받아 총 수급액이 <strong>18,489,600원</strong>(68,480원 × 270일)까지 늘어납니다.
+              반대로 가입기간이 1년 미만이면 120일이 한도입니다. 소정급여일수는 지급 한도일 뿐이고, 실업인정을 받은 날에만 지급되며, 수급자격 인정일부터 12개월 안에 모두 받아야 합니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>단시간 근로자 — 하루 8시간 미만이면 하한액도 비례합니다</h2>
+            <p>
+              하한액은 최저임금에 이직 전 1일 소정근로시간을 곱한 금액의 80%라서, 8시간 미만으로 일했다면 그 시간에 비례해 낮아집니다.
+              2027년 이직 기준 4시간이면 34,240원, 6시간이면 51,360원이고, 2026년 이직 기준으로는 4시간 33,024원, 6시간 49,536원입니다.
+              1일 소정근로시간은 마지막 이직 사업장을 기준으로 하며, 일·주·월 단위 계약은 고용보험법 시행규칙 제91조의2에 따라 8시간 기준으로 환산합니다.
+            </p>
+            <p>
+              예를 들어 2027년 이직 · 하루 4시간 · 월 100만 원 · 가입기간 1년 미만이면 평균임금 60%(20,000원)보다 4시간 하한액 34,240원이 커서 34,240원이 적용되고,
+              120일이면 총 4,108,800원입니다. 상한액은 8시간 기준 하한액으로 정해지므로 근로시간과 관계없이 2027년 70,534원입니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>수급 조건과 신청 — 18개월 180일, 비자발적 이직, 12개월 안에 신청</h2>
+            <p>
+              구직급여를 받으려면 이직일 전 18개월 동안의 피보험단위기간(보수를 받은 날)이 <strong>180일 이상</strong>이어야 합니다. 초단시간 근로자(주 15시간 미만)는 24개월을 기준으로 보고,
+              예술인은 24개월 중 9개월, 노무제공자는 24개월 중 12개월입니다. 회사의 경영사정에 따른 권고사직·계약만료·정리해고·폐업처럼 <strong>비자발적 이직</strong>이 원칙이고, 적극적으로 재취업활동을 할 의사와 능력이 있어야 합니다.
+            </p>
+            <p>
+              자진퇴사(자발적 이직)는 원칙적으로 수급 자격이 없습니다. 다만 임금체불, 최저임금 미달, 성희롱·성폭력, 질병·부상, 임신·출산·육아, 배우자 전근 등 <strong>고용보험법 시행규칙 별표 2</strong>의 정당한 이직 사유가 인정되면 수급할 수 있으니, 해당된다면 이직확인서와 증빙을 고용센터에 함께 제출하세요.
+            </p>
+            <p>
+              신청은 고용24에서 구직신청을 한 뒤 거주지 관할 고용센터에 수급자격인정신청서를 내면 됩니다. <strong>이직일 다음 날부터 12개월 안</strong>에 신청해야 하고(고용보험법 제48조), 실업 신고일부터 7일의 대기기간이 지나면 1~4주 간격으로 지정된 날에 실업인정을 받은 날마다 구직급여가 지급됩니다.
+              지급액은 세금을 떼지 않으며(비과세), 소정급여일수는 수급자격 인정일부터 12개월 안에 모두 받아야 합니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>계산 기준과 가정</h2>
+            <ul class="assumptions">
+              <li><strong>법적 근거</strong>: 고용보험법 제45조(기초일액)·제46조(구직급여일액의 60%, 최저구직급여일액 80%, 제2항 하한 우선)·제48조(수급자격 신청 12개월)·제50조(수급기간 12개월)·별표 1(소정급여일수), 고용보험법 시행령 제68조(기초일액 상한 — 2026-12-29 국무회의 의결 개정 반영), 고용보험법 시행규칙 별표 2(정당한 이직 사유)·제91조의2(소정근로시간 환산).</li>
+              <li><strong>2026년 이직</strong>: 최저임금 10,320원, 하한 66,048원(8시간 · 1시간 8,256원), 상한 68,100원(기초일액 상한 113,500원 × 60%, 대통령령 제35934호 — 2026-01-01 이후 이직자 적용).</li>
+              <li><strong>2027년 이직</strong>: 최저임금 10,700원(고용노동부 고시 제2026-60호, 2026-08-05 · 월 환산 2,236,300원), 하한 68,480원(8시간 · 1시간 8,560원). 상한 70,534원은 2026-12-29 국무회의에서 의결된 고용보험법 시행령 개정(하한액의 103% 연동, 2027-01-01 시행)에 따라 68,480원 × 103%로 계산했고, 입법예고 산식(최저임금 × 8시간 × 1.374 × 60%)으로는 70,568원입니다. 원 단위는 공포본에서 확정됩니다.</li>
+              <li><strong>하한액</strong>: 최저임금 × 1일 소정근로시간 × 80%(제45조 제4항·제46조 제1항 제2호). 1일 8시간을 넘겨 일해도 하한은 8시간까지만 반영합니다.</li>
+              <li><strong>1일 평균임금</strong>: 월 평균임금 ÷ 30으로 단순화했습니다. 실제 기초일액은 이직 전 3개월 임금 총액을 그 기간의 총일수(89~92일)로 나누고 통상임금과 비교해 큰 금액을 씁니다. 60% 적용 시 원 단위 미만은 버립니다.</li>
+              <li><strong>적용 순서</strong>: 평균임금 × 60% → 상한액 초과 시 상한액 → 그 금액이 하한액보다 낮으면 하한액(제46조 제2항). 2027년은 하한 68,480원이 상한 70,534원보다 낮아 역전이 없습니다.</li>
+              <li><strong>소정급여일수</strong>: 이직일 현재 만 나이 50세 이상 또는 장애인 여부와 피보험기간 5구간(120~270일, 별표 1). 수급 자격을 위한 180일 요건은 별도 확인이 필요합니다.</li>
+              <li><strong>대기기간·기한</strong>: 실업 신고일부터 7일 대기, 수급자격 신청은 이직일 다음 날부터 12개월 이내(제48조), 소정급여일수는 수급자격 인정일부터 12개월 안에 지급(제50조).</li>
+              <li><strong>반영하지 않음</strong>: 예술인(1일 상한 16,000원)·노무제공자(26,600원) 구직급여, 자영업자·일용근로자 특례, 반복수급 감액 등 국회 계류 중인 개정안, 주 6일 지급 개정안(의안 2223756, 2027-04-01 시행 예정 · 2026-12-30 기준 본회의 표결 전), 조기재취업수당, 실업인정·재취업활동 요건, 개별 사업장의 이직확인서 처리.</li>
+              <li><strong>출처</strong>: 고용노동부 「고용보험 안내」(2026-02), 고용노동부 보도자료 「고용보험법 시행령 등 고용노동부 소관 시행령안 6건 국무회의 심의·의결」(2026-12-29), 고용노동부 고시 제2026-60호(2027년 적용 최저임금, 2026-08-05), 고용노동부 1350 상담 안내(2026-09-16), 국가법령정보센터 고용보험법·고용보험법 시행령 제68조(2026-09-18 시행), 고용보험법 시행령 일부개정령안 입법예고(공고 제2026-446호, 2026-09-22). 2026-12-30 기준 참고용 추정치이며 법률·노무 자문이 아닙니다.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details open>
+              <summary>2027년 실업급여 1일 상한액과 하한액은 얼마인가요?</summary>
+              <p class="faq-a">2027년 1월 1일 이후 이직자는 1일 하한액(최저구직급여일액)이 68,480원입니다. 2027년 최저임금 10,700원(고용노동부 고시 제2026-60호) × 8시간 × 80%로 계산한 값입니다. 상한액은 2026년 12월 29일 국무회의에서 의결된 고용보험법 시행령 개정으로 하한액의 103%에 연동되어 70,534원(68,480원 × 103%)이 됩니다. 입법예고 산식(최저임금 × 8시간 × 1.374 × 60%)으로 계산하면 70,568원이며, 원 단위는 공포된 시행령에서 확정됩니다. 2026년 이직자는 하한 66,048원·상한 68,100원입니다.</p>
+            </details>
+            <details>
+              <summary>2026년과 2027년 이직, 얼마나 차이가 나나요?</summary>
+              <p class="faq-a">8시간 근무 기준 하한액이 66,048원에서 68,480원으로 하루 2,432원(3.7%) 오르고, 30일 환산으로 72,960원, 소정급여일수 150일이면 364,800원 차이입니다. 기준은 신청일이 아니라 마지막 근무일인 이직일이라 2026년 12월 31일 이직은 2026년 기준, 2027년 1월 1일 이후 이직은 2027년 기준을 적용합니다.</p>
+            </details>
+            <details>
+              <summary>1일 구직급여는 어떻게 계산하나요?</summary>
+              <p class="faq-a">이직 전 3개월 월 평균임금을 30일로 나눈 1일 평균임금의 60%(고용보험법 제46조 제1항 제1호)가 기본입니다. 이 금액이 하한액(최저임금 × 1일 소정근로시간 × 80%)보다 낮으면 하한액을, 상한액보다 높으면 상한액을 적용합니다(같은 조 제2항). 월 300만 원·8시간·2027년 이직이면 1일 평균임금 100,000원의 60%인 60,000원이 하한 68,480원보다 낮아 68,480원이 적용됩니다.</p>
+            </details>
+            <details>
+              <summary>소정급여일수는 몇 일인가요?</summary>
+              <p class="faq-a">이직일 현재 만 나이와 고용보험 피보험기간으로 정해집니다(고용보험법 별표 1). 50세 미만은 1년 미만 120일, 1년 이상 3년 미만 150일, 3년 이상 5년 미만 180일, 5년 이상 10년 미만 210일, 10년 이상 240일이고, 50세 이상 또는 장애인은 120·180·210·240·270일입니다.</p>
+            </details>
+            <details>
+              <summary>자진퇴사도 실업급여를 받을 수 있나요?</summary>
+              <p class="faq-a">자발적 이직(자진퇴사)은 원칙적으로 수급 자격이 없습니다. 다만 임금체불, 최저임금 미달, 성희롱·성폭력, 질병·부상, 임신·출산·육아, 배우자 전근 등 고용보험법 시행규칙 별표 2의 정당한 이직 사유가 인정되면 받을 수 있습니다. 이직일 전 18개월 중 피보험단위기간 180일 이상(초단시간 근로자는 24개월)과 재취업 의사·능력도 갖춰야 합니다.</p>
+            </details>
+            <details>
+              <summary>언제까지 신청해야 하나요?</summary>
+              <p class="faq-a">수급자격 인정 신청은 이직일 다음 날부터 12개월 안에 해야 합니다(고용보험법 제48조). 고용24에서 구직신청을 하고 거주지 관할 고용센터에 수급자격인정신청서를 제출하며, 실업 신고일부터 7일의 대기기간이 지나면 실업인정을 받은 날마다 구직급여가 지급됩니다. 소정급여일수는 수급자격 인정일부터 12개월 안에 모두 받아야 합니다(제50조).</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>이 계산기 소개</h2>
+          <div class="prose">
+            <p>
+              실업급여(구직급여) 계산기는 2026년과 2027년 이직일 기준으로 1일 구직급여, 소정급여일수(120~270일), 월(30일) 환산, 예상 총 수급액을 계산하고 두 연도를 나란히 비교합니다.
+              이직 전 3개월 월 평균임금과 나이, 고용보험 가입기간, 1일 소정근로시간만 넣으면 평균임금 60%에 상한·하한을 적용한 결과와 적용 구간(하한·60%·상한)을 바로 보여줍니다.
+              2027년 최저임금 10,700원으로 오르는 하한액 68,480원과 하한액의 103%로 연동되는 상한액 70,534원을 반영했습니다.
+            </p>
+            <p>
+              월급과 4대 보험을 함께 보려면 <a href="salary.html">연봉 실수령액 계산기</a>, 퇴직금과 퇴직소득세는 <a href="severance.html">퇴직금·실업급여 계산기</a>와 <a href="retire.html">퇴직금·퇴직소득세 계산기</a>,
+              아르바이트·단시간 근로는 <a href="parttime-weekly.html">알바 주휴수당·최저시급 계산기</a>, 고용보험료를 포함한 부담은 <a href="four-insurance.html">4대보험료 비교 계산기</a>,
+              퇴직 후 생계가 어렵다면 <a href="median-income.html">기준 중위소득·복지 지원금 자격 체크</a>에서 이어서 확인하세요.
+              실직 후 생활비 예산은 오늘수저 <a href="https://today-food-pick.github.io/monthbudget.html" target="_blank" rel="noopener">월 생활비 예산 계산기</a>와 함께 보면 좋습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="next-tools">
+          <a href="salary.html">연봉 실수령액 계산기 <span>4대 보험·소득세 뗀 월급 →</span></a>
+          <a href="severance.html">퇴직금·실업급여 계산기 <span>퇴직금과 구직급여 한 번에 →</span></a>
+          <a href="parttime-weekly.html">알바 주휴수당·최저시급 계산기 <span>2027 최저시급 10,700원 →</span></a>
+          <a href="four-insurance.html">4대보험료 비교 계산기 <span>고용보험료 2.0% 포함 →</span></a>
+          <a href="median-income.html">기준 중위소득·복지 자격 체크 <span>실직 후 생계·주거급여 →</span></a>
+        </div>
+      </section>
+    </div>
+
+<aside class="sidebar">
+<div class="ad-slot ad-slot--sidebar" aria-label="광고 영역">
+        <!-- AdSense Slot: 사이드바 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3 style="font-size:.95rem;margin-bottom:8px">바로가기</h3>
+        <ul class="assumptions">
+          <li><a href="#calc-h">계산기로 돌아가기</a></li>
+          <li><a href="severance.html">퇴직금·실업급여 계산기</a></li>
+          <li><a href="salary.html">연봉 실수령액 계산기</a></li>
+          <li><a href="parttime-weekly.html">알바 주휴수당·최저시급 계산기</a></li>
+          <li><a href="four-insurance.html">4대보험료 비교 계산기</a></li>
+          <li><a href="median-income.html">기준 중위소득·복지 자격 체크</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer__brand">세후지갑 계산기</p>
+      <p class="footer__desc">배당·절세·전월세·퇴직금처럼 숫자로 판단해야 하는 돈 문제를 위한 계산기 모음입니다.</p>
+      <p class="footer__sister">함께 쓰는 계산기: <a href="https://today-food-pick.github.io/" target="_blank" rel="noopener">오늘수저 (식비·모임·설 장보기)</a> · <a href="https://airpick-kr.github.io/" target="_blank" rel="noopener">이륙보드 (2027 연휴·공항·여행경비)</a></p>
+    </div>
+    <nav class="footer__links" aria-label="바닥글 메뉴">
+      <a href="yearend.html">2026 연말정산 환급 계산기</a>
+      <a href="card-deduction.html">카드 소득공제 최적화 계산기</a>
+      <a href="rent-tax-credit.html">월세 세액공제 계산기</a>
+      <a href="dividend.html">배당·ISA 절세 계산기</a>
+      <a href="salary.html">연봉 실수령액 계산기</a>
+      <a href="salary-raise.html">연봉 인상·성과급 실수령 계산기</a>
+      <a href="freelance.html">프리랜서 원천징수 계산기</a>
+      <a href="income.html">종합소득세 계산기</a>
+      <a href="fin-income-tax.html">금융소득종합과세 계산기</a>
+      <a href="rent.html">전세 vs 월세 계산기</a>
+      <a href="rent-vs-jeonse.html">전세 vs 월세·반전세 손익 비교 계산기</a>
+      <a href="realestate.html">부동산 취득세·중개보수 계산기</a>
+      <a href="housing-loan.html">정책대출 비교 계산기(디딤돌·버팀목)</a>
+      <a href="subscription-score.html">주택청약 가점·특별공급·청약저축 공제 계산기</a>
+      <a href="real-estate-fee.html">부동산 복비·취득세·등기비용 계산기</a>
+      <a href="jeonse-safety.html">전세사기 위험도·보증보험료 체크기</a>
+      <a href="isa-youth.html">ISA·청년도약·청년미래·내일저축 비교 계산기</a>
+      <a href="refinance.html">대환대출 갈아타기 손익분기 계산기</a>
+      <a href="prepayment-fee.html">대출 중도상환수수료·갈아타기 실익 계산기</a>
+      <a href="mortgage-reverse.html">월 상환액 기준 대출 한도 역산기</a>
+      <a href="four-insurance.html">4대보험료 비교 계산기(직장인·개인사업자)</a>
+      <a href="gift.html">증여세·상속세 계산기</a>
+      <a href="gift-tax-plan.html">상속·증여 절세 분할 시뮬레이터</a>
+      <a href="capital.html">양도소득세 계산기</a>
+      <a href="overseas-stock-tax.html">해외주식 양도소득세·손익통산 계산기</a>
+      <a href="housing-tax-benefit.html">1세대 1주택 비과세·생애최초 취득세 감면 판정기</a>
+      <a href="severance.html">퇴직금·실업급여 계산기</a>
+      <a href="retire.html">퇴직금·퇴직소득세 계산기</a>
+      <a href="unemployment-benefit.html">실업급여·구직급여 계산기</a>
+      <a href="annual-leave-pay.html">연차수당·미사용 연차 계산기</a>
+      <a href="loan.html">대출 이자 계산기</a>
+      <a href="student-loan.html">학자금대출 상환 계산기</a>
+      <a href="dsr.html">주담대 DSR 한도 계산기</a>
+      <a href="savings.html">예·적금 이자 계산기</a>
+      <a href="pension.html">연금저축·IRP·연말정산 계산기</a>
+      <a href="pension-tax.html">연금저축·IRP 세액공제·수령세율 계산기</a>
+      <a href="retirement-pension.html">퇴직연금 DB형 vs DC형 vs IRP 비교기</a>
+      <a href="national-pension.html">국민연금 예상 수령액 계산기</a>
+      <a href="car.html">자동차세·취득세 계산기</a>
+      <a href="car-finance.html">차량 할부 vs 리스 vs 장기렌트 비교 계산기</a>
+      <a href="insurance.html">건강보험료·피부양자 계산기</a>
+      <a href="health-ins-dep.html">건보료 피부양자 탈락·지역가입자 계산기</a>
+      <a href="parental-leave.html">육아휴직 급여·6+6·부모급여 계산기</a>
+      <a href="installment-vs-cash.html">카드 할부 vs 일시불·리볼빙 비교 계산기</a>
+      <a href="eitc.html">근로·자녀장려금 계산기</a>
+      <a href="sme-tax-reduction.html">중소기업 취업자 소득세 감면 계산기</a>
+      <a href="vat.html">부가가치세 계산기(간이·일반)</a>
+      <a href="congrat-money.html">축의금·부의금 적정액 계산기</a>
+      <a href="median-income.html">기준 중위소득·복지 지원금 자격 체크</a>
+      <a href="capital-gains-stock.html">국내주식 양도소득세·증권거래세 계산기</a>
+      <a href="parttime-weekly.html">알바 주휴수당·최저시급 계산기</a>
+      <a href="holiday-pay.html">공휴일·휴일근로수당 계산기</a>
+      <a href="electricity-bill.html">전기요금·겨울 난방비 계산기</a>
+      <a href="ev-vs-gas.html">전기차 vs 가솔린 유지비 계산기</a>
+      <a href="crypto-tax.html">가상자산 양도소득세 계산기</a>
+      <a href="holding-tax.html">재산세·종합부동산세(보유세) 계산기</a>
+      <a href="rental-income-tax.html">주택임대소득세 계산기</a>
+      <a href="dependent-credit.html">부양가족 인적공제 판정 계산기</a>
+      <a href="hometown-donation.html">고향사랑기부제 세액공제·답례품 계산기</a>
+      <a href="medical-education-credit.html">연말정산 의료비·교육비 세액공제 계산기</a>
+      <a href="basic-pension.html">기초연금 수급 자격·예상 연금액 계산기</a>
+      <a href="savings-goal.html">목돈 목표 적금 달성 계산기</a>
+      <a href="seollal-allowance.html">설 세뱃돈·용돈 예산 계산기</a>
+      <a href="fixed-cost-saving.html">구독료·고정비 절감 복리 계산기</a>
+      <a href="emergency-fund.html">비상금·생활비 버팀목 계산기</a>
+      <a href="fx-card-fee.html">해외결제·환전·DCC 수수료 비교 계산기</a>
+      <a href="guide.html">실전 금융·절세 가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="footer__note">
+      본 사이트의 계산 결과는 입력값과 공개된 세율·제도를 바탕으로 한 참고용 추정치이며, 투자·세무·법률 자문이 아닙니다.
+      실제 세액과 수익은 개인 상황과 제도 변경에 따라 달라질 수 있습니다.
+    </p>
+    <p class="footer__copy">© 2026 세후지갑 계산기</p>
+  </div>
+</footer>
+
+<script src="assets/calc/base.js?v=4" defer></script>
+<script src="assets/calc/unemployment-benefit.js?v=1" defer></script>
+<script src="assets/ui.js?v=2" defer></script>
+<script src="assets/card.js?v=5" defer></script>
+<script src="assets/share.js?v=6" defer></script>
+<script src="assets/share-card.js?v=2" defer></script>
+<script src="assets/compare-box.js?v=2" defer></script>
+<script src="assets/qr-share.js?v=2" defer></script>
+<script src="assets/unemployment-benefit.js?v=1" defer></script>
+<script src="assets/result-reco.js?v=2" defer></script>
+<script>
+(function () {
+  var box = document.querySelector('.coupang-banner');
+  if (!box) return;
+  var frame = box.querySelector('iframe');
+  if (!frame) return;
+  var W = 680, H = 140;
+  function fit() {
+    var avail = box.clientWidth;
+    if (!avail) return;
+    var s = Math.min(1, avail / W);
+    frame.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.ceil(H * s) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+})();
+</script>
+<script src="assets/nav.js?v=2" defer></script>
+<script src="assets/retention.js?v=3" defer></script>
+<script>
+/* PWA: 서비스워커 등록 — 네트워크 우선(HTML) / 정적 자산 캐시 · 화면·localStorage 무영향 */
+(function () {
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function () {
+      try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
+    });
+  }
+})();
+</script>
+<script src="assets/theme.js?v=2" defer></script>
+</body>
+</html>

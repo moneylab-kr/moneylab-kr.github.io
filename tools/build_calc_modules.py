@@ -244,7 +244,7 @@ def parse_core():
 # 2) 페이지별 필요 API·의존성 계산
 # ---------------------------------------------------------------
 def detect_calc_pages():
-    """계산기 페이지 65개와 페이지 스크립트 파일을 HTML에서 찾는다."""
+    """계산기 페이지 66개와 페이지 스크립트 파일을 HTML에서 찾는다."""
     pages = {}
     for fn in sorted(os.listdir(ROOT)):
         if not fn.endswith(".html") or fn.startswith("google"):
@@ -257,7 +257,7 @@ def detect_calc_pages():
         if len(own) != 1:
             raise ValueError("%s: 페이지 스크립트를 하나로 특정하지 못함 %s" % (fn, own))
         pages[fn] = "assets/%s.js" % own[0]
-    if len(pages) != 65:
+    if len(pages) != 66:
         raise ValueError("계산기 페이지가 65개가 아님: %d" % len(pages))
     return pages
 
