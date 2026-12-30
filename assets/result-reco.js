@@ -284,6 +284,10 @@
       ['jump', function (h) { var t = h.t('out-eb-verdict'); return t.indexOf('점프') >= 0 || t.indexOf('슈퍼유저') >= 0; }, '다음 누진 구간 넘기 전에 절전부터', [['절전 멀티탭', '절전 멀티탭'], ['전기요금 절약용품', '전기요금 절약용품']]],
       ['heat', function (h) { return h.v('eb-season') === 'winter' && h.n('out-eb-appliance-cost') >= 20000; }, '겨울 난방 가전 오래 쓸수록 보온용품부터', [['전기장판', '전기장판'], ['온풍기', '온풍기']]]
     ] },
+    "heating-gas-bill": { d: 'mid', a: [
+      ['winter', function (h) { return h.v('hg-region') !== 'custom' && h.n('out-hg-usage') >= 100; }, '100㎥ 넘으면 보온·단열용품부터 점검', [['단열시트', '단열시트'], ['가습기', '가습기']]],
+      ['cut', function (h) { return h.n('out-hg-temp-month') >= 5000; }, '절감액 5천 넘으면 단열·보일러 점검', [['보일러 온도조절기', '보일러 온도조절기'], ['스마트 멀티탭', '스마트 멀티탭']]]
+    ] },
     "ev-vs-gas": { d: 'mid', a: [
       ['short', function (h) { var t = h.t('out-ev-verdict'); return t.indexOf('즉시') >= 0 || (t.indexOf('손익분기') >= 0 && h.n('out-ev-breakeven') > 0 && h.n('out-ev-breakeven') <= 5); }, '손익분기 5년 안이면 충전·차량용품부터', [['전기차 충전케이블', '전기차 충전케이블'], ['차량용품', '차량용품']]],
       ['long', function (h) { return h.n('out-ev-breakeven') > 10 || h.t('out-ev-verdict').indexOf('없음') >= 0; }, '10년 넘으면 중고차 시세·유지비부터', [['차량용품', '차량용품'], ['중고차 시세표', '중고차 시세표']]]
