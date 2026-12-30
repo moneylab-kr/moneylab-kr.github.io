@@ -253,7 +253,7 @@
     UI.text('out-wb-hero-sub', heroSubOf(r));
     UI.text('out-wb-usage', r.valid ? m3Text(r.usageTotal) + (r.months === 2 ? ' · 2개월 고지' : ' · 1개월') : '—');
     UI.text('out-wb-monthly', r.valid ? m3Text(r.monthlyAvg) : '—');
-    UI.text('out-wb-people', UI.won(r.people) + '인 · 1인당 ' + num1(r.perPerson) + ' ㎥');
+    UI.text('out-wb-people', UI.won(r.people) + '인 · 1인당 ' + num1(r.perPerson) + '㎥');
     UI.text('out-wb-water', r.valid ? wonText(r.waterUse) : '—');
     UI.text('out-wb-base', wonText(r.base));
     UI.text('out-wb-sewer', r.valid ? wonText(r.sewer) : '—');
