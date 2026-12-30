@@ -9,7 +9,7 @@
    ========================================================= */
 'use strict';
 
-var CACHE_VERSION = 'v68-2026-12-30';
+var CACHE_VERSION = 'v69-2026-12-30';
 var STATIC_CACHE = 'moneylab-static-' + CACHE_VERSION;
 var HTML_CACHE = 'moneylab-html-' + CACHE_VERSION;
 var OFFLINE_URL = 'offline.html';

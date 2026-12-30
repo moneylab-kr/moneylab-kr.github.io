@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+/* 세후지갑 테마·글자 크기 즉시 적용 (23차) — 저장값 또는 기기 설정을 첫 페인트 전에 반영해 깜빡임을 막습니다. 저장 키: theme, fontScale */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem("theme");
+    var f = localStorage.getItem("fontScale");
+    var dark = t === "dark" || ((!t || t === "system") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    d.setAttribute("data-theme", dark ? "dark" : "light");
+    d.setAttribute("data-theme-pref", (t === "light" || t === "dark") ? t : "system");
+    d.setAttribute("data-font-scale", (f === "large" || f === "xlarge") ? f : "normal");
+  } catch (e) {
+    d.setAttribute("data-theme", "light");
+    d.setAttribute("data-theme-pref", "system");
+    d.setAttribute("data-font-scale", "normal");
+  }
+})();
+</script>
+<title>이사·퇴거 정산·장기수선충당금 계산기 2026·2027 — 아파트 2년 84만 원</title>
+<meta name="description" content="2026·2027년 이사·퇴거 정산 계산기. 장기수선충당금 반환(공동주택관리법 제30조·시행령 제31조)·퇴거일 관리비 일할·전기·가스·수도 정산·보증금 차감·지연 반환 이자(연 5·6·12%)까지 계산합니다.">
+<link rel="canonical" href="https://moneylab-kr.github.io/moveout-settlement.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="세후지갑 계산기">
+<meta property="og:title" content="이사·퇴거 정산·장기수선충당금 계산기 2026·2027 — 아파트 2년 84만 원">
+<meta property="og:description" content="2026·2027년 이사·퇴거 정산 계산기. 장기수선충당금 반환(공동주택관리법 제30조·시행령 제31조)·퇴거일 관리비 일할·전기·가스·수도 정산·보증금 차감·지연 반환 이자(연 5·6·12%)까지 계산합니다.">
+<meta property="og:url" content="https://moneylab-kr.github.io/moveout-settlement.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://moneylab-kr.github.io/assets/og-moveout-settlement.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="세후지갑 계산기 — 이사·퇴거 정산·장기수선충당금 반환 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이사·퇴거 정산·장기수선충당금 계산기 2026·2027 — 아파트 2년 84만 원">
+<meta name="twitter:description" content="2026·2027년 이사·퇴거 정산 계산기. 장기수선충당금 반환(공동주택관리법 제30조·시행령 제31조)·퇴거일 관리비 일할·전기·가스·수도 정산·보증금 차감·지연 반환 이자(연 5·6·12%)까지 계산합니다.">
+<meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-moveout-settlement.png">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">집</text></svg>'>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="assets/pretendard.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=67">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "이사·퇴거 정산·장기수선충당금 반환 계산기 2026·2027",
+      "url": "https://moneylab-kr.github.io/moveout-settlement.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "2026년 12월 기준 이사·퇴거 정산 계산기. 장기수선충당금 반환(월 부과액×거주 개월, 입주일~퇴거일 월할, 공동주택관리법 제30조·시행령 제31조 제8항), 퇴거월 관리비 일할(장기수선충당금 이중 계산 방지 옵션)과 전기·도시가스·수도 검침 정산, 보증금 차감, 보증금 반환 지연이자(민법 제379조 연 5%·상법 제54조 연 6%·소송촉진법 연 12%)를 계산합니다."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://moneylab-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "이사·퇴거 정산",
+          "item": "https://moneylab-kr.github.io/moveout-settlement.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "장기수선충당금은 누가 부담하고, 이사 갈 때 돌려받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공동주택관리법 제30조 제1항은 관리주체가 장기수선충당금을 해당 주택의 소유자로부터 징수해 적립하도록 정하고, 같은 법 시행령 제31조 제8항은 소유자가 사용자가 대신 납부한 경우 그 금액을 반환해야 한다고 정합니다. 세입자가 관리비에 포함해 냈다면 소유자에게 반환을 청구하면 되고, 관리주체는 사용자가 납부 확인을 요구하면 지체 없이 확인서를 발급해야 합니다(제31조 제9항)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "아파트에서 2년 살면서 월 3만 5천 원씩 냈으면 얼마를 돌려받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "월 부과액 35,000원 × 24개월 = 840,000원입니다. 4년 동안 월 50,000원이면 2,400,000원, 1년 동안 월 20,000원이면 240,000원입니다. 입주일·퇴거일로 넣으면 거주일수를 정수 개월과 남은 일수의 월할(그 달 일수로 나눔)로 환산해 계산합니다. 예를 들어 2026년 11월 15일 입주해 12월 10일 나가면 25일 ÷ 30일 = 0.83개월로 29,167원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이사한 지 오래됐는데 언제까지 돌려받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "장기수선충당금 반환 청구권에는 민법 제162조 제1항의 10년 소멸시효가 적용됩니다. 임대차 종료일(퇴거일)을 기산점으로 보아 10년이 지나지 않으면 청구할 수 있다고 판단한 사례가 있지만, 대납한 날마다 시효가 진행한다는 해석도 있어 이사 후에는 납부확인서와 고지서·이체 내역을 챙겨 바로 청구하는 것이 안전합니다. 일반 관리비의 3년 단기소멸시효와 다릅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "오피스텔이나 상가도 장기수선충당금을 돌려받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "오피스텔은 건축법상 업무시설이어서 공동주택관리법의 공동주택에 해당하지 않고, 공동주택관리법 시행령 제31조 제8항이 직접 적용되지 않습니다. 대신 집합건물법 제17조의2의 수선적립금과 같은 법 시행령 제5조의4 제4항에 따라 구분소유자가 점유자가 대신 납부한 금액을 지급해야 하며, 관리규약과 관리단집회 결의, 임대차계약 특약에서 정한 내용을 먼저 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "보증금 반환이 늦어지면 지연이자는 얼마나 붙나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "약정한 반환일 다음 날부터 실제 지급일까지의 지연일수에 법정이율을 곱합니다. 약정·다른 법률이 없으면 민법 제379조 연 5%, 상행위로 인한 채무이면 상법 제54조 연 6%입니다. 재판에서 금전채무 이행을 명하는 판결이 선고되면 소장 송달 다음 날부터 소송촉진 등에 관한 특례법 제3조와 같은 법 제3조제1항 본문의 법정이율에 관한 규정(대통령령, 2019년 6월 1일부터)에 따른 연 12%가 적용됩니다. 1억 원을 30일 늦게 받으면 연 5% 기준 410,959원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴거할 때 관리비·원상복구비는 보증금에서 얼마나 뗄 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "퇴거일까지 산 관리비와 전기·가스·수도 검침 정산액은 실제 사용분만 일할(거주일수 ÷ 당월 총일수)해 정산하고, 관리비에 장기수선충당금이 포함돼 있으면 충당금을 빼고 일할해야 이중 계산을 피할 수 있습니다. 원상복구비는 통상적인 사용에 따른 감가(통상의 손모)를 넘어서는 훼손 부분만 임대인이 보증금에서 공제할 수 있고, 통상의 손모는 특약이 없으면 임대인이 부담합니다(서울중앙지방법원 2007. 5. 31. 선고 2005가합100279 판결, 대전고등법원 2024나16064 판결)."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="page-calc" data-calc-name="이사·퇴거 정산">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">₩</span>
+      <span class="brand__text">세후지갑<span class="brand__sub">계산기</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav__primary" href="salary.html">연봉 실수령액</a>
+      <a class="nav__primary" href="yearend.html">연말정산</a>
+      <a class="nav__primary" href="loan.html">대출 이자</a>
+      <a class="nav__primary" href="dsr.html">DSR 한도</a>
+      <details class="nav-more">
+        <summary class="nav-more__btn">계산기 전체<svg class="nav-more__caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="nav-more__panel">
+          <div class="nav-more__group">
+            <p class="nav-more__title">소득·세금</p>
+            <a href="salary.html">연봉 실수령액</a>
+            <a href="salary-raise.html">연봉 인상·성과급</a>
+            <a href="annual-leave-pay.html">연차수당·미사용 연차</a>
+            <a href="yearend.html">2026 연말정산 환급</a>
+            <a href="card-deduction.html">카드 소득공제 최적화</a>
+            <a href="rent-tax-credit.html">월세 세액공제</a>
+            <a href="freelance.html">프리랜서 원천징수</a>
+            <a href="income.html">종합소득세(N잡)</a>
+            <a href="fin-income-tax.html">금융소득종합과세</a>
+            <a href="gift.html">증여·상속세</a>
+            <a href="gift-tax-plan.html">상속·증여 절세 분할</a>
+            <a href="capital.html">양도소득세</a>
+            <a href="overseas-stock-tax.html">해외주식 양도세</a>
+            <a href="eitc.html">근로·자녀장려금</a>
+            <a href="sme-tax-reduction.html">중소기업 취업 감면</a>
+            <a href="vat.html">부가가치세(간이·일반)</a>
+            <a href="rental-income-tax.html">주택임대소득세</a>
+            <a href="dependent-credit.html">부양가족 인적공제 판정</a>
+            <a href="hometown-donation.html">고향사랑기부제 세액공제</a>
+            <a href="medical-education-credit.html">의료비·교육비 세액공제</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">대출·주거</p>
+            <a href="dsr.html">주담대 DSR 한도</a>
+            <a href="loan.html">대출 이자·상환 방식</a>
+            <a href="student-loan.html">학자금대출 상환</a>
+            <a href="rent.html">전세 vs 월세</a>
+            <a href="rent-vs-jeonse.html">전세·반전세 손익 비교</a>
+            <a href="realestate.html">취득세·중개보수</a>
+            <a href="housing-loan.html">정책대출(디딤돌·버팀목)</a>
+            <a href="subscription-score.html">청약 가점·특공 체크</a>
+            <a href="real-estate-fee.html">중개료·취득세·등기비용</a>
+            <a href="housing-tax-benefit.html">1주택 비과세·생애최초 감면</a>
+            <a href="holding-tax.html">재산세·종부세(보유세)</a>
+            <a href="jeonse-safety.html">전세 안전 체크(HUG 126%)</a>
+            <a href="refinance.html">대환대출 손익분기</a>
+            <a href="prepayment-fee.html">중도상환수수료·갈아타기</a>
+            <a href="mortgage-reverse.html">월 상환액 대출 역산</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">저축·투자</p>
+            <a href="savings.html">예·적금 이자</a>
+            <a href="savings-goal.html">목돈 목표 적금</a>
+            <a href="fixed-cost-saving.html">고정비·구독료 절감</a>
+            <a href="emergency-fund.html">비상금·생활비 버팀목</a>
+            <a href="fx-card-fee.html">해외결제·환전 수수료</a>
+            <a href="dividend.html">배당금·ISA 절세</a>
+            <a href="isa-youth.html">ISA·청년저축 만기 비교</a>
+            <a href="pension.html">연금저축·IRP</a>
+            <a href="pension-tax.html">연금 세액공제·수령세율</a>
+            <a href="retirement-pension.html">퇴직연금 DB·DC·IRP</a>
+            <a href="national-pension.html">국민연금 조기·연기</a>
+            <a href="severance.html">퇴직금·실업급여</a>
+            <a href="retire.html">퇴직금·퇴직소득세</a>
+            <a href="unemployment-benefit.html">실업급여·구직급여</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">생활·보험</p>
+            <a href="car.html">자동차세·취득세</a>
+            <a href="car-finance.html">차량 할부·리스·렌트</a>
+            <a href="insurance.html">건강보험료 피부양자</a>
+            <a href="health-ins-dep.html">피부양자 탈락·건보료</a>
+            <a href="four-insurance.html">4대보험료 비교(직장인·개인사업자)</a>
+            <a href="parental-leave.html">육아휴직·부모급여</a>
+            <a href="installment-vs-cash.html">카드 할부 vs 일시불</a>
+            <a href="congrat-money.html">축의금·부의금(경조사비)</a>
+            <a href="seollal-allowance.html">설 세뱃돈·용돈</a>
+            <a href="median-income.html">기준 중위소득·복지 자격</a>
+            <a href="capital-gains-stock.html">국내주식 양도세·거래세</a>
+            <a href="parttime-weekly.html">알바 주휴수당·최저시급</a>
+            <a href="holiday-pay.html">공휴일·휴일근로수당</a>
+            <a href="electricity-bill.html">전기요금·겨울 난방비</a>
+            <a href="heating-gas-bill.html">도시가스·난방비</a>
+            <a href="kpass-compare.html">K-패스·기후동행</a>
+            <a href="water-bill.html">상·하수도요금</a>
+            <a href="moveout-settlement.html" aria-current="page">이사·퇴거 정산</a>
+            <a href="ev-vs-gas.html">전기차 vs 가솔린 유지비</a>
+            <a href="crypto-tax.html">가상자산 양도세</a>
+            <a href="basic-pension.html">기초연금 수급 자격</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">세후지갑</p>
+            <a href="guide.html">실전 금융 가이드</a>
+            <a href="about.html">사이트 소개</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav__primary" href="guide.html">가이드</a>
+    </nav>
+    <div class="header-tools" role="group" aria-label="화면 설정">
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="화면 테마: 기기 설정 (누르면 라이트)" aria-pressed="false" title="화면 테마: 기기 설정 → 라이트">
+        <svg class="theme-btn__ico theme-btn__ico--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8 8.4 8.4 0 1 0 20.2 14.6Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="theme-btn__ico theme-btn__ico--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <svg class="theme-btn__ico theme-btn__ico--auto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 3.8a8.2 8.2 0 0 0 0 16.4Z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="font-btn" id="font-toggle" aria-label="글자 크기: 보통 (누르면 크게)" aria-pressed="false" title="글자 크기: 보통 → 크게">
+        <span class="font-btn__g" aria-hidden="true">가</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+
+<main id="main" class="page">
+  <div class="container layout">
+    <div class="main">
+      <div class="page-head">
+        <ol class="breadcrumb">
+          <li><a href="index.html">홈</a></li>
+          <li>이사·퇴거 정산</li>
+        </ol>
+        <h1>이사·퇴거 정산 · 장기수선충당금 반환 계산기</h1>
+        <p class="page-head__lede">장기수선충당금 반환액, 퇴거일 관리비·공과금 정산, 보증금 차감, 반환 지연이자까지 한 번에 계산합니다.</p>
+      </div>
+
+      <section class="section" aria-labelledby="calc-h">
+        <div class="card calc-card">
+          <div class="calc-card__head">
+            <h2 id="calc-h">이사·퇴거 정산 계산</h2>
+            <span style="font-size:.8rem;color:var(--muted)">2026-12-30 기준 · 공동주택관리법 제30조 · 시행령 제31조 · 민법 제379조</span>
+          </div>
+
+          <div class="calc-grid">
+            <form id="mo-form" class="calc-form" autocomplete="off" novalidate>
+              <p class="field-group">프리셋으로 한 번에 채우기</p>
+              <div class="chips" role="group" aria-label="퇴거 정산 프리셋">
+                <button type="button" class="chip" id="mo-preset-apt2y" data-preset="apt2y">아파트 2년 · 월 3.5만</button>
+                <button type="button" class="chip" id="mo-preset-apt4y" data-preset="apt4y">아파트 4년 · 월 5만</button>
+                <button type="button" class="chip" id="mo-preset-officetel" data-preset="officetel">오피스텔 1년 · 월 2만</button>
+                <button type="button" class="chip" id="mo-preset-delay" data-preset="delay">지연 반환 30일</button>
+              </div>
+              <p class="field__hint">누르면 주택 유형·거주 기간·월 부과액·보증금·약정일이 바뀝니다. '지연 반환 30일'은 보증금 1억 원을 약정일보다 30일 늦게 받은 예시입니다.</p>
+
+              <div class="field" style="margin-top:18px">
+                <label class="field__label" for="mo-type">주택 유형</label>
+                <div class="inputwrap inputwrap--plain">
+                  <select id="mo-type" name="mo-type">
+                    <option value="apartment" selected>공동주택 (아파트·연립·다세대)</option>
+                    <option value="officetel">오피스텔·상가 (집합건물)</option>
+                    <option value="house">단독·다가구 주택</option>
+                  </select>
+                </div>
+                <p class="field__hint">공동주택은 공동주택관리법 시행령 제31조 제8항에 따라 소유자가 대신 낸 충당금을 반환해야 합니다. 오피스텔은 집합건물법 수선적립금(관리단 규약·결의)이 적용됩니다.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="mo-mode">거주 기간 입력 방법</label>
+                <div class="inputwrap inputwrap--plain">
+                  <select id="mo-mode" name="mo-mode">
+                    <option value="months" selected>거주 개월 직접 입력</option>
+                    <option value="dates">입주일 ~ 퇴거일 (자동 일수·월할)</option>
+                  </select>
+                </div>
+                <p class="field__hint">고지서를 모으면 개월 수, 계약서만 있으면 입주일·퇴거일을 고르세요. 날짜는 거주일수와 월할 개월(정수 개월 + 남은 일수 ÷ 그 달 일수)로 바꿔 계산합니다.</p>
+              </div>
+
+              <div id="mo-months-wrap">
+                <div class="field">
+                  <label class="field__label" for="mo-months">거주 개월 수</label>
+                  <div class="inputwrap">
+                    <input id="mo-months" name="mo-months" type="text" inputmode="decimal" value="24">
+                    <span class="unit">개월</span>
+                  </div>
+                  <p class="field__hint">장기수선충당금을 실제로 낸 개월 수를 넣습니다. 1년 = 12개월, 2년 = 24개월, 4년 = 48개월.</p>
+                </div>
+              </div>
+
+              <div id="mo-dates-wrap" hidden>
+                <div class="field">
+                  <label class="field__label" for="mo-join">입주일</label>
+                  <div class="inputwrap">
+                    <input id="mo-join" name="mo-join" type="date" value="2024-12-01">
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="mo-leave">퇴거일 (열쇠 반납일)</label>
+                  <div class="inputwrap">
+                    <input id="mo-leave" name="mo-leave" type="date" value="2026-12-01">
+                  </div>
+                  <p class="field__hint">거주일수 = 퇴거일 − 입주일입니다. 예: 2026-11-15 입주 → 2026-12-10 퇴거 = 25일, 월할 25/30 = 0.83개월. 소멸시효 10년도 퇴거일 기준으로 안내합니다.</p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="mo-monthly">월 장기수선충당금 부과액</label>
+                <div class="inputwrap">
+                  <input id="mo-monthly" name="mo-monthly" type="text" inputmode="numeric" value="35,000">
+                  <span class="unit">원/월</span>
+                </div>
+                <p class="field__hint">관리비 고지서의 장기수선충당금 항목 금액(한 달 기준)입니다. 수선유지비는 반환 대상이 아니라 구분해서 넣으세요.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="mo-deposit">보증금</label>
+                <div class="inputwrap">
+                  <input id="mo-deposit" name="mo-deposit" type="text" inputmode="numeric" value="200,000,000">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+
+              <p class="field-group" style="margin-top:18px">퇴거일 관리비·공과금 정산</p>
+              <div class="field">
+                <label class="field__label" for="mo-monthly-fee">퇴거월 관리비 (월 전체 고지액)</label>
+                <div class="inputwrap">
+                  <input id="mo-monthly-fee" name="mo-monthly-fee" type="text" inputmode="numeric" value="0">
+                  <span class="unit">원</span>
+                </div>
+                <p class="field__hint">퇴거한 달의 한 달치 관리비입니다. 거주일수만큼 일할해 보증금 반환에서 뺍니다. 모르면 0으로 두세요.</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="mo-stay-days">퇴거월 거주일수</label>
+                <div class="inputwrap">
+                  <input id="mo-stay-days" name="mo-stay-days" type="text" inputmode="numeric" value="15">
+                  <span class="unit">일</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="mo-month-days">당월 총일수</label>
+                <div class="inputwrap">
+                  <input id="mo-month-days" name="mo-month-days" type="text" inputmode="numeric" value="31">
+                  <span class="unit">일</span>
+                </div>
+                <p class="field__hint">퇴거월의 일수입니다(1·3·5·7·8·10·12월 31일, 4·6·9·11월 30일, 2월 28·29일). 일할 관리비 = 관리비 × 거주일수 ÷ 총일수.</p>
+              </div>
+              <div class="field">
+                <label class="checkline"><input type="checkbox" id="mo-exclude-lsc" name="mo-exclude-lsc" checked> 장기수선충당금 이중 계산 방지 — 퇴거월 관리비에 포함된 장기수선충당금을 빼고 일할</label>
+                <p class="field__hint">관리비 고지서에 장기수선충당금이 함께 찍혀 있으면 켜 두세요. 위에서 계산한 장기수선충당금 반환액과 겹치지 않게 관리비에서 월 충당금을 먼저 뺍니다.</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="mo-elec">전기 검침 정산금</label>
+                <div class="inputwrap">
+                  <input id="mo-elec" name="mo-elec" type="text" inputmode="numeric" value="0">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="mo-gas">도시가스 검침 정산금</label>
+                <div class="inputwrap">
+                  <input id="mo-gas" name="mo-gas" type="text" inputmode="numeric" value="0">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="mo-water">수도 검침 정산금</label>
+                <div class="inputwrap">
+                  <input id="mo-water" name="mo-water" type="text" inputmode="numeric" value="0">
+                  <span class="unit">원</span>
+                </div>
+                <p class="field__hint">퇴거일 검침 지침으로 관리사무소·도시가스사·수도사업소가 정산한 금액을 각각 넣습니다. 수도요금 자체가 궁금하면 <a href="water-bill.html">상·하수도요금 계산기</a>로 확인하세요.</p>
+              </div>
+
+              <p class="field-group" style="margin-top:18px">보증금 차감 · 반환 지연</p>
+              <div class="field">
+                <label class="field__label" for="mo-unpaid-rent">미납 월세</label>
+                <div class="inputwrap">
+                  <input id="mo-unpaid-rent" name="mo-unpaid-rent" type="text" inputmode="numeric" value="0">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="mo-unpaid-util">미납 공과금·관리비</label>
+                <div class="inputwrap">
+                  <input id="mo-unpaid-util" name="mo-unpaid-util" type="text" inputmode="numeric" value="0">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="mo-repair">수선·원상복구 합의금</label>
+                <div class="inputwrap">
+                  <input id="mo-repair" name="mo-repair" type="text" inputmode="numeric" value="0">
+                  <span class="unit">원</span>
+                </div>
+                <p class="field__hint">통상의 손모(마모)는 특약이 없으면 임대인 부담이고, 이를 넘는 훼손만 공제합니다. 서로 합의한 금액만 넣으세요.</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="mo-agreed">보증금 반환 약정일 (선택)</label>
+                <div class="inputwrap">
+                  <input id="mo-agreed" name="mo-agreed" type="date" value="">
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="mo-paid">실제 지급일 (비우면 2026-12-30 기준)</label>
+                <div class="inputwrap">
+                  <input id="mo-paid" name="mo-paid" type="date" value="">
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="mo-rate">지연 반환 이율</label>
+                <div class="inputwrap inputwrap--plain">
+                  <select id="mo-rate" name="mo-rate">
+                    <option value="civil" selected>민법 제379조 연 5% (약정·다른 법률이 없을 때)</option>
+                    <option value="commercial">상법 제54조 연 6% (상행위로 인한 채무)</option>
+                    <option value="litigation">소송촉진법 연 12% (소장 송달 다음 날부터)</option>
+                  </select>
+                </div>
+                <p class="field__hint">법원 판결에서는 소장 송달 다음 날부터 소송촉진법 연 12%가 적용됩니다. 실제 약정·판결에 따라 달라질 수 있습니다.</p>
+              </div>
+
+              <div class="alert alert--info" style="margin-top:18px">
+                최종 실수령액 = 보증금 + 장기수선충당금 반환(월 부과액 × 거주 월수) − 퇴거일 정산(관리비 일할 + 전기·가스·수도) − 미납 월세·공과금 − 수선 합의금. 지연이자는 실수령액에 연 5%·6%·12%를 지연일수 ÷ 365일로 곱한 참고값입니다. 법률 자문이 아닙니다.
+              </div>
+            </form>
+
+            <div class="calc-result" id="result-mo">
+              <p class="result-head"><span>계산 결과</span><span id="out-mo-verdict" class="badge badge--safe">지연 없음</span></p>
+              <p class="hero-number">
+                <span class="hn-label" id="out-mo-hero-label">최종 실수령액 (보증금 + 충당금 반환 − 공제)</span>
+                <span class="hn-value" id="out-mo-hero" aria-live="polite">200,840,000원</span>
+                <span class="hn-sub" id="out-mo-hero-sub">보증금 200,000,000원 + 장기수선충당금 840,000원 − 공제 0원</span>
+              </p>
+
+              <div class="stat-grid">
+                <div class="stat">
+                  <span class="stat__label">거주 기간</span>
+                  <span class="stat__value" id="out-mo-period">24개월</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">월 장기수선충당금</span>
+                  <span class="stat__value" id="out-mo-monthly">35,000원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">장기수선충당금 반환액</span>
+                  <span class="stat__value" id="out-mo-lsc">840,000원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">퇴거월 일할 관리비</span>
+                  <span class="stat__value" id="out-mo-fee">0원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">전기·가스·수도 정산</span>
+                  <span class="stat__value" id="out-mo-utils">0원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">퇴거일 정산 합계</span>
+                  <span class="stat__value" id="out-mo-settle">0원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">미납 월세·공과금</span>
+                  <span class="stat__value" id="out-mo-unpaid">0원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">수선·원상복구 합의금</span>
+                  <span class="stat__value" id="out-mo-repair">0원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">공제 합계</span>
+                  <span class="stat__value" id="out-mo-deduct">0원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">보증금 + 충당금 반환</span>
+                  <span class="stat__value" id="out-mo-gross">200,840,000원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">지연일수</span>
+                  <span class="stat__value" id="out-mo-delay">0일</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">지연 반환 참고 이자</span>
+                  <span class="stat__value" id="out-mo-interest">0원</span>
+                </div>
+                <div class="stat stat--accent">
+                  <span class="stat__label" id="out-mo-accent-label">지연이자 포함 참고 청구액</span>
+                  <span class="stat__value" id="out-mo-accent">200,840,000원</span>
+                </div>
+              </div>
+
+              <div id="mo-warning" class="alert" hidden></div>
+              <p class="result-note" id="out-mo-note">거주 24개월 × 월 장기수선충당금 35,000원 = 840,000원 · 보증금 200,000,000원 + 충당금 840,000원 − 공제 0원(퇴거일 정산 0원 + 미납 0원 + 수선 0원) = 최종 실수령액 200,840,000원 · 지연이자 0원(반환 약정일 미입력 또는 지연 없음) · 주택 유형: 공동주택(아파트·연립·다세대) · 근거: 공동주택관리법 제30조·시행령 제31조 제8항(소유자 반환)·제9항(납부확인서) · 이율: 민법 제379조 연 5%·상법 제54조 연 6%·소송촉진법 제3조 연 12% · 소멸시효 민법 제162조 10년 · 2026-12-30 기준 참고용 추정치이며 법률 자문이 아닙니다.</p>
+            </div>
+          </div>
+
+        <p class="result-pick">
+          <span class="result-pick__lead">이사 청소·정리 용품부터 챙기세요</span>
+          <a class="result-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%9D%B4%EC%82%AC%20%EC%B2%AD%EC%86%8C%EC%9A%A9%ED%92%88&amp;subId=rc-moveout-settlement-mid" target="_blank" rel="noopener sponsored nofollow">이사 청소용품</a>
+          <a class="result-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%A0%9C%EC%8A%B5%C2%B7%EB%B0%A9%EC%8A%B5%EC%A0%9C&amp;subId=rc-moveout-settlement-mid" target="_blank" rel="noopener sponsored nofollow">제습·방습제</a>
+          <span class="result-pick__note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
+        </p>
+
+          <h3 style="margin:22px 0 10px">거주 기간별 장기수선충당금 — 현재 월 부과액 기준</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>월 부과액 35,000원·감면 없음 기준. 입력을 바꾸면 표 전체가 다시 계산됩니다 (현재 거주 기간과 가까운 행 강조)</caption>
+              <thead>
+                <tr><th scope="col">거주 기간</th><th scope="col" class="is-num">개월 수</th><th scope="col" class="is-num">장기수선충당금 반환액</th></tr>
+              </thead>
+              <tbody id="mo-period-body">
+                <tr><td>1년 (12개월)</td><td class="is-num">12개월</td><td class="is-num">420,000원</td></tr>
+                <tr class="is-highlight"><td>2년 (24개월)</td><td class="is-num">24개월</td><td class="is-num">840,000원</td></tr>
+                <tr><td>3년 (36개월)</td><td class="is-num">36개월</td><td class="is-num">1,260,000원</td></tr>
+                <tr><td>4년 (48개월)</td><td class="is-num">48개월</td><td class="is-num">1,680,000원</td></tr>
+                <tr><td>5년 (60개월)</td><td class="is-num">60개월</td><td class="is-num">2,100,000원</td></tr>
+                <tr><td>10년 (120개월)</td><td class="is-num">120개월</td><td class="is-num">4,200,000원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">장기수선충당금은 관리규약이 정한 요율과 세대별 주택공급면적에 따라 세대마다 다릅니다. 시행령 제31조 제3항의 산식은 [장기수선계획기간 수선비총액 ÷ (총공급면적 × 12 × 계획기간 년수)] × 세대당 주택공급면적입니다. 고지서에 실제로 부과된 금액을 더하는 것이 가장 정확합니다.</p>
+
+          <h3 style="margin:22px 0 10px">보증금 반환 지연 참고 이자 — 지연일수별 (현재 최종 실수령액 기준)</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>최종 실수령액 200,840,000원 · 365일 기준 단순 계산(원 단위 반올림). 약정·판결에 따라 실제 이율이 달라질 수 있습니다</caption>
+              <thead>
+                <tr><th scope="col" class="is-num">지연일수</th><th scope="col" class="is-num">연 5% (민법 제379조)</th><th scope="col" class="is-num">연 6% (상법 제54조)</th><th scope="col" class="is-num">연 12% (소송촉진법)</th></tr>
+              </thead>
+              <tbody id="mo-delay-body">
+                <tr><td class="is-num">7일</td><td class="is-num">192,586원</td><td class="is-num">231,104원</td><td class="is-num">462,207원</td></tr>
+                <tr><td class="is-num">15일</td><td class="is-num">412,685원</td><td class="is-num">495,222원</td><td class="is-num">990,444원</td></tr>
+                <tr><td class="is-num">30일</td><td class="is-num">825,370원</td><td class="is-num">990,444원</td><td class="is-num">1,980,888원</td></tr>
+                <tr><td class="is-num">60일</td><td class="is-num">1,650,740원</td><td class="is-num">1,980,888원</td><td class="is-num">3,961,775원</td></tr>
+                <tr><td class="is-num">90일</td><td class="is-num">2,476,110원</td><td class="is-num">2,971,332원</td><td class="is-num">5,942,663원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">민법 제379조는 약정·다른 법률이 없을 때 연 5%, 상법 제54조는 상행위로 인한 채무에 연 6%를 정합니다. 소송촉진 등에 관한 특례법 제3조에 따른 연 12%는 소장(에 준하는 서면)이 채무자에게 송달된 다음 날부터 적용되는 이율이라, 소송 전에는 5%·6%로 계산하는 것이 일반적입니다.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">프리셋 4종 — 아파트 2년·4년, 오피스텔 1년, 지연 반환 30일</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>각 프리셋 자체 조건(보증금·월 부과액·약정일)으로 독립 계산한 결과입니다. 지연 반환은 보증금 1억 원·2년 거주·민법 연 5% 기준</caption>
+              <thead>
+                <tr><th scope="col">프리셋</th><th scope="col">조건</th><th scope="col" class="is-num">장기수선충당금</th><th scope="col" class="is-num">최종 실수령액</th><th scope="col" class="is-num">지연이자 참고</th></tr>
+              </thead>
+              <tbody id="mo-preset-body">
+                <tr><td>아파트 2년 · 월 3.5만</td><td>공동주택(아파트·연립·다세대) · 24개월 · 월 35,000원 · 보증금 200,000,000원</td><td class="is-num">840,000원</td><td class="is-num">200,840,000원</td><td class="is-num">0원</td></tr>
+                <tr><td>아파트 4년 · 월 5만</td><td>공동주택(아파트·연립·다세대) · 48개월 · 월 50,000원 · 보증금 300,000,000원</td><td class="is-num">2,400,000원</td><td class="is-num">302,400,000원</td><td class="is-num">0원</td></tr>
+                <tr><td>오피스텔 1년 · 월 2만</td><td>오피스텔·상가(집합건물) · 12개월 · 월 20,000원 · 보증금 100,000,000원</td><td class="is-num">240,000원</td><td class="is-num">100,240,000원</td><td class="is-num">0원</td></tr>
+                <tr><td>지연 반환 30일</td><td>공동주택(아파트·연립·다세대) · 24개월 · 월 35,000원 · 보증금 100,000,000원</td><td class="is-num">840,000원</td><td class="is-num">100,840,000원</td><td class="is-num">414,411원 (30일 · 연 5%)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">1억 원을 30일 늦게 받으면 연 5% 기준 414,411원, 연 12% 기준 990,444원입니다. 같은 조건이라도 오피스텔은 공동주택관리법이 아니라 집합건물법 수선적립금(관리단 규약·결의)과 임대차 특약에 따라 달라집니다.</p>
+        </div>
+
+<div class="card result-tools" id="result-tools">
+          <div class="result-tools__head">
+            <h3 id="result-tools-title">결과 저장·공유</h3>
+            <p>지금 계산한 결과를 이미지나 PDF로 저장하거나 링크로 남겨 두면, 나중에 같은 조건으로 다시 열어 볼 수 있습니다. 마음에 드는 결과는 비교함에 저장해 같은 계산기의 다른 조건과 나란히 비교해 볼 수 있습니다.</p>
+          </div>
+          <div class="result-actions" role="group" aria-label="결과 저장과 공유">
+            <button type="button" class="btn" id="result-save-png">결과 이미지로 저장 (PNG)</button>
+            <button type="button" class="btn btn--ghost" id="result-print" aria-label="현재 결과를 A4 리포트로 인쇄하거나 PDF로 저장">인쇄·PDF</button>
+            <button type="button" class="btn btn--ghost" id="result-share-link">조건이 담긴 링크 복사</button>
+            <button type="button" class="btn btn--ghost btn--qr-share" id="result-qr-share" aria-label="계산 조건이 담긴 QR 코드를 열어 공유">QR · 공유</button>
+            <button type="button" class="btn btn--ghost" id="result-copy-text">결과 요약 복사</button>
+            <button type="button" class="btn btn--ghost btn--card-share" id="result-share-card" aria-label="정사각형 공유 카드 이미지 저장 (1080×1080)">카드 이미지 저장</button>
+            <button type="button" class="btn btn--ghost btn--compare-save" id="result-compare-save" aria-label="현재 결과를 비교함에 저장">비교함에 저장</button>
+          </div>
+          <p class="save-status" id="result-status" role="status" aria-live="polite" hidden></p>
+          <p class="share-url" id="result-share-url" hidden></p>
+          <figure class="card-preview" id="result-card-preview" hidden>
+            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy" width="1080" height="1120" decoding="async">
+            <figcaption>계산 결과를 그대로 담은 요약 카드입니다. 휴대폰에서는 이미지를 길게 눌러 사진에 저장할 수 있습니다.</figcaption>
+          </figure>
+        </div>
+
+        <section class="section" aria-labelledby="promo-h" data-promo-topic="home">
+          <div class="card promo">
+            <div class="promo__head">
+              <p class="promo__eyebrow">이 계산 다음에</p>
+              <h2 id="promo-h">이사 전에 청소·방습·정리 용품 한 번에</h2>
+              <p class="promo__sub">퇴거 정산을 계산했다면 이사 청소용품과 제습·방습제처럼 입주·퇴거 때 바로 쓰는 용품을 둘러보세요.</p>
+              <p class="promo__picks"><span class="promo__picks-label">이어서 찾는 것</span>이사 청소용품 · 제습·방습제</p>
+            </div>
+            <div class="coupang-banner">
+              <iframe class="coupang-banner__frame"
+                      src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=home&amp;width=680&amp;height=140&amp;tsource="
+                      width="680" height="140" frameborder="0" scrolling="no"
+                      referrerpolicy="unsafe-url" loading="lazy"
+                      title="쿠팡 추천 상품 배너"></iframe>
+            </div>
+            <p class="promo__caption">쿠팡 추천 상품 · 방문자의 관심사에 맞춰 자동으로 바뀝니다.</p>
+            <p class="promo__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="reco-h">
+          <div class="card reco" id="reco-list">
+            <div class="reco__head">
+              <h2 id="reco-h">다음에 많이 보는 계산기</h2>
+              <p>퇴거 정산을 확인했다면 이사 전 계약·비용을 함께 점검하세요. 전세·월세 손익, 중개수수료·취득세, 주택청약 가점, 상·하수도요금까지 이어서 계산합니다.</p>
+            </div>
+            <div class="reco-grid">
+              <a class="reco__card" href="rent-vs-jeonse.html">
+                <span class="reco__icon" aria-hidden="true">⌂</span>
+                <span class="reco__title">전세 vs 월세·반전세 손익 비교 계산기</span>
+                <span class="reco__desc">전세대출 이자·보증보험료·월세 세액공제까지 넣어 월·총 주거비와 전월세 전환율을 비교합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="real-estate-fee.html">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">부동산 중개수수료·취득세·등기비용 계산기</span>
+                <span class="reco__desc">이사 갈 집을 구할 때 복비·취득세·국민주택채권·법무사 비용까지 총 필요 현금을 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="subscription-score.html">
+                <span class="reco__icon" aria-hidden="true">청</span>
+                <span class="reco__title">주택청약 가점·특별공급 자격 계산기</span>
+                <span class="reco__desc">이사 후 청약을 준비한다면 무주택기간·부양가족·청약통장 가점과 특별공급 자격을 확인합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="water-bill.html">
+                <span class="reco__icon" aria-hidden="true">水</span>
+                <span class="reco__title">가정용 상·하수도요금 계산기</span>
+                <span class="reco__desc">퇴거일 검침 정산이 맞는지 서울 20㎥ 25,680원 등 지역별 상·하수도 요금표로 확인합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </section>
+
+<div class="ad-slot ad-slot--banner" aria-label="광고 영역">
+        <!-- AdSense Slot: 계산기 아래 본문 상단 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+      </div>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>2026년 장기수선충당금 반환 — 소유자 부담, 세입자가 냈으면 돌려받습니다</h2>
+            <p>
+              장기수선충당금은 아파트 등 공동주택의 주요 시설을 교체·보수하기 위해 장기수선계획에 따라 매달 적립하는 돈입니다.
+              공동주택관리법 제30조 제1항은 관리주체가 <strong>해당 주택의 소유자로부터</strong> 장기수선충당금을 징수해 적립하도록 정하고 있습니다.
+              그런데 실제로는 관리비 고지서에 함께 찍혀 나와 세입자가 대신 내는 경우가 많습니다.
+              이때 같은 법 시행령 제31조 제8항은 “공동주택의 소유자는 장기수선충당금을 사용자가 대신하여 납부한 경우에는 그 금액을 반환하여야 한다”고 정하고,
+              제9항은 관리주체가 사용자의 요구가 있으면 <strong>지체 없이 납부확인서</strong>를 발급해야 한다고 정합니다.
+            </p>
+            <p>
+              반환 대상은 세입자가 실제로 대납한 장기수선충당금입니다. 관리비의 수선유지비 항목은 반환 대상이 아니고, 임대사업자(민간임대주택·공공임대주택)의 임차인은 공동주택관리법상 ‘사용자’에서 제외됩니다.
+              계약서 특약에 장기수선충당금 부담을 정한 문구가 있다면 효력을 다툴 수 있으니 함께 확인하세요.
+            </p>
+          </div>
+          <div class="table-wrap" style="margin-top:14px">
+            <table>
+              <caption>장기수선충당금 반환 근거 (2026-12-30 확인) — 공동주택·오피스텔·단독주택 비교</caption>
+              <thead>
+                <tr><th scope="col">구분</th><th scope="col">근거 법령</th><th scope="col">반환 규정</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>아파트·연립·다세대 등 공동주택</td><td>공동주택관리법 제30조 제1항 · 시행령 제31조 제8항·제9항</td><td>소유자가 대신 납부한 금액을 사용자에게 반환, 관리주체는 납부확인서 발급</td></tr>
+                <tr><td>오피스텔·상가 등 집합건물</td><td>집합건물법 제17조의2 · 시행령 제5조의4 제4항</td><td>수선적립금은 구분소유자 부담, 점유자가 대신 낸 경우 구분소유자가 지급(관리단 규약·결의)</td></tr>
+                <tr><td>단독·다가구 주택</td><td>공동주택관리법 적용 없음</td><td>관리비 수선적립금 항목이 있으면 임대차계약·특약에 따라 청구</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">출처: 국가법령정보센터 공동주택관리법(시행 2026. 7. 1., 법률 제21447호)·공동주택관리법 시행령(시행 2026. 7. 1., 대통령령 제36424호) 제30조·제31조, 집합건물의 소유 및 관리에 관한 법률 제17조의2·시행령 제5조의4, 법제처 찾기 쉬운 생활법령정보(아파트 관리), 대법원 국민과 함께하는 법률정보(2017-10-26 장기수선충당금 안내). 원문·출처 링크: <a href="https://www.law.go.kr/법령/공동주택관리법" target="_blank" rel="noopener">공동주택관리법</a> · <a href="https://www.law.go.kr/법령/공동주택관리법시행령" target="_blank" rel="noopener">공동주택관리법 시행령</a> · <a href="https://www.law.go.kr/법령/집합건물의소유및관리에관한법률" target="_blank" rel="noopener">집합건물법</a> · <a href="https://www.law.go.kr/법령/민법" target="_blank" rel="noopener">민법</a> · <a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/1248/5-2-2-8/parsed/content.view.html" target="_blank" rel="noopener">찾기 쉬운 생활법령정보</a> · <a href="https://www.scourt.go.kr/portal/gongbo/PeoplePopupView.work?gubun=23&amp;seqNum=1882" target="_blank" rel="noopener">대법원 국민과 함께하는 법률정보</a> · <a href="https://www.hldcc.or.kr/hp/li/arrCaseDetail.do?bbsSn=1038" target="_blank" rel="noopener">주택임대차분쟁조정 사례</a>.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>계산 방법 — 월 부과액 × 거주 개월, 입주일·퇴거일이면 월할</h2>
+            <p>
+              <strong>장기수선충당금 반환액</strong>은 고지서의 월 부과액 × 거주 개월 수가 가장 정확합니다.
+              아파트 2년·월 3만 5천 원이면 35,000 × 24 = <strong>840,000원</strong>, 4년·월 5만 원이면 2,400,000원입니다.
+              입주일과 퇴거일만 알면 거주일수를 구해 <strong>정수 개월 + 남은 일수 ÷ 그 달 일수</strong>로 월할합니다.
+              예를 들어 2026년 11월 15일 입주해 12월 10일 나가면 남은 25일 ÷ 30일 = 0.8333개월로 29,167원입니다.
+            </p>
+            <p>
+              <strong>퇴거월 관리비</strong>는 <strong>관리비 × 거주일수 ÷ 당월 총일수</strong>로 일할합니다. 관리비에 장기수선충당금이 포함돼 있다면 위 충당금 반환액과 두 번 빼지 않도록
+              ‘장기수선충당금 이중 계산 방지’를 켜서 월 충당금을 관리비에서 먼저 뺍니다(예: 관리비 250,000원·월 충당금 35,000원·15/31일 → (250,000−35,000)×15/31 = 104,032원).
+              전기·도시가스·수도는 퇴거일 검침으로 정산된 금액을 각각 넣습니다.
+            </p>
+            <p>
+              <strong>최종 실수령액</strong> = 보증금 + 장기수선충당금 반환 − 퇴거일 정산 − 미납 월세·공과금 − 수선 합의금입니다.
+              보증금 반환이 약정일보다 늦어졌다면 지연일수에 법정이율을 곱해 참고 이자를 따로 보여 줍니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>보증금 반환 지연이자 — 연 5%·6%·12%, 어느 것을 쓰나요</h2>
+            <p>
+              채무 이행이 늦어졌을 때의 지연손해금은 별도 약정이 없으면 민법 제379조의 법정이율 <strong>연 5%</strong>로 계산합니다.
+              상행위로 인한 채무라면 상법 제54조의 상사법정이율 <strong>연 6%</strong>를 적용합니다.
+              실제 소송에서 법원은 금전채무 이행을 명하는 판결을 선고하면서, 소장(또는 이에 준하는 서면)이 채무자에게 송달된 날의 다음 날부터
+              소송촉진 등에 관한 특례법 제3조 제1항과 같은 법 제3조제1항 본문의 법정이율에 관한 규정(대통령령 제29768호, 2019년 6월 1일 시행)에 따른 <strong>연 12%</strong>를 명하기도 합니다.
+            </p>
+            <p>
+              즉 소송 전에는 연 5%·6%로 청구하고, 소장 송달 이후부터는 연 12%가 적용되는 경우가 많습니다. 실제 판결·약정에 따라 이율과 기산일이 달라질 수 있으니 이 계산은 참고값으로만 쓰세요.
+            </p>
+          </div>
+          <div class="table-wrap" style="margin-top:14px">
+            <table>
+              <caption>보증금 반환 지연이율 기준 (2026-12-30 확인) — 1억 원 30일 지연 시</caption>
+              <thead>
+                <tr><th scope="col">구분</th><th scope="col">근거</th><th scope="col" class="is-num">연이율</th><th scope="col" class="is-num">1억 원 · 30일</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>민사 법정이율</td><td>민법 제379조 (시행 2026. 3. 17., 법률 제21454호)</td><td class="is-num">5%</td><td class="is-num">410,959원</td></tr>
+                <tr><td>상사 법정이율</td><td>상법 제54조 (시행 2026. 9. 10., 법률 제21044호)</td><td class="is-num">6%</td><td class="is-num">493,151원</td></tr>
+                <tr><td>소송촉진법 법정이율</td><td>소송촉진 등에 관한 특례법 제3조 · 대통령령 제29768호(2019. 6. 1.~)</td><td class="is-num">12%</td><td class="is-num">986,301원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">1억 원 × 연이율 × 30/365일, 원 단위 반올림. 소송촉진법 연 12%는 소장 송달 다음 날부터 적용되며, 채무자가 이행의무의 존부·범위를 다투는 것이 타당하다고 인정되는 기간에는 적용되지 않을 수 있습니다(같은 법 제3조 제2항).</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>원상복구·소멸시효 — 통상 손모는 임대인 부담, 청구권은 10년</h2>
+            <p>
+              원상복구비는 임차인이 임대차계약이 끝나면 목적물을 원상에 회복해 반환하면서(민법 제615조·제654조) 발생하지만,
+              사회통념상 통상적인 사용으로 생기는 마모·감가, 즉 <strong>통상의 손모</strong>에 대해서는 특약이 없는 한 임대인이 부담합니다
+              (서울중앙지방법원 2007. 5. 31. 선고 2005가합100279 판결).
+              통상적인 사용에 따른 감가를 넘어서는 훼손에 대해서만 원상회복비용을 보증금에서 공제할 수 있고, 그 훼손의 내용·범위에 대한 주장·입증 책임은 임대인에게 있습니다(대전고등법원 2024나16064 판결, 2025-07-14 법원 주요판결).
+              계약서에 원상회복 특약이 있으면 그 문구와 설명 여부를 먼저 확인하세요.
+            </p>
+            <p>
+              장기수선충당금 반환 청구권의 소멸시효는 민법 제162조 제1항의 <strong>10년</strong>입니다.
+              임대차 종료일(퇴거일)을 기산점으로 보아 10년이 지나지 않았으면 청구할 수 있다고 판단한 사례(수원지방법원 성남지원 2024가단232614, 2025-03-13)와 조정례(주택임대차분쟁조정위원회)가 있지만, 대납한 날마다 시효가 진행한다는 해석도 있어 이사 직후 청구하는 것이 안전합니다.
+              일반 관리비에 적용되는 3년 단기소멸시효와는 다릅니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>이사 전에 챙길 순서 5단계</h2>
+            <ol>
+              <li><strong>고지서 모으기</strong> — 입주한 달부터 퇴거한 달까지 관리비 고지서와 이체 내역을 모아 장기수선충당금 항목만 더합니다. 관리비는 이 항목을 구분해 징수해야 합니다(시행령 제23조 제2항 제1호).</li>
+              <li><strong>납부확인서 발급 요구</strong> — 관리사무소에 사용자임을 확인할 수 있는 임대차계약서·신분증을 챙겨 가서 납부확인서를 요청합니다. 관리주체는 지체 없이 발급해야 합니다(시행령 제31조 제9항).</li>
+              <li><strong>특약 확인</strong> — 임대차계약서 특약란에 장기수선충당금 부담 문구가 있는지 봅니다. ‘관리비는 임차인이 부담한다’는 문구와 충당금을 특정해 세입자가 최종 부담한다는 문구는 내용이 다릅니다.</li>
+              <li><strong>금액·계좌 적어 청구</strong> — 납부확인서 사본, 납부 금액, 입금받을 계좌를 적어 문자나 내용증명으로 반환을 요청합니다. 반환 시기 약정이 없으면 청구를 받은 때부터 지체책임이 생깁니다(민법 제387조 제2항).</li>
+              <li><strong>안 되면 조정·소송</strong> — 주택임대차분쟁조정위원회에 조정을 신청하거나(주택임대차보호법 제21조 제1항) 법원에 이행을 청구할 수 있습니다.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>계산 기준과 가정</h2>
+            <ul class="assumptions">
+              <li><strong>장기수선충당금 반환</strong>: 월 부과액 × 거주 개월. 입주일·퇴거일 입력 시 거주일수 = 퇴거일 − 입주일, 월할 = 정수 개월 + 남은 일수 ÷ 그 달 일수(예: 25일 ÷ 30일 = 0.8333개월)로 계산합니다.</li>
+              <li><strong>근거 법령</strong>: 공동주택관리법 제30조 제1항(소유자로부터 징수·적립), 시행령 제31조 제8항(소유자 반환)·제9항(납부확인서 발급) — 2026-07-01 시행본(법률 제21447호·대통령령 제36424호).</li>
+              <li><strong>퇴거월 관리비 일할</strong>: 관리비 × 거주일수 ÷ 당월 총일수. ‘장기수선충당금 이중 계산 방지’를 켜면 (관리비 − 월 장기수선충당금)을 기준으로 일할합니다(관리비가 충당금보다 작으면 0원).</li>
+              <li><strong>전기·도시가스·수도</strong>: 퇴거일 검침으로 정산된 금액을 입력값 그대로 더합니다. 요금 자체를 다시 계산하지 않습니다.</li>
+              <li><strong>공제</strong>: 미납 월세 + 미납 공과금·관리비 + 수선·원상복구 합의금 + 퇴거일 정산 합계. 최종 실수령액이 음수면 추가 납부입니다.</li>
+              <li><strong>지연이자</strong>: 실수령액(0원 이상) × 연 5%(민법 제379조)·6%(상법 제54조)·12%(소송촉진법 제3조·대통령령 제29768호) × 지연일수 ÷ 365일, 원 단위 반올림. 약정일이 없으면 0원, 약정일만 있고 지급일이 없으면 2026-12-30까지 미지급으로 봅니다.</li>
+              <li><strong>소멸시효</strong>: 민법 제162조 제1항 10년. 퇴거일 기준으로 9년·10년이 지난 경우만 경고합니다. 기산점은 해석이 갈립니다.</li>
+              <li><strong>반영하지 않음</strong>: 연체료·연체이자, 관리비 연체에 따른 가산금, 원상복구비 적정성, 계약서 특약의 법적 효력 판단, 임대사업자 임대주택의 특별수선충당금, 소송비용·변호사비.</li>
+              <li>참고용 추정치이며 법률 자문이 아닙니다. 실제 반환액·이자는 납부확인서, 임대차계약, 판결·조정 결과를 따르세요. 기준일 2026-12-30.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details open>
+              <summary>장기수선충당금은 누가 부담하고, 이사 갈 때 돌려받을 수 있나요?</summary>
+              <p class="faq-a">공동주택관리법 제30조 제1항은 관리주체가 장기수선충당금을 해당 주택의 소유자로부터 징수해 적립하도록 정하고, 같은 법 시행령 제31조 제8항은 소유자가 사용자가 대신 납부한 경우 그 금액을 반환해야 한다고 정합니다. 세입자가 관리비에 포함해 냈다면 소유자에게 반환을 청구하면 되고, 관리주체는 사용자가 납부 확인을 요구하면 지체 없이 확인서를 발급해야 합니다(제31조 제9항).</p>
+            </details>
+            <details>
+              <summary>아파트에서 2년 살면서 월 3만 5천 원씩 냈으면 얼마를 돌려받나요?</summary>
+              <p class="faq-a">월 부과액 35,000원 × 24개월 = 840,000원입니다. 4년 동안 월 50,000원이면 2,400,000원, 1년 동안 월 20,000원이면 240,000원입니다. 입주일·퇴거일로 넣으면 거주일수를 정수 개월과 남은 일수의 월할(그 달 일수로 나눔)로 환산해 계산합니다. 예를 들어 2026년 11월 15일 입주해 12월 10일 나가면 25일 ÷ 30일 = 0.83개월로 29,167원입니다.</p>
+            </details>
+            <details>
+              <summary>이사한 지 오래됐는데 언제까지 돌려받을 수 있나요?</summary>
+              <p class="faq-a">장기수선충당금 반환 청구권에는 민법 제162조 제1항의 10년 소멸시효가 적용됩니다. 임대차 종료일(퇴거일)을 기산점으로 보아 10년이 지나지 않으면 청구할 수 있다고 판단한 사례가 있지만, 대납한 날마다 시효가 진행한다는 해석도 있어 이사 후에는 납부확인서와 고지서·이체 내역을 챙겨 바로 청구하는 것이 안전합니다. 일반 관리비의 3년 단기소멸시효와 다릅니다.</p>
+            </details>
+            <details>
+              <summary>오피스텔이나 상가도 장기수선충당금을 돌려받을 수 있나요?</summary>
+              <p class="faq-a">오피스텔은 건축법상 업무시설이어서 공동주택관리법의 공동주택에 해당하지 않고, 공동주택관리법 시행령 제31조 제8항이 직접 적용되지 않습니다. 대신 집합건물법 제17조의2의 수선적립금과 같은 법 시행령 제5조의4 제4항에 따라 구분소유자가 점유자가 대신 납부한 금액을 지급해야 하며, 관리규약과 관리단집회 결의, 임대차계약 특약에서 정한 내용을 먼저 확인하세요.</p>
+            </details>
+            <details>
+              <summary>보증금 반환이 늦어지면 지연이자는 얼마나 붙나요?</summary>
+              <p class="faq-a">약정한 반환일 다음 날부터 실제 지급일까지의 지연일수에 법정이율을 곱합니다. 약정·다른 법률이 없으면 민법 제379조 연 5%, 상행위로 인한 채무이면 상법 제54조 연 6%입니다. 재판에서 금전채무 이행을 명하는 판결이 선고되면 소장 송달 다음 날부터 소송촉진 등에 관한 특례법 제3조와 같은 법 제3조제1항 본문의 법정이율에 관한 규정(대통령령, 2019년 6월 1일부터)에 따른 연 12%가 적용됩니다. 1억 원을 30일 늦게 받으면 연 5% 기준 410,959원입니다.</p>
+            </details>
+            <details>
+              <summary>퇴거할 때 관리비·원상복구비는 보증금에서 얼마나 뗄 수 있나요?</summary>
+              <p class="faq-a">퇴거일까지 산 관리비와 전기·가스·수도 검침 정산액은 실제 사용분만 일할(거주일수 ÷ 당월 총일수)해 정산하고, 관리비에 장기수선충당금이 포함돼 있으면 충당금을 빼고 일할해야 이중 계산을 피할 수 있습니다. 원상복구비는 통상적인 사용에 따른 감가(통상의 손모)를 넘어서는 훼손 부분만 임대인이 보증금에서 공제할 수 있고, 통상의 손모는 특약이 없으면 임대인이 부담합니다(서울중앙지방법원 2007. 5. 31. 선고 2005가합100279 판결, 대전고등법원 2024나16064 판결).</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>이 계산기 소개</h2>
+          <div class="prose">
+            <p>
+              이사·퇴거 정산·장기수선충당금 반환 계산기는 퇴거할 때 세입자가 돌려받을 장기수선충당금과 퇴거일 관리비·공과금 일할 정산, 보증금 차감, 반환 지연이자를 한 화면에서 계산합니다.
+              2026-12-30 기준 공동주택관리법 제30조·시행령 제31조, 집합건물법 제17조의2·시행령 제5조의4, 민법 제379조, 상법 제54조, 소송촉진법 제3조를 근거로 합니다.
+            </p>
+            <p>
+              이사 전 다음 집의 주거비는 <a href="rent-vs-jeonse.html">전세 vs 월세·반전세 손익 비교 계산기</a>,
+              중개수수료·취득세·등기비용은 <a href="real-estate-fee.html">부동산 중개수수료·취득세·등기비용 계산기</a>,
+              1주택 양도세 비과세·생애최초 취득세 감면은 <a href="housing-tax-benefit.html">1세대 1주택 양도세·생애최초 취득세 판정기</a>,
+              퇴거일 수도 검침 정산은 <a href="water-bill.html">가정용 상·하수도요금 계산기</a>에서 이어서 확인하세요.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="next-tools">
+          <a href="rent-vs-jeonse.html">전세 vs 월세·반전세 손익 비교 계산기 <span>월·총 주거비 →</span></a>
+          <a href="real-estate-fee.html">부동산 중개수수료·취득세·등기비용 계산기 <span>복비·취득세·등기 →</span></a>
+          <a href="housing-tax-benefit.html">1세대 1주택 양도세·생애최초 취득세 판정기 <span>비과세·감면 판정 →</span></a>
+          <a href="water-bill.html">가정용 상·하수도요금 계산기 <span>서울 20㎥ 25,680원 →</span></a>
+        </div>
+      </section>
+    </div>
+
+
+<aside class="sidebar">
+<div class="ad-slot ad-slot--sidebar" aria-label="광고 영역">
+        <!-- AdSense Slot: 사이드바 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3 style="font-size:.95rem;margin-bottom:8px">바로가기</h3>
+        <ul class="assumptions">
+          <li><a href="#calc-h">계산기로 돌아가기</a></li>
+          <li><a href="rent-vs-jeonse.html">전세·반전세 손익 비교</a></li>
+          <li><a href="real-estate-fee.html">중개수수료·취득세·등기비용</a></li>
+          <li><a href="housing-tax-benefit.html">1주택 비과세·생애최초 감면</a></li>
+          <li><a href="water-bill.html">상·하수도요금 계산기</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer__brand">세후지갑 계산기</p>
+      <p class="footer__desc">배당·절세·전월세·퇴직금처럼 숫자로 판단해야 하는 돈 문제를 위한 계산기 모음입니다.</p>
+      <p class="footer__sister">함께 쓰는 계산기: <a href="https://today-food-pick.github.io/" target="_blank" rel="noopener">오늘수저 (식비·모임·설 장보기)</a> · <a href="https://airpick-kr.github.io/" target="_blank" rel="noopener">이륙보드 (2027 연휴·공항·여행경비)</a></p>
+    </div>
+    <nav class="footer__links" aria-label="바닥글 메뉴">
+      <a href="yearend.html">2026 연말정산 환급 계산기</a>
+      <a href="card-deduction.html">카드 소득공제 최적화 계산기</a>
+      <a href="rent-tax-credit.html">월세 세액공제 계산기</a>
+      <a href="dividend.html">배당·ISA 절세 계산기</a>
+      <a href="salary.html">연봉 실수령액 계산기</a>
+      <a href="salary-raise.html">연봉 인상·성과급 실수령 계산기</a>
+      <a href="freelance.html">프리랜서 원천징수 계산기</a>
+      <a href="income.html">종합소득세 계산기</a>
+      <a href="fin-income-tax.html">금융소득종합과세 계산기</a>
+      <a href="rent.html">전세 vs 월세 계산기</a>
+      <a href="rent-vs-jeonse.html">전세 vs 월세·반전세 손익 비교 계산기</a>
+      <a href="realestate.html">부동산 취득세·중개보수 계산기</a>
+      <a href="housing-loan.html">정책대출 비교 계산기(디딤돌·버팀목)</a>
+      <a href="subscription-score.html">주택청약 가점·특별공급·청약저축 공제 계산기</a>
+      <a href="real-estate-fee.html">부동산 복비·취득세·등기비용 계산기</a>
+      <a href="jeonse-safety.html">전세사기 위험도·보증보험료 체크기</a>
+      <a href="isa-youth.html">ISA·청년도약·청년미래·내일저축 비교 계산기</a>
+      <a href="refinance.html">대환대출 갈아타기 손익분기 계산기</a>
+      <a href="prepayment-fee.html">대출 중도상환수수료·갈아타기 실익 계산기</a>
+      <a href="mortgage-reverse.html">월 상환액 기준 대출 한도 역산기</a>
+      <a href="four-insurance.html">4대보험료 비교 계산기(직장인·개인사업자)</a>
+      <a href="gift.html">증여세·상속세 계산기</a>
+      <a href="gift-tax-plan.html">상속·증여 절세 분할 시뮬레이터</a>
+      <a href="capital.html">양도소득세 계산기</a>
+      <a href="overseas-stock-tax.html">해외주식 양도소득세·손익통산 계산기</a>
+      <a href="housing-tax-benefit.html">1세대 1주택 비과세·생애최초 취득세 감면 판정기</a>
+      <a href="severance.html">퇴직금·실업급여 계산기</a>
+      <a href="retire.html">퇴직금·퇴직소득세 계산기</a>
+      <a href="unemployment-benefit.html">실업급여·구직급여 계산기</a>
+      <a href="annual-leave-pay.html">연차수당·미사용 연차 계산기</a>
+      <a href="loan.html">대출 이자 계산기</a>
+      <a href="student-loan.html">학자금대출 상환 계산기</a>
+      <a href="dsr.html">주담대 DSR 한도 계산기</a>
+      <a href="savings.html">예·적금 이자 계산기</a>
+      <a href="pension.html">연금저축·IRP·연말정산 계산기</a>
+      <a href="pension-tax.html">연금저축·IRP 세액공제·수령세율 계산기</a>
+      <a href="retirement-pension.html">퇴직연금 DB형 vs DC형 vs IRP 비교기</a>
+      <a href="national-pension.html">국민연금 예상 수령액 계산기</a>
+      <a href="car.html">자동차세·취득세 계산기</a>
+      <a href="car-finance.html">차량 할부 vs 리스 vs 장기렌트 비교 계산기</a>
+      <a href="insurance.html">건강보험료·피부양자 계산기</a>
+      <a href="health-ins-dep.html">건보료 피부양자 탈락·지역가입자 계산기</a>
+      <a href="parental-leave.html">육아휴직 급여·6+6·부모급여 계산기</a>
+      <a href="installment-vs-cash.html">카드 할부 vs 일시불·리볼빙 비교 계산기</a>
+      <a href="eitc.html">근로·자녀장려금 계산기</a>
+      <a href="sme-tax-reduction.html">중소기업 취업자 소득세 감면 계산기</a>
+      <a href="vat.html">부가가치세 계산기(간이·일반)</a>
+      <a href="congrat-money.html">축의금·부의금 적정액 계산기</a>
+      <a href="median-income.html">기준 중위소득·복지 지원금 자격 체크</a>
+      <a href="capital-gains-stock.html">국내주식 양도소득세·증권거래세 계산기</a>
+      <a href="parttime-weekly.html">알바 주휴수당·최저시급 계산기</a>
+      <a href="holiday-pay.html">공휴일·휴일근로수당 계산기</a>
+      <a href="electricity-bill.html">전기요금·겨울 난방비 계산기</a>
+      <a href="heating-gas-bill.html">도시가스·난방비 계산기</a>
+      <a href="kpass-compare.html">K-패스·기후동행 비교 계산기</a>
+      <a href="water-bill.html">상·하수도요금 계산기</a>
+      <a href="moveout-settlement.html">이사·퇴거 정산·장기수선충당금 계산기</a>
+      <a href="ev-vs-gas.html">전기차 vs 가솔린 유지비 계산기</a>
+      <a href="crypto-tax.html">가상자산 양도소득세 계산기</a>
+      <a href="holding-tax.html">재산세·종합부동산세(보유세) 계산기</a>
+      <a href="rental-income-tax.html">주택임대소득세 계산기</a>
+      <a href="dependent-credit.html">부양가족 인적공제 판정 계산기</a>
+      <a href="hometown-donation.html">고향사랑기부제 세액공제·답례품 계산기</a>
+      <a href="medical-education-credit.html">연말정산 의료비·교육비 세액공제 계산기</a>
+      <a href="basic-pension.html">기초연금 수급 자격·예상 연금액 계산기</a>
+      <a href="savings-goal.html">목돈 목표 적금 달성 계산기</a>
+      <a href="seollal-allowance.html">설 세뱃돈·용돈 예산 계산기</a>
+      <a href="fixed-cost-saving.html">구독료·고정비 절감 복리 계산기</a>
+      <a href="emergency-fund.html">비상금·생활비 버팀목 계산기</a>
+      <a href="fx-card-fee.html">해외결제·환전·DCC 수수료 비교 계산기</a>
+      <a href="guide.html">실전 금융·절세 가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="footer__note">
+      본 사이트의 계산 결과는 입력값과 공개된 세율·제도를 바탕으로 한 참고용 추정치이며, 투자·세무·법률 자문이 아닙니다.
+      실제 세액과 수익은 개인 상황과 제도 변경에 따라 달라질 수 있습니다.
+    </p>
+    <p class="footer__copy">© 2026 세후지갑 계산기</p>
+  </div>
+</footer>
+
+<script src="assets/calc/base.js?v=7" defer></script>
+<script src="assets/calc/moveout-settlement.js?v=1" defer></script>
+<script src="assets/ui.js?v=2" defer></script>
+<script src="assets/card.js?v=5" defer></script>
+<script src="assets/share.js?v=6" defer></script>
+<script src="assets/share-card.js?v=2" defer></script>
+<script src="assets/compare-box.js?v=2" defer></script>
+<script src="assets/qr-share.js?v=2" defer></script>
+<script src="assets/moveout-settlement.js?v=1" defer></script>
+<script src="assets/result-reco.js?v=2" defer></script>
+<script>
+(function () {
+  var box = document.querySelector('.coupang-banner');
+  if (!box) return;
+  var frame = box.querySelector('iframe');
+  if (!frame) return;
+  var W = 680, H = 140;
+  function fit() {
+    var avail = box.clientWidth;
+    if (!avail) return;
+    var s = Math.min(1, avail / W);
+    frame.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.ceil(H * s) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+})();
+</script>
+<script src="assets/nav.js?v=2" defer></script>
+<script src="assets/retention.js?v=3" defer></script>
+<script>
+/* PWA: 서비스워커 등록 — 네트워크 우선(HTML) / 정적 자산 캐시 · 화면·localStorage 무영향 */
+(function () {
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function () {
+      try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
+    });
+  }
+})();
+</script>
+<script src="assets/theme.js?v=2" defer></script>
+</body>
+</html>
+
