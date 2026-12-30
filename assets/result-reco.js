@@ -288,6 +288,11 @@
       ['winter', function (h) { return h.v('hg-region') !== 'custom' && h.n('out-hg-usage') >= 100; }, '100㎥ 넘으면 보온·단열용품부터 점검', [['단열시트', '단열시트'], ['가습기', '가습기']]],
       ['cut', function (h) { return h.n('out-hg-temp-month') >= 5000; }, '절감액 5천 넘으면 단열·보일러 점검', [['보일러 온도조절기', '보일러 온도조절기'], ['스마트 멀티탭', '스마트 멀티탭']]]
     ] },
+    "kpass-compare": { d: 'mid', a: [
+      ['wide', function (h) { return h.c('kp-wide'); }, '광역버스·GTX로 오래 타면 목베개·이어폰부터', [['목베개', '목베개'], ['블루투스 이어폰', '블루투스 이어폰']]],
+      ['bike', function (h) { return h.c('kp-bike'); }, '따릉이 정기권을 샀다면 헬멧·라이트부터', [['자전거 헬멧', '자전거 헬멧'], ['자전거 라이트', '자전거 라이트']]],
+      ['big', function (h) { return h.n('out-kp-refund') >= 50000; }, '월 환급 5만 넘으면 절약금 적립부터', [['2027 가계부', '2027 가계부'], ['용돈기입장', '용돈기입장']]]
+    ] },
     "ev-vs-gas": { d: 'mid', a: [
       ['short', function (h) { var t = h.t('out-ev-verdict'); return t.indexOf('즉시') >= 0 || (t.indexOf('손익분기') >= 0 && h.n('out-ev-breakeven') > 0 && h.n('out-ev-breakeven') <= 5); }, '손익분기 5년 안이면 충전·차량용품부터', [['전기차 충전케이블', '전기차 충전케이블'], ['차량용품', '차량용품']]],
       ['long', function (h) { return h.n('out-ev-breakeven') > 10 || h.t('out-ev-verdict').indexOf('없음') >= 0; }, '10년 넘으면 중고차 시세·유지비부터', [['차량용품', '차량용품'], ['중고차 시세표', '중고차 시세표']]]
