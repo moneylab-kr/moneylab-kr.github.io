@@ -293,6 +293,11 @@
       ['bike', function (h) { return h.c('kp-bike'); }, '따릉이 정기권을 샀다면 헬멧·라이트부터', [['자전거 헬멧', '자전거 헬멧'], ['자전거 라이트', '자전거 라이트']]],
       ['big', function (h) { return h.n('out-kp-refund') >= 50000; }, '월 환급 5만 넘으면 절약금 적립부터', [['2027 가계부', '2027 가계부'], ['용돈기입장', '용돈기입장']]]
     ] },
+    "water-bill": { d: 'mid', a: [
+      ['tier', function (h) { var r = h.v('wb-region'); return r === 'incheon' || r === 'busan' || r === 'ulsan'; }, '하수도 누진 지역이면 절수 샤워헤드부터', [['절수 샤워헤드', '절수 샤워헤드'], ['절수 수도꼭지', '절수 수도꼭지']]],
+      ['big', function (h) { return h.n('out-wb-hero') >= 40000; }, '월 4만 원 넘으면 양변기 절수·수도꼭지 점검부터', [['절수 수도꼭지', '절수 수도꼭지'], ['양변기 절수키트', '양변기 절수키트']]],
+      ['bimonth', function (h) { return h.v('wb-period') === '2'; }, '2개월 고지서면 절수 용품으로 아끼기부터', [['절수 수도꼭지', '절수 수도꼭지'], ['변기 누수 점검', '변기 누수 점검']]]
+    ] },
     "ev-vs-gas": { d: 'mid', a: [
       ['short', function (h) { var t = h.t('out-ev-verdict'); return t.indexOf('즉시') >= 0 || (t.indexOf('손익분기') >= 0 && h.n('out-ev-breakeven') > 0 && h.n('out-ev-breakeven') <= 5); }, '손익분기 5년 안이면 충전·차량용품부터', [['전기차 충전케이블', '전기차 충전케이블'], ['차량용품', '차량용품']]],
       ['long', function (h) { return h.n('out-ev-breakeven') > 10 || h.t('out-ev-verdict').indexOf('없음') >= 0; }, '10년 넘으면 중고차 시세·유지비부터', [['차량용품', '차량용품'], ['중고차 시세표', '중고차 시세표']]]

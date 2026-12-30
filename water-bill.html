@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+/* 세후지갑 테마·글자 크기 즉시 적용 (23차) — 저장값 또는 기기 설정을 첫 페인트 전에 반영해 깜빡임을 막습니다. 저장 키: theme, fontScale */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem("theme");
+    var f = localStorage.getItem("fontScale");
+    var dark = t === "dark" || ((!t || t === "system") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    d.setAttribute("data-theme", dark ? "dark" : "light");
+    d.setAttribute("data-theme-pref", (t === "light" || t === "dark") ? t : "system");
+    d.setAttribute("data-font-scale", (f === "large" || f === "xlarge") ? f : "normal");
+  } catch (e) {
+    d.setAttribute("data-theme", "light");
+    d.setAttribute("data-theme-pref", "system");
+    d.setAttribute("data-font-scale", "normal");
+  }
+})();
+</script>
+<title>상·하수도요금 계산기 2026·2027 — 서울 20㎥ 25,680원</title>
+<meta name="description" content="2026·2027년 가정용 상·하수도요금·물이용부담금 계산기. 서울·인천·부산·대구·광주·대전·울산·경기 수원 요금표로 월·2개월 격월 고지 수도요금을 항목별로 계산하고 기초수급자·다자녀 감면까지 확인합니다.">
+<link rel="canonical" href="https://moneylab-kr.github.io/water-bill.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="세후지갑 계산기">
+<meta property="og:title" content="상·하수도요금 계산기 2026·2027 — 서울 20㎥ 25,680원">
+<meta property="og:description" content="2026·2027년 가정용 상·하수도요금·물이용부담금 계산기. 서울·인천·부산·대구·광주·대전·울산·경기 수원 요금표로 월·2개월 격월 고지 수도요금을 항목별로 계산하고 기초수급자·다자녀 감면까지 확인합니다.">
+<meta property="og:url" content="https://moneylab-kr.github.io/water-bill.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://moneylab-kr.github.io/assets/og-water-bill.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="세후지갑 계산기 — 가정용 상·하수도요금·물이용부담금 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="상·하수도요금 계산기 2026·2027 — 서울 20㎥ 25,680원">
+<meta name="twitter:description" content="2026·2027년 가정용 상·하수도요금·물이용부담금 계산기. 서울·인천·부산·대구·광주·대전·울산·경기 수원 요금표로 월·2개월 격월 고지 수도요금을 항목별로 계산하고 기초수급자·다자녀 감면까지 확인합니다.">
+<meta name="twitter:image" content="https://moneylab-kr.github.io/assets/og-water-bill.png">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%232563eb"/><text x="32" y="45" font-family="system-ui,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="%23ffffff">가</text></svg>'>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="assets/pretendard.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=67">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "가정용 상·하수도요금·물이용부담금 계산기 2026·2027",
+      "url": "https://moneylab-kr.github.io/water-bill.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "2026년 12월 기준 가정용 상·하수도요금·물이용부담금 계산기. 상수도 사용요금 + 계량기 구경별 기본요금 + 하수도 사용료 + 물이용부담금을 지역별(서울·인천·부산·대구·광주·대전·울산·경기 수원) 요금표로 계산하고, 2개월 격월 고지는 월평균으로 나눠 계산한 뒤 2개월분으로 되돌립니다. 기초생활수급자 월 10㎥ 감면과 지역별 다자녀 감면을 반영하며, 2026-12-30 기준입니다."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://moneylab-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "상·하수도요금",
+          "item": "https://moneylab-kr.github.io/water-bill.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2026년 12월 서울 가정용 수도요금은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "서울은 상수도 580원/㎥, 하수도 480원/㎥(2026년 1월부터 누진 없이 단일요금), 물이용부담금 170원/㎥에 15mm 계량기 기본요금 1,080원을 더합니다. 월 20㎥면 상수도 11,600원 + 하수도 9,600원 + 물이용부담금 3,400원 + 기본요금 1,080원 = 25,680원입니다. 서울은 보통 두 달에 한 번 고지하므로 2개월 고지서 40㎥도 월 20㎥로 나눠 계산해 51,360원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2개월에 한 번 나오는 수도요금 고지서는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "고지서 사용량을 개월 수로 나눈 세대당 월평균 사용량(소수점 둘째 자리 이하 절사)에 1개월 기준 요율표를 적용하고 다시 개월 수를 곱합니다. 서울 15mm 계량기로 2개월 동안 50㎥를 썼다면 월평균 25㎥가 되어 월 31,830원, 2개월 고지 금액은 63,660원입니다. 기본요금도 2개월분이 붙습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "하수도요금이 사용량에 따라 오르는 지역은 어디인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가정용 하수도가 구간 누진인 곳은 인천(1~10㎥ 410원, 11~20㎥ 670원, 21㎥ 이상 1,030원), 부산(10㎥까지 580원, 20㎥까지 750원, 30㎥까지 790원, 30㎥ 초과 1,110원), 울산(20㎥까지 650원, 30㎥까지 920원, 30㎥ 초과 1,890원)입니다. 높은 단가는 구간을 넘는 사용량에만 붙습니다. 서울·대구·대전·광주·수원은 가정용 하수도가 단일 단가이고, 상수도는 8개 지역 모두 가정용 단일 단가입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "계량기 구경 15mm와 20mm는 요금이 얼마나 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "차이는 구경별 기본요금뿐이고 사용량 요금은 같습니다. 서울은 15mm 1,080원, 20mm 3,000원, 25mm 5,200원, 32mm 9,400원이고, 인천은 990·2,400·3,900·6,900원, 부산은 1,200·2,200·3,400·5,400원, 대전은 860·2,420·3,890·7,540원, 수원은 1,220·3,140·5,400·9,820원입니다. 대구(13mm 1,150원)·광주(13mm 1,000원)·울산(13mm 850원)은 13mm가 가장 작은 구경입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "기초생활수급자·다자녀 수도요금 감면은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기초생활수급자는 8개 지역 모두 월 10㎥에 해당하는 상수도·하수도·물이용부담금을 감면받습니다(기본요금 제외). 금액은 부산 16,490원, 울산 16,650원, 대전 13,100원, 인천 12,000원, 서울 12,300원이고 대구·광주·수원은 10㎥ 상당액입니다. 다자녀는 서울이 2026년 3월 납기분부터 만 18세 이하 자녀 2명 이상 가구에 하수도 사용료 30%, 인천은 하수도 2자녀 10%·3자녀 이상 20%, 대전은 상수도 사용요금 2자녀 10%·3자녀 이상 30%, 부산·울산·수원·대구는 3자녀 이상에 감면이 있고 광주는 다자녀 감면이 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "물이용부담금은 왜 지역마다 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "물이용부담금은 한강·낙동강·금강·영산강·섬진강 4대강 수계별 고시 부과율(1톤당 170원)로 걷는 돈입니다. 낙동강 수계 지자체는 부과계수를 곱해 부산 149.8원, 대구 159.6원, 울산 55.3원이 되고, 광주는 169.66원, 서울·인천·대전·수원은 170원입니다. 부산은 원수 수질(BOD)이 나빠지면 부담금이 104.8·89.9·74.9원으로 낮아질 수 있으니 고지서의 부담금 단가를 확인하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="page-calc" data-calc-name="상·하수도요금">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">₩</span>
+      <span class="brand__text">세후지갑<span class="brand__sub">계산기</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav__primary" href="salary.html">연봉 실수령액</a>
+      <a class="nav__primary" href="yearend.html">연말정산</a>
+      <a class="nav__primary" href="loan.html">대출 이자</a>
+      <a class="nav__primary" href="dsr.html">DSR 한도</a>
+      <details class="nav-more">
+        <summary class="nav-more__btn">계산기 전체<svg class="nav-more__caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="nav-more__panel">
+          <div class="nav-more__group">
+            <p class="nav-more__title">소득·세금</p>
+            <a href="salary.html">연봉 실수령액</a>
+            <a href="salary-raise.html">연봉 인상·성과급</a>
+            <a href="annual-leave-pay.html">연차수당·미사용 연차</a>
+            <a href="yearend.html">2026 연말정산 환급</a>
+            <a href="card-deduction.html">카드 소득공제 최적화</a>
+            <a href="rent-tax-credit.html">월세 세액공제</a>
+            <a href="freelance.html">프리랜서 원천징수</a>
+            <a href="income.html">종합소득세(N잡)</a>
+            <a href="fin-income-tax.html">금융소득종합과세</a>
+            <a href="gift.html">증여·상속세</a>
+            <a href="gift-tax-plan.html">상속·증여 절세 분할</a>
+            <a href="capital.html">양도소득세</a>
+            <a href="overseas-stock-tax.html">해외주식 양도세</a>
+            <a href="eitc.html">근로·자녀장려금</a>
+            <a href="sme-tax-reduction.html">중소기업 취업 감면</a>
+            <a href="vat.html">부가가치세(간이·일반)</a>
+            <a href="rental-income-tax.html">주택임대소득세</a>
+            <a href="dependent-credit.html">부양가족 인적공제 판정</a>
+            <a href="hometown-donation.html">고향사랑기부제 세액공제</a>
+            <a href="medical-education-credit.html">의료비·교육비 세액공제</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">대출·주거</p>
+            <a href="dsr.html">주담대 DSR 한도</a>
+            <a href="loan.html">대출 이자·상환 방식</a>
+            <a href="student-loan.html">학자금대출 상환</a>
+            <a href="rent.html">전세 vs 월세</a>
+            <a href="rent-vs-jeonse.html">전세·반전세 손익 비교</a>
+            <a href="realestate.html">취득세·중개보수</a>
+            <a href="housing-loan.html">정책대출(디딤돌·버팀목)</a>
+            <a href="subscription-score.html">청약 가점·특공 체크</a>
+            <a href="real-estate-fee.html">중개료·취득세·등기비용</a>
+            <a href="housing-tax-benefit.html">1주택 비과세·생애최초 감면</a>
+            <a href="holding-tax.html">재산세·종부세(보유세)</a>
+            <a href="jeonse-safety.html">전세 안전 체크(HUG 126%)</a>
+            <a href="refinance.html">대환대출 손익분기</a>
+            <a href="prepayment-fee.html">중도상환수수료·갈아타기</a>
+            <a href="mortgage-reverse.html">월 상환액 대출 역산</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">저축·투자</p>
+            <a href="savings.html">예·적금 이자</a>
+            <a href="savings-goal.html">목돈 목표 적금</a>
+            <a href="fixed-cost-saving.html">고정비·구독료 절감</a>
+            <a href="emergency-fund.html">비상금·생활비 버팀목</a>
+            <a href="fx-card-fee.html">해외결제·환전 수수료</a>
+            <a href="dividend.html">배당금·ISA 절세</a>
+            <a href="isa-youth.html">ISA·청년저축 만기 비교</a>
+            <a href="pension.html">연금저축·IRP</a>
+            <a href="pension-tax.html">연금 세액공제·수령세율</a>
+            <a href="retirement-pension.html">퇴직연금 DB·DC·IRP</a>
+            <a href="national-pension.html">국민연금 조기·연기</a>
+            <a href="severance.html">퇴직금·실업급여</a>
+            <a href="retire.html">퇴직금·퇴직소득세</a>
+            <a href="unemployment-benefit.html">실업급여·구직급여</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">생활·보험</p>
+            <a href="car.html">자동차세·취득세</a>
+            <a href="car-finance.html">차량 할부·리스·렌트</a>
+            <a href="insurance.html">건강보험료 피부양자</a>
+            <a href="health-ins-dep.html">피부양자 탈락·건보료</a>
+            <a href="four-insurance.html">4대보험료 비교(직장인·개인사업자)</a>
+            <a href="parental-leave.html">육아휴직·부모급여</a>
+            <a href="installment-vs-cash.html">카드 할부 vs 일시불</a>
+            <a href="congrat-money.html">축의금·부의금(경조사비)</a>
+            <a href="seollal-allowance.html">설 세뱃돈·용돈</a>
+            <a href="median-income.html">기준 중위소득·복지 자격</a>
+            <a href="capital-gains-stock.html">국내주식 양도세·거래세</a>
+            <a href="parttime-weekly.html">알바 주휴수당·최저시급</a>
+            <a href="holiday-pay.html">공휴일·휴일근로수당</a>
+            <a href="electricity-bill.html">전기요금·겨울 난방비</a>
+            <a href="heating-gas-bill.html">도시가스·난방비</a>
+            <a href="kpass-compare.html">K-패스·기후동행</a>
+            <a href="water-bill.html" aria-current="page">상·하수도요금</a>
+            <a href="ev-vs-gas.html">전기차 vs 가솔린 유지비</a>
+            <a href="crypto-tax.html">가상자산 양도세</a>
+            <a href="basic-pension.html">기초연금 수급 자격</a>
+          </div>
+          <div class="nav-more__group">
+            <p class="nav-more__title">세후지갑</p>
+            <a href="guide.html">실전 금융 가이드</a>
+            <a href="about.html">사이트 소개</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav__primary" href="guide.html">가이드</a>
+    </nav>
+    <div class="header-tools" role="group" aria-label="화면 설정">
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="화면 테마: 기기 설정 (누르면 라이트)" aria-pressed="false" title="화면 테마: 기기 설정 → 라이트">
+        <svg class="theme-btn__ico theme-btn__ico--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8 8.4 8.4 0 1 0 20.2 14.6Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="theme-btn__ico theme-btn__ico--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <svg class="theme-btn__ico theme-btn__ico--auto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 3.8a8.2 8.2 0 0 0 0 16.4Z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="font-btn" id="font-toggle" aria-label="글자 크기: 보통 (누르면 크게)" aria-pressed="false" title="글자 크기: 보통 → 크게">
+        <span class="font-btn__g" aria-hidden="true">가</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="container layout">
+    <div class="main">
+      <div class="page-head">
+        <ol class="breadcrumb">
+          <li><a href="index.html">홈</a></li>
+          <li>상·하수도요금</li>
+        </ol>
+        <h1>가정용 상·하수도요금 계산기</h1>
+        <p class="page-head__lede">2026년 12월 요금표로 상수도·기본요금·하수도·물이용부담금을 나눠 월·2개월 격월 고지 수도요금을 계산합니다.</p>
+      </div>
+
+      <section class="section" aria-labelledby="calc-h">
+        <div class="card calc-card">
+          <div class="calc-card__head">
+            <h2 id="calc-h">상·하수도요금 계산</h2>
+            <span style="font-size:.8rem;color:var(--muted)">2026년 12월 요금 · 8개 지역 · 2개월 격월 고지 지원</span>
+          </div>
+
+          <div class="calc-grid">
+            <form id="wb-form" class="calc-form" autocomplete="off" novalidate>
+              <p class="field-group">프리셋으로 한 번에 채우기</p>
+              <div class="chips" role="group" aria-label="수도 사용량 프리셋">
+                <button type="button" class="chip" id="wb-preset-solo" data-preset="solo">1인 원룸 8㎥</button>
+                <button type="button" class="chip" id="wb-preset-newlywed" data-preset="newlywed">2인 신혼 16㎥</button>
+                <button type="button" class="chip" id="wb-preset-family4" data-preset="family4">4인 가정 28㎥</button>
+                <button type="button" class="chip" id="wb-preset-bimonthly" data-preset="bimonthly">격월 고지 50㎥</button>
+              </div>
+              <p class="field__hint">누르면 사용량·청구 기간·가구 인원이 바뀝니다. '격월 고지 50㎥'는 2개월 고지서 50㎥를 월 25㎥로 나눠 계산합니다.</p>
+
+              <div class="field" style="margin-top:18px">
+                <label class="field__label" for="wb-region">지역 (사업자)</label>
+                <div class="inputwrap inputwrap--plain">
+                  <select id="wb-region" name="wb-region">
+                    <option value="seoul" selected>서울 — 상수도 580 · 하수도 480 · 물이용 170원/㎥</option>
+                    <option value="incheon">인천 — 상수도 620 · 하수도 410~1,030 · 물이용 170원/㎥</option>
+                    <option value="busan">부산 — 상수도 920 · 하수도 580~1,110 · 물이용 149.8원/㎥</option>
+                    <option value="daegu">대구 — 상수도 690 · 하수도 540 · 물이용 159.6원/㎥</option>
+                    <option value="gwangju">광주 — 상수도 700 · 하수도 510 · 물이용 169.66원/㎥</option>
+                    <option value="daejeon">대전 — 상수도 610 · 하수도 530 · 물이용 170원/㎥</option>
+                    <option value="ulsan">울산 — 상수도 960 · 하수도 650~1,890 · 물이용 55.3원/㎥</option>
+                    <option value="suwon">경기 수원 — 상수도 590 · 하수도 427 · 물이용 170원/㎥</option>
+                    <option value="custom">직접 입력 (고지서 단가)</option>
+                  </select>
+                </div>
+                <p class="field__hint">2026년 12월 기준 가정용 요금입니다. 고지서의 사업자·단가와 다르면 직접 입력을 고르세요.</p>
+              </div>
+
+              <div id="wb-custom-wrap" hidden>
+                <div class="field">
+                  <label class="field__label" for="wb-custom-water">상수도 가정용 단가</label>
+                  <div class="inputwrap">
+                    <input id="wb-custom-water" name="wb-custom-water" type="text" inputmode="decimal" value="580">
+                    <span class="unit">원/㎥</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="wb-custom-sewer">하수도 가정용 단가</label>
+                  <div class="inputwrap">
+                    <input id="wb-custom-sewer" name="wb-custom-sewer" type="text" inputmode="decimal" value="480">
+                    <span class="unit">원/㎥</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="wb-custom-fee">물이용부담금 단가</label>
+                  <div class="inputwrap">
+                    <input id="wb-custom-fee" name="wb-custom-fee" type="text" inputmode="decimal" value="170">
+                    <span class="unit">원/㎥</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="wb-custom-base">계량기 구경별 기본요금</label>
+                  <div class="inputwrap">
+                    <input id="wb-custom-base" name="wb-custom-base" type="text" inputmode="numeric" value="1,080">
+                    <span class="unit">원/월</span>
+                  </div>
+                  <p class="field__hint">고지서의 기본요금(한 달 기준)을 넣습니다. 구간 누진 하수도는 직접 입력에서 단일 단가로 계산합니다.</p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="wb-mode">사용량 입력 방법</label>
+                <div class="inputwrap inputwrap--plain">
+                  <select id="wb-mode" name="wb-mode">
+                    <option value="usage" selected>고지서 사용량(㎥) 직접 입력</option>
+                    <option value="meter">계량기 지침 차이 (당월 − 전월)</option>
+                  </select>
+                </div>
+                <p class="field__hint">고지서의 '사용량'을 알면 직접 입력, 계량기 숫자만 알면 지침 차이를 고르세요.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="wb-period">청구 기간</label>
+                <div class="inputwrap inputwrap--plain">
+                  <select id="wb-period" name="wb-period">
+                    <option value="1" selected>1개월 (매월 고지)</option>
+                    <option value="2">2개월 (격월 고지서 · 사용량 ÷ 2로 계산)</option>
+                  </select>
+                </div>
+                <p class="field__hint">서울·부산·대구는 두 달에 한 번 고지하는 가구가 많습니다. 2개월 고지서의 사용량을 그대로 넣으면 월평균으로 나눠 계산한 뒤 2개월분으로 되돌립니다.</p>
+              </div>
+
+              <div id="wb-usage-wrap">
+                <div class="field">
+                  <label class="field__label" for="wb-usage">고지서 사용량 (청구 기간 합계)</label>
+                  <div class="inputwrap">
+                    <input id="wb-usage" name="wb-usage" type="text" inputmode="numeric" value="20">
+                    <span class="unit">㎥</span>
+                  </div>
+                  <div class="chips" role="group" aria-label="사용량 빠른 선택">
+                    <button type="button" class="chip" data-set="wb-usage" data-value="8">8 ㎥</button>
+                    <button type="button" class="chip" data-set="wb-usage" data-value="16">16 ㎥</button>
+                    <button type="button" class="chip" data-set="wb-usage" data-value="20">20 ㎥</button>
+                    <button type="button" class="chip" data-set="wb-usage" data-value="28">28 ㎥</button>
+                    <button type="button" class="chip" data-set="wb-usage" data-value="50">50 ㎥</button>
+                  </div>
+                  <p class="field__hint">1㎥는 1톤(1,000L)입니다. 서울아리수본부가 51만 가구를 분석한 결과 1인 가구는 하루 약 264L, 월 약 8㎥, 2인 가구 약 13㎥, 4인 가구 약 20㎥를 썼습니다.</p>
+                </div>
+              </div>
+
+              <div id="wb-meter-wrap" hidden>
+                <div class="field">
+                  <label class="field__label" for="wb-prev">전월 검침 지침</label>
+                  <div class="inputwrap">
+                    <input id="wb-prev" name="wb-prev" type="text" inputmode="numeric" value="0">
+                    <span class="unit">㎥</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="wb-cur">당월 검침 지침</label>
+                  <div class="inputwrap">
+                    <input id="wb-cur" name="wb-cur" type="text" inputmode="numeric" value="20">
+                    <span class="unit">㎥</span>
+                  </div>
+                  <p class="field__hint">당월 지침 − 전월 지침이 청구 기간 사용량(㎥)입니다. 검정 눈금의 검은 자리(㎥)만 읽습니다.</p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="wb-people">가구 인원</label>
+                <div class="inputwrap inputwrap--plain">
+                  <select id="wb-people" name="wb-people">
+                    <option value="1">1인</option>
+                    <option value="2" selected>2인</option>
+                    <option value="3">3인</option>
+                    <option value="4">4인</option>
+                    <option value="5">5인</option>
+                    <option value="6">6인 이상</option>
+                  </select>
+                </div>
+                <p class="field__hint">요금 계산에는 쓰지 않고 가구원 1인당 월 사용량(㎥)을 함께 보여줍니다.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="wb-size">수도계량기 구경</label>
+                <div class="inputwrap inputwrap--plain">
+                  <select id="wb-size" name="wb-size">
+                    <option value="min" selected>가장 작은 구경 (15mm · 대구·광주·울산은 13mm)</option>
+                    <option value="20">20mm</option>
+                    <option value="25">25mm</option>
+                    <option value="32">32mm</option>
+                  </select>
+                </div>
+                <p class="field__hint">기본요금은 구경이 커질수록 올라갑니다. 고지서의 계량기 구경을 확인하세요. 모르면 가장 작은 구경으로 두세요.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="wb-discount">요금 감면</label>
+                <div class="inputwrap inputwrap--plain">
+                  <select id="wb-discount" name="wb-discount">
+                    <option value="none" selected>해당 없음</option>
+                    <option value="basic">기초생활수급자 — 월 10㎥ 감면</option>
+                    <option value="multi">다자녀 가구 — 지역별 조례 감면</option>
+                  </select>
+                </div>
+                <div id="wb-kids-wrap" hidden>
+                  <label class="field__label" for="wb-kids" style="margin-top:8px">다자녀 자녀 수</label>
+                  <div class="inputwrap inputwrap--plain">
+                    <select id="wb-kids" name="wb-kids">
+                      <option value="2" selected>2자녀 (서울·인천·대전만 해당)</option>
+                      <option value="3">3자녀 이상</option>
+                    </select>
+                  </div>
+                </div>
+                <p class="field__hint">감면은 상수도·하수도·물이용부담금 사용요금에서만 빠지고 기본요금은 그대로입니다. 자격은 주민센터·상수도사업본부에서 신청·확인하세요.</p>
+              </div>
+
+              <div class="alert alert--info" style="margin-top:18px">
+                수도요금 = 상수도 사용요금(사용량 × 단가) + 구경별 기본요금 + 하수도 사용료(구간 누진 지역은 구간별 단가) + 물이용부담금(사용량 × 수계 단가). 부가가치세는 없습니다. 2개월 고지는 월평균(소수 둘째 자리 절사)으로 계산해 2개월분으로 되돌립니다.
+              </div>
+            </form>
+
+            <div class="calc-result" id="result-wb">
+              <p class="result-head"><span>계산 결과</span><span id="out-wb-verdict" class="badge badge--warn">월 2만~4만 원</span></p>
+              <p class="hero-number">
+                <span class="hn-label" id="out-wb-hero-label">예상 월 수도요금 (서울 · 15mm (최소))</span>
+                <span class="hn-value" id="out-wb-hero" aria-live="polite">25,680원</span>
+                <span class="hn-sub" id="out-wb-hero-sub">상수도 11,600원 + 기본 1,080원 + 하수도 9,600원 + 물이용부담금 3,400원</span>
+              </p>
+
+              <div class="stat-grid">
+                <div class="stat">
+                  <span class="stat__label">고지 사용량</span>
+                  <span class="stat__value" id="out-wb-usage">20 ㎥ · 1개월</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">월평균 사용량</span>
+                  <span class="stat__value" id="out-wb-monthly">20 ㎥</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">가구원 1인당</span>
+                  <span class="stat__value" id="out-wb-people">2인 · 1인당 10 ㎥</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">상수도 사용요금</span>
+                  <span class="stat__value" id="out-wb-water">11,600원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">기본요금</span>
+                  <span class="stat__value" id="out-wb-base">1,080원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">하수도 사용료</span>
+                  <span class="stat__value" id="out-wb-sewer">9,600원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">물이용부담금</span>
+                  <span class="stat__value" id="out-wb-fee">3,400원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">요금 감면</span>
+                  <span class="stat__value" id="out-wb-discount">0원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">1㎥당 평균 요금</span>
+                  <span class="stat__value" id="out-wb-unit">1,284원/㎥</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label" id="out-wb-period-label">이번 달 예상액 (1개월)</span>
+                  <span class="stat__value" id="out-wb-period">25,680원</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">연간 예상 납부액</span>
+                  <span class="stat__value" id="out-wb-annual">308,160원</span>
+                </div>
+                <div class="stat stat--accent">
+                  <span class="stat__label" id="out-wb-accent-label">월 예상 납부액 (감면 반영)</span>
+                  <span class="stat__value" id="out-wb-accent">25,680원</span>
+                </div>
+              </div>
+
+              <div id="wb-warning" class="alert" hidden></div>
+              <p class="result-note" id="out-wb-note">월평균 20 ㎥(고지 20 ㎥ ÷ 1개월) · 상수도 20 ㎥ × 580원/㎥ = 11,600원 · 기본요금 1,080원(15mm (최소)) · 하수도 20 ㎥ × 480원/㎥ = 9,600원 · 물이용부담금 20 ㎥ × 170원/㎥ = 3,400원 = 월 25,680원 · 연간 308,160원 · 서울 가정용 상수도 580원/㎥·하수도 480원/㎥·물이용부담금 170원/㎥(한강수계)·기본요금 1,080원(15mm (최소)) · 근거: 아리수 요금고객센터 요금업종별요율표·요금감면제도, 서울시 물가정보 (상수도 2023-01-01 · 하수도 2026-01-01) · 물이용부담금 원 단위 10원 절사 · 부가가치세 없음 · 참고용 추정치입니다.</p>
+            </div>
+          </div>
+
+        <p class="result-pick">
+          <span class="result-pick__lead">수도요금 아끼려면 절수 용품부터</span>
+          <a class="result-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%A0%88%EC%88%98%20%EC%83%A4%EC%9B%8C%ED%97%A4%EB%93%9C&amp;subId=rc-water-bill-mid" target="_blank" rel="noopener sponsored nofollow">절수 샤워헤드</a>
+          <a class="result-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%80%EA%B8%B0%20%EB%88%84%EC%88%98%20%EC%A0%90%EA%B2%80&amp;subId=rc-water-bill-mid" target="_blank" rel="noopener sponsored nofollow">변기 누수 점검</a>
+          <span class="result-pick__note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
+        </p>
+
+          <h3 style="margin:22px 0 10px">월 사용량별 예상 월 수도요금 — 현재 지역·구경 기준</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>서울·15mm·감면 전 기준. 부가가치세 없음 (현재 월평균 사용량과 가까운 행 강조)</caption>
+              <thead>
+                <tr><th scope="col" class="is-num">월 사용량</th><th scope="col" class="is-num">상수도 사용요금</th><th scope="col" class="is-num">기본요금</th><th scope="col" class="is-num">하수도 사용료</th><th scope="col" class="is-num">물이용부담금</th><th scope="col" class="is-num">월 합계</th></tr>
+              </thead>
+              <tbody id="wb-usage-body">
+                <tr><td class="is-num">5 ㎥</td><td class="is-num">2,900원</td><td class="is-num">1,080원</td><td class="is-num">2,400원</td><td class="is-num">850원</td><td class="is-num">7,230원</td></tr>
+                <tr><td class="is-num">8 ㎥</td><td class="is-num">4,640원</td><td class="is-num">1,080원</td><td class="is-num">3,840원</td><td class="is-num">1,360원</td><td class="is-num">10,920원</td></tr>
+                <tr><td class="is-num">10 ㎥</td><td class="is-num">5,800원</td><td class="is-num">1,080원</td><td class="is-num">4,800원</td><td class="is-num">1,700원</td><td class="is-num">13,380원</td></tr>
+                <tr><td class="is-num">16 ㎥</td><td class="is-num">9,280원</td><td class="is-num">1,080원</td><td class="is-num">7,680원</td><td class="is-num">2,720원</td><td class="is-num">20,760원</td></tr>
+                <tr class="is-highlight"><td class="is-num">20 ㎥</td><td class="is-num">11,600원</td><td class="is-num">1,080원</td><td class="is-num">9,600원</td><td class="is-num">3,400원</td><td class="is-num">25,680원</td></tr>
+                <tr><td class="is-num">28 ㎥</td><td class="is-num">16,240원</td><td class="is-num">1,080원</td><td class="is-num">13,440원</td><td class="is-num">4,760원</td><td class="is-num">35,520원</td></tr>
+                <tr><td class="is-num">30 ㎥</td><td class="is-num">17,400원</td><td class="is-num">1,080원</td><td class="is-num">14,400원</td><td class="is-num">5,100원</td><td class="is-num">37,980원</td></tr>
+                <tr><td class="is-num">40 ㎥</td><td class="is-num">23,200원</td><td class="is-num">1,080원</td><td class="is-num">19,200원</td><td class="is-num">6,800원</td><td class="is-num">50,280원</td></tr>
+                <tr><td class="is-num">50 ㎥</td><td class="is-num">29,000원</td><td class="is-num">1,080원</td><td class="is-num">24,000원</td><td class="is-num">8,500원</td><td class="is-num">62,580원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">지역·구경·사용량을 바꾸면 표 전체가 다시 계산됩니다. 물이용부담금은 원 단위 10원 절사(서울 170원×홀수 사용량)를 반영합니다. 5㎥는 850원, 20㎥는 3,400원처럼 10원 미만은 버립니다.</p>
+
+          <h3 style="margin:22px 0 10px">같은 월 사용량이면 어디가 쌀까 — 8개 지역 비교 (최소 구경)</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>월 사용량별 예상 월 요금(감면 전, 최소 구경 기본요금 포함, 부가가치세 없음) — 현재 선택 지역 강조</caption>
+              <thead>
+                <tr><th scope="col">지역</th><th scope="col" class="is-num">상수도 (원/㎥)</th><th scope="col" class="is-num">하수도 첫 구간</th><th scope="col" class="is-num">물이용부담금</th><th scope="col" class="is-num">기본요금</th><th scope="col" class="is-num">월 합계</th></tr>
+              </thead>
+              <tbody id="wb-region-body">
+                <tr class="is-highlight"><td>서울</td><td>서울아리수본부</td><td class="is-num">580</td><td class="is-num">480</td><td class="is-num">170</td><td class="is-num">1,080원</td><td class="is-num">25,680원</td></tr>
+                <tr><td>인천</td><td>인천광역시 상수도사업본부</td><td class="is-num">620</td><td class="is-num">410</td><td class="is-num">170</td><td class="is-num">990원</td><td class="is-num">27,590원</td></tr>
+                <tr><td>부산</td><td>부산광역시 상수도사업본부</td><td class="is-num">920</td><td class="is-num">580</td><td class="is-num">149.8</td><td class="is-num">1,200원</td><td class="is-num">35,890원</td></tr>
+                <tr><td>대구</td><td>대구광역시 상수도사업본부</td><td class="is-num">690</td><td class="is-num">540</td><td class="is-num">159.6</td><td class="is-num">1,150원</td><td class="is-num">28,940원</td></tr>
+                <tr><td>광주</td><td>전남광주통합특별시 상수도사업본부</td><td class="is-num">700</td><td class="is-num">510</td><td class="is-num">169.7</td><td class="is-num">1,000원</td><td class="is-num">28,590원</td></tr>
+                <tr><td>대전</td><td>대전광역시 상수도사업본부</td><td class="is-num">610</td><td class="is-num">530</td><td class="is-num">170</td><td class="is-num">860원</td><td class="is-num">27,060원</td></tr>
+                <tr><td>울산</td><td>울산광역시 상수도사업본부</td><td class="is-num">960</td><td class="is-num">650</td><td class="is-num">55.3</td><td class="is-num">850원</td><td class="is-num">34,150원</td></tr>
+                <tr><td>경기 수원</td><td>수원시 상수도사업소</td><td class="is-num">590</td><td class="is-num">427</td><td class="is-num">170</td><td class="is-num">1,220원</td><td class="is-num">24,960원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">같은 20㎥를 써도 가장 싼 경기 수원 24,960원부터 부산 35,890원까지 1만 원 넘게 차이 납니다. 하수도가 구간 누진인 인천·부산·울산은 사용량이 구간을 넘으면 합계가 더 빠르게 오릅니다.</p>
+          <div class="table-wrap" style="margin-top:14px">
+            <table>
+              <caption>월 사용량 10·20·30㎥ 비교 — 최소 구경·감면 전·부가가치세 없음 (2026년 12월)</caption>
+              <thead>
+                <tr><th scope="col">지역</th><th scope="col" class="is-num">월 10㎥</th><th scope="col" class="is-num">월 20㎥</th><th scope="col" class="is-num">월 30㎥</th></tr>
+              </thead>
+              <tbody>
+                <tr class="is-highlight"><td>서울</td><td class="is-num">13,380원</td><td class="is-num">25,680원</td><td class="is-num">37,980원</td></tr>
+                <tr><td>인천</td><td class="is-num">12,990원</td><td class="is-num">27,590원</td><td class="is-num">45,790원</td></tr>
+                <tr><td>부산</td><td class="is-num">17,690원</td><td class="is-num">35,890원</td><td class="is-num">54,490원</td></tr>
+                <tr><td>대구</td><td class="is-num">15,040원</td><td class="is-num">28,940원</td><td class="is-num">42,830원</td></tr>
+                <tr><td>광주</td><td class="is-num">14,790원</td><td class="is-num">28,590원</td><td class="is-num">42,380원</td></tr>
+                <tr><td>대전</td><td class="is-num">13,960원</td><td class="is-num">27,060원</td><td class="is-num">40,160원</td></tr>
+                <tr><td>울산</td><td class="is-num">17,500원</td><td class="is-num">34,150원</td><td class="is-num">53,500원</td></tr>
+                <tr><td>경기 수원</td><td class="is-num">13,090원</td><td class="is-num">24,960원</td><td class="is-num">36,830원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">10㎥는 1인 가구(월 8㎥ 안팎)에 가깝고, 30㎥는 4인 가구가 물을 넉넉히 쓰는 달입니다. 울산은 30㎥까지 하수도가 920원이지만 31㎥부터 1,890원으로 뛰어 30→40㎥ 구간에서 요금이 8만 2,560원까지 오릅니다.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-bottom:10px">프리셋 4종 — 1인 원룸 8㎥부터 격월 고지 50㎥까지</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>서울·15mm·감면 전 기준. '격월 고지 50㎥'는 2개월 사용량을 월 25㎥로 나눠 계산하고 2개월분으로 되돌립니다</caption>
+              <thead>
+                <tr><th scope="col">프리셋</th><th scope="col">조건</th><th scope="col" class="is-num">월 환산 사용량</th><th scope="col" class="is-num">예상 월 요금</th><th scope="col" class="is-num">고지 금액</th></tr>
+              </thead>
+              <tbody id="wb-preset-body">
+                <tr><td>1인 원룸</td><td>1인 · 8㎥ · 1개월</td><td class="is-num">8 ㎥</td><td class="is-num">10,920원</td><td class="is-num">10,920원</td></tr>
+                <tr><td>2인 신혼</td><td>2인 · 16㎥ · 1개월</td><td class="is-num">16 ㎥</td><td class="is-num">20,760원</td><td class="is-num">20,760원</td></tr>
+                <tr><td>4인 가정</td><td>4인 · 28㎥ · 1개월</td><td class="is-num">28 ㎥</td><td class="is-num">35,520원</td><td class="is-num">35,520원</td></tr>
+                <tr><td>격월 고지 50㎥</td><td>4인 · 50㎥ · 2개월 고지 → 월 25㎥</td><td class="is-num">25 ㎥</td><td class="is-num">31,830원</td><td class="is-num">63,660원 (2개월)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">같은 25㎥라도 경기 수원은 30,895원(590·427·170원, 15mm 1,220원)으로 서울 31,830원보다 935원 쌉니다. 고지서의 실제 사용량·구경을 넣으면 더 가깝습니다.</p>
+        </div>
+
+<div class="card result-tools" id="result-tools">
+          <div class="result-tools__head">
+            <h3 id="result-tools-title">결과 저장·공유</h3>
+            <p>지금 계산한 결과를 이미지나 PDF로 저장하거나 링크로 남겨 두면, 나중에 같은 조건으로 다시 열어 볼 수 있습니다. 마음에 드는 결과는 비교함에 저장해 같은 계산기의 다른 조건과 나란히 비교해 볼 수 있습니다.</p>
+          </div>
+          <div class="result-actions" role="group" aria-label="결과 저장과 공유">
+            <button type="button" class="btn" id="result-save-png">결과 이미지로 저장 (PNG)</button>
+            <button type="button" class="btn btn--ghost" id="result-print" aria-label="현재 결과를 A4 리포트로 인쇄하거나 PDF로 저장">인쇄·PDF</button>
+            <button type="button" class="btn btn--ghost" id="result-share-link">조건이 담긴 링크 복사</button>
+            <button type="button" class="btn btn--ghost btn--qr-share" id="result-qr-share" aria-label="계산 조건이 담긴 QR 코드를 열어 공유">QR · 공유</button>
+            <button type="button" class="btn btn--ghost" id="result-copy-text">결과 요약 복사</button>
+            <button type="button" class="btn btn--ghost btn--card-share" id="result-share-card" aria-label="정사각형 공유 카드 이미지 저장 (1080×1080)">카드 이미지 저장</button>
+            <button type="button" class="btn btn--ghost btn--compare-save" id="result-compare-save" aria-label="현재 결과를 비교함에 저장">비교함에 저장</button>
+          </div>
+          <p class="save-status" id="result-status" role="status" aria-live="polite" hidden></p>
+          <p class="share-url" id="result-share-url" hidden></p>
+          <figure class="card-preview" id="result-card-preview" hidden>
+            <img id="result-card-img" alt="계산 결과 요약 카드" loading="lazy" width="1080" height="1120" decoding="async">
+            <figcaption>계산 결과를 그대로 담은 요약 카드입니다. 휴대폰에서는 이미지를 길게 눌러 사진에 저장할 수 있습니다.</figcaption>
+          </figure>
+        </div>
+
+        <section class="section" aria-labelledby="promo-h" data-promo-topic="life">
+          <div class="card promo">
+            <div class="promo__head">
+              <p class="promo__eyebrow">이 계산 다음에</p>
+              <h2 id="promo-h">수도요금 아끼는 절수·누수 점검 용품 한 번에</h2>
+              <p class="promo__sub">수도요금을 계산했다면 절수 샤워헤드·절수 수도꼭지·변기 누수 점검 용품처럼 바로 체감되는 물 절약 용품을 둘러보세요.</p>
+              <p class="promo__picks"><span class="promo__picks-label">이어서 찾는 것</span>절수 샤워헤드 · 변기 누수 점검</p>
+            </div>
+            <div class="coupang-banner">
+              <iframe class="coupang-banner__frame"
+                      src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=life&amp;width=680&amp;height=140&amp;tsource="
+                      width="680" height="140" frameborder="0" scrolling="no"
+                      referrerpolicy="unsafe-url" loading="lazy"
+                      title="쿠팡 추천 상품 배너"></iframe>
+            </div>
+            <p class="promo__caption">쿠팡 추천 상품 · 방문자의 관심사에 맞춰 자동으로 바뀝니다.</p>
+            <p class="promo__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="reco-h">
+          <div class="card reco" id="reco-list">
+            <div class="reco__head">
+              <h2 id="reco-h">다음에 많이 보는 계산기</h2>
+              <p>수도요금을 확인했다면 전기·도시가스까지 3대 공과금을 마저 계산하고, 고정비 절감과 복지 자격도 이어서 확인하세요.</p>
+            </div>
+            <div class="reco-grid">
+              <a class="reco__card" href="electricity-bill.html">
+                <span class="reco__icon" aria-hidden="true">電</span>
+                <span class="reco__title">주택용 전기요금·겨울 난방비 계산기</span>
+                <span class="reco__desc">한전 누진 3단계와 슈퍼유저, 가전 소비전력으로 전기요금을 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="heating-gas-bill.html">
+                <span class="reco__icon" aria-hidden="true">火</span>
+                <span class="reco__title">겨울 도시가스·난방비 계산기</span>
+                <span class="reco__desc">2026년 12월 도시가스 단가와 평균열량으로 난방비와 보일러 1℃ 절감액을 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="fixed-cost-saving.html">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">구독료·고정비 절감 복리 계산기</span>
+                <span class="reco__desc">수도요금처럼 매달 나가는 고정비를 줄인 금액을 적립했을 때의 복리 결과를 계산합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+              <a class="reco__card" href="median-income.html">
+                <span class="reco__icon" aria-hidden="true">₩</span>
+                <span class="reco__title">기준 중위소득·복지 자격 체크</span>
+                <span class="reco__desc">수도요금 감면 대상이 되는 기초생활·차상위 기준을 확인합니다.</span>
+                <span class="reco__more">이어서 계산 →</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </section>
+
+<div class="ad-slot ad-slot--banner" aria-label="광고 영역">
+        <!-- AdSense Slot: 계산기 아래 본문 상단 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+      </div>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>2026년 12월 가정용 수도요금 — 서울 20㎥ 25,680원, 지역마다 1만 원 차이</h2>
+            <p>
+              수도요금은 상수도 사용요금 + 계량기 구경별 기본요금 + 하수도 사용료 + 물이용부담금 네 줄로 이뤄집니다.
+              2026년 12월 기준 서울 가정용은 상수도 <strong>580원/㎥</strong>, 하수도 <strong>480원/㎥</strong>, 물이용부담금 <strong>170원/㎥</strong>이고
+              15mm 계량기 기본요금은 월 1,080원입니다. 월 20㎥를 쓰면 11,600 + 1,080 + 9,600 + 3,400 = <strong>25,680원</strong>입니다.
+              서울 하수도는 2025년 9월 조례 개정으로 누진제를 폐지하고 2026년 1월 사용분부터 단일요금(480원)으로 바뀌었고, 2027년 560원·2030년 770원까지 단계적으로 오릅니다.
+            </p>
+            <p>
+              같은 20㎥라도 가장 싼 경기 수원은 24,960원, 가장 비싼 부산은 35,890원으로 1만 원 넘게 차이 납니다.
+              부산은 상수도가 920원/㎥로 높고 하수도가 4단계 누진이며, 울산은 30㎥를 넘으면 하수도가 1㎥당 1,890원으로 뛰어 20㎥ 34,150원이던 요금이 30㎥ 53,500원, 40㎥ 82,560원이 됩니다.
+            </p>
+          </div>
+          <div class="table-wrap" style="margin-top:14px">
+            <table>
+              <caption>지역별 가정용 상·하수도·물이용부담금 요금표 (2026년 12월, 원/㎥) — 하수도 '누진'은 구간별 단가</caption>
+              <thead>
+                <tr><th scope="col">지역</th><th scope="col">사업자</th><th scope="col" class="is-num">상수도</th><th scope="col" class="is-num">하수도</th><th scope="col" class="is-num">물이용부담금</th><th scope="col" class="is-num">기본요금(최소 구경)</th><th scope="col">고지 주기</th><th scope="col">적용 기준</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>서울</td><td>서울아리수본부</td><td class="is-num">580</td><td class="is-num">480</td><td class="is-num">170</td><td class="is-num">1,080원 (15mm)</td><td>2개월</td><td>상수도 2023-01-01 · 하수도 2026-01-01</td></tr>
+                <tr><td>인천</td><td>인천광역시 상수도사업본부</td><td class="is-num">620</td><td class="is-num">410·670·1,030 (누진)</td><td class="is-num">170</td><td class="is-num">990원 (15mm)</td><td>1개월</td><td>상수도 2025-02 · 하수도 2023-09</td></tr>
+                <tr><td>부산</td><td>부산광역시 상수도사업본부</td><td class="is-num">920</td><td class="is-num">580·750·790·1,110 (누진)</td><td class="is-num">149.8</td><td class="is-num">1,200원 (15mm)</td><td>2개월</td><td>상수도·하수도 2026-02 납기분</td></tr>
+                <tr><td>대구</td><td>대구광역시 상수도사업본부</td><td class="is-num">690</td><td class="is-num">540</td><td class="is-num">159.6</td><td class="is-num">1,150원 (13mm)</td><td>2개월</td><td>하수도 2026-09 고지분 · 물이용 2026-03</td></tr>
+                <tr><td>광주</td><td>전남광주통합특별시 상수도사업본부</td><td class="is-num">700</td><td class="is-num">510</td><td class="is-num">169.66</td><td class="is-num">1,000원 (13mm)</td><td>1개월</td><td>2026-12 납기분</td></tr>
+                <tr><td>대전</td><td>대전광역시 상수도사업본부</td><td class="is-num">610</td><td class="is-num">530</td><td class="is-num">170</td><td class="is-num">860원 (15mm)</td><td>1개월</td><td>2025년 이후</td></tr>
+                <tr><td>울산</td><td>울산광역시 상수도사업본부</td><td class="is-num">960</td><td class="is-num">650·920·1,890 (누진)</td><td class="is-num">55.3</td><td class="is-num">850원 (13mm)</td><td>1개월</td><td>상수도 2025-06 검침분 · 물이용 2026-03</td></tr>
+                <tr><td>경기 수원</td><td>수원시 상수도사업소</td><td class="is-num">590</td><td class="is-num">427</td><td class="is-num">170</td><td class="is-num">1,220원 (15mm)</td><td>1개월</td><td>상수도 2026-08 고지분 · 하수도 2026-09</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">출처·확인일 2026-12-30: 서울아리수 요금고객센터 요금업종별요율표·요금계산·서울시 물가정보(하수도), 인천광역시 상수도요금 안내(2026-10-03 수정)·인천상수도사업본부 요금표, 부산광역시 상수도사업본부 수도요금 산정표, 대구광역시 상수도사업본부 업종별/구경별 요금표(군위군 제외), 전남광주통합특별시 상수도사업본부 요율표·인상 안내문(2026-12), 대전광역시 상수도사업본부 업종별/구경별요금표, 울산광역시 상수도사업본부 수도요금 안내·계산방법, 수원시 수도급수 조례 별표 2(2026-08 고지분~)·수원시 지방공공요금 현황(2026-09-01). 고지 주기는 일반 가정의 보통 검침 주기이며 검침 방식에 따라 다를 수 있습니다.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>고지서 계산법 — 상수도·기본요금·하수도·물이용부담금 네 줄</h2>
+            <p>
+              서울아리수본부의 가정용 계산법은 <strong>용량(㎥) ÷ 개월수 ÷ 세대수 = 세대당 월평균 사용량(소수점 둘째 자리 이하 절사)</strong>을 구한 뒤
+              상수도 사용요금(월평균 × 580원) + 구경별 기본요금(× 개월수) + 하수도요금(월평균 × 480원) + 물이용부담금(월평균 × 170원)을 더합니다.
+              예를 들어 4세대가 2개월에 273㎥를 쓰고 20mm 계량기라면 세대당 월평균 34.1㎥가 되어 총 341,530원입니다.
+            </p>
+            <p>
+              2개월 고지서를 받았을 때 사용량을 그대로 월 요금표에 넣으면 안 됩니다. 고지서 사용량을 개월 수로 나눈 월평균에 1개월 요율표를 적용하고 다시 개월 수를 곱해야 맞습니다.
+              서울 15mm 계량기로 2개월 동안 50㎥를 썼다면 월평균 25㎥ → 월 31,830원 → 2개월 고지 <strong>63,660원</strong>입니다. 기본요금 1,080원도 2개월분 2,160원이 붙습니다.
+            </p>
+            <p>
+              구경별 기본요금은 계량기를 바꾸지 않는 한 매달 정액으로 붙습니다. 사용량 요금은 구경과 무관하므로, 구경을 잘 모르면 가장 작은 구경(15mm, 대구·광주·울산은 13mm)으로 두고 계산해 보세요.
+            </p>
+          </div>
+          <div class="table-wrap" style="margin-top:14px">
+            <table>
+              <caption>계량기 구경별 월 기본요금 (원/월, 2026년 12월) — 구경이 커질수록 기본요금이 오릅니다</caption>
+              <thead>
+                <tr><th scope="col">지역</th><th scope="col" class="is-num">최소 구경 (15·13mm)</th><th scope="col" class="is-num">20mm</th><th scope="col" class="is-num">25mm</th><th scope="col" class="is-num">32mm</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>서울</td><td class="is-num">1,080원 (15mm)</td><td class="is-num">3,000</td><td class="is-num">5,200</td><td class="is-num">9,400</td></tr>
+                <tr><td>인천</td><td class="is-num">990원 (15mm)</td><td class="is-num">2,400</td><td class="is-num">3,900</td><td class="is-num">6,900</td></tr>
+                <tr><td>부산</td><td class="is-num">1,200원 (15mm)</td><td class="is-num">2,200</td><td class="is-num">3,400</td><td class="is-num">5,400</td></tr>
+                <tr><td>대구</td><td class="is-num">1,150원 (13mm)</td><td class="is-num">2,400</td><td class="is-num">2,800</td><td class="is-num">3,800</td></tr>
+                <tr><td>광주</td><td class="is-num">1,000원 (13mm)</td><td class="is-num">2,000</td><td class="is-num">3,000</td><td class="is-num">6,000</td></tr>
+                <tr><td>대전</td><td class="is-num">860원 (15mm)</td><td class="is-num">2,420</td><td class="is-num">3,890</td><td class="is-num">7,540</td></tr>
+                <tr><td>울산</td><td class="is-num">850원 (13mm)</td><td class="is-num">2,300</td><td class="is-num">3,800</td><td class="is-num">6,800</td></tr>
+                <tr><td>경기 수원</td><td class="is-num">1,220원 (15mm)</td><td class="is-num">3,140</td><td class="is-num">5,400</td><td class="is-num">9,820</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap" style="margin-top:14px">
+            <table>
+              <caption>4대강 수계 물이용부담금 — 고시 부과율 1톤당 170원과 지역별 고지 단가 (2026년 12월)</caption>
+              <thead>
+                <tr><th scope="col">수계</th><th scope="col" class="is-num">고시 부과율</th><th scope="col">계산기 적용 단가</th><th scope="col">비고</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>한강수계</td><td class="is-num">170원</td><td>서울·인천·경기 수원 170원</td><td>2011년부터 170원 유지</td></tr>
+                <tr><td>낙동강수계</td><td class="is-num">170원</td><td>부산 149.8원 · 대구 159.6원 · 울산 55.3원</td><td>지자체 부과계수 적용(부산 0.881·대구 0.939), 부산은 BOD 수질연동</td></tr>
+                <tr><td>금강수계</td><td class="is-num">170원</td><td>대전 170원</td><td>대전시 요금표 기준</td></tr>
+                <tr><td>영산강·섬진강수계</td><td class="is-num">170원</td><td>광주 169.66원</td><td>광주시 2026-03 납기분부터</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">물이용부담금은 4대강 수계법에 따라 수계관리위원회가 정하고 수도요금 고지서에 합쳐 부과합니다. 한강·낙동강·영산강·섬진강수계 물이용부담금 부과율 고시(2019-07-31 시행)는 1톤당 170원이며, 낙동강 수계 지자체는 별도 부과계수를 곱합니다.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>하수도 누진 구간 — 인천·부산·울산만 구간제, 나머지는 단일 단가</h2>
+            <p>
+              가정용 상수도는 8개 지역 모두 사용량과 관계없이 ㎥당 한 가지 단가입니다. 반면 하수도는 인천·부산·울산이 구간 누진이고 서울·대구·대전·광주·수원은 단일 단가입니다.
+              높은 단가는 구간을 넘는 양에만 붙습니다.
+            </p>
+            <ul class="assumptions">
+              <li><strong>인천</strong>: 1~10㎥ 410원, 11~20㎥ 670원, 21㎥ 이상 1,030원. 25㎥면 10×410 + 10×670 + 5×1,030 = 15,950원입니다.</li>
+              <li><strong>부산</strong>: 10㎥까지 580원, 20㎥까지 750원, 30㎥까지 790원, 30㎥ 초과 1,110원. 25㎥면 17,250원, 40㎥면 28,350원입니다.</li>
+              <li><strong>울산</strong>: 20㎥까지 650원, 30㎥까지 920원, 30㎥ 초과 1,890원. 25㎥면 13,000 + 4,600 = 17,600원이고 35㎥면 31,650원으로 뜁니다.</li>
+            </ul>
+            <p>
+              서울은 2026년 1월 사용분부터 하수도 누진제를 폐지해 480원 단일요금이 됐고, 대구 540원(2026년 9월 고지분부터), 대전 530원, 광주 510원(2026년 12월 납기분부터), 수원 427원입니다.
+              대구 하수도는 2027년 9월 590원, 2028년 9월 650원, 2029년 9월 710원으로 오를 예정이고, 광주도 2027년 12월 납기분부터 상수도 760원·하수도 550원으로 오릅니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>기초생활수급자·다자녀 감면 — 기초수급자는 월 10㎥, 다자녀는 지역마다 다릅니다</h2>
+            <p>
+              7개 특·광역시와 수원시의 기초생활수급자 감면은 모두 <strong>월 사용량 10㎥에 해당하는 상수도·하수도·물이용부담금</strong>을 빼 주는 방식이고 기본요금은 빼지 않습니다.
+              부산 16,490원, 울산 16,650원, 대전 13,100원, 인천 12,000원, 서울 12,300원이고, 대구·광주·수원은 10㎥ 상당액입니다.
+              대상 급여는 대구·대전·수원이 생계·의료급여, 광주는 의료급여 1종 수급자로 좁습니다.
+            </p>
+            <p>
+              다자녀 감면은 기준이 제각각입니다. 서울은 2026년 3월 납기분부터 만 18세 이하 자녀 2명 이상 가구에 하수도 사용료 30%를 깎고,
+              인천은 하수도 2자녀 10%·3자녀 이상 20%, 대전은 상수도 사용요금 2자녀 10%·3자녀 이상 30%입니다.
+              부산·울산·수원·대구는 3자녀 이상에만 감면이 있고(부산·수원 월 10㎥, 울산 월 15㎥, 대구 월 3,000원), 광주는 다자녀 감면이 없습니다.
+              자동이체·전자고지 할인은 별도로 서울 전자고지 상수도 1%(200~1,000원), 광주 자동이체·전자고지 1%(200~5,000원), 대전 자동납부 상수도·물이용부담금 각 1%(각 5,000원 한도)·전자고지 200원이 있습니다.
+            </p>
+          </div>
+          <div class="table-wrap" style="margin-top:14px">
+            <table>
+              <caption>지역별 수도요금 감면 요약 (2026년 12월, 가정용) — 신청·자격은 주민센터·상수도사업본부 확인</caption>
+              <thead>
+                <tr><th scope="col">지역</th><th scope="col">기초생활수급자 감면</th><th scope="col">다자녀 감면</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>서울</td><td>수급권자 월 10㎥ (12,300원)</td><td>만 18세 이하 자녀 2명 이상 — 하수도 사용료 30% (2026년 3월 납기분~)</td></tr>
+                <tr><td>인천</td><td>월 10㎥ (12,000원)</td><td>하수도 사용료 2자녀 10% · 3자녀 이상 20%</td></tr>
+                <tr><td>부산</td><td>월 10㎥ (16,490원)</td><td>만 18세 미만 자녀 3명 이상 — 월 10㎥ (16,490원)</td></tr>
+                <tr><td>대구</td><td>생계·의료급여 수급자 월 10㎥</td><td>3자녀 이상 — 월 3,000원</td></tr>
+                <tr><td>광주</td><td>의료급여 1종 수급자 월 10㎥</td><td>다자녀 감면 없음</td></tr>
+                <tr><td>대전</td><td>생계·의료급여 수급자 월 10㎥ (13,100원)</td><td>상수도 사용요금 2자녀 10% · 3자녀 이상 30%</td></tr>
+                <tr><td>울산</td><td>월 10㎥ (16,650원)</td><td>18세 미만 3(손)자녀 이상 — 월 15㎥ (24,970원)</td></tr>
+                <tr><td>경기 수원</td><td>생계·의료급여 수급자 월 10㎥</td><td>18세 미만 자녀 3명 이상 — 월 10㎥</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">출처: 서울아리수 요금감면제도·서울시 보도자료(2026-01-12 다자녀 2자녀 확대), 인천광역시 상수도요금 안내, 부산광역시 수도급수조례 제37조·부산 상수도사업본부 감면 안내, 대구광역시 상수도사업본부, 광주 상수도사업본부, 대전광역시 상수도사업본부 감면/할인안내, 울산광역시 상수도사업본부(2026-02-25 보도자료), 수원시 수도급수조례 제37조. 감면 자격이 여러 개면 중복 적용되지 않는 지역이 많으니 신청 전 확인하세요.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>3대 공과금 — 수도요금을 계산했으면 전기·도시가스도 함께</h2>
+            <p>
+              매달 나가는 3대 공과금은 전기요금, 도시가스요금, 수도요금입니다. 수도요금을 확인했다면
+              <a href="electricity-bill.html">주택용 전기요금·겨울 난방비 계산기</a>에서 한전 누진 3단계·슈퍼유저와 가전 소비전력을,
+              <a href="heating-gas-bill.html">겨울 도시가스·난방비 계산기</a>에서 2026년 12월 지역별 도시가스 단가와 보일러 1℃ 절감액을 이어서 계산해 보세요.
+              세 공과금을 합친 고정비를 줄인 효과를 적립까지 보고 싶다면 <a href="fixed-cost-saving.html">구독료·고정비 절감 복리 계산기</a>를,
+              감면 대상 여부는 <a href="median-income.html">기준 중위소득·복지 자격 체크</a>를 확인하세요.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="prose">
+            <h2>계산 기준과 가정</h2>
+            <ul class="assumptions">
+              <li><strong>요금 단가</strong>: 2026년 12월 기준 가정용(주택용) 상수도·하수도·물이용부담금 단가 — 서울 580·480·170, 인천 620·(410/670/1,030)·170, 부산 920·(580/750/790/1,110)·149.8, 대구 690·540·159.6, 광주 700·510·169.66, 대전 610·530·170, 울산 960·(650/920/1,890)·55.3, 경기 수원 590·427·170원/㎥.</li>
+              <li><strong>기본요금</strong>: 최소 구경(서울·인천·부산·대전·수원 15mm, 대구·광주·울산 13mm)·20·25·32mm 월 정액 — 서울 1,080·3,000·5,200·9,400원, 인천 990·2,400·3,900·6,900원, 부산 1,200·2,200·3,400·5,400원, 대구 1,150·2,400·2,800·3,800원, 광주 1,000·2,000·3,000·6,000원, 대전 860·2,420·3,890·7,540원, 울산 850·2,300·3,800·6,800원, 수원 1,220·3,140·5,400·9,820원.</li>
+              <li><strong>2개월 격월 고지</strong>: 고지서 사용량 ÷ 청구 개월 수 = 월평균(소수점 둘째 자리 이하 절사)에 1개월 요율표를 적용한 뒤 개월 수를 곱합니다. 기본요금도 개월 수만큼 붙습니다.</li>
+              <li><strong>하수도 구간 누진</strong>: 인천·부산·울산은 구간별 사용량 × 단가를 더합니다. 서울·대구·대전·광주·수원은 사용량 전체에 단일 단가를 곱합니다.</li>
+              <li><strong>물이용부담금 절사</strong>: 사용량 × 단가에서 10원 미만을 버립니다(부산 149.8원×20㎥=2,996원→2,990원, 울산 55.3원×25㎥=1,382.5원→1,380원). <strong>부가가치세는 없습니다.</strong></li>
+              <li><strong>감면</strong>: 기초생활수급자 월 10㎥ 감면은 상수도·하수도·물이용부담금의 10㎥ 상당액(기본요금 제외). 다자녀는 지역별 조례에 따른 비율·정액·사용량 감면만 반영하고, 자동이체·전자고지 할인과 누수 감면은 넣지 않았습니다.</li>
+              <li><strong>가구분할</strong>: 계량기 하나를 여러 세대가 쓰는 가구분할(세대 수로 나눠 계산)은 반영하지 않았습니다. 단독 계량기 1가구 기준입니다.</li>
+              <li><strong>반영하지 않음</strong>: 공동주택 관리비 일괄 부과 방식, 하수처리구역 밖 하수도 면제, 누수·연체금, 검침 기간 중 단가 변경 일할 계산, 지자체별 원 단위 절사 차이.</li>
+              <li>참고용 추정치이며 실제 청구액은 수도요금 고지서와 관할 상수도사업본부 확인을 따르세요. 기준일 2026-12-30.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details open>
+              <summary>2026년 12월 서울 가정용 수도요금은 얼마인가요?</summary>
+              <p class="faq-a">서울은 상수도 580원/㎥, 하수도 480원/㎥(2026년 1월부터 누진 없이 단일요금), 물이용부담금 170원/㎥에 15mm 계량기 기본요금 1,080원을 더합니다. 월 20㎥면 상수도 11,600원 + 하수도 9,600원 + 물이용부담금 3,400원 + 기본요금 1,080원 = 25,680원입니다. 서울은 보통 두 달에 한 번 고지하므로 2개월 고지서 40㎥도 월 20㎥로 나눠 계산해 51,360원입니다.</p>
+            </details>
+            <details>
+              <summary>2개월에 한 번 나오는 수도요금 고지서는 어떻게 계산하나요?</summary>
+              <p class="faq-a">고지서 사용량을 개월 수로 나눈 세대당 월평균 사용량(소수점 둘째 자리 이하 절사)에 1개월 기준 요율표를 적용하고 다시 개월 수를 곱합니다. 서울 15mm 계량기로 2개월 동안 50㎥를 썼다면 월평균 25㎥가 되어 월 31,830원, 2개월 고지 금액은 63,660원입니다. 기본요금도 2개월분이 붙습니다.</p>
+            </details>
+            <details>
+              <summary>하수도요금이 사용량에 따라 오르는 지역은 어디인가요?</summary>
+              <p class="faq-a">가정용 하수도가 구간 누진인 곳은 인천(1~10㎥ 410원, 11~20㎥ 670원, 21㎥ 이상 1,030원), 부산(10㎥까지 580원, 20㎥까지 750원, 30㎥까지 790원, 30㎥ 초과 1,110원), 울산(20㎥까지 650원, 30㎥까지 920원, 30㎥ 초과 1,890원)입니다. 높은 단가는 구간을 넘는 사용량에만 붙습니다. 서울·대구·대전·광주·수원은 가정용 하수도가 단일 단가이고, 상수도는 8개 지역 모두 가정용 단일 단가입니다.</p>
+            </details>
+            <details>
+              <summary>계량기 구경 15mm와 20mm는 요금이 얼마나 다른가요?</summary>
+              <p class="faq-a">차이는 구경별 기본요금뿐이고 사용량 요금은 같습니다. 서울은 15mm 1,080원, 20mm 3,000원, 25mm 5,200원, 32mm 9,400원이고, 인천은 990·2,400·3,900·6,900원, 부산은 1,200·2,200·3,400·5,400원, 대전은 860·2,420·3,890·7,540원, 수원은 1,220·3,140·5,400·9,820원입니다. 대구(13mm 1,150원)·광주(13mm 1,000원)·울산(13mm 850원)은 13mm가 가장 작은 구경입니다.</p>
+            </details>
+            <details>
+              <summary>기초생활수급자·다자녀 수도요금 감면은 얼마인가요?</summary>
+              <p class="faq-a">기초생활수급자는 8개 지역 모두 월 10㎥에 해당하는 상수도·하수도·물이용부담금을 감면받습니다(기본요금 제외). 금액은 부산 16,490원, 울산 16,650원, 대전 13,100원, 인천 12,000원, 서울 12,300원이고 대구·광주·수원은 10㎥ 상당액입니다. 다자녀는 서울이 2026년 3월 납기분부터 만 18세 이하 자녀 2명 이상 가구에 하수도 사용료 30%, 인천은 하수도 2자녀 10%·3자녀 이상 20%, 대전은 상수도 사용요금 2자녀 10%·3자녀 이상 30%, 부산·울산·수원·대구는 3자녀 이상에 감면이 있고 광주는 다자녀 감면이 없습니다.</p>
+            </details>
+            <details>
+              <summary>물이용부담금은 왜 지역마다 다른가요?</summary>
+              <p class="faq-a">물이용부담금은 한강·낙동강·금강·영산강·섬진강 4대강 수계별 고시 부과율(1톤당 170원)로 걷는 돈입니다. 낙동강 수계 지자체는 부과계수를 곱해 부산 149.8원, 대구 159.6원, 울산 55.3원이 되고, 광주는 169.66원, 서울·인천·대전·수원은 170원입니다. 부산은 원수 수질(BOD)이 나빠지면 부담금이 104.8·89.9·74.9원으로 낮아질 수 있으니 고지서의 부담금 단가를 확인하세요.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>이 계산기 소개</h2>
+          <div class="prose">
+            <p>
+              가정용 상·하수도요금 계산기는 2026년 12월 기준 8개 지역(서울·인천·부산·대구·광주·대전·울산·경기 수원)의 가정용 요금표로
+              상수도 사용요금·구경별 기본요금·하수도 사용료·물이용부담금을 나눠 월·2개월 격월 고지 수도요금과 연간 예상 납부액을 계산합니다.
+              계량기 지침(전월·당월) 차이로도 사용량을 넣을 수 있고, 기초생활수급자·다자녀 감면을 반영합니다.
+            </p>
+            <p>
+              전기요금은 <a href="electricity-bill.html">주택용 전기요금·겨울 난방비 계산기</a>, 도시가스요금은 <a href="heating-gas-bill.html">겨울 도시가스·난방비 계산기</a>에서 이어서 확인할 수 있습니다.
+              세 공과금을 아낀 금액을 모아 두고 싶다면 <a href="fixed-cost-saving.html">구독료·고정비 절감 복리 계산기</a>,
+              감면 대상 자격은 <a href="median-income.html">기준 중위소득·복지 자격 체크</a>,
+              갑자기 늘어난 공과금을 버틸 목돈은 <a href="emergency-fund.html">비상금·생활비 버팀목 계산기</a>에서 확인하세요.
+              한 달 식비·생활비 예산은 오늘수저 <a href="https://today-food-pick.github.io/monthbudget.html" target="_blank" rel="noopener">월 생활비 예산 계산기</a>에서 이어서 확인하세요.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="next-tools">
+          <a href="electricity-bill.html">주택용 전기요금·겨울 난방비 계산기 <span>한전 누진 3단계 →</span></a>
+          <a href="heating-gas-bill.html">겨울 도시가스·난방비 계산기 <span>지역별 단가·보일러 1℃ →</span></a>
+          <a href="fixed-cost-saving.html">구독료·고정비 절감 복리 계산기 <span>절약액 적립 →</span></a>
+          <a href="median-income.html">기준 중위소득·복지 자격 체크 <span>수도요금 감면 자격 →</span></a>
+        </div>
+      </section>
+    </div>
+
+<aside class="sidebar">
+<div class="ad-slot ad-slot--sidebar" aria-label="광고 영역">
+        <!-- AdSense Slot: 사이드바 (승인 후 ins 태그로 교체) -->
+        <span class="ad-slot__label">AD</span>
+        <p>광고 영역</p>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3 style="font-size:.95rem;margin-bottom:8px">바로가기</h3>
+        <ul class="assumptions">
+          <li><a href="#calc-h">계산기로 돌아가기</a></li>
+          <li><a href="electricity-bill.html">주택용 전기요금·겨울 난방비 계산기</a></li>
+          <li><a href="heating-gas-bill.html">겨울 도시가스·난방비 계산기</a></li>
+          <li><a href="fixed-cost-saving.html">구독료·고정비 절감 복리 계산기</a></li>
+          <li><a href="median-income.html">기준 중위소득·복지 자격 체크</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer__brand">세후지갑 계산기</p>
+      <p class="footer__desc">배당·절세·전월세·퇴직금처럼 숫자로 판단해야 하는 돈 문제를 위한 계산기 모음입니다.</p>
+      <p class="footer__sister">함께 쓰는 계산기: <a href="https://today-food-pick.github.io/" target="_blank" rel="noopener">오늘수저 (식비·모임·설 장보기)</a> · <a href="https://airpick-kr.github.io/" target="_blank" rel="noopener">이륙보드 (2027 연휴·공항·여행경비)</a></p>
+    </div>
+    <nav class="footer__links" aria-label="바닥글 메뉴">
+      <a href="yearend.html">2026 연말정산 환급 계산기</a>
+      <a href="card-deduction.html">카드 소득공제 최적화 계산기</a>
+      <a href="rent-tax-credit.html">월세 세액공제 계산기</a>
+      <a href="dividend.html">배당·ISA 절세 계산기</a>
+      <a href="salary.html">연봉 실수령액 계산기</a>
+      <a href="salary-raise.html">연봉 인상·성과급 실수령 계산기</a>
+      <a href="freelance.html">프리랜서 원천징수 계산기</a>
+      <a href="income.html">종합소득세 계산기</a>
+      <a href="fin-income-tax.html">금융소득종합과세 계산기</a>
+      <a href="rent.html">전세 vs 월세 계산기</a>
+      <a href="rent-vs-jeonse.html">전세 vs 월세·반전세 손익 비교 계산기</a>
+      <a href="realestate.html">부동산 취득세·중개보수 계산기</a>
+      <a href="housing-loan.html">정책대출 비교 계산기(디딤돌·버팀목)</a>
+      <a href="subscription-score.html">주택청약 가점·특별공급·청약저축 공제 계산기</a>
+      <a href="real-estate-fee.html">부동산 복비·취득세·등기비용 계산기</a>
+      <a href="jeonse-safety.html">전세사기 위험도·보증보험료 체크기</a>
+      <a href="isa-youth.html">ISA·청년도약·청년미래·내일저축 비교 계산기</a>
+      <a href="refinance.html">대환대출 갈아타기 손익분기 계산기</a>
+      <a href="prepayment-fee.html">대출 중도상환수수료·갈아타기 실익 계산기</a>
+      <a href="mortgage-reverse.html">월 상환액 기준 대출 한도 역산기</a>
+      <a href="four-insurance.html">4대보험료 비교 계산기(직장인·개인사업자)</a>
+      <a href="gift.html">증여세·상속세 계산기</a>
+      <a href="gift-tax-plan.html">상속·증여 절세 분할 시뮬레이터</a>
+      <a href="capital.html">양도소득세 계산기</a>
+      <a href="overseas-stock-tax.html">해외주식 양도소득세·손익통산 계산기</a>
+      <a href="housing-tax-benefit.html">1세대 1주택 비과세·생애최초 취득세 감면 판정기</a>
+      <a href="severance.html">퇴직금·실업급여 계산기</a>
+      <a href="retire.html">퇴직금·퇴직소득세 계산기</a>
+      <a href="unemployment-benefit.html">실업급여·구직급여 계산기</a>
+      <a href="annual-leave-pay.html">연차수당·미사용 연차 계산기</a>
+      <a href="loan.html">대출 이자 계산기</a>
+      <a href="student-loan.html">학자금대출 상환 계산기</a>
+      <a href="dsr.html">주담대 DSR 한도 계산기</a>
+      <a href="savings.html">예·적금 이자 계산기</a>
+      <a href="pension.html">연금저축·IRP·연말정산 계산기</a>
+      <a href="pension-tax.html">연금저축·IRP 세액공제·수령세율 계산기</a>
+      <a href="retirement-pension.html">퇴직연금 DB형 vs DC형 vs IRP 비교기</a>
+      <a href="national-pension.html">국민연금 예상 수령액 계산기</a>
+      <a href="car.html">자동차세·취득세 계산기</a>
+      <a href="car-finance.html">차량 할부 vs 리스 vs 장기렌트 비교 계산기</a>
+      <a href="insurance.html">건강보험료·피부양자 계산기</a>
+      <a href="health-ins-dep.html">건보료 피부양자 탈락·지역가입자 계산기</a>
+      <a href="parental-leave.html">육아휴직 급여·6+6·부모급여 계산기</a>
+      <a href="installment-vs-cash.html">카드 할부 vs 일시불·리볼빙 비교 계산기</a>
+      <a href="eitc.html">근로·자녀장려금 계산기</a>
+      <a href="sme-tax-reduction.html">중소기업 취업자 소득세 감면 계산기</a>
+      <a href="vat.html">부가가치세 계산기(간이·일반)</a>
+      <a href="congrat-money.html">축의금·부의금 적정액 계산기</a>
+      <a href="median-income.html">기준 중위소득·복지 지원금 자격 체크</a>
+      <a href="capital-gains-stock.html">국내주식 양도소득세·증권거래세 계산기</a>
+      <a href="parttime-weekly.html">알바 주휴수당·최저시급 계산기</a>
+      <a href="holiday-pay.html">공휴일·휴일근로수당 계산기</a>
+      <a href="electricity-bill.html">전기요금·겨울 난방비 계산기</a>
+      <a href="heating-gas-bill.html">도시가스·난방비 계산기</a>
+      <a href="kpass-compare.html">K-패스·기후동행 비교 계산기</a>
+      <a href="water-bill.html">상·하수도요금 계산기</a>
+      <a href="ev-vs-gas.html">전기차 vs 가솔린 유지비 계산기</a>
+      <a href="crypto-tax.html">가상자산 양도소득세 계산기</a>
+      <a href="holding-tax.html">재산세·종합부동산세(보유세) 계산기</a>
+      <a href="rental-income-tax.html">주택임대소득세 계산기</a>
+      <a href="dependent-credit.html">부양가족 인적공제 판정 계산기</a>
+      <a href="hometown-donation.html">고향사랑기부제 세액공제·답례품 계산기</a>
+      <a href="medical-education-credit.html">연말정산 의료비·교육비 세액공제 계산기</a>
+      <a href="basic-pension.html">기초연금 수급 자격·예상 연금액 계산기</a>
+      <a href="savings-goal.html">목돈 목표 적금 달성 계산기</a>
+      <a href="seollal-allowance.html">설 세뱃돈·용돈 예산 계산기</a>
+      <a href="fixed-cost-saving.html">구독료·고정비 절감 복리 계산기</a>
+      <a href="emergency-fund.html">비상금·생활비 버팀목 계산기</a>
+      <a href="fx-card-fee.html">해외결제·환전·DCC 수수료 비교 계산기</a>
+      <a href="guide.html">실전 금융·절세 가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="footer__note">
+      본 사이트의 계산 결과는 입력값과 공개된 세율·제도를 바탕으로 한 참고용 추정치이며, 투자·세무·법률 자문이 아닙니다.
+      실제 세액과 수익은 개인 상황과 제도 변경에 따라 달라질 수 있습니다.
+    </p>
+    <p class="footer__copy">© 2026 세후지갑 계산기</p>
+  </div>
+</footer>
+
+<script src="assets/calc/base.js?v=7" defer></script>
+<script src="assets/calc/water-bill.js?v=1" defer></script>
+<script src="assets/ui.js?v=2" defer></script>
+<script src="assets/card.js?v=5" defer></script>
+<script src="assets/share.js?v=6" defer></script>
+<script src="assets/share-card.js?v=2" defer></script>
+<script src="assets/compare-box.js?v=2" defer></script>
+<script src="assets/qr-share.js?v=2" defer></script>
+<script src="assets/water-bill.js?v=1" defer></script>
+<script src="assets/result-reco.js?v=2" defer></script>
+<script>
+(function () {
+  var box = document.querySelector('.coupang-banner');
+  if (!box) return;
+  var frame = box.querySelector('iframe');
+  if (!frame) return;
+  var W = 680, H = 140;
+  function fit() {
+    var avail = box.clientWidth;
+    if (!avail) return;
+    var s = Math.min(1, avail / W);
+    frame.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.ceil(H * s) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+})();
+</script>
+<script src="assets/nav.js?v=2" defer></script>
+<script src="assets/retention.js?v=3" defer></script>
+<script>
+/* PWA: 서비스워커 등록 — 네트워크 우선(HTML) / 정적 자산 캐시 · 화면·localStorage 무영향 */
+(function () {
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function () {
+      try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
+    });
+  }
+})();
+</script>
+<script src="assets/theme.js?v=2" defer></script>
+</body>
+</html>
+
