@@ -12,8 +12,8 @@ var PROPERTY_TAX = {
 years: {
 '2026': { label: '2026년', specialAllowed: true,
 source: '지방세법 제111조·제111조의2, 시행령 제109조(2026.5.29. 개정)' },
-'2027': { label: '2027년', specialAllowed: false,
-source: '지방세법 제111조·시행령 제109조 — 1세대 1주택 특례(2026년도분까지) 종료 가정' }
+'2027': { label: '2027년', specialAllowed: true,
+source: '지방세법 제111조·제111조의2(2026-12-31 공포, 2029.12.31 성립분까지 특례 연장)·시행령 제109조(2027년 비율 60%)' }
 },
 cityRatePct: 0.14,
 eduRatePct: 20,
@@ -54,7 +54,7 @@ var oneHouse = input.oneHouse === true || input.oneHouse === '1' || input.oneHou
 var city = !(input.city === false || input.city === '0' || input.city === 'n');
 var ratioPct = propertyTaxRatioPct(year, oneHouse, price);
 var base = floor10(price * ratioPct / 100);
-var specialRate = year === '2026' && oneHouse && price <= 900000000;
+var specialRate = oneHouse && price <= 900000000;
 var tax = floor10(specialRate ? propertyTaxSpecialOf(base) : propertyTaxStandardOf(base));
 var cityTax = city ? floor10(base * PROPERTY_TAX.cityRatePct / 100) : 0;
 var eduTax = floor10(tax * PROPERTY_TAX.eduRatePct / 100);
@@ -64,15 +64,15 @@ var july = total - sep;
 var jan = 0;
 var rateLabel = specialRate ? '1세대 1주택 특례세율' : '표준세율';
 var verdictKey = specialRate ? 'safe' : 'warn';
-var verdictLabel = specialRate ? '1세대 1주택 특례' : (year === '2026' && oneHouse ? '1세대 1주택 · 일반세율' : '표준세율');
+var verdictLabel = specialRate ? '1세대 1주택 특례' : (oneHouse ? '1세대 1주택 · 일반세율' : '표준세율');
 var warnings = [];
 if (year === '2027') {
-warnings.push('2027년 6월 1일 기준 재산세는 현행 법령상 1세대 1주택 공정시장가액비율 인하(43~45%)와 특례세율(0.05%p 인하)의 적용기한(2026년 12월 28일 성립분까지)이 끝나 60%·표준세율로 계산했습니다. 행정안전부 2026년 지방세제 개편안은 특례를 2029년까지 3년 연장하는 내용으로 국회 심의 중이어서 확정 전입니다.');
+warnings.push('2027년 6월 1일 성립분은 지방세법 제111조의2 1세대 1주택 특례세율(공시 9억 원 이하, 0.05%p 인하)이 2026-12-31 공포로 2029년 12월 31일 성립분까지 연장됐습니다. 다만 공정시장가액비율 43~45% 인하는 2026년도분 한시 조항이라 2027년은 시행령 제109조에 따라 60%를 적용했습니다(2027년 비율은 시행령 개정에 따라 달라질 수 있습니다).');
 } else if (oneHouse && price > 900000000) {
-warnings.push('공시가격 9억 원 초과 1세대 1주택은 공정시장가액비율 45%는 적용되지만, 특례세율(0.05%p 인하)은 공시가격 9억 원 이하에만 적용됩니다.');
+warnings.push('공시가격 9억 원 초과 1세대 1주택은 특례세율(0.05%p 인하)이 적용되지 않아 표준세율로 계산했습니다.' + (year === '2026' ? ' 2026년은 공정시장가액비율 45%가 적용됩니다.' : ' 2027년 공정시장가액비율은 60%입니다.'));
 }
 if (year === '2026' && specialRate) {
-warnings.push('1세대 1주택 공시가격 9억 원 이하 특례세율(지방세법 제111조의2)과 43~45% 공정시장가액비율(시행령 제109조)은 2026년도분까지 적용됩니다.');
+warnings.push('1세대 1주택 공시가격 9억 원 이하 특례세율(지방세법 제111조의2)은 2026-12-31 공포 개정으로 2029년 12월 31일 성립분까지 적용됩니다. 43~45% 공정시장가액비율(시행령 제109조)은 2026년도분 한시 적용입니다.');
 }
 warnings.push('지역자원시설세(소방분, 건축물 0.04~0.12%), 과세표준상한(직전 연도 과세표준 상당액 + 올해 과세표준의 5% 이내), 지자체 조례 감면·세율 가감(±50%), 도시지역분 조례 세율(0.14~0.23%)은 반영하지 않았습니다. 세액은 10원 미만 버림입니다.');
 if (!city) warnings.push('도시지역분을 제외했습니다. 지자체가 고시한 도시지역 안 주택은 과세표준의 0.14%(조례 0.23% 이내)가 붙습니다.');
@@ -81,7 +81,7 @@ for (var i = 0; i < PROPERTY_TAX.priceTable.length; i++) {
 var p = PROPERTY_TAX.priceTable[i];
 var rp = propertyTaxRatioPct(year, oneHouse, p);
 var b = floor10(p * rp / 100);
-var sp = year === '2026' && oneHouse && p <= 900000000;
+var sp = oneHouse && p <= 900000000;
 var t = floor10(sp ? propertyTaxSpecialOf(b) : propertyTaxStandardOf(b));
 var c = city ? floor10(b * PROPERTY_TAX.cityRatePct / 100) : 0;
 var e = floor10(t * PROPERTY_TAX.eduRatePct / 100);
