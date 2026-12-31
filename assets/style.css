@@ -3277,7 +3277,7 @@ html[data-theme="dark"] {
   --faint: #8c98ac;
   --line: #2a3544;
   --line-strong: #3c495b;
-  --line-input: #4c5b70;
+  --line-input: #64748b;
   --line-soft: #222c39;
   --primary: #7cb3ff;
   --primary-dark: #a8ccff;
@@ -3368,6 +3368,15 @@ html[data-theme="dark"] .filter__chip[aria-pressed="true"] { background: var(--a
 html[data-theme="dark"] .faq details[open] summary::before { background: var(--accent-btn); color: #ffffff; }
 html[data-theme="dark"] .guide-jump a:hover { background: var(--accent-btn); color: #ffffff; }
 html[data-theme="dark"] .skip-link { background: #1d4ed8; color: #ffffff; }
+/* 3-1b) 44차 내실 3차 QA — 다크모드 AA 미달 텍스트·입력 경계 대비 보정 */
+/* 브랜드 마크 ₩: 흰 글자 대비 3.68:1(#3b82f6) → 5.16:1(#2563eb) 이상 */
+html[data-theme="dark"] .brand__mark { background: linear-gradient(150deg, #2563eb 0%, #1d4ed8 100%); }
+/* 활성 필터 칩 숫자: 투명도 .75 로 4.48:1 → 불투명 흰색 6.7:1 */
+html[data-theme="dark"] .filter__chip[aria-pressed="true"] .filter__count { opacity: 1; }
+/* 검색창·입력 경계선: 표면 대비 1.85~2.45:1 → 3.4:1 이상 */
+html[data-theme="dark"] .tool-search__input { border-color: var(--line-input); }
+html[data-theme="dark"] .inputwrap:hover,
+html[data-theme="dark"] select.select:hover { border-color: #7d8ea6; }
 /* QR 코드는 다크모드에서도 항상 흰 배경 + 검정 모듈 (quiet zone 포함) */
 html[data-theme="dark"] .qr-box { background: #ffffff; border-color: #c7d2e0; }
 html[data-theme="dark"] .qr-box svg { color: #111111; }
