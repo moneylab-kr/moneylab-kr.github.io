@@ -47,7 +47,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="assets/pretendard.css?v=2">
-<link rel="stylesheet" href="assets/style.css?v=70">
+<link rel="stylesheet" href="assets/style.css?v=71">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -272,7 +272,7 @@
       <div class="hero__main">
       <p class="eyebrow">2026·2027 세법·금리 기준 · 로그인 없이 계산</p>
       <h1>세금 떼고 실제로 얼마 남는지,<br>먼저 계산해 봅니다</h1>
-      <p class="lede">연봉·연말정산·대출·세금·전월세·보유세·임대소득세·주식 양도세·알바 주휴수당·해외결제 수수료, 66가지 계산을 로그인 없이 세후로 확인합니다.</p>
+      <p class="lede">연봉·연말정산·대출·세금·전월세·보유세·임대소득세·주식 양도세·알바 주휴수당·해외결제 수수료, 71가지 계산을 로그인 없이 세후로 확인합니다.</p>
       </div>
 
 
@@ -300,25 +300,31 @@
         <h2 id="season-hub-h">2027 연말정산·신년 고정비·목돈·설 세뱃돈 허브</h2>
         <p>12월 말~2월에 가장 많이 찾는 계산기 18종</p>
       </div>
-      <div class="season-hub__list">
-        <a class="season-hub__item" href="yearend.html">연말정산 환급액</a>
-        <a class="season-hub__item" href="rent-tax-credit.html">월세 세액공제</a>
-        <a class="season-hub__item" href="salary.html">연봉 실수령액</a>
-        <a class="season-hub__item" href="overseas-stock-tax.html">해외주식 양도세 손익통산</a>
-        <a class="season-hub__item" href="pension-tax.html">IRP·연금저축 세액공제</a>
-        <a class="season-hub__item" href="annual-leave-pay.html">연차수당</a>
-        <a class="season-hub__item" href="card-deduction.html">카드 소득공제</a>
-        <a class="season-hub__item" href="parttime-weekly.html">알바 주휴수당·최저시급</a>
-        <a class="season-hub__item" href="savings-goal.html">목돈 목표 적금</a>
-        <a class="season-hub__item" href="seollal-allowance.html">설 세뱃돈·용돈</a>
-        <a class="season-hub__item" href="fixed-cost-saving.html">고정비·구독료 절감</a>
-        <a class="season-hub__item" href="emergency-fund.html">비상금·생활비 버팀목</a>
-        <a class="season-hub__item" href="holiday-pay.html">2027 공휴일·휴일수당</a>
-        <a class="season-hub__item" href="electricity-bill.html">전기요금·겨울 난방비</a>
-        <a class="season-hub__item" href="ev-vs-gas.html">전기차 유지비 손익분기</a>
-        <a class="season-hub__item" href="crypto-tax.html">코인 양도세 2029</a>
-        <a class="season-hub__item" href="unemployment-benefit.html">2027 실업급여 68,480원</a>
-        <a class="season-hub__item" href="heating-gas-bill.html">도시가스·난방비</a>
+      <!-- 42차: 대표 6개 칩만 한 줄로 먼저 보여 주고 나머지 12개는 '더보기' 버튼으로 펼침(링크 18개 모두 DOM 유지, JS 없으면 18개 그대로 노출) -->
+      <div class="season-hub__row">
+        <div class="season-hub__list" id="season-hub-list">
+          <a class="season-hub__item" href="yearend.html">연말정산 환급액</a>
+          <a class="season-hub__item" href="rent-tax-credit.html">월세 세액공제</a>
+          <a class="season-hub__item" href="salary.html">연봉 실수령액</a>
+          <a class="season-hub__item" href="overseas-stock-tax.html">해외주식 양도세 손익통산</a>
+          <a class="season-hub__item" href="pension-tax.html">IRP·연금저축 세액공제</a>
+          <a class="season-hub__item" href="annual-leave-pay.html">연차수당</a>
+          <div class="season-hub__extra" id="season-hub-extra">
+            <a class="season-hub__item" href="card-deduction.html">카드 소득공제</a>
+            <a class="season-hub__item" href="parttime-weekly.html">알바 주휴수당·최저시급</a>
+            <a class="season-hub__item" href="savings-goal.html">목돈 목표 적금</a>
+            <a class="season-hub__item" href="seollal-allowance.html">설 세뱃돈·용돈</a>
+            <a class="season-hub__item" href="fixed-cost-saving.html">고정비·구독료 절감</a>
+            <a class="season-hub__item" href="emergency-fund.html">비상금·생활비 버팀목</a>
+            <a class="season-hub__item" href="holiday-pay.html">2027 공휴일·휴일수당</a>
+            <a class="season-hub__item" href="electricity-bill.html">전기요금·겨울 난방비</a>
+            <a class="season-hub__item" href="ev-vs-gas.html">전기차 유지비 손익분기</a>
+            <a class="season-hub__item" href="crypto-tax.html">코인 양도세 2029</a>
+            <a class="season-hub__item" href="unemployment-benefit.html">2027 실업급여 68,480원</a>
+            <a class="season-hub__item" href="heating-gas-bill.html">도시가스·난방비</a>
+          </div>
+        </div>
+        <button type="button" class="season-hub__toggle" id="season-hub-toggle" aria-expanded="false" aria-controls="season-hub-extra" hidden><span class="season-hub__toggle-label">+ 12개 더보기</span><span class="season-hub__caret" aria-hidden="true">▾</span></button>
       </div>
       <!-- 2027 달라지는 핵심 수치 한눈 요약 (상시 노출 · 12/27 시즌 장식 원복 후에도 유지) -->
       <div class="season-hub__facts" role="group" aria-label="2027 달라지는 핵심 수치 한눈 요약">
@@ -352,6 +358,29 @@
         </div>
       </div>
     </section>
+    <script>
+    /* 42차: 홈 허브 칩 접기/펼치기 — 기본은 대표 6개, 나머지 12개는 '더보기' 버튼(aria-expanded)으로 펼칩니다. */
+    (function () {
+      var btn = document.getElementById('season-hub-toggle');
+      var extra = document.getElementById('season-hub-extra');
+      var list = document.getElementById('season-hub-list');
+      if (!btn || !extra || !list) return;
+      var label = btn.querySelector('.season-hub__toggle-label');
+      var moreCount = extra.querySelectorAll('.season-hub__item').length;
+      var moreText = '+ ' + moreCount + '개 더보기';
+      function setOpen(open) {
+        extra.hidden = !open;
+        if (list.classList) list.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (label) label.textContent = open ? '허브 접기' : moreText;
+      }
+      extra.hidden = true;
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        setOpen(btn.getAttribute('aria-expanded') !== 'true');
+      });
+    })();
+    </script>
 
     <section class="section" aria-labelledby="tools-h">
       <div class="section-title">
@@ -1169,7 +1198,7 @@
       </div>
 
       <div class="strip" aria-label="사이트 특징">
-        <div><b>66종</b><span>실전 계산기</span></div>
+        <div><b>71종</b><span>실전 계산기</span></div>
         <div><b>2026·27</b><span>세법·금리 기준 반영</span></div>
         <div><b>0원</b><span>이용료·회원가입</span></div>
         <div><b>세후</b><span>세금 뺀 실제 금액</span></div>

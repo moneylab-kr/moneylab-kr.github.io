@@ -3530,3 +3530,180 @@ html[data-theme="dark"] .result-pick { border-top-color: var(--accent-line); }
   .table-wrap--fit th:last-child, .table-wrap--fit td:last-child { min-width: 140px; }
   .table-wrap--fit table { font-size: .84rem; }
 }
+
+/* ==== 42차: 홈 첫 화면 다이어트 — 허브 대표 6칩 + 더보기 접기 · 2027 핵심 수치 컴팩트 · 간격 정리 ==== */
+
+/* 1) 허브: 제목 줄 → 칩 한 줄(+ 더보기 버튼) → 핵심 수치 한 줄 */
+.season-hub {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 8px 12px 8px 14px;
+}
+.season-hub__lead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  padding-right: 0;
+  border-right: 0;
+}
+.season-hub__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.season-hub__list {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.season-hub__extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.season-hub__extra[hidden] { display: none; }
+.season-hub__toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 32px;
+  padding: .24rem .7rem;
+  border: 1px dashed var(--accent-line);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-family: inherit;
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.season-hub__toggle[hidden] { display: none; }
+.season-hub__toggle:hover { border-style: solid; background: var(--surface); }
+.season-hub__toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.season-hub__caret { display: inline-block; font-size: .72em; line-height: 1; transition: transform .15s ease; }
+.season-hub__toggle[aria-expanded="true"] .season-hub__caret { transform: rotate(180deg); }
+
+/* 2) 2027 핵심 수치 — 3줄 카드 여백·줄간격을 줄여 한 줄 컴팩트 */
+.season-hub__facts {
+  gap: 6px;
+  padding-top: 5px;
+}
+.season-hub__factlist { gap: 5px; }
+.season-hub__fact {
+  gap: 0;
+  padding: .2rem .55rem;
+}
+.season-hub__fact-k { font-size: .66rem; line-height: 1.18; }
+.season-hub__fact-v { font-size: .84rem; line-height: 1.18; }
+.season-hub__fact-s { font-size: .66rem; line-height: 1.18; }
+
+/* 좁은 화면(≤980px): 칩은 한 줄 가로 스크롤, '더보기'로 펼치면 줄바꿈 그리드 */
+@media (max-width: 980px) {
+  .season-hub__row:has(.season-hub__list.is-open) { flex-wrap: wrap; }
+  .season-hub__row:has(.season-hub__list.is-open) .season-hub__toggle { margin-left: auto; }
+  .season-hub__list.is-open {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .season-hub__list.is-open .season-hub__extra { flex: 1 1 100%; flex-wrap: wrap; }
+}
+
+/* 모바일(≤820px) */
+@media (max-width: 820px) {
+  .season-hub { padding: 7px 10px; gap: 4px; }
+  .season-hub__lead { display: flex; gap: 2px 8px; padding: 0; border: 0; }
+  .season-hub__lead h2 { font-size: .82rem; line-height: 1.25; }
+  .season-hub__lead p { display: none; }
+  .season-hub__row { gap: 5px; }
+  .season-hub__list {
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 4px;
+    padding-bottom: 0;
+  }
+  .season-hub__list::-webkit-scrollbar { display: none; }
+  .season-hub__item { flex: 0 0 auto; min-height: 40px; padding: .38rem .62rem; font-size: .79rem; }
+  .season-hub__toggle { min-height: 40px; padding: .3rem .62rem; font-size: .76rem; }
+  .season-hub__list.is-open { flex-wrap: wrap; overflow-x: visible; flex: 1 1 100%; }
+  .season-hub__list.is-open .season-hub__extra { flex: 1 1 100%; flex-wrap: wrap; gap: 4px; }
+
+  /* 핵심 수치: 모바일은 2열 그리드(3줄, 194px) 대신 한 줄 가로 스크롤로 높이 축소 */
+  .season-hub__facts { flex-direction: row; align-items: center; gap: 5px; padding-top: 5px; }
+  .season-hub__facts-lead {
+    flex: 0 0 auto;
+    max-width: 46px;
+    padding-right: 0;
+    border-right: 0;
+    font-size: .62rem;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+  }
+  .season-hub__factlist {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
+  }
+  .season-hub__factlist::-webkit-scrollbar { display: none; }
+  .season-hub__fact { flex: 0 0 auto; min-width: 0; padding: .28rem .55rem; }
+  .season-hub__fact:last-child:nth-child(odd) { grid-column: auto; }
+  .season-hub__fact-k { font-size: .64rem; }
+  .season-hub__fact-v { font-size: .82rem; }
+  .season-hub__fact-s { font-size: .62rem; }
+}
+
+/* 3) 홈 첫 화면 간격·히어로 다이어트 */
+body.page-home .page { padding-top: 8px; }
+.page-home .hero { padding: 0 0 2px; }
+.page-home .hero .eyebrow { margin-bottom: 4px; }
+.page-home .hero h1 { font-size: clamp(1.42rem, 2.25vw, 1.65rem); margin-bottom: .16em; }
+.page-home .hero p.lede { font-size: .94rem; line-height: 1.5; }
+.page-home .section-title { margin-bottom: 6px; }
+.page-home .tool-search { margin-bottom: 8px; }
+.page-home .filter { margin-bottom: 6px; }
+.page-home .filter__note { margin-bottom: 6px; font-size: .82rem; line-height: 1.45; }
+.page-home .quickbar + .season-hub,
+.page-home .mystrip + .season-hub { margin-top: 6px; }
+.page-home .season-hub + .section { margin-top: 10px; }
+
+@media (min-width: 821px) {
+  .page-home .filter__chip { min-height: 34px; padding: .32rem .86rem; }
+}
+
+@media (max-width: 640px) {
+  body.page-home .page { padding-top: 4px; }
+  .page-home .hero h1 { font-size: 1.3rem; line-height: 1.24; }
+  .page-home .hero p.lede { font-size: .88rem; line-height: 1.5; }
+}
