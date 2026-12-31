@@ -3707,3 +3707,31 @@ body.page-home .page { padding-top: 8px; }
   .page-home .hero h1 { font-size: 1.3rem; line-height: 1.24; }
   .page-home .hero p.lede { font-size: .88rem; line-height: 1.5; }
 }
+
+/* ==== 43차: 다열 데이터 표(.table-wrap) 모바일(≤640px) 가로 스크롤 힌트 ====
+   - 실제로 가로 스크롤이 생기는 표에만 nav.js 가 .is-scrollable 을 붙임
+   - 오른쪽 가장자리 페이드 + 표 아래 '← 좌우로 밀기 →' 안내(끝까지 밀면 숨김) */
+.table-hint { display: none; }
+@media (max-width: 640px) {
+  .table-wrap.is-scrollable:not(.is-scroll-end) {
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 30px), rgba(0, 0, 0, .22) 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 30px), rgba(0, 0, 0, .22) 100%);
+  }
+  .table-hint {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    margin: 6px 0 2px auto;
+    padding: 2px 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: .01em;
+    white-space: nowrap;
+  }
+  .table-hint[hidden] { display: none !important; }
+}

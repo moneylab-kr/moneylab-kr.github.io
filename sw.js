@@ -9,7 +9,7 @@
    ========================================================= */
 'use strict';
 
-var CACHE_VERSION = 'v73-2026-12-31';
+var CACHE_VERSION = 'v74-2026-12-31';
 var STATIC_CACHE = 'moneylab-static-' + CACHE_VERSION;
 var HTML_CACHE = 'moneylab-html-' + CACHE_VERSION;
 var OFFLINE_URL = 'offline.html';
@@ -18,12 +18,12 @@ var OFFLINE_URL = 'offline.html';
 var PRECACHE_URLS = [
   'offline.html',
   'manifest.webmanifest',
-  'assets/style.css?v=71',
+  'assets/style.css?v=72',
   'assets/pretendard.css?v=2',
   'assets/ui.js?v=2',
   'assets/card.js?v=5',
   'assets/theme.js?v=2',
-  'assets/nav.js?v=2',
+  'assets/nav.js?v=3',
   'assets/retention.js?v=3',
   'assets/share.js?v=6',
   'assets/result-reco.js?v=2',

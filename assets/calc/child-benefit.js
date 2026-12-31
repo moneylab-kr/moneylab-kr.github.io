@@ -145,7 +145,7 @@ yearTable.push(row);
 }
 var warnings = [];
 if (reform) {
-warnings.push('2027년 1월 1일 이후 출생아는 2027년 양육지원급여 개편안(아동기본수당·아이맞이지원금) 대상입니다. 2027년 예산은 2026-12-02 국회 의결로 확정됐지만 근거 법안인 아동수당법 개정안(대안 2224172)은 2026-12-21 법제사법위원회를 통과한 뒤 2026-12-29 본회의에 상정되지 않았고 12-30·12-31 본회의에서도 표결 없이 2026-12-31 기준 국회 계류 중입니다. 통과·공포 전까지는 종전 급여를 먼저 지급하고 2027-07 이후 차액을 정산하는 방식으로 시행됩니다.');
+warnings.push('2027년 1월 1일 이후 출생아는 2027년 양육지원급여 개편안(아동기본수당·아이맞이지원금) 대상입니다. 2027년 예산은 2026-12-02 국회 의결로 통과됐지만 근거 법안인 아동수당법 개정안(대안 2224172)은 2026-12-21 법제사법위원회를 통과한 뒤 2026-12-29 본회의에 상정되지 못해 2026-12-31 18시 기준 본회의 의결 대기(국회 계류) 중입니다. 법안 통과·공포 전까지는 확정된 제도가 아니며, 통과되면 상반기(1~6월) 출생아는 종전 급여를 먼저 받고 2027-07 이후 차액을 정산받습니다.');
 if (month <= 6) warnings.push('2027년 1~6월 출생아는 출생 월부터 2027년 6월까지 종전 아동수당·부모급여·첫만남이용권을 먼저 받고, 2027년 7월 이후 개편 급여에서 이미 받은 금액을 뺀 차액을 일괄 정산받습니다. 이 계산기의 누적액은 개편안 기준 총액입니다.');
 if (region.priority) warnings.push('우대지역 명단은 행정안전부 지방우대지수 등을 기준으로 추후 시행령·고시로 정해지며 아직 확정되지 않았습니다. 여기서는 인구감소지역(우대·특별)을 우대지역으로 가정했습니다.');
 if (voucher) warnings.push('2027 개편안의 아동기본수당은 절반을 지역사랑상품권 등으로 지급하는 구조라, 인구감소지역 지역사랑상품권 추가 1만 원은 적용하지 않았습니다.');
@@ -162,10 +162,10 @@ if (careFrom === 0) warnings.push('어린이집·유치원 이용 시작이 0개
 }
 if (local > 0) warnings.push('지자체 출산축하금 ' + comma(local) + '원은 직접 입력한 참고값이며 중앙정부 지원금 합계와 따로 표시합니다. 지자체마다 금액·지급 방식·거주 요건이 다르니 해당 지자체 안내를 확인하세요.');
 var verdictKey = reform ? 'warn' : 'safe';
-var verdictLabel = reform ? '2027 개편안 · 계류' : '현행 제도 확정';
+var verdictLabel = reform ? '2027 개편안 · 의결 대기' : '현행 제도 확정';
 return {
 valid: true, asOf: C.asOf, reform: reform, regime: reform ? 'reform' : 'current',
-regimeLabel: reform ? '2027 개편안 (예산 확정·법안 계류)' : '현행 제도 (확정)',
+regimeLabel: reform ? '2027 개편안 (예산 통과·본회의 의결 대기)' : '현행 제도 (확정)',
 year: year, month: month, birthLabel: cbYmText(year, month),
 rank: rank.key, rankLabel: rank.label, region: region.key, regionLabel: region.label,
 care: care, careFrom: care === 'center' ? careFrom : -1, voucher: voucher, local: local,
