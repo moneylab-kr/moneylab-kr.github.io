@@ -3511,3 +3511,22 @@ html[data-theme="dark"] .result-pick { border-top-color: var(--accent-line); }
   .chips { gap: 5px; }
   .chips .chip { flex: 1 1 auto; padding: .34rem .52rem; font-size: .79rem; }
 }
+
+/* ==== 41차: 실업급여 2026 vs 2027 비교 표 — 결과 카드 전체 폭 사용 + 390px에서도 가로 스크롤 없이 한눈에 ==== */
+@media (max-width: 640px) {
+  .ub-compare .table-wrap table { font-size: .78rem; }
+  .ub-compare .table-wrap th, .ub-compare .table-wrap td { padding: 9px 7px; }
+  .ub-compare .table-wrap th.is-num, .ub-compare .table-wrap td.is-num { white-space: normal; word-break: keep-all; }
+}
+
+/* ==== 41차: 데스크톱 넓은 근거·설명 표 — 셀 줄바꿈을 허용하고 좁은 열에 최소 폭을 줘 가로 스크롤 없이 한 눈에(예: 4대보험 2026·2027 요율표) ==== */
+@media (min-width: 641px) {
+  .table-wrap--fit th, .table-wrap--fit td { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; padding: 9px 10px; }
+  .table-wrap--fit th:first-child, .table-wrap--fit td:first-child { white-space: nowrap; }
+  .table-wrap--fit th:nth-child(2), .table-wrap--fit td:nth-child(2),
+  .table-wrap--fit th:nth-child(3), .table-wrap--fit td:nth-child(3) { min-width: 90px; }
+  .table-wrap--fit th:nth-child(4), .table-wrap--fit td:nth-child(4),
+  .table-wrap--fit th:nth-child(5), .table-wrap--fit td:nth-child(5) { min-width: 78px; }
+  .table-wrap--fit th:last-child, .table-wrap--fit td:last-child { min-width: 140px; }
+  .table-wrap--fit table { font-size: .84rem; }
+}
