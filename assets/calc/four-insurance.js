@@ -16,7 +16,7 @@ regionalMin: 20160, regionalMax: 4591740
 },
 2027: {
 pensionPct: 10.0, healthPct: 7.19, ltcPctOfHealth: 13.90, ltcPct: 0.9994,
-unempPct: 1.8, unempPlanPct: 2.0,
+unempPct: 2.0, unempPlanPct: 2.0,
 pensionMin: 410000, pensionMax: 6590000,
 healthMinPremium: 10080, healthMaxPremium: 4591740,
 regionalMin: 20160, regionalMax: 4591740
@@ -82,8 +82,7 @@ var monthlyBase = monthlyIncome > 0 ? won(monthlyIncome - nonTaxable) : 0;   // 
 var dependents = Math.floor(Math.max(0, toNum(input.dependents, 0)));
 var industry = fourInsIndustryOf(input.industry);
 var size = fourInsSizeOf(input.size);
-var empPlan = year === 2027 && !!input.empPlan;
-var unempPct = empPlan ? cfg.unempPlanPct : cfg.unempPct;
+var unempPct = cfg.unempPct;
 var unempEmployeePct = unempPct / 2;
 var stabPct = size.pct;
 var accidentPct = industry.pct;
@@ -201,9 +200,7 @@ warnings.push('연간 사업소득 기준으로 계산했습니다. 직장인 �
 }
 warnings.push('지역가입자·직원 없는 개인사업자 건강보험은 소득분만 반영했습니다. 주택·토지·전월세 보증금 등 재산에 따른 재산보험료는 빠져 있습니다.');
 if (year === 2027) {
-warnings.push('2027년은 국민연금 10%(확정)와 장기요양 13.90%(위원회 의결, 시행령 전)만 반영했습니다. 건강보험은 7.19% 동결이고, 고용보험 2.0%는 ' +
-(empPlan ? '정부안(입법예고)을 선택해 반영했습니다.' : '아직 확정 전이라 현행 1.8%로 계산했습니다.') +
-' 산재보험 2027년 업종별 요율은 아직 고시 전이라 2026년 요율을 적용했습니다.');
+warnings.push('2027년은 국민연금 10%, 고용보험 실업급여 2.0%(근로자·사업주 각 1.0%)를 반영했습니다. 고용보험 2.0%는 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령 제12조제1항제2호(대통령령 제37053호, 2026-12-31 공포 · 2027-01-01 시행)로 확정된 요율입니다. 장기요양 13.90%는 위원회 의결·시행령 국무회의 의결(2026.12.22)분이고, 건강보험은 7.19% 동결입니다. 산재보험 2027년 업종별 요율은 아직 고시 전이라 2026년 요율을 적용했습니다.');
 warnings.push('국민연금 기준소득월액 상·하한(41만~659만 원)은 2027년 6월 30일까지 적용됩니다. 2027년 7월 이후 상·하한은 아직 고시되지 않았습니다.');
 }
 warnings.push('직장인은 비과세 식대·차량유지비를 뺀 보수월액 기준입니다. 직장가입자의 보수 외 소득(연 2,000만 원 초과) 보험료와 연말정산은 반영하지 않았습니다.');
@@ -224,7 +221,6 @@ sizeKey: size.key,
 sizeLabel: size.label,
 stabPct: stabPct,
 unempPct: unempPct,
-empPlan: empPlan,
 rates: {
 pensionPct: cfg.pensionPct, healthPct: cfg.healthPct, ltcPctOfHealth: cfg.ltcPctOfHealth,
 ltcPct: cfg.ltcPct, unempPct: unempPct, stabPct: stabPct, accidentPct: accidentPct

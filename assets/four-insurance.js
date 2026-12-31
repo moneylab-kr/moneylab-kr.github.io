@@ -33,7 +33,6 @@
       size: selected('fi-size'),
       durunuri: isChecked('fi-durunuri'),
       year: isChecked('fi-year-2027') ? 2027 : 2026,
-      empPlan: isChecked('fi-empplan'),
       hasEmployees: isChecked('fi-staff-one')
     };
   }
@@ -48,7 +47,6 @@
       size: selected('fi-size'),
       durunuri: isChecked('fi-durunuri') ? '1' : '0',
       year: isChecked('fi-year-2027') ? '2027' : '2026',
-      empplan: isChecked('fi-empplan') ? '1' : '0',
       staff: isChecked('fi-staff-one') ? '1' : '0'
     };
   }
@@ -92,7 +90,7 @@
       checkOnly(STAFF_IDS, q.staff === '1' ? 'fi-staff-one' : 'fi-staff-none');
       applied = true;
     }
-    [['durunuri', 'fi-durunuri'], ['empplan', 'fi-empplan']].forEach(function (pair) {
+    [['durunuri', 'fi-durunuri']].forEach(function (pair) {
       if (q[pair[0]] != null && q[pair[0]] !== '' && $(pair[1])) {
         var s = String(q[pair[0]]);
         $(pair[1]).checked = !(s === '0' || s === 'no' || s === 'false');
@@ -141,8 +139,6 @@
         ? '지역가입자·개인사업자 열에는 이 금액을 연소득으로 그대로 넣고, 직장인 열에는 12로 나눈 월평균에서 비과세액을 뺀 보수월액을 넣습니다.'
         : '월급 총액입니다. 비과세 식대·차량유지비를 빼고 계산합니다. 연간 사업소득으로 바꾸면 지역가입자·개인사업자 비교가 연 소득 기준이 됩니다.';
     }
-    var planRow = $('fi-empplan-field');
-    if (planRow) planRow.style.opacity = (isChecked('fi-year-2027')) ? '1' : '0.55';
   }
 
   /* ---------- 공유 요약·카드 ---------- */

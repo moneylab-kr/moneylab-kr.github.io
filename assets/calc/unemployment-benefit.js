@@ -12,10 +12,10 @@ var UNEMPLOYMENT_BANDS = [
 { key: 'ge10', band: '10년 이상', minYears: 10, maxYears: null, under50: 240, senior: 270 }
 ];
 var UNEMPLOYMENT_BENEFIT = {
-sourceDate: '2026-12-30',
+sourceDate: '2026-12-31',
 years: {
-2026: { year: 2026, minWageHourly: 10320, benefitRate: 0.6, lowerRate: 0.8, lowerDaily: 66048, upperDaily: 68100, upperRule: 'fixed', upperDraftDaily: 68100 },
-2027: { year: 2027, minWageHourly: 10700, benefitRate: 0.6, lowerRate: 0.8, lowerDaily: 68480, upperDaily: 70534, upperRule: 'linked103', upperDraftDaily: 70568 }
+2026: { year: 2026, minWageHourly: 10320, benefitRate: 0.6, lowerRate: 0.8, lowerDaily: 66048, upperDaily: 68100, upperBaseDaily: 113500, upperRule: 'fixed' },
+2027: { year: 2027, minWageHourly: 10700, benefitRate: 0.6, lowerRate: 0.8, lowerDaily: 68480, upperDaily: 70568, upperBaseDaily: 117614, upperRule: 'wage1374' }
 },
 maxWage: 1000000000,
 maxHours: 8,
@@ -99,7 +99,7 @@ var full8 = Math.round(cfg.minWageHourly * 8 * cfg.lowerRate);
 warnings.push('1일 소정근로시간이 ' + hours + '시간이면 하한액도 그 시간에 비례해 ' + comma(cur.lowerDaily) + '원으로 낮아집니다(' + year + '년 8시간 하한 ' + comma(full8) + '원).');
 }
 if (year === 2027) {
-warnings.push('2027년 1월 1일 이후 이직자 기준입니다. 상한액 70,534원은 2026-12-29 국무회의에서 의결된 고용보험법 시행령 개정(하한액의 103% 연동, 2027-01-01 시행)에 따른 계산값이며, 공포본에서 원 단위가 확정됩니다(입법예고 산식은 70,568원).');
+warnings.push('2027년 1월 1일 이후 이직자 기준입니다. 상한액 70,568원은 고용보험법 시행령 제68조제1항(대통령령 제37052호, 2026-12-31 공포 · 2027-01-01 시행)의 산식(최저임금 10,700원 × 8시간 × 1.374 = 117,614.4원의 60% = 70,568.64원, 원 미만 절사)으로 계산한 금액입니다. 2026년 12월 31일까지 이직했다면 종전 상한 68,100원이 적용됩니다(부칙 제2조).');
 }
 if (band.key === 'lt1') {
 warnings.push('피보험기간 1년 미만은 소정급여일수가 120일입니다. 수급 자격에는 이직일 전 18개월 중 피보험단위기간 180일 이상이 필요합니다.');
@@ -142,7 +142,7 @@ daily: cur.daily, applied: cur.applied, appliedLabel: appliedLabel,
 verdictKey: verdictKey, verdictLabel: verdictLabel,
 monthly30: cur.daily * 30, total: cur.daily * days,
 waitDays: UNEMPLOYMENT_BENEFIT.waitDays, claimMonths: UNEMPLOYMENT_BENEFIT.claimMonths,
-upperRule: cfg.upperRule, upperDraftDaily: cfg.upperDraftDaily,
+upperRule: cfg.upperRule, upperBaseDaily: cfg.upperBaseDaily,
 daily2026: d26.daily, daily2027: d27.daily,
 applied2026: d26.applied, applied2027: d27.applied,
 lowerDaily2026: d26.lowerDaily, upperDaily2026: d26.upperDaily,

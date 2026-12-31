@@ -6725,14 +6725,16 @@
   /* =========================================================
      24) 4대보험료 비교 — 직장인 vs 지역가입자 vs 개인사업자 (four-insurance.html)
      ---------------------------------------------------------
-     2026년(확정) · 2027년(국민연금 10% 확정, 장기요양 13.90% 의결,
-     고용보험 2.0%는 정부안) 기준.
+     2026년(확정) · 2027년(국민연금 10%·고용보험 실업급여 2.0% 확정 — 대통령령 제37053호
+     2026-12-31 공포·2027-01-01 시행, 장기요양 13.90% 의결) 기준.
        · 국민연금 9.5% → 10.0% (근로자·사업주 각 1/2, 2033년 13%까지 매년 +0.5%p)
          기준소득월액 2026.7.1.~2027.6.30. 하한 41만 · 상한 659만 원
        · 건강보험 7.19% (2027년 동결), 근로자·사업주 각 3.595%
          본인 부담 상한 4,591,740원 · 하한 10,080원
        · 장기요양 건강보험료의 13.14% (2027년 13.90%) — 10원 미만 절사
-       · 고용보험 실업급여 1.8% (근로자·사업주 각 0.9%) + 고용안정·직업능력개발
+       · 고용보험 실업급여 1.8% (근로자·사업주 각 0.9%) → 2027년 2.0%(근로자·사업주 각 1.0%)
+         — 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령 제12조제1항제2호
+         (대통령령 제37053호, 2026-12-31 공포·2027-01-01 시행) + 고용안정·직업능력개발
          0.25% (150인 미만) · 0.45% (150인 이상 우선지원) · 0.65% (1,000인 미만) · 0.85%
        · 산재보험 2026년 업종별 고시(천분율) + 출퇴근재해 0.6‰, 전액 사업주
        · 두루누리: 10인 미만 사업장, 월평균보수 270만 원 미만 신규가입자
@@ -6754,7 +6756,7 @@
       },
       2027: {
         pensionPct: 10.0, healthPct: 7.19, ltcPctOfHealth: 13.90, ltcPct: 0.9994,
-        unempPct: 1.8, unempPlanPct: 2.0,
+        unempPct: 2.0, unempPlanPct: 2.0,
         pensionMin: 410000, pensionMax: 6590000,
         healthMinPremium: 10080, healthMaxPremium: 4591740,
         regionalMin: 20160, regionalMax: 4591740
@@ -6824,8 +6826,7 @@
     var dependents = Math.floor(Math.max(0, toNum(input.dependents, 0)));
     var industry = fourInsIndustryOf(input.industry);
     var size = fourInsSizeOf(input.size);
-    var empPlan = year === 2027 && !!input.empPlan;
-    var unempPct = empPlan ? cfg.unempPlanPct : cfg.unempPct;
+    var unempPct = cfg.unempPct;
     var unempEmployeePct = unempPct / 2;
     var stabPct = size.pct;
     var accidentPct = industry.pct;
@@ -6957,9 +6958,7 @@
     }
     warnings.push('지역가입자·직원 없는 개인사업자 건강보험은 소득분만 반영했습니다. 주택·토지·전월세 보증금 등 재산에 따른 재산보험료는 빠져 있습니다.');
     if (year === 2027) {
-      warnings.push('2027년은 국민연금 10%(확정)와 장기요양 13.90%(위원회 의결, 시행령 전)만 반영했습니다. 건강보험은 7.19% 동결이고, 고용보험 2.0%는 ' +
-        (empPlan ? '정부안(입법예고)을 선택해 반영했습니다.' : '아직 확정 전이라 현행 1.8%로 계산했습니다.') +
-        ' 산재보험 2027년 업종별 요율은 아직 고시 전이라 2026년 요율을 적용했습니다.');
+      warnings.push('2027년은 국민연금 10%, 고용보험 실업급여 2.0%(근로자·사업주 각 1.0%)를 반영했습니다. 고용보험 2.0%는 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령 제12조제1항제2호(대통령령 제37053호, 2026-12-31 공포 · 2027-01-01 시행)로 확정된 요율입니다. 장기요양 13.90%는 위원회 의결·시행령 국무회의 의결(2026.12.22)분이고, 건강보험은 7.19% 동결입니다. 산재보험 2027년 업종별 요율은 아직 고시 전이라 2026년 요율을 적용했습니다.');
       warnings.push('국민연금 기준소득월액 상·하한(41만~659만 원)은 2027년 6월 30일까지 적용됩니다. 2027년 7월 이후 상·하한은 아직 고시되지 않았습니다.');
     }
     warnings.push('직장인은 비과세 식대·차량유지비를 뺀 보수월액 기준입니다. 직장가입자의 보수 외 소득(연 2,000만 원 초과) 보험료와 연말정산은 반영하지 않았습니다.');
@@ -6981,7 +6980,6 @@
       sizeLabel: size.label,
       stabPct: stabPct,
       unempPct: unempPct,
-      empPlan: empPlan,
       rates: {
         pensionPct: cfg.pensionPct, healthPct: cfg.healthPct, ltcPctOfHealth: cfg.ltcPctOfHealth,
         ltcPct: cfg.ltcPct, unempPct: unempPct, stabPct: stabPct, accidentPct: accidentPct
@@ -16132,15 +16130,18 @@ function cryptoTaxCalc(input) {
 
   /* ---------- 실업급여(구직급여) 2027 (unemployment-benefit.html) — 35차 ---------- */
   var UNEMPLOYMENT_BENEFIT = {
-    sourceDate: '2026-12-30',
+    sourceDate: '2026-12-31',
     // 고용보험법 제45조·제46조(기초일액·구직급여일액 60%·최저구직급여일액 80%), 같은 법 시행령 제68조(기초일액 상한), 별표 1(소정급여일수)
     // 2026년 이직자: 최저임금 10,320원(고용노동부 고시) → 하한 66,048원(8시간) · 상한 68,100원(기초일액 113,500원 × 60%, 대통령령 제35934호)
     // 2027년 이직자: 최저임금 10,700원(고용노동부 고시 제2026-60호, 2026-08-05) → 하한 68,480원(8시간)
-    //   상한은 2026-12-29 국무회의 의결 고용보험법 시행령 개정(하한액의 103% 연동, 2027-01-01 시행) → 68,480원 × 103% = 70,534원
-    //   참고: 입법예고 산식(최저임금 × 8시간 × 1.374 × 60%) = 70,568원, 원 단위는 시행령 공포본에서 확정
+    //   상한: 고용보험법 시행령 제68조제1항(대통령령 제37052호, 2026-12-31 공포 · 2027-01-01 시행)
+    //     "이직일 당시 최저임금액 × 8시간 × 1.374배" = 10,700 × 8 × 1.374 = 117,614.4원(급여기초 임금일액 상한)
+    //     → 구직급여일액 상한 = 그 60% = 70,568.64원. 조문에 원 단위 단수 규정이 없어 원 미만을 버려(절사) 70,568원으로 계산
+    //   부칙 제2조: 시행 전(2026-12-31까지) 이직자는 종전 규정(상한 68,100원)
+    //   같은 시행령으로 예술인·노무제공자 구직급여일액 상한(제104조의8제4항·제104조의15제4항)도 제68조제1항 상한 × 60%로 연동 → 70,568원
     years: {
-      2026: { year: 2026, minWageHourly: 10320, benefitRate: 0.6, lowerRate: 0.8, lowerDaily: 66048, upperDaily: 68100, upperRule: 'fixed', upperDraftDaily: 68100 },
-      2027: { year: 2027, minWageHourly: 10700, benefitRate: 0.6, lowerRate: 0.8, lowerDaily: 68480, upperDaily: 70534, upperRule: 'linked103', upperDraftDaily: 70568 }
+      2026: { year: 2026, minWageHourly: 10320, benefitRate: 0.6, lowerRate: 0.8, lowerDaily: 66048, upperDaily: 68100, upperBaseDaily: 113500, upperRule: 'fixed' },
+      2027: { year: 2027, minWageHourly: 10700, benefitRate: 0.6, lowerRate: 0.8, lowerDaily: 68480, upperDaily: 70568, upperBaseDaily: 117614, upperRule: 'wage1374' }
     },
     maxWage: 1000000000,
     maxHours: 8,
@@ -16241,7 +16242,7 @@ function cryptoTaxCalc(input) {
       warnings.push('1일 소정근로시간이 ' + hours + '시간이면 하한액도 그 시간에 비례해 ' + comma(cur.lowerDaily) + '원으로 낮아집니다(' + year + '년 8시간 하한 ' + comma(full8) + '원).');
     }
     if (year === 2027) {
-      warnings.push('2027년 1월 1일 이후 이직자 기준입니다. 상한액 70,534원은 2026-12-29 국무회의에서 의결된 고용보험법 시행령 개정(하한액의 103% 연동, 2027-01-01 시행)에 따른 계산값이며, 공포본에서 원 단위가 확정됩니다(입법예고 산식은 70,568원).');
+      warnings.push('2027년 1월 1일 이후 이직자 기준입니다. 상한액 70,568원은 고용보험법 시행령 제68조제1항(대통령령 제37052호, 2026-12-31 공포 · 2027-01-01 시행)의 산식(최저임금 10,700원 × 8시간 × 1.374 = 117,614.4원의 60% = 70,568.64원, 원 미만 절사)으로 계산한 금액입니다. 2026년 12월 31일까지 이직했다면 종전 상한 68,100원이 적용됩니다(부칙 제2조).');
     }
     if (band.key === 'lt1') {
       warnings.push('피보험기간 1년 미만은 소정급여일수가 120일입니다. 수급 자격에는 이직일 전 18개월 중 피보험단위기간 180일 이상이 필요합니다.');
@@ -16286,7 +16287,7 @@ function cryptoTaxCalc(input) {
       verdictKey: verdictKey, verdictLabel: verdictLabel,
       monthly30: cur.daily * 30, total: cur.daily * days,
       waitDays: UNEMPLOYMENT_BENEFIT.waitDays, claimMonths: UNEMPLOYMENT_BENEFIT.claimMonths,
-      upperRule: cfg.upperRule, upperDraftDaily: cfg.upperDraftDaily,
+      upperRule: cfg.upperRule, upperBaseDaily: cfg.upperBaseDaily,
       daily2026: d26.daily, daily2027: d27.daily,
       applied2026: d26.applied, applied2027: d27.applied,
       lowerDaily2026: d26.lowerDaily, upperDaily2026: d26.upperDaily,
@@ -17524,7 +17525,7 @@ function cryptoTaxCalc(input) {
 
  /* ---------- 내보내기 ---------- */
   var Calc = { 
-    version: '1.36.0',
+    version: '1.37.0',
     // 배당
     ACCOUNTS: ACCOUNTS,
     simulateDividend: simulateDividend,
