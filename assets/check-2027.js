@@ -5,6 +5,8 @@
    - 소득·고용(직장인·프리랜서·최저임금·구직) × 주거(월세·1주택·생애최초·기타) × 추가 체크
    - 2027-01-01 시행 기준, 2026년 제도·요율과 비교. 법률 제22178호(지방세특례제한법) 반영.
    - 아동수당법 개정안(대안 2224172) 의결 대기·근로장려금 세부 산식 확정 전·실업급여 조건부는 합계 제외.
+   - 상단 예시 프리셋 칩(직장인·월세 / 최저임금 / 프리랜서 / 1주택자 / 생애최초+전기차 / 청년·월세):
+     입력칸을 채운 뒤 render() → Calc.check2027Calc 로 계산합니다(계산식은 calc-core 그대로).
    ========================================================= */
 (function () {
   'use strict';
@@ -95,31 +97,85 @@
     };
   }
 
+  function setRadio(name, v) {
+    var list = document.getElementsByName(name);
+    for (var i = 0; i < list.length; i++) if (list[i].value === v) { list[i].checked = true; return true; }
+    return false;
+  }
+  function setCheck(id, v) {
+    var el = $(id);
+    if (!el) return false;
+    el.checked = (String(v) === '1' || String(v) === 'true');
+    return true;
+  }
+
   function applyParams(q) {
     var applied = false;
-    function setRadio(name, v) {
-      var list = document.getElementsByName(name);
-      for (var i = 0; i < list.length; i++) if (list[i].value === v) { list[i].checked = true; applied = true; }
-    }
-    function setCheck(id, v) {
-      var el = $(id);
-      if (!el) return;
-      el.checked = (String(v) === '1' || String(v) === 'true');
-      applied = true;
-    }
-    if (q.job === 'employee' || q.job === 'freelance' || q.job === 'minwage' || q.job === 'jobseeker') setRadio('c7-job', q.job);
+    if (q.job === 'employee' || q.job === 'freelance' || q.job === 'minwage' || q.job === 'jobseeker') { if (setRadio('c7-job', q.job)) applied = true; }
     if (q.income != null && q.income !== '' && $('c7-income')) { $('c7-income').value = UI.won(Math.max(0, UI.parse(q.income))); applied = true; }
-    if (q.housing === 'rent' || q.housing === 'house' || q.housing === 'first' || q.housing === 'other') setRadio('c7-housing', q.housing);
+    if (q.housing === 'rent' || q.housing === 'house' || q.housing === 'first' || q.housing === 'other') { if (setRadio('c7-housing', q.housing)) applied = true; }
     if (q.rent != null && q.rent !== '' && $('c7-rent')) { $('c7-rent').value = UI.won(Math.max(0, UI.parse(q.rent))); applied = true; }
     if (q.price != null && q.price !== '' && $('c7-price')) { $('c7-price').value = UI.won(Math.max(0, UI.parse(q.price))); applied = true; }
-    if (q.youth != null && q.youth !== '') setCheck('c7-youth', q.youth);
-    if (q.under40 != null && q.under40 !== '') setCheck('c7-under40', q.under40);
-    if (q.eitc != null && q.eitc !== '') setCheck('c7-eitc', q.eitc);
+    if (q.youth != null && q.youth !== '') { if (setCheck('c7-youth', q.youth)) applied = true; }
+    if (q.under40 != null && q.under40 !== '') { if (setCheck('c7-under40', q.under40)) applied = true; }
+    if (q.eitc != null && q.eitc !== '') { if (setCheck('c7-eitc', q.eitc)) applied = true; }
     if (q.hh === 'single' || q.hh === 'singleEarner' || q.hh === 'dualEarner') { if ($('c7-eitc-household')) { $('c7-eitc-household').value = q.hh; applied = true; } }
-    if (q.ev != null && q.ev !== '') setCheck('c7-ev', q.ev);
-    if (q.child != null && q.child !== '') setCheck('c7-child', q.child);
+    if (q.ev != null && q.ev !== '') { if (setCheck('c7-ev', q.ev)) applied = true; }
+    if (q.child != null && q.child !== '') { if (setCheck('c7-child', q.child)) applied = true; }
     syncVisibility();
     return applied;
+  }
+
+  /* --- 예시 프리셋: 상단 칩을 누르면 조건만 채우고 계산은 render() → Calc.check2027Calc 에 맡깁니다 --- */
+  var PRESETS = {
+    'office-rent': { job: 'employee',  income: 40000000, housing: 'rent',  rent: 1000000, price: 500000000, youth: false, under40: true, eitc: false, eitcHousehold: 'singleEarner', ev: false, child: false },
+    'minwage':     { job: 'minwage',   income: 40000000, housing: 'rent',  rent: 1000000, price: 500000000, youth: false, under40: true, eitc: false, eitcHousehold: 'singleEarner', ev: false, child: false },
+    'freelance':   { job: 'freelance', income: 40000000, housing: 'rent',  rent: 1000000, price: 500000000, youth: false, under40: true, eitc: false, eitcHousehold: 'singleEarner', ev: false, child: false },
+    'one-house':   { job: 'employee',  income: 40000000, housing: 'house', rent: 1000000, price: 500000000, youth: false, under40: true, eitc: false, eitcHousehold: 'singleEarner', ev: false, child: false },
+    'first-ev':    { job: 'employee',  income: 40000000, housing: 'first', rent: 1000000, price: 500000000, youth: false, under40: true, eitc: false, eitcHousehold: 'singleEarner', ev: true,  child: false },
+    'youth-rent':  { job: 'employee',  income: 60000000, housing: 'rent',  rent: 1000000, price: 500000000, youth: true,  under40: true, eitc: false, eitcHousehold: 'singleEarner', ev: false, child: false }
+  };
+  var PRESET_KEYS = ['office-rent', 'minwage', 'freelance', 'one-house', 'first-ev', 'youth-rent'];
+
+  function applyPreset(key) {
+    var p = PRESETS[key];
+    if (!p) return;
+    setRadio('c7-job', p.job);
+    setRadio('c7-housing', p.housing);
+    if ($('c7-income')) $('c7-income').value = UI.won(p.income);
+    if ($('c7-rent')) $('c7-rent').value = UI.won(p.rent);
+    if ($('c7-price')) $('c7-price').value = UI.won(p.price);
+    setCheck('c7-youth', p.youth ? '1' : '0');
+    setCheck('c7-under40', p.under40 ? '1' : '0');
+    setCheck('c7-eitc', p.eitc ? '1' : '0');
+    setCheck('c7-ev', p.ev ? '1' : '0');
+    setCheck('c7-child', p.child ? '1' : '0');
+    if ($('c7-eitc-household')) $('c7-eitc-household').value = p.eitcHousehold;
+    render();
+  }
+
+  /* 현재 입력이 어느 프리셋과 같은지 — 같으면 그 칩만 aria-pressed="true" */
+  function presetOf(input) {
+    for (var k = 0; k < PRESET_KEYS.length; k++) {
+      var p = PRESETS[PRESET_KEYS[k]];
+      if (p.job !== input.job || p.housing !== input.housing) continue;
+      if ((p.job === 'employee' || p.job === 'freelance') && p.income !== input.income) continue;
+      if (p.housing === 'rent' && p.rent !== input.rent) continue;
+      if (p.housing === 'house' && p.price !== input.price) continue;
+      if (p.housing === 'first' && p.under40 !== input.under40) continue;
+      if (p.youth !== input.youth || p.eitc !== input.eitc || p.ev !== input.ev || p.child !== input.child) continue;
+      if (p.eitc && p.eitcHousehold !== input.eitcHousehold) continue;
+      return PRESET_KEYS[k];
+    }
+    return '';
+  }
+
+  function syncPresets(input) {
+    var active = presetOf(input);
+    var btns = document.querySelectorAll('[data-c7-preset]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-c7-preset') === active ? 'true' : 'false');
+    }
   }
 
   function jobText(r) {
@@ -155,15 +211,15 @@
       : (it.amount ? signedWon(it.amount) : '변화 없음');
     var links = (it.links || []).map(function (l) {
       return '<a href="' + UI.escape(l.href) + '">' + UI.escape(l.label) + ' →</a>';
-    }).join(' <span aria-hidden="true">·</span> ');
-    return '<div style="background:var(--surface);border:1px solid var(--line-soft);border-left:4px solid ' + color + ';border-radius:10px;padding:11px 13px;margin-top:8px">' +
-      '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px">' +
-        '<strong style="font-size:.87rem;line-height:1.45;color:var(--ink);word-break:keep-all">' + UI.escape(it.title) + '</strong>' +
-        '<span style="font-size:.85rem;font-weight:800;color:' + color + ';font-variant-numeric:tabular-nums;white-space:nowrap">' + amountText + '</span>' +
+    }).join(' ');
+    return '<div class="c7-item' + (it.group === 'pending' ? ' c7-item--pending' : '') + '" style="border-left-color:' + color + '">' +
+      '<div class="c7-item__top">' +
+        '<strong class="c7-item__title">' + UI.escape(it.title) + '</strong>' +
+        '<span class="c7-item__amount" style="color:' + color + '">' + amountText + '</span>' +
       '</div>' +
-      '<div style="margin-top:3px"><span style="font-size:.68rem;font-weight:700;color:var(--muted);border:1px solid var(--line-strong);border-radius:999px;padding:1px 7px;white-space:nowrap">' + UI.escape(it.badge || '') + '</span></div>' +
-      '<p style="margin:6px 0 0;font-size:.79rem;line-height:1.62;color:var(--ink-2);word-break:keep-all">' + UI.escape(it.detail) + '</p>' +
-      (links ? '<p style="margin:6px 0 0;font-size:.78rem;line-height:1.5">' + links + '</p>' : '') +
+      '<div><span class="c7-item__badge">' + UI.escape(it.badge || '') + '</span></div>' +
+      '<p class="c7-item__detail">' + UI.escape(it.detail) + '</p>' +
+      (links ? '<p class="c7-item__links"><span class="c7-item__lead">자세히 계산하기</span>' + links + '</p>' : '') +
     '</div>';
   }
 
@@ -181,6 +237,7 @@
     var input = currentInput();
     var r = Calc.check2027Calc(input);
     last = r;
+    syncPresets(input);
 
     /* --- 히어로 --- */
     if ($('out-c7-hero')) $('out-c7-hero').textContent = signedWon(r.total);
@@ -265,6 +322,18 @@
     form.addEventListener('input', render);
     form.addEventListener('change', render);
     UI.bindChips(form, render);
+
+    /* 예시 프리셋 칩 — data-c7-preset 값을 채워 render() */
+    var presetBox = form.querySelector('.c7-presets');
+    if (presetBox) {
+      presetBox.addEventListener('click', function (e) {
+        var t = e.target;
+        while (t && t !== presetBox) {
+          if (t.getAttribute && t.getAttribute('data-c7-preset')) { applyPreset(t.getAttribute('data-c7-preset')); return; }
+          t = t.parentNode;
+        }
+      });
+    }
 
     if (SHARE) {
       SHARE.init({
