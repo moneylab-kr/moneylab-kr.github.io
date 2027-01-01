@@ -4879,7 +4879,7 @@
       var evLimit = T.evLimits[year] || 0;
       if (year <= T.evUntilYear && evLimit > 0) {
         candidates.push({ key: 'ev', label: '전기차 감면(' + comma(evLimit / 10000) + '만 원 한도)', amount: Math.min(grossTax, evLimit),
-          note: year === 2026 ? '2026.12.31까지 취득분(인도일·잔금일 중 빠른 날)' : year + '년 취득분 · 2026-12-29 국회 본회의 통과·2026-12-31 공포(2027-01-01 시행)' });
+          note: year === 2026 ? '2026.12.31까지 취득분(인도일·잔금일 중 빠른 날)' : year + '년 취득분 · 법률 제22178호(2026-12-31 공포·2027-01-01 시행, 국회 대안 2224184)' });
       }
     }
     if (typeKey === 'hydrogen' && year <= T.hydrogenUntilYear) {
@@ -4944,10 +4944,10 @@
       warnings.push('차량 가격(또는 과세표준)을 입력하면 취득세가 계산됩니다.');
     }
     if (typeKey === 'ev' && year === 2026) {
-      warnings.push('전기차 취득세 140만 원 감면은 2026년 12월 31일까지 취득분(인도일·잔금일 중 빠른 날)에 적용됩니다. 2027년 취득분부터는 2026-12-29 국회 본회의를 통과하고 2026-12-31 공포된 지방세특례제한법 개정안(2027-01-01 시행)에 따라 2027년 90만 원, 2028~2029년 70만 원으로 줄어 연장됩니다.');
+      warnings.push('전기차 취득세 140만 원 감면은 2026년 12월 31일까지 취득분(인도일·잔금일 중 빠른 날)에 적용됩니다. 2027년 취득분부터는 2026-12-29 국회 본회의를 통과하고 2026-12-31 공포된 지방세특례제한법 일부개정(법률 제22178호, 2027-01-01 시행)에 따라 2027년 90만 원, 2028~2029년 70만 원으로 줄어 연장됩니다.');
     }
     if (typeKey === 'ev' && year >= 2027 && year <= 2029) {
-      warnings.push(year + '년 전기차 취득세 감면은 2026-12-29 국회 본회의를 통과하고 2026-12-31 공포된 지방세특례제한법 개정안(대안 2224184 · 2027-01-01 시행) 기준 ' + comma(T.evLimits[year] / 10000) + '만 원 한도입니다(2029년 12월 31일까지 취득분).');
+      warnings.push(year + '년 전기차 취득세 감면은 2026-12-29 국회 본회의를 통과하고 2026-12-31 공포된 지방세특례제한법 일부개정(법률 제22178호·국회 대안 2224184, 2027-01-01 시행) 기준 ' + comma(T.evLimits[year] / 10000) + '만 원 한도입니다(2029년 12월 31일까지 취득분).');
     }
     if (typeKey === 'ev' && year > 2029) {
       warnings.push('전기차 취득세 감면은 2029년 12월 31일까지 취득분에만 적용됩니다.');
@@ -6521,7 +6521,7 @@
       eduTax = roundTo10(price * 4000 / 1000000 * (1 - ofReliefRatio));
       var ofRuralRelief = roundTo10(ofRelief * ACQ_TAX.reliefRuralPct / 100);
       ruralTax += ofRuralRelief;
-      notes.push('생애최초 오피스텔 감면은 2026-12-29 국회 본회의 통과·2026-12-31 공포(2027-01-01 시행) 기준입니다. 감면액의 20%(' + comma(ofRuralRelief) + '원)는 농어촌특별세로 다시 부과됩니다.');
+      notes.push('생애최초 오피스텔 감면은 2026-12-31 공포된 지방세특례제한법 일부개정(법률 제22178호, 2027-01-01 시행) 기준입니다. 감면액의 20%(' + comma(ofRuralRelief) + '원)는 농어촌특별세로 다시 부과됩니다.');
     }
     if (input.firstTime && propertyType === 'commercial') {
       notes.push('상가는 생애최초 취득세 감면 대상이 아닙니다.');
@@ -6666,10 +6666,10 @@
       warnings.push('생애최초 감면은 본인과 배우자가 무주택일 때만 받을 수 있습니다. 주택 수 선택과 관계없이 1주택 표준세율과 감면으로 계산했습니다.');
     }
     if (f.firstTime && propertyType === 'officetel' && acq.reliefEligible) {
-      warnings.push('생애최초 오피스텔 감면은 2026-12-29 국회 본회의 통과·2026-12-31 공포(2027-01-01 시행) 기준 ' + comma(acq.reliefLimit / 10000) + '만 원 한도입니다. 감면액의 20%(' + comma(acq.ruralTax - roundTo10(price * 2000 / 1000000)) + '원)는 농어촌특별세로 다시 부과됩니다.');
+      warnings.push('생애최초 오피스텔 감면은 2026-12-31 공포된 지방세특례제한법 일부개정(법률 제22178호, 2027-01-01 시행) 기준 ' + comma(acq.reliefLimit / 10000) + '만 원 한도입니다. 감면액의 20%(' + comma(acq.ruralTax - roundTo10(price * 2000 / 1000000)) + '원)는 농어촌특별세로 다시 부과됩니다.');
     }
     if (f.firstTime && propertyType === 'officetel') {
-      warnings.push('생애최초 오피스텔 감면은 2026-12-29 국회 본회의 통과·2026-12-31 공포(2027-01-01 시행)로 2027년 1월 1일 이후 취득분부터 적용됩니다. 2026년 12월 31일까지 취득분은 종전 기준(주택만 대상)입니다.');
+      warnings.push('생애최초 오피스텔 감면은 2026-12-31 공포된 지방세특례제한법 일부개정(법률 제22178호, 2027-01-01 시행)으로 2027년 1월 1일 이후 취득분부터 적용됩니다. 2026년 12월 31일까지 취득분은 종전 기준(주택만 대상)입니다.');
     }
     if (f.firstTime && propertyType === 'commercial') {
       warnings.push('상가는 생애최초 취득세 감면 대상이 아닙니다.');
@@ -9868,7 +9868,7 @@
       label: isOfficetel ? '주거용 오피스텔 포함 (2027.1.1. 시행 예정)' : '주택 대상',
       pass: true,
       detail: isOfficetel
-        ? '주택법 제2조 제4호 오피스텔 — 2026-12-29 국회 본회의 통과·2026-12-31 공포(2027-01-01 시행)'
+        ? '주택법 제2조 제4호 오피스텔 — 지방세특례제한법 일부개정(법률 제22178호, 2026-12-31 공포·2027-01-01 시행)'
         : '지방세법 제11조제1항제8호 주택'
     });
     checks.push({
@@ -9879,7 +9879,7 @@
     checks.push({
       label: '2028년 12월 31일까지 취득',
       pass: true,
-      detail: '2027.1.1. 이후 취득분부터 개정 적용(국회 통과·2026-12-31 공포)'
+      detail: '2027.1.1. 이후 취득분부터 개정 적용(법률 제22178호, 2026-12-31 공포)'
     });
     checks.push({
       label: '감면 한도',
@@ -9918,10 +9918,10 @@
       warnings.push('오피스텔은 주택이 아니어서 취득세 4%·지방교육세 0.4%·농어촌특별세 0.2%가 적용되고, 감면받은 세액의 20%(' + comma(acq.ruralReliefTax) + '원)가 농어촌특별세로 다시 부과됩니다. 지방교육세는 감면 비율만큼 함께 감면했습니다(지자체 고지 방식에 따라 원 단위 차이 가능).');
     }
     if (isOfficetel && valid) {
-      warnings.push('오피스텔 생애최초 감면은 2026-12-29 국회 본회의를 통과한 개정안(2026-12-31 공포)으로 2027년 1월 1일 이후 취득분부터 적용됩니다. 2026년 12월 31일까지 취득분은 종전 기준(주택만 대상)입니다.');
+      warnings.push('오피스텔 생애최초 감면은 2026-12-29 국회 본회의를 통과한 개정(법률 제22178호, 2026-12-31 공포)으로 2027년 1월 1일 이후 취득분부터 적용됩니다. 2026년 12월 31일까지 취득분은 종전 기준(주택만 대상)입니다.');
     }
     if (under40 && valid) {
-      warnings.push('40세 미만 300만 원 한도는 2026-12-29 국회 본회의를 통과한 개정안(2026-12-31 공포)으로 2027년 1월 1일 이후 취득분부터 적용됩니다(취득일 현재 만 40세 미만).');
+      warnings.push('40세 미만 300만 원 한도는 2026-12-29 국회 본회의를 통과한 개정(법률 제22178호, 2026-12-31 공포)으로 2027년 1월 1일 이후 취득분부터 적용됩니다(취득일 현재 만 40세 미만).');
     }
     if (disposedSmall && valid && eligible) {
       warnings.push('소형 주택등 처분 특례(제3항 제7호)는 전용 40㎡ 이하·시가표준액 2억 원(수도권 4억 원) 이하 주택등(아파트 제외)을 1채 처분한 경우에만 적용되며, 둘 이상 처분하면 해당되지 않습니다.');
@@ -14165,7 +14165,7 @@
       var nb = hometownCreditOf(a, '2027', regionKey, false);
       var altRate3 = disaster ? HOMETOWN_DONATION.disasterRatePct : (regionKey === '4' ? 25 : 15);
       var altTotal = Math.round(nb.seg1 * 1) + Math.round(nb.seg2 * 50 / 100) + Math.round(nb.seg3 * altRate3 / 100);
-      warnings.push('2027년 ' + (regionKey === '3' ? '3권역 55%' : '4권역 55%·27.5%') + '는 소득세 공제율 50%·25%(조세특례제한법 제58조, 법률 제22152호)에 지방소득세 10% 감면을 더한 비율입니다. 지방세특례제한법 제167조의2 감면은 2026.12.31 일몰 예정이었으나 2026-12-29 국회 본회의를 통과하고 2026-12-31 공포된 개정안(의안 2224184, 2027-01-01 시행)로 2029.12.31까지 연장이 확정됐습니다. 세액공제용 권역 명단도 시행령 확정 전이라 고향사랑e음 공지로 확인하세요.');
+      warnings.push('2027년 ' + (regionKey === '3' ? '3권역 55%' : '4권역 55%·27.5%') + '는 소득세 공제율 50%·25%(조세특례제한법 제58조, 법률 제22152호)에 지방소득세 10% 감면을 더한 비율입니다. 지방세특례제한법 제167조의2 감면은 2026.12.31 일몰 예정이었으나 2026-12-29 국회 본회의를 통과하고 2026-12-31 공포된 지방세특례제한법 일부개정(법률 제22178호·국회 의안 2224184, 2027-01-01 시행)으로 2029.12.31까지 연장이 확정됐습니다. 세액공제용 권역 명단도 시행령 확정 전이라 고향사랑e음 공지로 확인하세요.');
     }
     if (limitedByTax) warnings.push('종합소득산출세액(' + comma(taxDue) + '원)을 넘는 세액공제 ' + comma(credit.total - taxDue) + '원은 공제되지 않고 다음 해로 이월되지 않습니다(조세특례제한법 제58조 제2항).');
     if (requested > 0 && requested < 100000) warnings.push('10만 원 이하 기부는 세액공제 100%지만, 기부처가 거주지가 아닌 다른 지자체여야 합니다(주민등록 기준).');
@@ -17524,6 +17524,322 @@ function cryptoTaxCalc(input) {
     return r;
   }
 
+  /* =========================================================
+     46) 2027 내 돈 뭐 바뀌지? 1분 진단기 (check-2027.html)
+     ---------------------------------------------------------
+     - 2026년 제도·요율과 2027년 제도·요율을 기존 계산 함수로 비교합니다.
+     - 기준일 2027-01-01. 지방세특례제한법 일부개정(법률 제22178호, 2026-12-31 공포·2027-01-01 시행) 반영.
+     - 아동수당법 개정안(대안 2224172, 2026-12-31 22시 기준 본회의 의결 대기)은 '확인 대기'로 합계에서 제외.
+     - 금액은 모두 '내 지갑에 남는 돈' 기준: 플러스 = 덜 내거나 더 받음, 마이너스 = 더 냄.
+     ========================================================= */
+  var CHECK2027 = {
+    asOf: '2027-01-01',
+    law22178: '지방세특례제한법 일부개정(법률 제22178호, 2026-12-31 공포·2027-01-01 시행)',
+    mealNonTaxable: 200000,
+    defaults: { job: 'employee', income: 40000000, housing: 'rent', rent: 1000000, price: 500000000 }
+  };
+
+  function check2027Option(res, key) {
+    var list = (res && res.options) ? res.options : [];
+    for (var i = 0; i < list.length; i++) if (list[i].key === key) return list[i];
+    return list[0];
+  }
+
+  function c7Won(n) {
+    var v = won(n);
+    return (v > 0 ? '+' : '') + comma(v) + '원';
+  }
+
+  function check2027Calc(input) {
+    input = input || {};
+    var job = String(input.job == null ? 'employee' : input.job);
+    if (job !== 'employee' && job !== 'freelance' && job !== 'minwage' && job !== 'jobseeker') job = 'employee';
+    var housing = String(input.housing == null ? 'rent' : input.housing);
+    if (housing !== 'rent' && housing !== 'house' && housing !== 'first' && housing !== 'other') housing = 'rent';
+    var youth = !!input.youth;
+    var under40 = !!input.under40;
+    var eitcOn = !!input.eitc;
+    var eitcHh = String(input.eitcHousehold == null ? 'singleEarner' : input.eitcHousehold);
+    if (eitcHh !== 'single' && eitcHh !== 'singleEarner' && eitcHh !== 'dualEarner') eitcHh = 'singleEarner';
+    var evOn = !!input.ev;
+    var childOn = !!input.child;
+
+    var income = nonNeg(input.income);
+    var rent = nonNeg(input.rent);
+    var price = nonNeg(input.price);
+
+    var items = [];
+    var notes = [];
+    var warnings = [];
+
+    /* ---- 1) 소득·고용 ---- */
+    var salary26 = 0, salary27 = 0;
+
+    if (job === 'employee') {
+      salary26 = income;
+      salary27 = income;
+      if (income > 0) {
+        var fi26 = fourInsuranceCalc({ year: 2026, basis: 'annual', amount: income, nonTaxable: CHECK2027.mealNonTaxable });
+        var fi27 = fourInsuranceCalc({ year: 2027, basis: 'annual', amount: income, nonTaxable: CHECK2027.mealNonTaxable });
+        var fe26 = check2027Option(fi26, 'employee');
+        var fe27 = check2027Option(fi27, 'employee');
+        var dIns = fe27.annual - fe26.annual;
+        var dp = fe27.items.pension - fe26.items.pension;
+        var dh = fe27.items.health - fe26.items.health;
+        var dl = fe27.items.ltc - fe26.items.ltc;
+        var de = fe27.items.employment - fe26.items.employment;
+        var dM = fe27.monthly - fe26.monthly;
+        items.push({
+          key: 'insurance', group: 'recurring', badge: '매년',
+          direction: dIns > 0 ? 'bad' : (dIns < 0 ? 'good' : 'neutral'),
+          amount: -dIns,
+          title: '4대보험료 근로자 부담 (요율 인상)',
+          detail: '국민연금 9.5%→10.0%(근로자 4.75%→5.0%) 월 ' + c7Won(dp) +
+            ' · 고용보험 실업급여 1.8%→2.0%(근로자 0.9%→1.0%) 월 ' + c7Won(de) +
+            ' · 장기요양 13.14%→13.90% 월 ' + c7Won(dl) +
+            ' · 건강보험 7.19% 동결(' + c7Won(dh) + ') → 합계 월 ' + c7Won(dM) + ' 부담 늘고 연 ' + c7Won(dIns) + ' 더 냅니다.' +
+            ' 연봉 ' + comma(income) + '원, 비과세 식대 월 20만 원 가정. 국민연금 기준소득월액 상·하한(41만~659만 원)은 2027-06-30까지 적용. 고용보험 2.0%는 대통령령 제37053호(2026-12-31 공포·2027-01-01 시행), 장기요양 13.90%는 대통령령 제37003호(2026-12-29 공포·2027-01-01 시행).',
+          links: [{ href: 'four-insurance.html', label: '4대보험료 비교' }, { href: 'salary.html', label: '연봉 실수령액' }]
+        });
+      } else {
+        notes.push('연봉을 입력하면 2027년 4대보험료 부담 변화를 계산합니다.');
+      }
+    } else if (job === 'freelance') {
+      if (income > 0) {
+        var w26 = withholdingOf(income, 'r33');
+        var w27 = withholdingOf(income, 'r22');
+        var dW = w27.totalTax - w26.totalTax;
+        items.push({
+          key: 'withholding', group: 'recurring', badge: '매년',
+          direction: dW < 0 ? 'good' : (dW > 0 ? 'bad' : 'neutral'),
+          amount: -dW,
+          title: '프리랜서 원천징수 3.3% → 2.2%',
+          detail: '2027-01-01 이후 지급분부터 소득세 3%→2%·지방소득세 0.3%→0.2% · 연 지급액 ' + comma(income) +
+            '원 기준 원천징수 ' + comma(w26.totalTax) + '원→' + comma(w27.totalTax) + '원으로 연 ' + comma(-dW) +
+            '원 덜 떼고 받습니다(월 ' + c7Won(Math.round(-dW / 12)) + ') · 의료보건·보험설계사·방문판매원 등 일부 직종은 3.3% 유지.' +
+            ' 원천징수는 5월 종합소득세로 정산하는 선납금이라 최종 세금이 줄어드는 것이 아니라 현금 흐름이 좋아지는 효과입니다. 지역가입자 국민연금 9.5%→10% 부담 증가는 별도입니다.',
+          links: [{ href: 'freelance.html', label: '프리랜서 원천징수' }, { href: 'income.html', label: '종합소득세(N잡)' }]
+        });
+      } else {
+        notes.push('연 지급액을 입력하면 2027년 원천징수 2.2% 변화를 계산합니다.');
+      }
+    } else if (job === 'minwage') {
+      var pw26 = PARTTIME.years['2026'];
+      var pw27 = PARTTIME.years['2027'];
+      var dWageM = pw27.monthlyMin - pw26.monthlyMin;
+      items.push({
+        key: 'minwage', group: 'recurring', badge: '매년',
+        direction: dWageM > 0 ? 'good' : 'neutral',
+        amount: dWageM * 12,
+        title: '최저임금 10,320원 → 10,700원',
+        detail: '2027년 최저시급 ' + comma(pw27.minWage) + '원(고용노동부 고시 제2026-60호, +' + pw27.raisePct + '%) · 주 40시간·월 209시간 기준 월 환산 ' +
+          comma(pw26.monthlyMin) + '원→' + comma(pw27.monthlyMin) + '원으로 월 ' + c7Won(dWageM) + ', 연 ' + c7Won(dWageM * 12) +
+          ' 인상(세전, 주휴수당 포함). 실제 인상분은 근무 시간에 비례합니다.',
+        links: [{ href: 'parttime-weekly.html', label: '주휴수당·최저시급' }, { href: 'holiday-pay.html', label: '공휴일·휴일수당' }]
+      });
+      var mi26 = fourInsuranceCalc({ year: 2026, basis: 'annual', amount: pw27.monthlyMin * 12, nonTaxable: 0 });
+      var mi27 = fourInsuranceCalc({ year: 2027, basis: 'annual', amount: pw27.monthlyMin * 12, nonTaxable: 0 });
+      var me26 = check2027Option(mi26, 'employee');
+      var me27 = check2027Option(mi27, 'employee');
+      var dInsM = me27.annual - me26.annual;
+      if (dInsM !== 0) {
+        items.push({
+          key: 'insurance-min', group: 'recurring', badge: '매년',
+          direction: dInsM > 0 ? 'bad' : (dInsM < 0 ? 'good' : 'neutral'),
+          amount: -dInsM,
+          title: '4대보험료 부담 (요율 인상)',
+          detail: '2027년 최저임금 월 환산 ' + comma(pw27.monthlyMin) + '원 기준 · 국민연금 9.5%→10.0%·고용보험 0.9%→1.0%·장기요양 13.14%→13.90%·건강보험 7.19% 동결 → 월 ' +
+            c7Won(me27.monthly - me26.monthly) + ' 부담 늘고 연 ' + c7Won(dInsM) + ' 더 냅니다 (비과세 식대 없음 가정).',
+          links: [{ href: 'four-insurance.html', label: '4대보험료 비교' }, { href: 'salary.html', label: '연봉 실수령액' }]
+        });
+      }
+      salary26 = pw26.monthlyMin * 12;
+      salary27 = pw27.monthlyMin * 12;
+    } else {
+      var u26 = UNEMPLOYMENT_BENEFIT.years[2026];
+      var u27 = UNEMPLOYMENT_BENEFIT.years[2027];
+      items.push({
+        key: 'unemployment', group: 'pending', badge: '조건부', direction: 'neutral', amount: 0,
+        title: '실업급여 상·하한 인상 (2027년 이직자)',
+        detail: '1일 상한 ' + comma(u26.upperDaily) + '원→' + comma(u27.upperDaily) + '원 · 하한 ' + comma(u26.lowerDaily) + '원→' + comma(u27.lowerDaily) +
+          '원 · 고용보험법 시행령 제68조제1항(대통령령 제37052호, 2026-12-31 공포·2027-01-01 시행) · 180일 이상 고용보험 가입·비자발적 이직 등 요건을 충족해야 하고 소정급여일수(120~270일)에 따라 금액이 달라 합계에서 제외합니다.',
+        links: [{ href: 'unemployment-benefit.html', label: '실업급여·구직급여' }, { href: 'severance.html', label: '퇴직금·실업급여' }]
+      });
+    }
+
+    /* ---- 2) 주거 형태 ---- */
+    if (housing === 'rent') {
+      if (!(rent > 0)) {
+        notes.push('월세액을 입력하면 2027년 월세 세액공제 한도 1,400만 원·청년 17% 변화를 계산합니다.');
+      } else if (!(salary26 > 0) || !(salary27 > 0)) {
+        notes.push('월세 세액공제는 근로소득(총급여 8,000만 원 이하)이 있어야 받습니다. 소득 유형을 직장인·최저임금으로 고르면 월세 공제 변화를 반영합니다.');
+      } else {
+        var r26 = rentTaxCreditCalc({ salary: salary26, rentMonthly: rent, months: 12, household: 'head', houseOk: true, movedIn: true, age: 0, otherIncome: 0 });
+        var r27 = rentTaxCreditCalc({ salary: salary27, rentMonthly: rent, months: 12, household: 'head', houseOk: true, movedIn: true, age: youth ? 30 : 0, otherIncome: 0 });
+        if (!r26.eligible && !r27.eligible) {
+          items.push({
+            key: 'rent', group: 'pending', badge: '대상 아님', direction: 'neutral', amount: 0,
+            title: '월세 세액공제 — 공제 대상 아님',
+            detail: '총급여 ' + comma(salary27) + '원 · 종합소득금액 ' + comma(r27.comprehensive) + '원 기준으로는 월세 세액공제 대상이 아닙니다(총급여 8,000만 원·종합소득금액 7,000만 원 이하 대상). 무주택 세대주·전입신고·85㎡ 이하 등 요건도 함께 확인하세요.',
+            links: [{ href: 'rent-tax-credit.html', label: '월세 세액공제' }, { href: 'yearend.html', label: '연말정산 환급' }]
+          });
+        } else {
+          var c26 = r26.eligible ? r26.credit : 0;
+          var l26 = r26.eligible ? r26.localSave : 0;
+          var t26 = c26 + l26;
+          var c27 = r27.eligible ? r27.nextCredit : 0;
+          var l27 = Math.round(c27 * RENT_TAX_CREDIT.localTaxRatePct / 100);
+          var t27 = c27 + l27;
+          var dRent = t27 - t26;
+          var rentAnnual = rent * 12;
+          items.push({
+            key: 'rent', group: 'recurring', badge: '매년', direction: dRent > 0 ? 'good' : (dRent < 0 ? 'bad' : 'neutral'),
+            amount: dRent,
+            title: '월세 세액공제 한도 1,000만→1,400만 원' + (youth ? ' · 청년 17%' : ''),
+            detail: '2026년 귀속: 연 월세 ' + comma(rentAnnual) + '원 중 ' + comma(r26.cappedRent) + '원 × ' + r26.ratePct + '% = ' + comma(c26) + '원(+지방소득세 ' + comma(l26) + '원) → ' +
+              '2027년 지급분: ' + comma(r27.nextCappedRent) + '원 × ' + r27.nextRatePct + '% = ' + comma(c27) + '원(+지방소득세 ' + comma(l27) + '원), 합계 ' + c7Won(dRent) +
+              ' · 한도 연 1,000만→1,400만 원, 청년(만 15~34세·시행령 확정 예정)' + (youth ? ' 우대 17% 적용' : '은 소득 구간과 관계없이 17%') +
+              ' · 2027-01-01 이후 지급하는 월세부터 적용되어 2028년 초 연말정산에 반영 · 지방소득세 10% 포함 · 총급여 8,000만 원·종합소득금액 7,000만 원 이하 무주택 세대주·전입신고 요건.',
+            links: [{ href: 'rent-tax-credit.html', label: '월세 세액공제' }, { href: 'yearend.html', label: '연말정산 환급' }]
+          });
+        }
+      }
+    } else if (housing === 'house') {
+      if (!(price > 0)) {
+        notes.push('공시가격을 입력하면 2027년 재산세 특례세율 연장·공정시장가액비율 변화를 계산합니다.');
+      } else {
+        var pt26 = propertyTaxCalc({ year: '2026', price: price, oneHouse: true });
+        var pt27 = propertyTaxCalc({ year: '2027', price: price, oneHouse: true });
+        var ptStd = propertyTaxCalc({ year: '2027', price: price, oneHouse: false });
+        var dProp = pt27.total - pt26.total;
+        var specialSave = ptStd.total - pt27.total;
+        var baseUp = ptStd.total - pt26.total;
+        var propDetail = '공시가격 ' + comma(price) + '원 1세대 1주택 · 2026년 재산세 ' + comma(pt26.total) + '원(공정시장가액비율 ' + pt26.ratioPct + '%) → 2027년 ' + comma(pt27.total) +
+          '원(비율 ' + pt27.ratioPct + '%, 2026년 대비 ' + c7Won(dProp) + ') · 비율 43~45%→60%로 과세표준이 늘어 ' + c7Won(baseUp) + ' 부담 요인';
+        if (specialSave > 0) {
+          propDetail += ' · 지방세법 제111조의2 1세대 1주택 특례세율(공시 9억 원 이하, 0.05%p 인하)을 2029-12-31 성립분까지 연장해 ' + c7Won(specialSave) + ' 절감(표준세율 적용 시 ' + comma(ptStd.total) + '원)';
+        } else {
+          propDetail += ' · 공시가격 9억 원 초과 1세대 1주택은 특례세율(0.05%p 인하) 대상이 아니어서 표준세율로 계산';
+        }
+        propDetail += ' · 2027년 비율 60%는 시행령 제109조 기준(개정 가능) · 지역자원시설세·과세표준상한 등은 미반영.';
+        items.push({
+          key: 'property', group: 'recurring', badge: '매년',
+          direction: dProp > 0 ? 'bad' : (dProp < 0 ? 'good' : 'neutral'),
+          amount: -dProp,
+          title: '재산세 (2027년 6월 1일 성립분)',
+          detail: propDetail,
+          links: [{ href: 'holding-tax.html', label: '재산세·종부세' }, { href: 'housing-tax-benefit.html', label: '1주택 비과세·생애최초 감면' }]
+        });
+      }
+    } else if (housing === 'first') {
+      var cap = under40 ? HOUSING_BENEFIT.firstReliefUnder40 : HOUSING_BENEFIT.firstReliefNormal;
+      items.push({
+        key: 'first-home', group: 'once', badge: '2027년 한 번', direction: 'good', amount: cap,
+        title: '생애최초 주택 취득세 감면 (2027년 취득분)',
+        detail: (under40
+          ? '만 40세 미만 한도 ' + comma(cap) + '원 — 2026년 200만 원에서 +100만 원 확대 · 주거용 오피스텔도 감면 대상에 포함'
+          : '만 40세 이상 한도 ' + comma(cap) + '원 — 2026년과 동일(만 40세 미만·전용 60㎡ 이하 소형·인구감소지역은 300만 원, 주거용 오피스텔은 2027년부터 포함)') +
+          ' · ' + CHECK2027.law22178 + ' 제36조의3 · 취득당시가액 12억 원 이하·본인과 배우자 무주택·성인·본인 거주 목적·3년 내 처분·임대 없음 · 산출 취득세가 한도보다 적으면 실제 감면은 그 금액까지(최대 한도) · 2028-12-31까지 취득분.',
+        links: [{ href: 'housing-tax-benefit.html', label: '생애최초 감면 판정' }, { href: 'real-estate-fee.html', label: '취득세·등기비용' }]
+      });
+    }
+
+    /* ---- 3) 추가 체크(토글) ---- */
+    if (youth && housing !== 'rent') {
+      notes.push('청년 우대는 월세 세액공제(주거 형태: 월세)에서 반영됩니다. 주거 형태를 월세로 고르면 2027년 17% 적용 여부를 계산합니다.');
+    }
+
+    if (eitcOn) {
+      var eitcCur = eitcHouseholdOf(eitcHh);
+      var eitcPv = EITC.preview2027[eitcHh];
+      var eitcIncome = 0;
+      if (job === 'employee') eitcIncome = Math.max(0, income - CHECK2027.mealNonTaxable * 12);
+      else if (job === 'freelance') eitcIncome = income;
+      else if (job === 'minwage') eitcIncome = PARTTIME.years['2027'].monthlyMin * 12;
+      if (!(eitcIncome > 0)) {
+        notes.push('근로장려금 기준 비교는 소득이 있는 유형(직장인·프리랜서·최저임금)에서 계산합니다.');
+      } else if (eitcPv) {
+        var eOk27 = eitcIncome < eitcPv.incomeLimit;
+        var eOk26 = eitcIncome < eitcCur.incomeLimit;
+        var eState = eOk27
+          ? ('2027년 귀속 기준 해당' + (eOk26 ? ' (2026년 귀속 기준도 해당)' : ' — 2026년 귀속 기준은 초과해 2027년에 새로 해당'))
+          : (eOk26 ? '2026년 귀속 기준에는 해당하지만 2027년 기준에서는 제외' : '2027년 귀속 기준도 초과');
+        items.push({
+          key: 'eitc', group: 'pending', badge: '참고', direction: 'neutral', amount: 0,
+          title: '근로장려금 2027년 귀속 기준 (참고)',
+          detail: eitcCur.label + ' · 2027년 귀속부터 총소득 기준 ' + comma(eitcPv.incomeLimit) + '원 미만·최대 ' + comma(eitcPv.max) + '원 (2026년 귀속 ' + comma(eitcCur.incomeLimit) + '원 미만·최대 ' + comma(eitcCur.max) + '원, 가구별 최대 +15·25·30만 원) · ' +
+            '내 소득(총급여 추정) ' + comma(eitcIncome) + '원 기준 ' + eState + ' · 2027년 세부 산정식(점증·평탄 구간)은 확정 전이라 지급액은 합계에서 제외하고 eitc.html에서 확인합니다. 재산 2.4억 원 미만·부양자녀 요건 별도.',
+          links: [{ href: 'eitc.html', label: '근로·자녀장려금' }, { href: 'median-income.html', label: '기준 중위소득' }]
+        });
+      }
+    }
+
+    if (evOn) {
+      var ev26 = CAR_ACQ.evLimits[2026];
+      var ev27 = CAR_ACQ.evLimits[2027];
+      var ev28 = CAR_ACQ.evLimits[2028];
+      items.push({
+        key: 'ev', group: 'once', badge: '2027년 한 번', direction: 'good', amount: ev27,
+        title: '전기차 취득세 감면 (2027년 취득분)',
+        detail: '2027년 감면 한도 ' + comma(ev27) + '원 — 2026년 ' + comma(ev26) + '원에서 ' + comma(ev26 - ev27) + '원 축소 · 2028~2029년 ' + comma(ev28) + '원 · ' +
+          CHECK2027.law22178 + ' 제66조 제4항 · 2029-12-31까지 취득분 · 취득세에서 감면(신차·중고차 모두, 인도일·잔금일 중 빠른 날 기준) · 전기차 보조금은 별도.',
+        links: [{ href: 'car.html', label: '자동차세·취득세' }, { href: 'ev-vs-gas.html', label: '전기차 유지비 손익분기' }]
+      });
+    }
+
+    if (childOn) {
+      var cbNew = childBenefitCalc({ rank: 'first', year: 2027, month: 1, care: 'home', careFrom: 13, region: 'metro', voucher: false, local: 0 });
+      var cbOld = childBenefitCalc({ rank: 'first', year: 2026, month: 12, care: 'home', careFrom: 13, region: 'metro', voucher: false, local: 0 });
+      var dChild = cbNew.firstYear - cbOld.firstYear;
+      items.push({
+        key: 'child', group: 'pending', badge: '의결 대기', direction: 'neutral', amount: dChild,
+        title: '2027 출산·육아 지원금 개편안 (참고)',
+        detail: '2027년 1월 이후 출생·첫째·가정양육·수도권 기준 첫 해(0~11개월) ' + comma(cbNew.firstYear) + '원 — 2026년 12월 출생 현행 ' + comma(cbOld.firstYear) + '원보다 ' + c7Won(dChild) +
+          ' · 아동기본수당 월 20만 원 + 가정보육 가산금 월 30만 원 + 아이맞이지원금 1,000만 원 · 근거 아동수당법 개정안(대안 2224172)이 2026-12-31 22시 기준 본회의 의결 대기(국회 계류)라 확정 전까지 합계에서 제외 · 통과 시 2027년 7월 1일 시행·1~6월 출생아 차액 정산.',
+        links: [{ href: 'child-benefit.html', label: '출산·육아 지원금 타임라인' }, { href: 'parental-leave.html', label: '육아휴직·부모급여' }]
+      });
+    }
+
+    /* ---- 합계 ---- */
+    var goodTotal = 0, badTotal = 0, recurringTotal = 0, onceTotal = 0, pendingTotal = 0;
+    var goods = [], bads = [], others = [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (it.group === 'pending') {
+        pendingTotal += (it.amount || 0);
+        others.push(it);
+        continue;
+      }
+      if (it.amount > 0) {
+        goodTotal += it.amount;
+        goods.push(it);
+      } else if (it.amount < 0) {
+        badTotal += it.amount;
+        bads.push(it);
+      } else {
+        others.push(it);
+        continue;
+      }
+      if (it.group === 'once') onceTotal += it.amount; else recurringTotal += it.amount;
+    }
+    var total = recurringTotal + onceTotal;
+    var monthly = Math.round(recurringTotal / 12);
+
+    return {
+      valid: true,
+      asOf: CHECK2027.asOf,
+      job: job, housing: housing, youth: youth, under40: under40,
+      eitc: eitcOn, eitcHousehold: eitcHh, ev: evOn, child: childOn,
+      income: income, rent: rent, price: price,
+      items: items, goods: goods, bads: bads, others: others,
+      goodTotal: goodTotal, badTotal: badTotal,
+      recurringTotal: recurringTotal, onceTotal: onceTotal,
+      total: total, monthly: monthly, pendingTotal: pendingTotal,
+      notes: notes, warnings: warnings
+    };
+  }
+
+
  /* ---------- 내보내기 ---------- */
   var Calc = { 
     version: '1.37.0',
@@ -17949,6 +18265,9 @@ function cryptoTaxCalc(input) {
     cbSchoolFebMonth: cbSchoolFebMonth,
     cbCoreCalc: cbCoreCalc,
     childBenefitCalc: childBenefitCalc,
+    // 2027 내 돈 뭐 바뀌지? 1분 진단기 (check-2027.html) — 46차
+    CHECK2027: CHECK2027,
+    check2027Calc: check2027Calc,
     // 유틸
     floorTo: floorTo
   };

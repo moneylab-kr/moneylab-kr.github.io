@@ -401,7 +401,7 @@ ofReliefRatio = acqTax > 0 ? ofRelief / acqTax : 0;
 eduTax = roundTo10(price * 4000 / 1000000 * (1 - ofReliefRatio));
 var ofRuralRelief = roundTo10(ofRelief * ACQ_TAX.reliefRuralPct / 100);
 ruralTax += ofRuralRelief;
-notes.push('생애최초 오피스텔 감면은 2026-12-29 국회 본회의 통과·2026-12-31 공포(2027-01-01 시행) 기준입니다. 감면액의 20%(' + comma(ofRuralRelief) + '원)는 농어촌특별세로 다시 부과됩니다.');
+notes.push('생애최초 오피스텔 감면은 2026-12-31 공포된 지방세특례제한법 일부개정(법률 제22178호, 2027-01-01 시행) 기준입니다. 감면액의 20%(' + comma(ofRuralRelief) + '원)는 농어촌특별세로 다시 부과됩니다.');
 }
 if (input.firstTime && propertyType === 'commercial') {
 notes.push('상가는 생애최초 취득세 감면 대상이 아닙니다.');
@@ -531,10 +531,10 @@ if (f.firstTime && propertyType === 'house' && houseCount > 1) {
 warnings.push('생애최초 감면은 본인과 배우자가 무주택일 때만 받을 수 있습니다. 주택 수 선택과 관계없이 1주택 표준세율과 감면으로 계산했습니다.');
 }
 if (f.firstTime && propertyType === 'officetel' && acq.reliefEligible) {
-warnings.push('생애최초 오피스텔 감면은 2026-12-29 국회 본회의 통과·2026-12-31 공포(2027-01-01 시행) 기준 ' + comma(acq.reliefLimit / 10000) + '만 원 한도입니다. 감면액의 20%(' + comma(acq.ruralTax - roundTo10(price * 2000 / 1000000)) + '원)는 농어촌특별세로 다시 부과됩니다.');
+warnings.push('생애최초 오피스텔 감면은 2026-12-31 공포된 지방세특례제한법 일부개정(법률 제22178호, 2027-01-01 시행) 기준 ' + comma(acq.reliefLimit / 10000) + '만 원 한도입니다. 감면액의 20%(' + comma(acq.ruralTax - roundTo10(price * 2000 / 1000000)) + '원)는 농어촌특별세로 다시 부과됩니다.');
 }
 if (f.firstTime && propertyType === 'officetel') {
-warnings.push('생애최초 오피스텔 감면은 2026-12-29 국회 본회의 통과·2026-12-31 공포(2027-01-01 시행)로 2027년 1월 1일 이후 취득분부터 적용됩니다. 2026년 12월 31일까지 취득분은 종전 기준(주택만 대상)입니다.');
+warnings.push('생애최초 오피스텔 감면은 2026-12-31 공포된 지방세특례제한법 일부개정(법률 제22178호, 2027-01-01 시행)으로 2027년 1월 1일 이후 취득분부터 적용됩니다. 2026년 12월 31일까지 취득분은 종전 기준(주택만 대상)입니다.');
 }
 if (f.firstTime && propertyType === 'commercial') {
 warnings.push('상가는 생애최초 취득세 감면 대상이 아닙니다.');
