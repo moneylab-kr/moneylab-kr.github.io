@@ -240,10 +240,10 @@
     }
     out.push('<line class="cdv-mark" x1="' + thrX.toFixed(1) + '" y1="14" x2="' + thrX.toFixed(1) + '" y2="40"/>');
     if (r.exceeded) {
-      var capTxt = over > 0 ? '초과 ' + shortW(over) + ' → 공제 ' + shortW(r.raw) : '문턱 도달 → 공제 ' + shortW(r.raw);
+      var capTxt = over > 0 ? '초과 ' + UI.shortWon(over) + ' → 공제 ' + UI.shortWon(r.raw) : '문턱 도달 → 공제 ' + UI.shortWon(r.raw);
       out.push('<text class="cdv-t-cap" x="' + (W - 1.5) + '" y="53" text-anchor="end">' + UI.escape(capTxt) + '</text>');
     } else {
-      out.push('<text class="cdv-t-cap" x="' + (W - 1.5) + '" y="53" text-anchor="end">문턱까지 ' + UI.escape(shortW(shortfall)) + ' 남음</text>');
+      out.push('<text class="cdv-t-cap" x="' + (W - 1.5) + '" y="53" text-anchor="end">문턱까지 ' + UI.escape(UI.shortWon(shortfall)) + ' 남음</text>');
     }
     // 2) 지출 구성 바 — 현재 사용액 합계의 결제수단별 비중
     out.push('<text class="cdv-t-md" x="0" y="76">지출 구성</text>');
