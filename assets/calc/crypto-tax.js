@@ -132,7 +132,7 @@ if (rawProceeds > CRYPTO_TAX.maxAmount || rawRent > CRYPTO_TAX.maxAmount || rawC
 warnings.push('금액은 최대 1조 원까지 계산합니다.');
 }
 if (valid && !taxed) {
-warnings.push(year + '년 양도·대여분은 2029년 1월 1일 시행 전이라 과세 대상이 아닙니다. 2029년 1월 1일 이후 양도·대여분부터 과세합니다(소득세법 부칙, 법률 제22151호).');
+warnings.push(year + '년 양도·대여분은 2029년 1월 1일 시행 전이라 과세 대상이 아닙니다. 2029년 1월 1일 이후 양도·대여분부터 과세합니다(소득세법·지방세법 부칙, 법률 제22151호·제22177호).');
 }
 if (valid && taxed && income < 0) {
 warnings.push('가상자산결손금 ' + comma(currentLoss) + '원이 발생했습니다. 결손금은 발생 과세기간 종료일부터 3년 이내에 끝나는 과세기간의 가상자산소득금액에서 공제할 수 있습니다(제46조의3). 이월공제를 받으려면 손실만 난 해에도 다음 해 5월에 신고해야 합니다.');

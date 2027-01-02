@@ -3867,3 +3867,99 @@ body.page-home .page { padding-top: 8px; }
 @media print {
   .c7-back, .c7-jump { display: none !important; }
 }
+
+/* ==== 48차: 연말정산(yearend.html) ↔ 카드 소득공제(card-deduction.html) ↔ 2027 1분 진단기(check-2027.html) 착지 동선 ====
+   1) .page-next  : 페이지 제목 아래 한 줄 가로 스크롤 바로가기(모바일 첫 화면에서 형제 계산기·진단기로 바로 이동)
+   2) .result-next: 결과 패널 맨 아래 '이 결과, 이어서 계산' 링크(결과를 본 직후 다음 계산으로 자연스럽게) */
+.page-next {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin: 10px 0 0;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.page-next::-webkit-scrollbar { display: none; }
+.page-next a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 11px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.page-next a::after { content: "→"; font-weight: 700; }
+.page-next a:hover { background: var(--accent); color: #fff; }
+.page-next a:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+.result-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 2px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-strong);
+}
+.result-next__label {
+  flex: 0 0 100%;
+  font-size: .74rem;
+  font-weight: 750;
+  color: var(--muted);
+  letter-spacing: .01em;
+}
+.result-next a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .82rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.result-next a::after { content: "→"; font-weight: 700; }
+.result-next a:hover { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent-dark); }
+.result-next a:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.result-next a.result-next__primary {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+html[data-theme="dark"] .page-next a:hover,
+html[data-theme="dark"] .result-next a:hover,
+html[data-theme="dark"] .result-next a.result-next__primary:hover { background: var(--accent-btn); color: #fff; }
+
+@media (max-width: 700px) {
+  .page-next {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
+    padding-right: 16px;
+  }
+}
+@media (max-width: 480px) {
+  .result-next a { white-space: normal; }
+}
+@media print {
+  .page-next, .result-next { display: none !important; }
+}

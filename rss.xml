@@ -5,22 +5,71 @@
     <link>https://moneylab-kr.github.io/</link>
     <description>2026·2027년 세법·요율 기준 연봉 실수령액, 연말정산 환급, 배당·ISA 절세, 전월세, 취득세·양도세·증여세, 재산세·종부세, 대출·DSR, 예적금·연금, 국내주식 양도세, 주휴수당, 인적공제, 설 세뱃돈·목돈 목표 등 금융 계산기 71종을 무료로 계산합니다.</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 09:00:00 +0900</lastBuildDate>
     <generator>moneylab build_rss.py</generator>
     <atom:link rel="self" type="application/rss+xml" href="https://moneylab-kr.github.io/rss.xml" />
     <item>
       <title>세후지갑 계산기 2026·2027 | 연봉·연말정산·부동산·대출·절세 계산기 71종</title>
       <link>https://moneylab-kr.github.io/</link>
       <guid isPermaLink="true">https://moneylab-kr.github.io/</guid>
-      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
       <description>2026·2027년 세법·요율 기준 연봉 실수령액, 연말정산 환급, 배당·ISA 절세, 전월세, 취득세·양도세·증여세, 재산세·종부세, 대출·DSR, 예적금·연금, 국내주식 양도세, 주휴수당, 인적공제, 설 세뱃돈·목돈 목표 등 금융 계산기 71종을 무료로 계산합니다.</description>
     </item>
     <item>
       <title>2027 내 돈 뭐 바뀌지? 1분 진단기 — 2026·2027 세금·보험·지원금 | 세후지갑</title>
       <link>https://moneylab-kr.github.io/check-2027.html</link>
       <guid isPermaLink="true">https://moneylab-kr.github.io/check-2027.html</guid>
-      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
       <description>2027년 1월 1일 시행 세금·4대보험·월세 세액공제·재산세·생애최초 취득세·전기차 감면이 내 지갑을 얼마나 바꾸는지 30초 만에 진단합니다. 2026년과 비교한 연간·월 평균 변화액과 법률 제22178호 반영 근거를 함께 보여줍니다.</description>
+    </item>
+    <item>
+      <title>2026·2027 연말정산 환급 계산기 — 예상 환급액·추가납부액 3분 계산 | 세후지갑</title>
+      <link>https://moneylab-kr.github.io/yearend.html</link>
+      <guid isPermaLink="true">https://moneylab-kr.github.io/yearend.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <description>2026·2027년 연말정산 환급액을 계산합니다. 총급여·기납부세액·부양가족·카드·연금계좌·월세·의료비·교육비·기부금을 넣으면 예상 환급액 또는 추가납부액을 알려줍니다.</description>
+    </item>
+    <item>
+      <title>자동차세 연납·취득세(등록세) 계산기 2026·2027 — 1월 연납 4.58% 할인 | 세후지갑</title>
+      <link>https://moneylab-kr.github.io/car.html</link>
+      <guid isPermaLink="true">https://moneylab-kr.github.io/car.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <description>2026·2027년 자동차세 연납 공제(1월 4.58%·3월 3.77%)와 전기차 연 13만 원, 취득세 7%·감면(법률 제22178호, 2026-12-31 공포)을 계산합니다. 대중교통 환급은 K-패스·기후동행패스 비교 계산기로.</description>
+    </item>
+    <item>
+      <title>실전 금융·절세 가이드 2026·2027 — 배당세·4대보험·퇴직금 | 세후지갑</title>
+      <link>https://moneylab-kr.github.io/guide.html</link>
+      <guid isPermaLink="true">https://moneylab-kr.github.io/guide.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <description>2026·2027년 배당세 15.4%·ISA, 4대 보험, 프리랜서 3.3%→2.2%, 전월세, 퇴직금·실업급여, 대출·DSR, 양도세·증여세, 연금저축·IRP, 해외·국내주식 양도세, 연차수당, 월세 세액공제, 주휴수당·최저시급, 축의금, 기준 중위소득까지 정리한 실전 가이드.</description>
+    </item>
+    <item>
+      <title>사이트 소개 및 계산 기준 | 세후지갑 계산기</title>
+      <link>https://moneylab-kr.github.io/about.html</link>
+      <guid isPermaLink="true">https://moneylab-kr.github.io/about.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <description>세후지갑 계산기가 무엇을 계산하고 무엇을 계산하지 않는지, 어떤 세율과 제도를 어느 시점 기준으로 반영했는지 정리했습니다. 연봉 실수령액(4대 보험·근로소득세), 배당·프리랜서·전월세·퇴직금·실업급여·대출 이자 계산의 가정과 출처를 확인하세요.</description>
+    </item>
+    <item>
+      <title>신용카드·체크카드 소득공제 계산기 2026·2027 — 황금비율 | 세후지갑</title>
+      <link>https://moneylab-kr.github.io/card-deduction.html</link>
+      <guid isPermaLink="true">https://moneylab-kr.github.io/card-deduction.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <description>2026·2027년 연말정산 카드 소득공제를 계산합니다. 총급여 25% 문턱, 신용카드 15%·체크카드 30%·전통시장·대중교통 40% 공제율과 한도를 반영해 예상 절세액과 남은 소비의 황금비율을 알려줍니다.</description>
+    </item>
+    <item>
+      <title>재산세·종합부동산세 계산기 2026·2027 — 보유세 한 번에 | 세후지갑</title>
+      <link>https://moneylab-kr.github.io/holding-tax.html</link>
+      <guid isPermaLink="true">https://moneylab-kr.github.io/holding-tax.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <description>공시가격과 주택 수를 넣으면 2026·2027년 재산세(본세·도시지역분·지방교육세)와 종합부동산세(공제·세율·재산세 공제·고령자·기간 세액공제)·농어촌특별세를 한 번에 계산합니다.</description>
+    </item>
+    <item>
+      <title>가상자산 양도소득세 계산기 2026·2027 — 2029 시행·22%·250만 원 공제 | 세후지갑</title>
+      <link>https://moneylab-kr.github.io/crypto-tax.html</link>
+      <guid isPermaLink="true">https://moneylab-kr.github.io/crypto-tax.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <description>2026·2027년 개정 소득세법(2029년 1월 1일 시행) 기준 가상자산 양도소득세 계산기. 코인 양도차익에서 연 250만 원을 공제한 22%(소득세 20%+지방 2%), 3년 이월결손금, 2028년 말 시가 의제취득가액, 취득가액 50% 의제를 반영합니다.</description>
     </item>
     <item>
       <title>부동산 취득세·복비 계산기 2026·2027 — 집 살 때 필요한 현금 | 세후지갑</title>
@@ -28,27 +77,6 @@
       <guid isPermaLink="true">https://moneylab-kr.github.io/realestate.html</guid>
       <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
       <description>2026·2027년 부동산 취득세·중개보수(복비)를 계산합니다. 취득가액 6억·9억 구간 세율, 다주택 중과, 생애최초 감면, 월세 환산보증금과 부가세를 반영해 총 필요 현금을 보여줍니다.</description>
-    </item>
-    <item>
-      <title>자동차세 연납·취득세(등록세) 계산기 2026·2027 — 1월 연납 4.58% 할인 | 세후지갑</title>
-      <link>https://moneylab-kr.github.io/car.html</link>
-      <guid isPermaLink="true">https://moneylab-kr.github.io/car.html</guid>
-      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
-      <description>2026·2027년 자동차세 연납 공제(1월 4.58%·3월 3.77%)와 전기차 연 13만 원, 취득세 7%·감면(법률 제22178호, 2026-12-31 공포)을 계산합니다. 대중교통 환급은 K-패스·기후동행패스 비교 계산기로.</description>
-    </item>
-    <item>
-      <title>실전 금융·절세 가이드 2026·2027 — 배당세·4대보험·퇴직금 | 세후지갑</title>
-      <link>https://moneylab-kr.github.io/guide.html</link>
-      <guid isPermaLink="true">https://moneylab-kr.github.io/guide.html</guid>
-      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
-      <description>2026·2027년 배당세 15.4%·ISA, 4대 보험, 프리랜서 3.3%→2.2%, 전월세, 퇴직금·실업급여, 대출·DSR, 양도세·증여세, 연금저축·IRP, 해외·국내주식 양도세, 연차수당, 월세 세액공제, 주휴수당·최저시급, 축의금, 기준 중위소득까지 정리한 실전 가이드.</description>
-    </item>
-    <item>
-      <title>사이트 소개 및 계산 기준 | 세후지갑 계산기</title>
-      <link>https://moneylab-kr.github.io/about.html</link>
-      <guid isPermaLink="true">https://moneylab-kr.github.io/about.html</guid>
-      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
-      <description>세후지갑 계산기가 무엇을 계산하고 무엇을 계산하지 않는지, 어떤 세율과 제도를 어느 시점 기준으로 반영했는지 정리했습니다. 연봉 실수령액(4대 보험·근로소득세), 배당·프리랜서·전월세·퇴직금·실업급여·대출 이자 계산의 가정과 출처를 확인하세요.</description>
     </item>
     <item>
       <title>부동산 중개수수료·취득세·등기비용 2026·2027 — 복비·국민주택채권·퇴거 정산</title>
@@ -121,13 +149,6 @@
       <description>2026·2027년 연봉 인상률·성과급·이직 연봉 인상에 따른 실수령액 변화를 계산합니다. 4대 보험·근로소득세를 반영한 월·연 증가액과 실효 한계공제율을 비교합니다.</description>
     </item>
     <item>
-      <title>신용카드·체크카드 소득공제 계산기 2026·2027 — 황금비율 | 세후지갑</title>
-      <link>https://moneylab-kr.github.io/card-deduction.html</link>
-      <guid isPermaLink="true">https://moneylab-kr.github.io/card-deduction.html</guid>
-      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2026·2027년 연말정산 카드 소득공제를 계산합니다. 총급여 25% 문턱, 신용카드 15%·체크카드 30%·전통시장·대중교통 40% 공제율과 한도를 반영해 예상 절세액과 남은 소비의 황금비율을 알려줍니다.</description>
-    </item>
-    <item>
       <title>카드 할부 vs 일시불 계산기 2026·2027 — 리볼빙·무이자 | 세후지갑</title>
       <link>https://moneylab-kr.github.io/installment-vs-cash.html</link>
       <guid isPermaLink="true">https://moneylab-kr.github.io/installment-vs-cash.html</guid>
@@ -175,13 +196,6 @@
       <guid isPermaLink="true">https://moneylab-kr.github.io/parttime-weekly.html</guid>
       <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
       <description>시급과 1주 소정근로시간을 넣으면 2026·2027년 최저임금(10,320원·10,700원)과 주휴수당, 주 15시간 기준, 4대보험·3.3% 공제 후 월 실수령액을 계산합니다.</description>
-    </item>
-    <item>
-      <title>재산세·종합부동산세 계산기 2026·2027 — 보유세 한 번에 | 세후지갑</title>
-      <link>https://moneylab-kr.github.io/holding-tax.html</link>
-      <guid isPermaLink="true">https://moneylab-kr.github.io/holding-tax.html</guid>
-      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
-      <description>공시가격과 주택 수를 넣으면 2026·2027년 재산세(본세·도시지역분·지방교육세)와 종합부동산세(공제·세율·재산세 공제·고령자·기간 세액공제)·농어촌특별세를 한 번에 계산합니다.</description>
     </item>
     <item>
       <title>실업급여 계산기 2026·2027 — 1일 구직급여·소정급여일수 120~270일 | 세후지갑</title>
@@ -245,13 +259,6 @@
       <guid isPermaLink="true">https://moneylab-kr.github.io/national-pension.html</guid>
       <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
       <description>2026년 9.5%→2027년 10.0% 보험료율과 기준소득월액 41만~659만 원, 소득대체율 43%를 반영해 예상 월 수령액을 계산합니다. 월 소득·가입기간을 넣으면 조기수령(연 6% 감액)·연기수령(연 7.2% 증액)의 손익분기 나이(76.7세·83.9세)까지 비교합니다.</description>
-    </item>
-    <item>
-      <title>2026·2027 연말정산 환급 계산기 — 예상 환급액·추가납부액 3분 계산 | 세후지갑</title>
-      <link>https://moneylab-kr.github.io/yearend.html</link>
-      <guid isPermaLink="true">https://moneylab-kr.github.io/yearend.html</guid>
-      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2026·2027년 연말정산 환급액을 계산합니다. 총급여·기납부세액·부양가족·카드·연금계좌·월세·의료비·교육비·기부금을 넣으면 예상 환급액 또는 추가납부액을 알려줍니다.</description>
     </item>
     <item>
       <title>증여세·상속세 계산기 2026·2027 — 공제 6억·1억·세율 10~50% | 세후지갑</title>
@@ -525,13 +532,6 @@
       <guid isPermaLink="true">https://moneylab-kr.github.io/water-bill.html</guid>
       <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
       <description>2026·2027년 가정용 상·하수도요금·물이용부담금 계산기. 서울·인천·부산·대구·광주·대전·울산·경기 수원 요금표로 월·2개월 격월 고지 수도요금을 계산하고 기초수급자·다자녀 감면, 이사 갈 때 퇴거 정산·장기수선충당금 반환까지 확인합니다.</description>
-    </item>
-    <item>
-      <title>가상자산 양도소득세 계산기 2026·2027 — 2029 시행·22%·250만 원 공제 | 세후지갑</title>
-      <link>https://moneylab-kr.github.io/crypto-tax.html</link>
-      <guid isPermaLink="true">https://moneylab-kr.github.io/crypto-tax.html</guid>
-      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
-      <description>2026·2027년 개정 소득세법(2029년 1월 1일 시행) 기준 가상자산 양도소득세 계산기. 코인 양도차익에서 연 250만 원을 공제한 22%(소득세 20%+지방 2%), 3년 이월결손금, 2028년 말 시가 의제취득가액, 취득가액 50% 의제를 반영합니다.</description>
     </item>
     <item>
       <title>이사·퇴거 정산·장기수선충당금 계산기 2026·2027 — 아파트 2년 84만 원</title>
